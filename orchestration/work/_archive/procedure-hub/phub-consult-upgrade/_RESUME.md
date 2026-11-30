@@ -1,7 +1,7 @@
 
 # 재개 노트 — phub-consult-upgrade (procedure-hub)
 
-**지금**: WP-10 끝(release) · 1.2 전체 WP-8 1,662/1,724 · WP-9 1,649/1,725 · WP-10 1,658/1,731 · 사용자 보고
+**지금**: 마감(11-30) · clinic_chat #4 스쿼시 머지 `2b6d8c9` · 넘김 문서 `docs/consult-handover.md` · 회고 `para/projects/company/procedure-hub/log/2026-11-30-phub-consult-upgrade.md` · 아카이브
 **다음**: WP-1 끝 → reviewer_app 검수 → WP-2(브리프에 kos_block 「표지 이름으로 찾음」 · r3 P2) → WP-3(S15 에 T9 · T10 더함) → WP-4
 
 세팅: `scripts/new-work.sh procedure-hub phub-consult-upgrade --workers researcher` · 설정 SSOT `config/projects/procedure-hub.json`
@@ -62,6 +62,7 @@
 
 | 날짜 | 결정 | 근거 |
 |---|---|---|
+| 2026-11-30 | 한계 적고 마감 · 개발자에게 넘김 · PR #4 스쿼시 머지 · 배포 없음 | 사용자 「한계 적고 마감 하자 이제 개발자한테 넘겨야해」 |
 | 2026-11-30 | WP-10 = 이름 풀이 「(= 별칭)」(데이터) · 채점 1.2 = 카드 total 도 매핑 값 | 사용자 「응 그렇게 가자」 |
 | 2026-11-30 | WP-9 = 안 물은 안전 kinds 에서 뺌(자료는 실음) · 답 합계 = 카드 값만 · 채점 1.1 = 묶음 이름 기대에 진료항목 이름도 맞음 | 사용자 「응 그렇게 하자」 |
 | 2026-11-30 | WP-8 = 답 재료 명동점 후보 다 · 말 담기 옵션(샷 · 회차) · 칸 이름 `screen` · 첫방문 이벤트 상품도 최저가 후보(상담사가 고름 · 새 규칙 0) | 사용자 「응 그렇게 하자 · 첫방문은 상담사가 고를거야 일단 다 노출」 |
