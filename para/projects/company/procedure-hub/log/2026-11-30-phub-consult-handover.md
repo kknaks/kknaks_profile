@@ -6,7 +6,7 @@
 ## 1. 무엇을 했나
 
 명동점 상담봇을 개발자에게 넘긴다(사용자 11-30). 개발자는 이 일을 모르므로 「어디에 무엇이 있고 · 명동점 무엇을 썼고 · 어떻게 매핑했고 · 어떻게 띄우고 부르나」를 한 문서로 묶었다.
-writer 워커가 앞 두 작업(phub-consult-demo · phub-consult-upgrade) 아카이브와 clinic_chat main `2b6d8c9` 코드를 근거로 `para/projects/company/procedure-hub/consult-bot-guide.md` 를 썼고, 실물 서버(포트 18271)를 띄워 HTTP 경로 14개를 한 번씩 불러 응답 꼴을 넣었다.
+writer 워커가 앞 두 작업(phub-consult-demo · phub-consult-upgrade) 아카이브와 clinic_chat main `2b6d8c9` 코드를 근거로 `para/projects/company/procedure-hub/consult-bot-guide.md` 를 썼고(11-30 사용자 지시로 `reference/2026-11-30-consult-bot/` 로 옮김), 실물 서버(포트 18271)를 띄워 HTTP 경로 14개를 한 번씩 불러 응답 꼴을 넣었다.
 한계 · 측정은 앱 레포 `docs/consult-handover.md` 를 되풀이하지 않고 링크했다.
 
 ## 2. 적용한 기술·개념
@@ -26,7 +26,7 @@ writer 워커가 앞 두 작업(phub-consult-demo · phub-consult-upgrade) 아�
 
 | 날짜 | 결정 | 왜 |
 |---|---|---|
-| 2026-11-30 | 인수인계서 위치 = 프로필 `para/projects/company/procedure-hub/consult-bot-guide.md`(gold-api-guide 옆) | 사용자 선택 |
+| 2026-11-30 | ~~인수인계서 위치 = `para/projects/company/procedure-hub/consult-bot-guide.md`(gold-api-guide 옆)~~ → 11-30 `reference/2026-11-30-consult-bot/consult-bot-guide.md` | 사용자 처음 지시가 「레퍼런스에」 — 코디가 위치를 되물어 잘못 놓음 |
 | 2026-11-30 | 한계 · 측정은 앱 넘김 문서 링크로만 | 같은 사실을 두 곳에 두지 않는다 |
 
 ## 5. 날짜별 로그
@@ -35,7 +35,7 @@ writer 워커가 앞 두 작업(phub-consult-demo · phub-consult-upgrade) 아�
 
 ## 6. 산출물
 
-- 문서: `para/projects/company/procedure-hub/consult-bot-guide.md`
+- 문서: `reference/2026-11-30-consult-bot/consult-bot-guide.md`
 - 앱 링크 PR: kknaks/clinic_chat #5
 - 리포트: `handover-report.md`
 

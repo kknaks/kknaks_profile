@@ -5,7 +5,7 @@
 > 예시 응답은 전부 2026-11-30 실물 호출(로컬 18271 · 허브 stg)에서 뽑아 줄였다. 가격 숫자 · 키 · 세션 id 는 지웠다.
 >
 > 앱 흐름 · 품질 측정 · 한계의 정본은 앱 레포 [`docs/consult-handover.md`](https://github.com/kknaks/clinic_chat/blob/main/docs/consult-handover.md)(이하 「넘김 문서」)다. 여기서는 되풀이하지 않고 가리킨다.
-> 허브 호출(주소 · 도구 · 응답 꼴)은 [`gold-api-guide.md`](gold-api-guide.md) 를 본다.
+> 허브 호출(주소 · 도구 · 응답 꼴)은 [`gold-api-guide.md`](../../para/projects/company/procedure-hub/gold-api-guide.md) 를 본다.
 
 ## 1. 레포 · 위치
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | 앱 코드 | GitHub `kknaks/clinic_chat` · `main` `2b6d8c9` | **공개 레포**(가격 · 키 · 데이터 커밋 금지). 상담봇 = `clinic_chat/consult/`(서버 · 턴 · 장바구니 · 최저가). LLM 실행기 = `clinic_chat/llm/`. 프롬프트 = `prompts/consult.json`. 시험 = `tests/`. 같은 레포의 `clinic_chat/web` · `runner` · `batch` 는 앞선 3 열 비교 실험 앱이다(README 앞 절) — 상담봇과 별개 |
 | 앱 넘김 문서 | `docs/consult-handover.md` | 한 턴 흐름 · 285 턴 측정 · 한계 · 다음 수 |
-| 허브 | GitHub `MediSolveAIDev/PROCEDURE-HUB` · `release/v1.2.0` `c18236e`(#35) | 상담봇이 쓰는 데이터 판 = stg gold `8f65957f…`(`/health` 2026-11-30 확인). 부르는 법은 [`gold-api-guide.md`](gold-api-guide.md) §2 · §3 |
+| 허브 | GitHub `MediSolveAIDev/PROCEDURE-HUB` · `release/v1.2.0` `c18236e`(#35) | 상담봇이 쓰는 데이터 판 = stg gold `8f65957f…`(`/health` 2026-11-30 확인). 부르는 법은 [`gold-api-guide.md`](../../para/projects/company/procedure-hub/gold-api-guide.md) §2 · §3 |
 | 시술 그림 | 허브 레포 `assets/procedure-images/images/`(`mechanism/` · `method/` SVG) | 앱이 `/img/…` 로 내준다(허브 API 는 그림을 안 준다). env `CHAT_IMAGE_DIR` |
 | 매핑 JSON v3 | 앱 레포 안 `data/kos/myeongdong-mapping-20261120-v3.json` | **git 제외**(`.gitignore` `data/`). 레포가 공개 전제라 가격 · KOS 원본 값을 커밋하지 않는다. 받는 곳 = 기존 담당자의 로컬 체크아웃 사본(파일 전달). sha256 `d21903f594792c2b94533195e615264c152bdb5d07bf96258898b1ca0d5304be` |
 | 모달 문구 JSON | 같은 폴더 `modal-text-661335b6.json` | git 제외. 파일 이름의 8 자 = 매핑 JSON `meta.hub_gold_hash` 앞 8 자다 — 앱이 그 이름으로 찾는다(`modal_text.py:28`). 효과 · 부작용 고객 문장(케이스 코드 키) |
@@ -21,7 +21,7 @@
 | 매핑 다시 만들기 스크립트 | `build_mapping_json_v2.py` · `build_mapping_json_v3.py` 등 | 앞 작업의 git 제외 폴더(`reference/2026-11-19-myeongdong-kos/`)에 있었다. **2026-11-30 로컬에서 찾지 못했다 — 확인 안 됨.** 지금은 JSON 파일 자체가 정본이다 |
 | 품질 측정 도구 | 이 레포 `orchestration/work/_archive/procedure-hub/phub-consult-upgrade/quality/` — `run.py`(시나리오 실행) · `score.py`(채점 1.2) · `answers.json`(정답) · `scenarios.json`(24 시나리오) · `QUALITY.md`(기준) | 결과 폴더 `quality/out/` 은 장부에 가격이 들어 git 제외. `run.py` 의 앱 경로 상수는 그때 워크트리를 가리킨다 — 쓰려면 고친다 |
 | 설계 문서 | 앞 판 `orchestration/work/_archive/procedure-hub/phub-consult-demo/` — `SPEC-009` ~ `SPEC-012` · 조사 `research-kos*.md` · 매핑 리포트 `mapping-json-v2-report.md` · `mapping-json-v3-report.md` / 이번 판 `…/phub-consult-upgrade/` — `SPEC-013` · `wp1` ~ `wp10-report.md` | 코드 docstring 의 규칙 번호(RC · CO · OP · JS · LC …)는 `SPEC-010` 의 것이다 |
-| 회고 | [`log/2026-11-24-phub-consult-demo.md`](log/2026-11-24-phub-consult-demo.md) · [`log/2026-11-30-phub-consult-upgrade.md`](log/2026-11-30-phub-consult-upgrade.md) | 왜 지금 구조가 됐나 |
+| 회고 | [`log/2026-11-24-phub-consult-demo.md`](../../para/projects/company/procedure-hub/log/2026-11-24-phub-consult-demo.md) · [`log/2026-11-30-phub-consult-upgrade.md`](../../para/projects/company/procedure-hub/log/2026-11-30-phub-consult-upgrade.md) | 왜 지금 구조가 됐나 |
 
 ## 2. 명동점 무엇을 썼나
 
@@ -221,7 +221,7 @@ HUB_GOLD_MCP_URL=<stg gold MCP 주소> \
 uv run python -m clinic_chat.consult --port 18222     # http://127.0.0.1:18222 → / 가 새 대화로 303
 ```
 
-- stg 주소는 [`gold-api-guide.md`](gold-api-guide.md) §2 의 값이다(지금 인증 없음). 기본값은 로컬 허브 `127.0.0.1:18105` 다(`config.py:41-42`).
+- stg 주소는 [`gold-api-guide.md`](../../para/projects/company/procedure-hub/gold-api-guide.md) §2 의 값이다(지금 인증 없음). 기본값은 로컬 허브 `127.0.0.1:18105` 다(`config.py:41-42`).
 - 서버는 `127.0.0.1` 에만 묶인다(`server.py` `HOST`). 외부에 열려면 코드를 고쳐야 한다.
 - 화면 없이 꼴만 보려면 `CHAT_FAKE_TURN=1`(외부 호출 0 · 가짜 턴).
 - 시험: `uv run pytest tests/` → 630 passed · 3 skipped(넘김 문서 §2).
