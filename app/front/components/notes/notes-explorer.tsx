@@ -1,10 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
-import remarkGfm from "remark-gfm";
-
-import { api, assetUrl } from "@/lib/api";
+import { DocBody } from "@/components/markdown/doc-body";
+import { api } from "@/lib/api";
 import type { NoteDetail, NoteItem } from "@/lib/types";
 
 /**
@@ -231,22 +229,15 @@ export function NotesExplorer({
                 margin: "20px 0 24px",
               }}
             />
-            {/* md 본문 타이포는 contents-body 한 곳이 정한다. 이미지 상대참조는
-                원장(md) 디렉토리 기준 — para 를 서빙하는 백엔드 /api/assets 로 푼다. */}
-            <article className="contents-body" style={{ maxWidth: 860 }}>
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                urlTransform={(url, key) =>
-                  key === "src" && !/^(https?:|data:|\/)/.test(url)
-                    ? assetUrl(
-                        `para/resources/note/${detail.folder}/${url.replace(/^\.\//, "")}`,
-                      )
-                    : defaultUrlTransform(url)
-                }
-              >
-                {detail.body}
-              </ReactMarkdown>
-            </article>
+            {/* md 본문은 원장 렌더러 DocBody 가 그린다(contents-body 타이포 · mermaid).
+                이미지 상대참조는 원장(md) 디렉토리 기준 — para 를 서빙하는 백엔드
+                /api/assets 로 푼다. 바깥은 폭만 주는 래퍼다. */}
+            <div style={{ maxWidth: 860 }}>
+              <DocBody
+                body={detail.body}
+                assetBase={`para/resources/note/${detail.folder}/`}
+              />
+            </div>
           </article>
         ) : (
           <div
