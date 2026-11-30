@@ -144,7 +144,7 @@ flowchart TD
     B -- "옴" --> D{"상태 코드는?"}
     D -- "200~299" --> E["진짜 성공"]
     D -- "404 · 500 등" --> F["⚠ 그래도 성공으로 끝남<br/>catch 로 안 감"]
-    style F fill:#ffe0e0,stroke:#d33
+    style F fill:#4a1f1f,stroke:#e5534b,color:#ffd7d5
 ```
 
 fetch 는 **주문서가 주방에 닿았고 뭔가 돌아왔으면** 성공으로 칩니다. 「없는 메뉴입니다」라는
@@ -480,9 +480,9 @@ flowchart TD
     L --> H
     H -- "아니오" --> X1["ApiError status · 서버 에러 본문"]
     H -- "예" --> OK["데이터 돌려줌"]
-    style X0 fill:#ffe0e0,stroke:#d33
-    style X1 fill:#ffe0e0,stroke:#d33
-    style OK fill:#e0ffe6,stroke:#2a2
+    style X0 fill:#4a1f1f,stroke:#e5534b,color:#ffd7d5
+    style X1 fill:#4a1f1f,stroke:#e5534b,color:#ffd7d5
+    style OK fill:#1d3a26,stroke:#3fb950,color:#d2f5dc
 ```
 
 ```text

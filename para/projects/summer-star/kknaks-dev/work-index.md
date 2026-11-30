@@ -8,4 +8,5 @@
 | --- | --- | --- |
 | [[orchestration/work/_archive/kknaks-dev/admin-chat-insights/README\|admin-chat-insights]] | 아카이브 | [[para/projects/summer-star/kknaks-dev/log/2026-08-29-admin-chat-insights\|회고]] |
 | [[orchestration/work/_archive/kknaks-dev/data-backup/README\|data-backup]] | 아카이브 | [[orchestration/work/_archive/kknaks-dev/data-backup/SUMMARY\|회고]] |
+| [[orchestration/work/_archive/kknaks-dev/notes-mermaid/README\|notes-mermaid]] | 아카이브 | [[para/projects/summer-star/kknaks-dev/log/2026-11-30-notes-mermaid\|회고]] |
 | [[orchestration/work/_archive/kknaks-dev/recruiter-chat/README\|recruiter-chat]] | 아카이브 | [[para/projects/summer-star/kknaks-dev/log/2026-08-28-recruiter-chat\|회고]] |
