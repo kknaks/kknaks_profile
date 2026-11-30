@@ -655,6 +655,7 @@ para/areas/
 | 538 | `back` | [[para/areas/concept/back/graceful-degradation\|graceful-degradation]] | 선택적 하위 시스템의 모든 실패를 그 경로만 503 으로 가두고 본체 health · 계약은 그대로 뜬다. 조용한 폴백과 다르다 |  |
 | 541 | `back` | [[para/areas/concept/back/external-id-mapping-table\|external-id-mapping-table]] | 외부 id 는 대응표 한 곳에만 · 내 테이블은 내 id 로만 잇기. 떼면 대응표만 지운다 · 외부 id 유일성은 실물로 확인 |  |
 | 542 | `back` | [[para/areas/concept/back/paced-backfill\|paced-backfill]] | 지난 이력은 배포와 뗀 수동 작업으로. 전송 층 페이싱 · 운영 upsert 재사용(멱등) · 이어 하기 · 드라이런 대조 |  |
+| 543 | `front` | [[para/areas/concept/front/client-rendered-diagram\|client-rendered-diagram]] | md 의 mermaid 는 브라우저가 그린다. 렌더러가 블록을 잡아야 하고 확인은 그려진 DOM 에서 · 색은 사이트 테마로 |  |
 
 ---
 
