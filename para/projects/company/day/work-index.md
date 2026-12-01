@@ -17,7 +17,7 @@
 | [[orchestration/work/_archive/day/day-kos-call-notify/README\|day-kos-call-notify]] | 아카이브 | [[para/projects/company/day/log/2026-11-25-day-kos-call-notify\|회고]] |
 | [[orchestration/work/_archive/day/day-mobile-v2/README\|day-mobile-v2]] | 아카이브 | [[para/projects/company/day/log/2026-11-22-day-mobile-v2\|회고]] |
 | [[orchestration/work/_archive/day/day-procedure-board-2/README\|day-procedure-board-2]] | 아카이브 | [[para/projects/company/day/log/2026-11-11-day-procedure-board-2\|회고]] |
-| [[orchestration/work/_archive/day/day-prod-build-re1/README\|day-prod-build-re1]] | 아카이브 | 회고 미확인 |
+| [[orchestration/work/_archive/day/day-prod-build-re1/README\|day-prod-build-re1]] | 아카이브 | [[para/projects/company/day/log/2026-12-01-day-prod-build-re1\|회고]] |
 | [[orchestration/work/_archive/day/day-reservation/README\|day-reservation]] | 아카이브 | [[para/projects/company/day/log/2026-11-24-day-reservation\|회고]] |
 | [[orchestration/work/_archive/day/day-reservation2/README\|day-reservation2]] | 아카이브 | [[para/projects/company/day/log/2026-11-24-day-reservation2\|회고]] |
 | [[orchestration/work/_archive/day/day-reservation3/README\|day-reservation3]] | 아카이브 | [[para/projects/company/day/log/2026-11-27-day-reservation3\|회고]] |

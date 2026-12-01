@@ -31,6 +31,7 @@ up:
   - 2026-10-07-strong-hajin-inbox
   - 2026-10-22-myeongdong-poc-v2
   - 2026-11-16-android-app
+  - 2026-12-01-day-prod-build-re1
 tags:
   - infra
   - 배포
@@ -105,3 +106,9 @@ iOS 는 서명 없는 앱이 기기에 아예 못 깔린다. 명동 PoC v2 시�
 - Flutter 템플릿은 release 를 **debug 키로 조용히 서명**한다. Play 가 거절하니 밖으로 나가지는 않지만, 사람이 알아채기 어렵다. 그래서 업로드 키가 없으면 `preReleaseBuild` 에서 오류로 멈추게 했다.
 - 새 앱의 **첫 AAB 는 Console 에서 손으로** 올린다(Developer API 는 앱을 만들지도, 첫 업로드를 하지도 못한다). 같은 패키지를 debug 키 apk 로 깔아 둔 기기는 서명이 달라 Play 설치가 실패한다 — 지우고 깔아야 한다.
 - 출처: [[para/projects/company/day/log/2026-11-16-android-app|android-app 회고]]
+
+### 빌드 번호는 기억이 아니라 스토어에서 읽는다 (DAY day-prod-build-re1)
+
+- 같은 앱에 여러 세션이 빌드를 올리면, 메모에 적어 둔 「다음 번호」는 금방 틀린다. 메모는 3이었는데 ASC 정식 앱에는 이미 (1)~(3)이 있었다. 그래서 업로드 직전에 ASC builds와 Play 트랙을 조회하고, 최대값 + 1을 쓴다. 이 규칙을 브리프 계약에 넣었다.
+- 올리고 나서 마감을 미루면, 그사이 다른 업로드((5)·vc5)가 올라와 이번 빌드가 옛 것이 된다. 업로드만 하는 작업은 끝나면 바로 닫는다.
+- 출처: [[para/projects/company/day/log/2026-12-01-day-prod-build-re1|day-prod-build-re1 회고]]
