@@ -1,0 +1,84 @@
+{
+ "delivery_issue": 306,
+ "contract_digest": "sha256:f62b97aab87938cc6b384a8bb1c8698944c33a7a170d1f47dd1bf61b67af40de",
+ "contract_version": 2,
+ "spec_baseline_revision": "f62c58abd42db8f0d65763af8128329c34770245",
+ "code_pr": 312,
+ "code_pr_head_sha": "2051ec55c07c5eef99613563575a355d90f5cc63",
+ "code_merge_sha": "eeca53012b3a2e6fb57ac490a25ae1fcdb9139a9",
+ "acceptance": [
+  {
+   "id": "A1",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_reservation_layout.py:64",
+    "backend/tests/day/test_reservation_layout.py:212",
+    "backend/tests/day/test_reservation_layout.py:232",
+    "backend/tests/day/test_reservation_rules.py:147",
+    "backend/tests/day/test_reservation_rules.py:153",
+    "backend/tests/day/test_agency_day_rules.py:104",
+    "qa-1-report.md(로컬 스택 + KOS DEMO headless · 2026-11-30) #1 — 30분 행 70px · 60분 = 두 행 · 회색 30분"
+   ]
+  },
+  {
+   "id": "A2",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_agency_day_rules.py:62",
+    "backend/tests/day/test_agency_day_rules.py:69",
+    "backend/tests/day/test_agency_day_rules.py:104",
+    "backend/tests/day/test_agency_day_rules.py:113"
+   ]
+  },
+  {
+   "id": "A3",
+   "result": "undetermined",
+   "evidence": [
+    "미확인 — 6장째(5 자리 찬 시각) 아래 줄 · 옮기기(끌기) 미리보기 실물 확인 없음 · JS 테스트 없음",
+    "qa-1-report.md(로컬 스택 + KOS DEMO headless · 2026-11-30) #2 = 「5장까지」 PASS(4장 칸 [+] 미리보기 = 5번째 자리 · 열 안)"
+   ]
+  },
+  {
+   "id": "A4",
+   "result": "pass",
+   "evidence": [
+    "app/test/ui/reservation_table_test.dart:56",
+    "app/test/ui/reservation_table_test.dart:118",
+    "app/test/ui/reservation_table_test.dart:218",
+    "app/test/ui/reservation_table_test.dart:229",
+    "app/test/model/reservation_model_test.dart:226"
+   ]
+  },
+  {
+   "id": "A5",
+   "result": "undetermined",
+   "evidence": [
+    "미확인 — 앱 태블릿 실기기(30분 표) · /agency 실물(로컬 에이전시 계정 0 — qa-1-report.md(로컬 스택 + KOS DEMO headless · 2026-11-30) #16 데이터 없음) · PR #311 「아직 확인하지 못한 것」",
+    "확인된 부분: 웹 표 30분 행 · 새 예약 미리보기 열 안 = qa-1-report.md(로컬 스택 + KOS DEMO headless · 2026-11-30) #1 · #2"
+   ]
+  },
+  {
+   "id": "A6",
+   "result": "pass",
+   "evidence": [
+    "Code PR CENTURION_DAY#311 본문 「확인 방법과 결과」 — pure(바꾼 파일만) 108 + 34 + 19 passed · ruff OK · architecture 395 passed · infra 9 파일 67 + 고침 쿼리 6 passed · 화면 64 ~ 87 · JS 47 · flutter test 33 · analyze 0 · build ios OK · 코드 검수 1차 FAIL → 2차 WARN → 고침 2 반영"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-006",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-003",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-008",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}
