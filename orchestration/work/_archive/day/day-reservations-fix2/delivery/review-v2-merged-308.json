@@ -1,0 +1,104 @@
+{
+ "delivery_issue": 308,
+ "contract_digest": "sha256:cbc7b744082e98807a3beeeb2b1718f454358ebfb2f746641e29e1790d851fd5",
+ "contract_version": 2,
+ "spec_baseline_revision": "f62c58abd42db8f0d65763af8128329c34770245",
+ "code_pr": 311,
+ "code_pr_head_sha": "139e9a8f1c2a845e13747064dc8d812c8ea24707",
+ "code_merge_sha": "712eecd239754592f7fb2567b2c89d44ec5c5402",
+ "acceptance": [
+  {
+   "id": "A1",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_health_badges.py:40",
+    "backend/tests/day/test_health_badges.py:51",
+    "backend/tests/day/test_health_badges.py:58",
+    "qa-1-report.md(로컬 스택 + KOS DEMO headless · 2026-11-30) #7"
+   ]
+  },
+  {
+   "id": "A2",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/board/test_reservation_detail_fix10.py:90",
+    "backend/tests/day/test_reservation_detail_rules.py:121",
+    "backend/tests/day/test_health_badges.py:73"
+   ]
+  },
+  {
+   "id": "A3",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/board/test_reservation_detail_fix10.py:142",
+    "backend/tests/day/web/test_reservation_fix2_screen.py:36",
+    "app/test/model/reservation_model_test.dart:198"
+   ]
+  },
+  {
+   "id": "A4",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/board/test_reservation_detail_fix10.py:211",
+    "backend/tests/day/test_reservation_care_rules.py:357",
+    "backend/tests/day/test_reservation_care_rules.py:376",
+    "app/test/model/reservation_model_test.dart:188",
+    "qa-1-report.md(로컬 스택 + KOS DEMO headless · 2026-11-30) #12 · #14"
+   ]
+  },
+  {
+   "id": "A5",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_reservation_fix2_screen.py:59",
+    "qa-1-report.md(로컬 스택 + KOS DEMO headless · 2026-11-30) #11"
+   ]
+  },
+  {
+   "id": "A6",
+   "result": "pass",
+   "evidence": [
+    "app/test/model/reservation_model_test.dart:188",
+    "app/test/model/reservation_model_test.dart:198",
+    "app/test/ui/reservation_ui_test.dart:158",
+    "Code PR CENTURION_DAY#311 본문 「확인 방법과 결과」 — pure(바꾼 파일만) 108 + 34 + 19 passed · ruff OK · architecture 395 passed · infra 9 파일 67 + 고침 쿼리 6 passed · 화면 64 ~ 87 · JS 47 · flutter test 33 · analyze 0 · build ios OK · 코드 검수 1차 FAIL → 2차 WARN → 고침 2 반영"
+   ]
+  },
+  {
+   "id": "A7",
+   "result": "pass",
+   "evidence": [
+    "요소별 확인(한 고객이 아님 — 사정 그대로 적음): 뱃지 = 홍콩 고객 qa-1-report.md(로컬 스택 + KOS DEMO headless · 2026-11-30) #7 · 신분 고객 단위(다음 방문 자동 ✓) = 고객 A(재진 KR) #7 비고 · 이전 방문 카드 = 고객 A #10 · #13 · 끝난 방문 스냅샷 회차 = #12 · #14 · 표 아래 [시술만 진행] → [시술 대기] = #11 · #12",
+    "재진 외국인 [여권 스캔] 보임 = 실물 아님 → backend/tests/day/board/test_reservation_detail_fix10.py:90(실제 PostgreSQL) · 초진 외국인 [여권 스캔] 보임 = qa-1-report.md(로컬 스택 + KOS DEMO headless · 2026-11-30) #8",
+    "qa-2-report.md(재확인 F-1 · F-2 · F-3 PASS) F-2 · F-3"
+   ]
+  },
+  {
+   "id": "A8",
+   "result": "pass",
+   "evidence": [
+    "Code PR CENTURION_DAY#311 본문 「확인 방법과 결과」 — pure(바꾼 파일만) 108 + 34 + 19 passed · ruff OK · architecture 395 passed · infra 9 파일 67 + 고침 쿼리 6 passed · 화면 64 ~ 87 · JS 47 · flutter test 33 · analyze 0 · build ios OK · 코드 검수 1차 FAIL → 2차 WARN → 고침 2 반영"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-007",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-000",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-003",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-002",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}

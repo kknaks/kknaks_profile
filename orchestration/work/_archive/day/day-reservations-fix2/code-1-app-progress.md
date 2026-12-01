@@ -1,0 +1,5 @@
+# code-1 app progress (mobile)
+- A 현황판: lib/ui/reservation_table.dart(resHour 없앰 · resRowMinutes 30 · 행 기본 높이 resSlot 70 · 대체 행 30분) · lib/model/reservation.dart(phoneRows 대체 행 30분 `rowMinutes`) · test/ui/reservation_table_test.dart(30분 행으로 다시 씀) · test/support/resv_fixtures.dart(rows 30분) · test/ui/reservation_ui_test.dart(폰 머리 10:30 행) — flutter test table+model 14/14 통과
+- D 문진 /q: 앱 몫 없음(앱에 /q 없음 · research §2-4 · DAY-SPEC-003 2026-11-30 ④) — 바꾼 파일 0
+- C 상세 표시: lib/model/reservation.dart(TreatmentRound `round{used,total,current}` · 옛 `rounds` 대체 · PreviousVisit receptionAt/procedureDoctors/skipped/paid/dischargeReason · ResvDetail.health = 뱃지 글자 목록 · Questionnaire.answers 없앰) · lib/ui/reservation_detail.dart(건강정보 뱃지 · 회차 `{used}/{total}` 검은색 「회」 없음 · 이전 방문 접수 시각 · 원장 전부 · 미진행 · 수납(0 숨김) · 귀가 사유) · lib/core/reservation_copy.dart(resPrevDoctors · 미진행 · 수납) · 테스트 model/ui/table 33/33 + fixture 쓰는 state/scan_fix 통과
+- B 쓰기 흐름: 앱 몫 없음(앱 단계 쓰기 없음 · ToastBus 이미 한 장 — DAY-SPEC-003 2026-11-30 ③ ④) — 바꾼 파일 0

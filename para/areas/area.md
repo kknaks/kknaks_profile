@@ -656,6 +656,8 @@ para/areas/
 | 541 | `back` | [[para/areas/concept/back/external-id-mapping-table\|external-id-mapping-table]] | 외부 id 는 대응표 한 곳에만 · 내 테이블은 내 id 로만 잇기. 떼면 대응표만 지운다 · 외부 id 유일성은 실물로 확인 |  |
 | 542 | `back` | [[para/areas/concept/back/paced-backfill\|paced-backfill]] | 지난 이력은 배포와 뗀 수동 작업으로. 전송 층 페이싱 · 운영 upsert 재사용(멱등) · 이어 하기 · 드라이런 대조 |  |
 | 543 | `front` | [[para/areas/concept/front/client-rendered-diagram\|client-rendered-diagram]] | md 의 mermaid 는 브라우저가 그린다. 렌더러가 블록을 잡아야 하고 확인은 그려진 DOM 에서 · 색은 사이트 테마로 |  |
+| 544 | `db` | [[para/areas/concept/db/usage-time-snapshot\|usage-time-snapshot]] | 나눠 쓰는 자원이 어느 사건에서 어떻게 쓰였나는 그 사건 기록의 복사값으로만 그린다. 지금 공유 상태로 다시 그리면 다른 사건이 샌다 |  |
+| 545 | `infra` | [[para/areas/concept/infra/shared-service-account-quota\|shared-service-account-quota]] | 환경끼리 외부 계정을 나눠 쓰면 한도도 한 통. 로컬이 남긴 로그인이 서버 재로그인을 막는다 · 계정을 나누거나 내릴 때 해제 |  |
 
 ---
 
