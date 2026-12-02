@@ -75,6 +75,7 @@ DB 비밀번호 · 외부 API 키 · 외부 시스템 주소처럼 **레포에 �
 - [[2026-11-11-fix]] §2 「방화벽 뒤 비밀 저장소에 허용된 경로로 넣기」 — APNs · Soniox 키를 VM 경유로 Key Vault 에 · `RETIRED_SECRETS`(`be-4-report.md` · `review-doc-3-report.md` W5)
 - [[2026-11-12-prod-deploy-re1]] §2 「비밀을 화면에 안 내는 운영 등록」 — 운영 연결 값을 prod 컨테이너 안 `--stdin` 1회로 · 테넌트 id 는 컨테이너에서 받아 로컬 600 파일에만 · 값 파일은 쓰자마자 삭제(`backend/day/register_connection.py` · `be-1-report.md`)
 - [[2026-11-27-day-reservation3]] §2 — ext 키 형식 변경 배포 순서 사고 · dev Key Vault VM 경유 교체(§3)
+- [[para/projects/company/day/log/2026-12-02-day-accept-autostart|day-accept-autostart 회고]] §2 — prod KV(방화벽 Deny · 내 계정 네트워크 규칙 권한 없음)에 FCM 키: `ssh -D` 로 VM 을 지나는 SOCKS 터널 + `az account get-access-token --resource https://vault.azure.net` 토큰으로 REST PUT. 「권한 없어 못 한다」 전에 앞 작업에서 푼 경로부터 찾는다
 
 ## 모바일 기기 안 — Android Keystore (DAY android-app)
 

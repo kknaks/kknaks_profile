@@ -46,3 +46,10 @@ tags:
 ## 출처
 
 - 2026-09-12-sc-meeting §2 · ax-workspace `modules/work/requests.py` · 커밋 d939dae · D40 · SCAX-SPEC-001 §12 R-48
+
+## 사람이 한 행위를 시스템 신원으로 대신 보내기 (DAY day-accept-autostart)
+
+- 원장 호출을 수락하면 그 시술이 바로 시작된다. DAY 에서 수락하면 누른 의사의 토큰으로 KOS 에 `task.start` 를 보낸다. KOS 에서 수락했으면 DAY 는 그 사실을 나중에 읽어서 알기 때문에 의사 토큰이 없다.
+- 그래서 같은 「시작」을 이벤트 이름으로 나눴다. `task.auto_start` 는 `SYSTEM_ORIGIN_EVENTS` 에 넣어 시스템 토큰으로 보내고, 기록의 actor 는 수락한 의사로 둔다. 「누가 했나」(의사)와 「무엇으로 보냈나」(시스템 토큰)를 나눈 것이다.
+- 이벤트 이름을 나눠도 같은 사건으로 다뤄야 하는 자리는 집합으로 묶는다(`START_EVENTS` = 둘 다 → 반영 대기 중 시작 되돌리기 잠금).
+- 출처: [[para/projects/company/day/log/2026-12-02-day-accept-autostart|day-accept-autostart 회고]] §2 · CENTURION_DAY#313

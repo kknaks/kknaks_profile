@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [[orchestration/work/_archive/day/android-app/README\|android-app]] | 아카이브 | [[para/projects/company/day/log/2026-11-16-android-app\|회고]] |
 | [[orchestration/work/_archive/day/customer-erd/README\|customer-erd]] | 아카이브 | [[para/projects/company/day/log/2026-11-19-customer-erd\|회고]] |
+| [[orchestration/work/_archive/day/day-accept-autostart/README\|day-accept-autostart]] | 아카이브 | [[para/projects/company/day/log/2026-12-02-day-accept-autostart\|회고]] |
 | [[orchestration/work/_archive/day/day-agency-request/README\|day-agency-request]] | 아카이브 | [[para/projects/company/day/log/2026-11-30-day-agency-request\|회고]] |
 | [[orchestration/work/_archive/day/day-app/README\|day-app]] | 아카이브 | [[para/projects/company/day/log/2026-11-11-day-app\|회고]] |
 | [[orchestration/work/_archive/day/day-app-re1/README\|day-app-re1]] | 아카이브 | [[para/projects/company/day/log/2026-11-26-day-app-re1\|회고]] |
