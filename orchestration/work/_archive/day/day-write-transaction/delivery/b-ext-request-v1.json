@@ -1,0 +1,91 @@
+{
+ "idempotency_key": "day/day-write-transaction-b-ext",
+ "title": "B. ext — POST /reservations 제거 · partner_outbox 없앰 · X-Ext-Staff-Id 직원 uuid · ext 쓰기 = 쓰기 큐 · 상태 조회 · 차티 상담 시작 · OpenAPI (DAY-SPEC-008 개정 ② · 000 §2.2 · §2.2.9)",
+ "product_id": "day",
+ "document_root": "products/day",
+ "contract_version": 1,
+ "risk_level": "L2",
+ "target_specs": [
+  "DAY-SPEC-008",
+  "DAY-SPEC-000"
+ ],
+ "spec_baseline_revision": "ae8effbc7e3c2715f48ab6e7e8aa0472f7b532c2",
+ "target_delta": [
+  "[계약 원천] mediness draft PR #977 브랜치 kknaksss/day-write-transaction-spec 40ccb38eae05177ae6eb2b4ce3e063eca2d464c2(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — 문서 검수 review-doc-1 ~ 5(5 = PASS) 반영 · 미머지(최초 Delivery = spec-baseline:pending · 구현 끝난 뒤 사람이 머지 · 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속). main(ae8effbc) 판 DAY-SPEC-000 · 001 · 002 · 003 · 006 · 007 · 008 은 개정 전이고 DAY-SPEC-009 는 없다 — 근거로 쓰지 않는다. 정본 = DAY-SPEC-000 §2.2 「DAY ↔ KOS 쓰기 원칙」. 코드 기준 CENTURION_DAY dev dbd930fb(#314).",
+  "ext `POST /api/ext/reservations` 제거(원칙 ⑤ · RQ6 뒤집음) — `PartnerBooking` · 임시 고객(`is_provisional`) 흐름 · 일정 동기화 `pending_bookings` 맞추기 · `Idempotency-Key` 예약 재시도 · 어댑터 `check_partner_customer` · `create_partner_customer` · `prepare_partner_booking` · `send_partner_booking`(research-1 §7).",
+  "`partner_outbox` 없앰(원칙 ②) — 언어 · 오더 메모 · 상담 메모 = `external_outbox`(언어 `customer:{customerId}` · 메모 `visit:{reservationId}`) · `sync_partner_guards` 칸 보호 · `ext_delivery` 회차 끝 호출 없앰(`lock_hospital` 은 남김) · 테이블 드롭 migration(A 의 큐 옮김 뒤).",
+  "`X-Ext-Staff-Id` = KOS 에 쓰는 ext 경로에서 필수 · DAY 직원 uuid · 그 병원 · 살아 있음 · 시스템 계정 아님 · 그 직원 토큰(원칙 ①) · 검사 순서 = DAY-SPEC-000 §2.2.5(400 헤더 → 400 `staff_not_found` → 404 → 400 · 413 본문 → 409 `reservation_not_linked` → 409 `conflict` → 409 `staff_login_required` → 202) · 조회 경로 · `payment-requests` · `…/checkout` 은 그대로(자유 글자).",
+  "ext 쓰기 응답 = 202 `{writeId, status}` + 새 `GET /api/ext/writes/{writeId}`(`status` 네 값 · `error.code` ∈ `kos_rejected` · `staff_login_required` · `blocked` · `unknown_timeout` · `unsupported` · 404 `write_not_found`) · 연결 없는 병원 = 첫 응답 `confirmed`(연결 유무로 응답 · 상태값이 갈리지 않음).",
+  "상담 메모 = 공개 `update-schedule-consultation-info` → 그 예약 **첫 상담** `change-consultation-information`(없으면 `create-consultation`) · 다시 읽기 `get-schedule-detail` `consultation.consultationMemo` · 사본 `consultation` + `visit.consultation_info_note` · ext 빈 메모 = 비우기로 보냄(OQ-W-9).",
+  "차티 상담 시작(N-1 · `consultation-start`) — KOS `change-flow-step CONSULTATION` · `charty.consultation_start` 를 `SYSTEM_ORIGIN_EVENTS` 에서 빼고 `X-Ext-Staff-Id` 직원 토큰 · DAY 상담 단계 = `confirmed` 때 · 202.",
+  "고객 방문 이력 = 공개 `get-schedules-by-visitor` → 내부 `schedule/v1/queries/get-schedule-summaries {visitorId, sort{by: startDateTimeUtc, order: DESC}}`(시스템) · 없는 칸은 DAY 에 없는 방문만 `get-schedule-detail` 보충(`_history_rows` 칸 대조표 · 시작 시각 키 `reservation.startDateTimeUtc`).",
+  "ext OpenAPI(Swagger) 전부 — 앱 설명(「쓰기 202 = DAY 저장 완료」 → 202 + `writeId` · 상태 조회 · `X-Ext-Staff-Id` 필수 · 예약 = 예약 요청 경로로만) · 헤더 설명 · 응답(202 `{writeId, status}`) · 오류 코드 `conflict` · `staff_login_required` · `reservation_not_linked` · `staff_not_found` · `write_not_found` · 상담 시작 · 수납(`GET` · `PUT …/checkout`) 행 — DAY-SPEC-008 「OpenAPI(Swagger) 설명 글 — 바뀔 내용」 표."
+ ],
+ "acceptance": [
+  "B1: `POST /api/ext/reservations` 없음(404 · OpenAPI 에서 빠짐) · `PartnerBooking` · 임시 고객 · `pending_bookings` 코드 · 테스트 정리 · 제거 전 prod `event_log type='ext_reservation'` 행 수 1회 읽음(결정 D · 결과를 Code PR 에 적음).",
+  "B2: 언어 · 오더 메모 · 상담 메모 — 202 `{writeId, status}` · `external_outbox` 한 행 · 직원 토큰 · 2xx 뒤 다시 읽기(§2.2.6) · KOS 4xx = 상태 `failed` · DAY 값 안 바뀜 · 같은 값이면 큐 행 없이 `confirmed` · 상담 메모 = 첫 상담(실물 — KOS 상담 카드 「상담 메모」 칸).",
+  "B3: 검사 순서 — 헤더 없음 · uuid 아님 400 · 다른 병원 직원 400 `staff_not_found` · 대상 KOS id 없음 409 `reservation_not_linked` · 반영 대기 409 `conflict` · 토큰 없음 409 `staff_login_required`(아무것도 안 남음)(pytest).",
+  "B4: `GET /api/ext/writes/{writeId}` — 네 값 · `error.code` · 다른 병원 404 · 연결 없는 병원 = 202 첫 응답 `confirmed`.",
+  "B5: 차티 상담 시작 — 직원 토큰 · uuid 필수 · DAY 상담 단계 = `confirmed` 때 · 시스템 출처 목록에서 빠짐.",
+  "B6: 고객 방문 이력 = 내부 `get-schedule-summaries`(공개 경로 호출 0) · 없는 방문만 상세 보충.",
+  "B7: `partner_outbox` 테이블 · 모델 · `sync_partner_guards` 칸 보호 없음 · migration(드롭 · 0036 뒤 · A 뒤).",
+  "B8: OpenAPI 글 — `/api/ext/openapi.json` 의 설명 · 헤더 · 202 스키마 · 오류 코드 목록이 DAY-SPEC-008 표와 같음(스냅샷 테스트 또는 눈 확인 기록).",
+  "B9: 로컬 KOS 데모 지점 실물 e2e 1회 — ext 언어 · 오더 메모 · 상담 메모(→ KOS 화면 상담 카드 「상담 메모」 칸에 그 글) · 상담 시작 · 상태 조회.",
+  "테스트: 바꾼 파일 · 그 테스트만(pytest · flutter test) + **PR 전 CI 같은 전체 검사 `scripts/check.sh` 한 번(마지막)**.",
+  "로컬 KOS 데모 지점 실물 e2e 1회 — KOS 시스템 계정 로그인은 로컬 전용 표시(`KOS_CLIENT_TAG=local`)로 하고 끝나면 해제(5기기 공유 · DAY-SPEC-001 §3 「KOS 동시 로그인 제한」)."
+ ],
+ "non_goals": [
+  "원칙 5줄 · 결정 표 다시 열기 — 하지 않음(사용자 2026-12-01).",
+  "공개(open) KOS 호출 새로 두기 — 하지 않음(남기는 공개 = 문진 3개만 · DAY-SPEC-000 §2.2.2).",
+  "화면 문구 새로 짓기 — SPEC 에 정한 글자만 · 비어 있는 글자(OQ-W-5 · OQ-P6)는 비운 채.",
+  "전체 테스트 스위트 반복 — 바꾼 파일 · 그 테스트만 + PR 전 `scripts/check.sh` 한 번(사용자 2026-12-01).",
+  "데모 시드 · 백필(펜차트 단계 밖) · 로그인 경로 — DAY-SPEC-000 §2.2.7 범위 밖.",
+  "dev → prod 배포 · SPEC PR #977 머지 — 사람 gate.",
+  "예약 요청 스레드 E1 ~ E8 · 에이전시 A1 ~ A7 동작 — 그대로(KOS 에 쓰지 않음).",
+  "펜차트 ext 경로 — C 몫(상태 조회 경로는 B 가 만들고 C 가 씀)."
+ ],
+ "review_surface": [
+  "[계약 원천] mediness draft PR #977 브랜치 kknaksss/day-write-transaction-spec 40ccb38eae05177ae6eb2b4ce3e063eca2d464c2(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — 문서 검수 review-doc-1 ~ 5(5 = PASS) 반영 · 미머지(최초 Delivery = spec-baseline:pending · 구현 끝난 뒤 사람이 머지 · 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속). main(ae8effbc) 판 DAY-SPEC-000 · 001 · 002 · 003 · 006 · 007 · 008 은 개정 전이고 DAY-SPEC-009 는 없다 — 근거로 쓰지 않는다. 정본 = DAY-SPEC-000 §2.2 「DAY ↔ KOS 쓰기 원칙」. 코드 기준 CENTURION_DAY dev dbd930fb(#314).",
+  "배포 전 단계(WP 끝): 연동처(링키 · 차티)에 `X-Ext-Staff-Id` = DAY 직원 uuid 필수 · 차티 상담 시작 uuid(검수 5 L4) · 202 응답 · 상태 조회 · 펜차트 id 바뀜을 먼저 알림 → 값 확인 → 배포(결정 C · OQ-Q43 · P4 · 코디 몫).",
+  "DAY 에 로그인하지 않은 연동처 직원은 409 `staff_login_required` — 차티 태블릿 등 첫날부터 막힐 수 있음(알림 순서가 중요).",
+  "남은 `partner_outbox` 행(반영 대기 · ext 예약)과 임시 고객 정리는 드롭 전(OQ-Q40 · 코디)."
+ ],
+ "execution": {
+  "code_surface": [
+   "backend/day/routers/api/ext.py(`create_ext_app` description `:270 ~ 279` · `_staff_id` · `book` · `update_language` · `update_order_memo` · `update_consultation_memo` · `consultation_start`) · routers/api/ext_checkout.py · schemas/ext.py(`ExtReservationRequest` · `ExtReservationResponse` · `ExtOk`) · schemas/ext_checkout.py",
+   "backend/day/services/ext_writes.py · ext_delivery.py · ext_charty.py · ext_sync.py(`refresh_history`) · ext_refresh.py · ext_reservations.py · ext_detail.py · ext_audit.py · reservation_request_ext.py",
+   "backend/day/emr/kos/ext_reads.py(`fetch_ext_history` · `_history_rows` · `send_partner_field` · `read_partner_field` · `send_partner_booking` 등) · emr/base.py · emr/ext_commands.py · emr/sync_partner_guards.py · emr/sync_schedules.py(`pending_bookings`) · emr/sync_kos_keys.py · dtos/emr_writes.py",
+   "backend/day/models/ext.py(`PartnerOutbox`) · models/customer.py(`is_provisional`) · identifiers.py(`PartnerOutboxId`) · backend/migrations/versions/(드롭 · A 리비전 뒤)",
+   "backend/tests/day/test_ext_writes.py · test_ext_contract.py · test_ext_reads.py · test_charty_additions.py · tests/day/board/test_reservation_writes_flow.py · tests/day/emr/test_room_move_chain.py(바꾼 것만)"
+  ],
+  "domain_candidates": [],
+  "dependencies": [
+   "A 위에서 — `external_outbox` 확장(`order_key` `customer:` · `kind` · `confirm`) · `unknown` · 상태 결과 종합(`writeId` = `event_log.id`) 이 먼저 머지."
+  ],
+  "phases": [
+   "P1 ext 쓰기 3종 → external_outbox(직원 토큰 · 검사 순서 · 202 + writeId) · 상태 조회 경로",
+   "P2 상담 메모 = 첫 상담 내부 경로 · 상담 시작 직원 토큰 · 고객 방문 이력 내부 경로",
+   "P3 `POST /reservations` · PartnerBooking · 임시 고객 · pending_bookings 제거 · partner_outbox 드롭 migration",
+   "P4 OpenAPI 글 · 건드린 테스트 · `scripts/check.sh` · 로컬 KOS 데모 실물(B9)",
+   "P5 배포 전 — 연동처 알림(코디)"
+  ],
+  "verification": [
+   "pytest — ext 관련 바꾼 테스트만",
+   "OpenAPI 스냅샷(`/api/ext/openapi.json`) 확인",
+   "PR 전 `scripts/check.sh` 한 번",
+   "로컬 KOS 데모 실물(B9)"
+  ],
+  "predeploy": [
+   "연동처 알림 → `X-Ext-Staff-Id` 값 확인 → 배포(결정 C)",
+   "prod `event_log ext_reservation` 행 수 1회(결정 D) · 남은 partner_outbox 행 · 임시 고객 정리(OQ-Q40)"
+  ],
+  "rollback": [
+   "Code PR revert + migration downgrade(partner_outbox 다시 만듦 — 데이터는 되살리지 않음 · 드롭 전 백업 덤프)",
+   "연동처가 옛 202 `{ok}` 를 기대하면 되돌림 때도 알림"
+  ],
+  "open_questions": [
+   "OQ-Q40 · Q43 — 코디",
+   "OQ-Q42 — WORK 에서 정함"
+  ]
+ }
+}
