@@ -88,6 +88,10 @@ apns-priority: 10          apns-expiration: 0
 
 DAY 0.2.0(2026-11-20): 앱이 꺼져 있으면 원래 원장 호출 푸시를 지울 수 없어 서버가 `apns-collapse-id`=callId 를 붙였다(Android 는 알림 tag = data.callId). 같은 id 가 되자 앱의 「원래 알림 지우기」가 취소 알림 자신까지 지울 수 있었다 — 묶음은 서버 · 앱이 함께 정한다. ← [[2026-11-22-day-mobile-v2]]
 
+## 액션 버튼은 서버가 뺄 수 있다 (DAY day-accept-autostart)
+
+알림의 [수락] 버튼은 앱이 등록해 둔 액션 묶음을, 서버가 보낸 `aps.category`(Android 는 data 의 category)가 골라서 생긴다. 2026-12-01 수락이 곧 시술 시작이 되자, 잠금 화면에서 한 번 밀면 시작되는 위험을 없애려고 서버가 category 를 보내지 않게 했다. 앱을 다시 배포하지 않아도 이미 깔린 앱에서 버튼이 사라진다. ← [[para/projects/company/day/log/2026-12-02-day-accept-autostart|day-accept-autostart 회고]]
+
 ## 출처
 
 - [[2026-10-28-overall-board]] §2 — 토큰 = 행이라 같은 폰이 두 대로 뜸 → 설치 id 로 행 하나 · 옛 행은 대상에서만 뺌 · 기기 이름 = 기종 자동(코드 `333f30f` · `affac41` · `app-e2e-feedback-batch1.md` #1 · `-batch2.md` #1 · #3)
