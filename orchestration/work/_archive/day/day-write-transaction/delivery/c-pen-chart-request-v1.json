@@ -1,0 +1,89 @@
+{
+ "idempotency_key": "day/day-write-transaction-c-pen-chart",
+ "title": "C. 펜차트 — 분류 · 양식 · 서명본 DAY 원장 · 저장소 agreement · ext P1 ~ P7 · KOS 등록 · 삭제 · 백필 「펜차트 템플릿」 (DAY-SPEC-009 · 000 §3 07)",
+ "product_id": "day",
+ "document_root": "products/day",
+ "contract_version": 1,
+ "risk_level": "L2",
+ "target_specs": [
+  "DAY-SPEC-009",
+  "DAY-SPEC-000"
+ ],
+ "spec_baseline_revision": "ae8effbc7e3c2715f48ab6e7e8aa0472f7b532c2",
+ "target_delta": [
+  "[계약 원천] mediness draft PR #977 브랜치 kknaksss/day-write-transaction-spec 40ccb38eae05177ae6eb2b4ce3e063eca2d464c2(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — 문서 검수 review-doc-1 ~ 5(5 = PASS) 반영 · 미머지(최초 Delivery = spec-baseline:pending · 구현 끝난 뒤 사람이 머지 · 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속). main(ae8effbc) 판 DAY-SPEC-000 · 001 · 002 · 003 · 006 · 007 · 008 은 개정 전이고 DAY-SPEC-009 는 없다 — 근거로 쓰지 않는다. 정본 = DAY-SPEC-000 §2.2 「DAY ↔ KOS 쓰기 원칙」. 코드 기준 CENTURION_DAY dev dbd930fb(#314).",
+  "표 셋 `agreement_category` · `agreement_template`(`file_name` 필수 · NFC) · `signed_agreement`(상태 칸 없음 · 행은 `confirmed` 때 · `submission_id`) · KOS id = `external_ref`(`entity_type` = `agreement_category` · `agreement_template` · `signed_agreement`) · 저장소 용도 `agreement`(`agreement/{병원 uuid}/{32 hex}.{jpg|png}` · 5MB · JPEG · PNG) — DAY-SPEC-000 §3 07.",
+  "ext P1 `GET /agreement-templates`(DAY 표 · KOS 안 부름 · DAY uuid) · P2 양식 이미지 · P3 `POST /reservations/{id}/signed-agreements`(multipart · `X-Ext-Staff-Id` 필수 · 서명본 id 미리 정해 202 `{writeId, status, signedAgreementIds}`) · P4 목록(살아 있는 행만) · P5 서명본 이미지(없는 id 404) · P6 삭제(202 · 반영 대기 409 `conflict`) · P7 = B 의 `GET /writes/{writeId}` — 검사 순서 = DAY-SPEC-000 §2.2.5.",
+  "KOS(연결 있는 병원): 파일마다 `generate-presigned-url {fileName = {고객 이름}_{YYYYMMDD}_{서명본 id 32 hex}.{ext}}` → `PUT` → `register-visitor-images`(`source: \"AGREEMENT\"` · `equipment` · `category` 없음 · `memo: \"\"`) 1회 · 다시 읽기 `get-visitor-images` 로 32 hex → KOS id · 여러 장 = 한 건(하나 실패면 전부 · 행 안 생김) · 삭제 `delete-visitor-images {ids}` → 다시 읽기 사라짐 → 소프트 삭제 · 연결 없는 병원 = DAY 만 · 바로 `confirmed`.",
+  "백필 「펜차트 템플릿」 단계(`runtime.backfill`) — 시스템 계정으로 `get-agreement-template-categories` · `get-agreement-templates` · `generate-signed-urls-with-param` → 이미지 → 저장소 → upsert(같은 KOS id) · 사라진 것 소프트 삭제 · dev = 데모 · prod = 명동점 같은 명령 · migration 은 표만.",
+  "`partner_agreement_catalog` · `partner_visit_agreements` 캐시 표 · `refresh_agreement_catalog` · `refresh_signed_agreements` 없앰 · ext 동의서 응답의 KOS id · `syncedAt` · `source` 없앰(차티 계약 바뀜 — OQ-P4).",
+  "ext OpenAPI 글 — DAY-SPEC-009 「OpenAPI(Swagger) 설명 글 — 바뀔 내용」(P1 ~ P7 · 409 `reservation_not_linked` · `conflict` · `staff_login_required` · 413)."
+ ],
+ "acceptance": [
+  "C1: migration — 표 셋 · 캐시 표 둘 드롭(0036 뒤 · A 뒤) · 저장소 용도 `agreement` 정규식(`adapters/storage/contracts.py`).",
+  "C2: 백필 단계 — 데모 지점에서 분류 5 · 양식 7 · 이미지 7 이 DAY 표 · 저장소에 들어감 · 다시 돌려도 행이 늘지 않음 · NFC 맞춤 · 한 장 실패면 그 양식만 건너뜀.",
+  "C3: P1 · P2 — DAY 표에서 목록 · 이미지(KOS 호출 0) · DAY uuid.",
+  "C4: P3 — 검사 순서(§2.2.5) · 202 `signedAgreementIds` · 큐 한 행 · `confirmed` 때 `signed_agreement` 행 + `external_ref` · KOS 4xx = 행 안 생김 · P7 `failed` · 저장소 파일 지움 · 연결 없는 병원 = 바로 행 · `confirmed`.",
+  "C5: P4 · P5 · P6 — 살아 있는 행만 · 반영 대기 id = 404 · 삭제 = 큐 → `confirmed` 때 소프트 삭제 · 반영 대기 409 `conflict`.",
+  "C6: 로컬 KOS 데모 지점 실물 e2e 1회 — 펜차트 업로드(여러 장) → KOS 고객 이미지 「동의서」에 보임 → 삭제 → KOS 에서 사라짐.",
+  "C7: OpenAPI 글 — DAY-SPEC-009 표와 같음.",
+  "테스트: 바꾼 파일 · 그 테스트만(pytest · flutter test) + **PR 전 CI 같은 전체 검사 `scripts/check.sh` 한 번(마지막)**.",
+  "로컬 KOS 데모 지점 실물 e2e 1회 — KOS 시스템 계정 로그인은 로컬 전용 표시(`KOS_CLIENT_TAG=local`)로 하고 끝나면 해제(5기기 공유 · DAY-SPEC-001 §3 「KOS 동시 로그인 제한」)."
+ ],
+ "non_goals": [
+  "원칙 5줄 · 결정 표 다시 열기 — 하지 않음(사용자 2026-12-01).",
+  "공개(open) KOS 호출 새로 두기 — 하지 않음(남기는 공개 = 문진 3개만 · DAY-SPEC-000 §2.2.2).",
+  "화면 문구 새로 짓기 — SPEC 에 정한 글자만 · 비어 있는 글자(OQ-W-5 · OQ-P6)는 비운 채.",
+  "전체 테스트 스위트 반복 — 바꾼 파일 · 그 테스트만 + PR 전 `scripts/check.sh` 한 번(사용자 2026-12-01).",
+  "데모 시드 · 백필(펜차트 단계 밖) · 로그인 경로 — DAY-SPEC-000 §2.2.7 범위 밖.",
+  "dev → prod 배포 · SPEC PR #977 머지 — 사람 gate.",
+  "양식을 DAY 에서 만드는 관리 화면(OQ-P1 — 범위 밖).",
+  "양식 정기 동기화(OQ-P2 — 백필 수동 재실행만).",
+  "KOS 웹 서명본(하이픈 36자) 가져오기(OQ-P3).",
+  "DAY 웹 · 앱 펜차트 화면."
+ ],
+ "review_surface": [
+  "[계약 원천] mediness draft PR #977 브랜치 kknaksss/day-write-transaction-spec 40ccb38eae05177ae6eb2b4ce3e063eca2d464c2(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — 문서 검수 review-doc-1 ~ 5(5 = PASS) 반영 · 미머지(최초 Delivery = spec-baseline:pending · 구현 끝난 뒤 사람이 머지 · 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속). main(ae8effbc) 판 DAY-SPEC-000 · 001 · 002 · 003 · 006 · 007 · 008 은 개정 전이고 DAY-SPEC-009 는 없다 — 근거로 쓰지 않는다. 정본 = DAY-SPEC-000 §2.2 「DAY ↔ KOS 쓰기 원칙」. 코드 기준 CENTURION_DAY dev dbd930fb(#314).",
+  "구현 전 데모 확인: OQ-P8(`AGREEMENT` 로 32 hex 이름을 KOS 가 받는지 · `AGREEMENT` 행 `delete-visitor-images` 삭제 가능) · OQ-W-11(시스템 계정 서명 주소 읽기 권한 — 백필).",
+  "차티 계약 바뀜(P1 · P4 응답 id · `syncedAt` · `source` 없앰 · 이미지 경로 새로) — 배포 전 연동처 알림(OQ-P4 · 결정 C · 코디).",
+  "DAY 가 고객 서명본 이미지를 보관 — DAY-ESC-001 참조(비차단 · OQ-P10)."
+ ],
+ "execution": {
+  "code_surface": [
+   "backend/day/models/(새 펜차트 모델) · backend/migrations/versions/(0036 · A 뒤) · adapters/storage/contracts.py(용도 `agreement`) · policies/photos.py(`photo_id_of` 32 hex · 파일 이름)",
+   "backend/day/emr/kos/agreements.py · emr/kos/photos.py(`register_photos` `source` 인자 · `equipment` · `category` 빼기) · emr/base.py",
+   "backend/day/services/ext_agreements.py · ext_refresh.py(`refresh_agreement_catalog` · `refresh_signed_agreements`) · tasks/ext_refresh.py · models/ext.py(`PartnerAgreementCatalog` · `PartnerVisitAgreements`) · routers/api/ext.py(`/agreement-templates` · `/signed-agreements`) · schemas/ext_agreements.py · dtos/partner_agreements.py",
+   "backend/runtime/backfill.py · services/emr_backfill.py(새 「펜차트 템플릿」 단계)",
+   "backend/tests/day/test_charty_additions.py · ext agreements 테스트(바꾼 것만) · 새 펜차트 테스트"
+  ],
+  "domain_candidates": [
+   "agreement_category · agreement_template · signed_agreement — DAY-SPEC-000 §3 07"
+  ],
+  "dependencies": [
+   "A 위에서 — 큐 `kind` · 파일 = 저장소 키 · 여러 장 = 한 건 · `unknown` 마무리 · B 의 `GET /writes/{writeId}`(P7)."
+  ],
+  "phases": [
+   "P1 migration 표 셋 · 저장소 용도 · 캐시 표 드롭",
+   "P2 백필 「펜차트 템플릿」 단계 · 데모 지점에서 돌림",
+   "P3 ext P1 · P2 · P4 · P5(DAY 표)",
+   "P4 ext P3 · P6 → 큐(KOS 등록 · 삭제 · 다시 읽기) · 연결 없는 병원",
+   "P5 OpenAPI 글 · 건드린 테스트 · `scripts/check.sh` · 로컬 KOS 데모 실물(C6)"
+  ],
+  "verification": [
+   "pytest — 펜차트 · ext 동의서 바꾼 것만",
+   "백필 데모 지점 1회(분류 5 · 양식 7)",
+   "PR 전 `scripts/check.sh` 한 번",
+   "로컬 KOS 데모 실물(C6)"
+  ],
+  "predeploy": [
+   "prod: migration → 백필 「펜차트 템플릿」(명동점 · 분류 5 · 양식 64 · 실행 전 확인) → 차티 알림 → 배포"
+  ],
+  "rollback": [
+   "Code PR revert + migration downgrade(표 셋 드롭 · 캐시 표 다시 만듦 — 캐시는 요청 때 다시 채워짐) · 저장소 `agreement/…` 파일은 남김"
+  ],
+  "open_questions": [
+   "OQ-P8 · W-11 — 구현 전 데모 확인",
+   "OQ-P4 — 코디(연동처 알림)"
+  ]
+ }
+}

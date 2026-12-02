@@ -1,0 +1,26 @@
+- A/P1 큐 바닥: migration 0037 · models/task · enums/task(WriteStatus · WriteErrorKind · UNKNOWN) · emr/outbox_{persistence,rules,delivery,confirmation} · services/write_{stage,results,settle} · errors(WriteFailed · WritePending) · config(write_wait_*) — 진행 중
+- TODO(웹 남긴 몫): web_errors.py 새 예외(WriteFailed · WritePending) 등록 + KosRejected 현황판·예약·사진도 · PHOTO_MESSAGES kos_rejected = C27 · tests test_board_photos.py:441 · test_board_loop2.py:132 kos-retry 고침 · 공지 saved.write_status
+- emr_sync.run_outbox 다시 씀(settle_unknown → send_pending → chain → write_confirm.confirm_sent 패스 4) · partner/checkout 회차 뺌(B·N-2 에서 external_outbox 로)
+- A/P2·P3 확인·대기: services/write_confirm(1초×6초 · unknown · settle_unknown) · emr_sync.run_outbox 다시 씀 · 연쇄 1초×7 · board_transactions(_world savepoint · _queue→planned · _finish 409/stage/6초 대기) · reservation_write_base(writable_visit 409 conflict · stage · commit_and_kick→write_status) · reservation_writes.retry · request_actions.retry 제거 · reservation_confirm 줄임 · L-10 칸 보호 없앰(pending_guards 빈 값)
+- P4 사진 = 큐(images_register 여러 장 한 건 · images_delete · 확인 뒤 visit_photo 생김/지움 · 실패면 저장소 파일 지움 · 연결 없는 병원 DAY 만) · services/image_writes · visit_photo_kos 다시 씀 · 가져오기 시스템 계정 · C25 다시 지우기 없앰 · kos-retry 경로/서비스 없앰 · 앱 응답 writeStatus
+- P4 여권 = 큐(visitor_personal + images_register entity id_photo · 같은 방문 키 · identity_check = stage put_rows) · kos-retry 경로 없앰 · services/customer_personal(B 언어도 씀) · emr kos identity send_visitor_personal(읽기 시스템)
+- P4 고객 차트 메모 N-4(ReservationMemoWriteData 메모만 본문) · N-5(consultation_memo 첫 상담) · N-6(consultation_record_memo 버전) = 큐 · emr/kos/memo_writes · services/memo_writes · queries/customers memo_deliveries=external_outbox · emr/write_kinds(업체 공통 이름)
+- B: migration 0038(consultation_checkout 새 표 · partner_outbox 드롭) · ext_delivery 지움 · sync_partner_guards 칸 보호 없앰(lock_hospital 남김) · sync_schedules pending_bookings 없앰 · ext_writes 다시 씀(검사 순서 ②③④⑥⑦⑧ · 202 writeId/status · GET /writes/{writeId}) · ext 라우터(POST /reservations 지움 · 설명 글 · 헤더 글 · WRITE_RESPONSES) · N-1 상담 시작(직원 토큰 · stage · SYSTEM_ORIGIN_EVENTS 에서 뺌) · N-2 checkout(consultation_checkout 표 · checkout_tickets 큐 · _effective 상태 대응) · OrderMemo clear
+- C: migration 0039(표 셋 · 캐시 표 둘 드롭) · models/agreement · 저장소 용도 agreement · services/pen_charts(P1~P6 · entity signed_agreement) · schemas/ext_agreements 새 모양 · ext 라우터 P1~P6 · ext_agreements 서비스·refresh 종류 지움
+- C: 백필 단계 pen_chart(services/pen_chart_backfill · emr_backfill SOLO_STAGES · runtime.backfill choices)
+- 테스트: test_outbox_rules 다시 씀 · test_write_transaction_rules 새로 · test_ext_writes 다시 씀(새 계약) · test_ext_contract/constraints/column_snapshot/ext_reads/charty_additions 고침 · test_charty_consultation_sync 지움(옛 시스템 계정 흐름) · board conftest kos_accepts/kos_hold/KOS_WORKER(진짜 worker 회차) · photo_support/display_support 가짜 새 API
+- test_outbox 다시 씀(12 통과 · 4xx kos_rejected · 5xx unknown · 뒤 행 대기 · 180초 unknown_timeout · 토큰 없음/401 staff_login_required) · 마이그레이션 0037 downgrade 부분 인덱스 고침 · 마이그 테스트 65 통과 · 아키텍처 400 통과(ext 라우터 쪼갬 · writeStatus 투영)
+- 실결함 2건 고침: ① worker 잡기(pending→sent)가 attempts 를 DB 에 안 써서 2xx 확인이 늘 conflict(확인 안 됨) → 잡을 때 attempts=1 ② 공지 확인이 그 날 첫 공지를 봄 → 보낸 결과 KOS id(confirm.sent)로 그 대상 확인. 공지 테스트 큐 경로로 다시 씀(10 통과)
+- [질문] 정형 검증 drift(_world·_finish·models/task.py) 코디에게 보냄 · 순수 테스트 고침(사진 mapper 5 · care 16 · kick 4 · 확인 박자 6) · Docker 엔진 응답 없음(docker info 멈춤) — 인프라 테스트 대기
+- verify-day-chart: 검토 중 차트 경합 결함 발견·고침(apply_stages 방문 잠금 · save_chart_tab 반영 대기 409) · 연결 경로 모델 ChartSaveStaged.tla 초안 · Docker/TLC 대기
+- verify-day-chart: updated — 검토 → hash 갱신 → TLC 8조합 + 실제 PostgreSQL 대조(정상 1×200 · 잠금 제거 대조군 NoStaleCommit + 200 여러 개) → 상태도 재생성 → Lean(정상 커널 · propext 만 / 뒤집은 비교 3정리 실패). 연결 경로 = ChartSaveStaged.tla(모델만 · 8조합 통과 · 고친 전 코드 대조군 NoStaleCommit 반례)
+- 실결함 추가 고침: 확인 반영 잠금 없음(apply_stages lock_visits) · 차트 저장 반영 대기 409 · staged 조작의 줄마다 event 유실(_finish new_events) · 예약 옮기기 동행 leave 가 savepoint 안에서 commit(→ confirmed 뒤로) · 새 예약/고객 묶기 _bind_created 가 옛 칸 expect 에 씀
+- 전체 테스트(그 전 코드): 3453 통과 · 85 실패 → 남은 실패 정리 중(옛 재전송·토큰 대기·kos-retry 의미 · 연쇄 가짜에 상세 읽기 필요)
+- 끝: 전체 3520 통과 · 13 실패 → 구조 1건 고침 · 남은 12 = 방 배정 연쇄 테스트(가짜 상세 읽기) · 데모 미실행 · 리포트 작성
+- 고침 2: F1~F7 고침 · 테스트(F1 sse · F2 상태 조회 · F3 다시 등록 2 · F4 손 입력 · F5 409 · F6 backfill+mapper · F7 이력 2)
+- 고침 2: W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12 W14 W15 W16 W17 코드 반영 · 테스트 정리 중
+- 고침 2 끝: 전체 3544 통과 0 실패 · 리포트 code-fix-2-be-report.md
+- 고침 3 끝: 전체 3560 통과 0 실패 · Taut 16 남음(코디 결정) · 리포트 code-fix-3-be-report.md
+- 고침 4: H1~H6 · 앱 writes 끝 · 다음 Taut · M · L
+- 고침 4 끝: check.sh 전체 통과(3607 · Taut 0) · 리포트 code-fix-4-be-report.md
+- 고침 5 끝: check.sh 전체 통과(3620 · Taut 0) · 하니스 blocked 해소 · 리포트 code-fix-5-be-report.md

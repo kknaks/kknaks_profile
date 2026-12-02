@@ -1,0 +1,102 @@
+{
+ "idempotency_key": "day/day-write-transaction-a-writes",
+ "title": "A. DAY ↔ KOS 쓰기 원칙 · 쓰기 큐 하나 — 계정 · unknown · 2xx 뒤 다시 읽기 · 409 · 현황판 · 예약 상세 · 공지 · 여권 · 사진 · 고객 차트 메모 · 수납 시술권 (웹 · 앱 · DAY-SPEC-000 §2.2 · 001 ⑱ · 002 ㉟ · 003 ㉕ · 006 ⑱ · 007 고침 11)",
+ "product_id": "day",
+ "document_root": "products/day",
+ "contract_version": 1,
+ "risk_level": "L2",
+ "target_specs": [
+  "DAY-SPEC-000",
+  "DAY-SPEC-001",
+  "DAY-SPEC-002",
+  "DAY-SPEC-003",
+  "DAY-SPEC-006",
+  "DAY-SPEC-007"
+ ],
+ "spec_baseline_revision": "ae8effbc7e3c2715f48ab6e7e8aa0472f7b532c2",
+ "target_delta": [
+  "[계약 원천] mediness draft PR #977 브랜치 kknaksss/day-write-transaction-spec 40ccb38eae05177ae6eb2b4ce3e063eca2d464c2(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — 문서 검수 review-doc-1 ~ 5(5 = PASS) 반영 · 미머지(최초 Delivery = spec-baseline:pending · 구현 끝난 뒤 사람이 머지 · 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속). main(ae8effbc) 판 DAY-SPEC-000 · 001 · 002 · 003 · 006 · 007 · 008 은 개정 전이고 DAY-SPEC-009 는 없다 — 근거로 쓰지 않는다. 정본 = DAY-SPEC-000 §2.2 「DAY ↔ KOS 쓰기 원칙」. 코드 기준 CENTURION_DAY dev dbd930fb(#314).",
+  "쓰기 원칙(DAY-SPEC-000 §2.2 전부): 두 갈래(연결 있는 / 없는 병원 — 없으면 DAY 만 · 큐 행 없음 · 바로 `confirmed` · 같은 응답 모양 §2.2.0) · 계정(읽기 = 시스템 · 쓰기 = 그 직원 · 자동 조작 셋만 시스템 · 토큰 없음 · KOS 401 = 바로 `failed(staff_login_required)` · 30분 대기 없앰 §2.2.2) · 상태 `unknown` 새 값 · 전이(4xx `failed` · 5xx · 시간 초과 · 6초 안 확인 안 됨 = `unknown` → 동기화가 같은 읽기로 마무리 · 180초 상한 · 재전송 · [다시 시도] 없음 · 같은 순서 키 뒤 행 대기 · 여러 호출 중 4xx = 보상 없음 · 어디까지 갔는지 기록 §2.2.3) · 큐 행 모양(`order_key` · `visit_id` NULL 허용 · `kind` · `confirm` · `error_kind` · 파일 = 저장소 키 · 여러 장 = 한 건 §2.2.4) · 화면 6초 대기 → `writeStatus`(`pending` · `unknown` · `confirmed` · `failed`) → SSE 마무리 · 요청 안 실패 = 응답만 · DAY 값은 `confirmed` 때 · 반영 대기 중 KOS 쓰기 조작 409 `conflict` · 칸 보호(L-10 · L-11) 없앰 §2.2.5 · 2xx 뒤 다시 읽기 1초 × 6초(시스템 계정 · §2.2.6 표) · 케이스 §2.2.8.",
+  "현황판(DAY-SPEC-002 개정 ㉟ · 고침 1 ~ 4): 규칙 21 · 22(409) · 24 · 31(차트 저장 — 이력 · DAY 값 = `confirmed` 때 · 4xx 저장 안 됨 · OQ-84 최근 저장 = 확인 시각) · 32 ① 없앰 · 39(시술전후사진 올리기 · 삭제 = 큐 · 여러 장 = 한 건 · 「KOS 미반영」 · `kos-retry` 없앰 · 가져오기 = 시스템 계정) · 41(자동 완료 확인 = §2.2.6) · 40 ⑥ 메아리 판별 = `error_kind` · 단계 `change-flow-step` 현황판 확인 함수 · L-1 ~ L-6 · L-12 원천 10초 → 1 ~ 6초.",
+  "예약 상세(DAY-SPEC-007 고침 11 · 보충 ~ 3): D53 모든 쓰기 공통 · D52 = 409 `conflict` 일반화 · 취소 = 내부 `schedule/reservation/v1/commands/cancel-reservation {scheduleId, reason: \"CANCELED\"}`(공개 경로 · `write_open` open 예외 없앰) · `POST /reservations/visits/{visit_id}/retry` · 스레드 retry · [다시 시도] 없앰 · 여권 스캔 = 큐(고객 수정 → 사진 · 어느 하나 실패면 `id_photo` · `identity_check` 안 남음 · `POST /api/id-photos/{id}/kos-retry` 없앰 · 「KOS 지금 값」 읽기 = 시스템).",
+  "공지(DAY-SPEC-006 개정 ⑱): 저장 = 큐(`notice:{병원}:{KST 날짜}` · 보낼 때 읽어 create/change/delete) · 다시 읽기 = 시스템 · 4xx 409 `kos_rejected` · 5xx · 시간 초과 `unknown` · 반영 대기 중 같은 날짜 = 409 `conflict` · 화면 「다시 시도」 = 사람이 새로 저장(그대로).",
+  "앱(DAY-SPEC-003 개정 ㉕): `/api` 응답 `writeStatus` 네 값 · 실패 코드 `kos_rejected` · `staff_login_required` · `blocked` · 409 `conflict` · 사진 「KOS 미반영」 · [다시 시도] · 여권 [사진 다시 올리기] 없앰 · `reflecting` 원천 1 ~ 6초.",
+  "dev 동기화 §2.2.9: N-2 데스크 수납 시술권 등록(`partner_outbox consultation_checkout` → `external_outbox` · 직원 토큰 · `needs_review` = `unknown` 마무리) · N-4 고객 차트 예약 메모(공개 `change-reservation-memo` → 내부 `update-reservation` 최상위 `reservationMemo` · 직원 토큰 · 큐) · N-5 상담 메모(첫 상담) · N-6 상담 기록 메모(`get-consultation` · 직원 토큰 · 큐) · outbox 규칙 부딪힘(토큰 대기 · DAY 먼저 · 칸 보호 넓힘 = 새 원칙이 이김).",
+  "코드 문서: CENTURION_DAY `AGENTS.md:110` · `docs/development/backend-reliability.md:28` 「API 요청에서 외부 쓰기 완료를 기다리지 않는다」 → 「발송은 worker 한 곳 · 요청은 transaction 없이 최대 6초 결과를 기다림 · DB transaction 을 KOS 동안 열지 않음」(DAY-SPEC-000 §2.2.5)."
+ ],
+ "acceptance": [
+  "A1: 큐 · 상태 — `external_outbox` 새 칸(`order_key` · `kind` · `confirm` · `error_kind` · `unknown`) migration · 4xx = `failed(kos_rejected)` 재전송 없음 · 5xx · 시간 초과 = `unknown` → 마무리(맞으면 `confirmed` · 180초 넘으면 `failed(unknown_timeout)`) · 같은 순서 키 뒤 행 = 앞이 `unknown` 이면 대기 · `failed` 면 `blocked` · `failed → pending` 길 없음(pytest · 건드린 테스트).",
+  "A2: 계정 — 보낼 때 직원 토큰 없음 · KOS 401 = 바로 `failed(staff_login_required)`(30분 대기 · 다른 토큰 대신 없음) · 자동 조작 셋(`room_assign.auto_complete` · `task.auto_room` · `task.auto_start`)만 시스템 · 직원 토큰 읽기 6종 → 시스템(사진 목록 · 코드 · 서명 주소 · 공지 다시 읽기 · 여권 `get-visitor` · 사진 가져오기).",
+  "A3: 화면 6초 대기 · DAY 값 = `confirmed` 때 — 현황판 [시작] · 방 이동 · [복귀하기] 가 확인 뒤 1 ~ 6초 안 반영 · KOS 4xx 면 카드 값 안 바뀜 + 실패 응답(SSE 토스트 없음) · 6초 넘으면 `writeStatus = unknown` → SSE 마무리 · 반영 대기 중 같은 방문 KOS 쓰기 조작 = 409 `conflict` · DAY 전용 조작은 막히지 않음.",
+  "A4: 예약 상세 — 쓰기 전부 2xx 뒤 1초 × 6초 다시 읽기 · 취소 = 내부 `cancel-reservation`(직원 토큰 · 확인 = 상세 예약 상태 취소) · retry 경로 · [다시 시도] 없음 · 여권 스캔 큐 한 건(하나 실패면 `id_photo` · `identity_check` 안 남음).",
+  "A5: 공지 · 사진 — 공지 저장 큐 · 4xx 409 `kos_rejected` · 5xx = `unknown` · 시술전후사진 여러 장 = 큐 한 건(하나 실패면 전부 안 남음 · 저장소 파일 지움) · 삭제 = `confirmed` 때 소프트 삭제 · 가져오기 = 시스템 계정 · 「KOS 미반영」 · `kos-retry` 경로 없음.",
+  "A6: 연결 없는 병원 — 같은 조작이 큐 행 없이 DAY 만 · 바로 `confirmed` · 같은 응답 모양.",
+  "A7: dev 동기화 — 데스크 수납 시술권 등록 = `external_outbox`(N-2 · 직원 토큰 · `unknown` 마무리) · 고객 차트 예약 메모 = 내부 `update-reservation` 최상위 `reservationMemo`(공개 경로 없음 · 메모만 본문 = OQ-W-15 데모 확인 먼저) · 상담 메모 = 첫 상담 · 상담 기록 메모 = 직원 토큰 · 큐.",
+  "A8: 앱 — `/api` 응답 `writeStatus` · 409 `conflict` · 실패 코드 · 사진 · 여권 다시 올리기 UI 없앰(flutter test · 건드린 것만).",
+  "A9: 로컬 KOS 데모 지점 실물 e2e 1회 — 쓰기 1종씩(현황판 방 이동 → [복귀하기] 1 ~ 6초 · 예약 상세 접수 · 취소 · 공지 · 사진 올리기 · 삭제 · 여권 스캔 · 고객 차트 예약 메모) · KOS 화면에서 값 확인 · KOS 4xx 1건(실패면 DAY 값 그대로).",
+  "테스트: 바꾼 파일 · 그 테스트만(pytest · flutter test) + **PR 전 CI 같은 전체 검사 `scripts/check.sh` 한 번(마지막)**.",
+  "로컬 KOS 데모 지점 실물 e2e 1회 — KOS 시스템 계정 로그인은 로컬 전용 표시(`KOS_CLIENT_TAG=local`)로 하고 끝나면 해제(5기기 공유 · DAY-SPEC-001 §3 「KOS 동시 로그인 제한」).",
+  "코드 문서 `AGENTS.md` · `docs/development/backend-reliability.md` 의 「외부 쓰기를 기다리지 않는다」 갱신."
+ ],
+ "non_goals": [
+  "원칙 5줄 · 결정 표 다시 열기 — 하지 않음(사용자 2026-12-01).",
+  "공개(open) KOS 호출 새로 두기 — 하지 않음(남기는 공개 = 문진 3개만 · DAY-SPEC-000 §2.2.2).",
+  "화면 문구 새로 짓기 — SPEC 에 정한 글자만 · 비어 있는 글자(OQ-W-5 · OQ-P6)는 비운 채.",
+  "전체 테스트 스위트 반복 — 바꾼 파일 · 그 테스트만 + PR 전 `scripts/check.sh` 한 번(사용자 2026-12-01).",
+  "데모 시드 · 백필(펜차트 단계 밖) · 로그인 경로 — DAY-SPEC-000 §2.2.7 범위 밖.",
+  "dev → prod 배포 · SPEC PR #977 머지 — 사람 gate.",
+  "ext 경로 · OpenAPI — B 몫.",
+  "펜차트 — C 몫."
+ ],
+ "review_surface": [
+  "[계약 원천] mediness draft PR #977 브랜치 kknaksss/day-write-transaction-spec 40ccb38eae05177ae6eb2b4ce3e063eca2d464c2(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — 문서 검수 review-doc-1 ~ 5(5 = PASS) 반영 · 미머지(최초 Delivery = spec-baseline:pending · 구현 끝난 뒤 사람이 머지 · 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속). main(ae8effbc) 판 DAY-SPEC-000 · 001 · 002 · 003 · 006 · 007 · 008 은 개정 전이고 DAY-SPEC-009 는 없다 — 근거로 쓰지 않는다. 정본 = DAY-SPEC-000 §2.2 「DAY ↔ KOS 쓰기 원칙」. 코드 기준 CENTURION_DAY dev dbd930fb(#314).",
+  "사람 판단 축: 확인 전 DAY 값을 보관할 자리(OQ-W-6 — WORK) · 한 탭 저장에 KOS 쓰기 없는 줄이 섞이면 같이 반영(C1 — WORK) · 만들기 쓰기 `unknown` 때 KOS id 찾기 · 다시 누르면 중복 위험(OQ-W-7 — WORK · 데모 확인) · N-2 상태 이름 ↔ 네 값 · 화면 표시(OQ-W-16 · 검수 5 L6).",
+  "검수 5 L3: 상담 기록 없는 방문의 상담 메모를 고치면 KOS 에 상담 기록이 새로 생긴다(`create-consultation` — W1 결정) — 고객 차트 화면 · QA 가 알게 Code PR · QA 시나리오에 적는다.",
+  "구현 전 데모 확인: OQ-W-11(시스템 계정이 `generate-signed-urls-with-param` · `IMAGE_*` 코드를 읽을 수 있나) · OQ-W-15(`update-reservation` 메모만 본문).",
+  "migration: dev head `20261130_0036_visit_prescription_read` 뒤에 이어 붙인다(`external_outbox` 칸 · `partner_outbox` 데이터 옮김 · 드롭은 B 끝) · 번호 · 되돌리기 = execution."
+ ],
+ "execution": {
+  "code_surface": [
+   "backend/day/emr/outbox_rules.py(`decide_after_send` · `_retry_or_fail` · `decide_on_poll` · `decide_stale`) · emr/outbox_delivery.py(`_send_one` · 토큰 고르기 · `_end_session` · `_send_failed`) · emr/outbox_confirmation.py · emr/outbox_persistence.py(`enqueue` · `_block_later` · advisory lock) · enums/task.py(`OutboxStatus`) · models/task.py(`ExternalOutbox`) · dtos/emr_writes.py(`SYSTEM_ORIGIN_EVENTS`)",
+   "backend/day/services/emr_sync.py(`run_outbox` · `_chain_room_assign` · `_apply_detail`) · services/reservation_confirm.py(D53) · emr/sync_tasks.py(`pending_guards`) · emr/sync_schedules.py · emr/sync_partner_guards.py",
+   "backend/day/services/board_transactions.py(`_queue` · `_finish`) · board_charts.py · board_rooms.py · board_tasks.py · board_calls.py · board_quick_start.py · board_room_assign.py · kos_calls.py · policies/board_room_rules.py · policies/board_rules.py · queries/board.py(`reflecting`) · presentation/board.py",
+   "backend/day/services/reservation_writes.py(`retry`) · reservation_care_writes.py · reservation_write_base.py · reservation_request_actions.py · emr/kos/writes.py(`write_open` · `cancel-reservation`) · emr/kos/__init__.py · routers/reservation_detail.py",
+   "backend/day/services/reservation_notice.py · emr/kos/notices.py · services/passport_scan.py · id_photo_kos.py · emr/kos/identity.py · services/visit_photos.py · visit_photo_kos.py · visit_photo_import.py · emr/kos/photos.py · emr/kos/staff_client.py",
+   "backend/day/services/checkout_delivery.py · consultation_checkout.py · customer_visit_memos.py · ext_delivery.py(메모 종류) · emr/kos/ext_reads.py(`send_consultation_record_memo`) · emr/kos/checkout_tickets.py",
+   "backend/day/static/day.js · templates/partials/*(사진 탭 · 예약 상세 · 공지 · 실패 토스트) · app/lib/(board · 차트 사진 · 여권 스캔 화면 · API 모델)",
+   "backend/migrations/versions/(0036 뒤 새 리비전) · AGENTS.md · docs/development/backend-reliability.md",
+   "backend/tests/day/(outbox · board · reservation · notice · photo · passport · checkout 관련 — 바꾼 것만) · app/test/(바꾼 것만)"
+  ],
+  "domain_candidates": [
+   "external_outbox(쓰기 큐) — DAY-SPEC-000 §3 05 칸 정본"
+  ],
+  "dependencies": [
+   "B · C 가 이 큐 확장(`order_key` · `kind` · `confirm` · `unknown`) · 상태 조회 위에서 간다 — A 의 큐 · migration 이 먼저 머지."
+  ],
+  "phases": [
+   "P1 BE 큐 바닥 — migration(0036 뒤) · 상태 `unknown` · 새 칸 · 전이 규칙(재전송 없음) · 토큰 없음 바로 실패 · 읽기 = 시스템",
+   "P2 BE 확인 — 2xx 뒤 다시 읽기 1초 × 6초 일반화(§2.2.6) · `unknown` 마무리 · DAY 값 = `confirmed` 때 · 칸 보호 없앰",
+   "P3 BE 화면 요청 6초 대기 · `writeStatus` · 409 `conflict` · SSE 마무리 · 연결 없는 병원 갈래",
+   "P4 BE 큐로 옮김 — 공지 · 여권 · 시술전후사진(올리기 · 삭제 · 여러 장 = 한 건) · 예약 취소 내부 경로 · retry 경로 없앰 · 고객 차트 메모 N-4 ~ N-6 · 수납 시술권 N-2",
+   "P5 웹 — 현황판 · 예약 상세 · 공지 · 사진 탭 · 고객 차트(실패 응답 · 반영 중 · 409 · [다시 시도] · KOS 미반영 없앰)",
+   "P6 앱 — `writeStatus` · 사진 · 여권 다시 올리기 없앰",
+   "P7 코드 문서(AGENTS.md · backend-reliability.md) · 건드린 테스트 · `scripts/check.sh` 한 번 · 로컬 KOS 데모 실물 e2e"
+  ],
+  "verification": [
+   "pytest — 바꾼 파일 · 그 테스트만(outbox · board · reservation · notice · photo · passport · checkout · customer memo)",
+   "flutter test — 바꾼 것만",
+   "PR 전 `scripts/check.sh` 한 번",
+   "로컬 KOS 데모 지점 실물 e2e(A9) — 시스템 계정 로컬 표시 · 끝나면 해제"
+  ],
+  "predeploy": [
+   "prod migration 순서: 새 칸 추가 → 코드 배포(반영 대기 `pending` · `sent` 행이 0 일 때 · 남은 행은 옛 규칙으로 닫힌 뒤) — 배포 전 반영 대기 행 수 확인"
+  ],
+  "rollback": [
+   "Code PR revert + migration downgrade(새 칸 · enum 값 `unknown` 제거 — `unknown` 행이 남아 있으면 `failed` 로 바꾼 뒤) · 앱은 `writeStatus` 없어도 옛 응답 꼴로 읽게(새 칸 무시)"
+  ],
+  "open_questions": [
+   "OQ-W-6 · W-7 · W-16 · C1 — WORK 에서 정함",
+   "OQ-W-11 · W-15 — 구현 전 데모 확인"
+  ]
+ }
+}

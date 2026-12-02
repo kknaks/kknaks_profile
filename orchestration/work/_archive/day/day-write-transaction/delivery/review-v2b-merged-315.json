@@ -1,0 +1,168 @@
+{
+ "delivery_issue": 315,
+ "contract_digest": "sha256:543d746a509acd00d5f4e3207877d76028796f6d91aa8ba3ebf279df414a1e05",
+ "contract_version": 2,
+ "spec_baseline_revision": "a41bcaec8354124f37a060363d6684ddc6592058",
+ "code_pr": 318,
+ "code_pr_head_sha": "3e773f945ec37e35ec0c57c4aedca1ce8e633810",
+ "code_merge_sha": "032628247c67880438741a20bcece48f74a75e4b",
+ "acceptance": [
+  {
+   "id": "A1",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/emr/test_outbox.py:236",
+    "backend/tests/day/emr/test_outbox.py:267",
+    "backend/tests/day/emr/test_outbox.py:288",
+    "backend/tests/day/emr/test_outbox.py:355",
+    "backend/tests/day/test_reservation_confirm_loop.py:118",
+    "backend/tests/day/test_write_transaction_rules.py:32",
+    "backend/tests/migrations/test_alembic.py:107",
+    "backend/tests/migrations/test_alembic.py:113"
+   ]
+  },
+  {
+   "id": "A2",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/emr/test_outbox.py:267",
+    "backend/tests/day/emr/test_outbox.py:391",
+    "backend/tests/day/emr/test_outbox.py:431",
+    "backend/tests/day/emr/test_outbox_system_token.py:114",
+    "backend/tests/day/emr/test_outbox_system_token.py:219",
+    "backend/tests/day/emr/test_kos_notices.py:106",
+    "backend/tests/day/board/test_board_photo_import.py:137",
+    "backend/tests/architecture/test_kos_system_token.py:18"
+   ]
+  },
+  {
+   "id": "A3",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/board/test_board_room_api.py:144",
+    "backend/tests/day/board/test_board_chart_conflicts.py:309",
+    "backend/tests/day/board/test_board_sse.py:117",
+    "backend/tests/day/web/test_board_write_pending_screen.py:87",
+    "scripts/frontend/tests/write-pending.test.mjs:73",
+    "코디 day-write-transaction/qa-2-report.md(로컬 스택 + KOS 데모 · 2026-12-02) #5 · #6([복귀하기] 켜짐 2.06 ~ 2.20s · 복귀) · #7(반영 대기 중 같은 방문 다른 조작 409)"
+   ]
+  },
+  {
+   "id": "A4",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_reservation_confirm_loop.py:109",
+    "backend/tests/day/emr/test_reservation_writes_plan.py:243",
+    "backend/tests/day/board/test_reservation_writes_flow.py:342",
+    "backend/tests/day/board/test_reservation_writes_flow.py:474",
+    "backend/tests/day/board/test_passport_scan_pending.py:51",
+    "backend/tests/day/board/test_reservation_app_displays.py:420",
+    "scripts/frontend/tests/res-detail-refused.test.mjs:32"
+   ]
+  },
+  {
+   "id": "A5",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/board/test_reservation_notice.py:236",
+    "backend/tests/day/board/test_reservation_notice.py:249",
+    "backend/tests/day/board/test_board_photos.py:102",
+    "backend/tests/day/board/test_board_photos.py:191",
+    "backend/tests/day/board/test_board_photos.py:207",
+    "backend/tests/day/board/test_board_photos.py:271",
+    "backend/tests/day/board/test_board_photos.py:417",
+    "backend/tests/day/board/test_board_photo_import.py:52"
+   ]
+  },
+  {
+   "id": "A6",
+   "result": "undetermined",
+   "evidence": [
+    "범위가 바뀜 — 연결 없는 병원 이번 범위 = DAY-SPEC-000 §2.2.0(spec-sync 1 · baseline a41bcaec): 현황판 · 사진 · 공지 · 여권 · 메모 · 펜차트 = DAY 만 / 예약 상세 쓰기 · 예약 요청 [예약 생성] = 503 kos_unavailable / 데스크 수납 = awaiting_desk — Acceptance 글(「같은 조작이 큐 행 없이 DAY 만」)과 다름",
+    "backend/tests/day/test_ext_writes.py:138(ext · 연결 없음 = 첫 응답 confirmed)",
+    "현황판 · 사진 · 공지 · 여권 연결 없는 병원 화면 경로를 직접 보는 테스트는 이번에 찾지 못함"
+   ]
+  },
+  {
+   "id": "A7",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_consultation_checkout.py:200",
+    "backend/tests/day/board/test_customer_visit_memos.py:96",
+    "backend/tests/day/board/test_customer_visit_memos.py:131",
+    "backend/tests/day/emr/test_kos_memo_writes.py:77",
+    "backend/tests/day/emr/test_kos_memo_writes.py:131",
+    "코디 day-write-transaction/code-fix-1-be-report.md 「데모」 표(직원 테스트 계정 · KOS_CLIENT_TAG=local · 끝나면 로그인 해제) — OQ-W-15 메모만 본문 데모 확인(다른 칸 그대로)"
+   ]
+  },
+  {
+   "id": "A8",
+   "result": "pass",
+   "evidence": [
+    "app/test/ui/actions_test.dart:85",
+    "app/test/model/write_status_test.dart:17",
+    "app/test/state/chart_controller_test.dart:227",
+    "코디 day-write-transaction/code-fix-2-app-report.md(flutter analyze 0 · 73 통과 · write_watch · 여권 스캔 confirmed · failed · 404)"
+   ]
+  },
+  {
+   "id": "A9",
+   "result": "undetermined",
+   "evidence": [
+    "된 것: 현황판 방 이동 → [복귀하기] · 예약 접수 · 사진 올리기 · 삭제 · 귀가 = 코디 day-write-transaction/qa-2-report.md(로컬 스택 + KOS 데모 · 2026-12-02) #1 ~ #10 · 오더 메모 · 고객 차트 예약 메모 · 공지 · 상담 기록 메모 · KOS 4xx 1건(취소된 예약 취소 400 → failed · DAY 그대로) = 코디 day-write-transaction/code-fix-1-be-report.md 「데모」 표(직원 테스트 계정 · KOS_CLIENT_TAG=local · 끝나면 로그인 해제) · 예약 취소 confirmed = 코디 day-write-transaction/code-fix-8-be-report.md 「실물 정리」",
+    "안 된 것: 여권 스캔 실물 e2e 기록 없음 · 일부 데모(code-fix-1)는 DAY 를 거치지 않는 스크립트(KOS 응답 · 확인 조건만)"
+   ]
+  },
+  {
+   "id": "테스트",
+   "result": "pass",
+   "evidence": [
+    "scripts/check.sh 전체 통과 — 테스트 3651 · 0 실패 · ruff · format · mypy · Taut · contracts · frontend node 178(증거 .local/checks/20261202-151535-16385 · 코디 day-write-transaction/code-fix-3-fe-report.md) · Code PR #318 본문 「확인 방법과 결과」"
+   ]
+  },
+  {
+   "id": "A11",
+   "result": "pass",
+   "evidence": [
+    "코디 day-write-transaction/code-fix-1-be-report.md 「데모」 표(직원 테스트 계정 · KOS_CLIENT_TAG=local · 끝나면 로그인 해제)",
+    "코디 day-write-transaction/code-fix-8-be-report.md 「실물 정리」 · code-fix-9-be-report.md §4(local 표시 로그인 모두 해제 · 다른 표시 손대지 않음)",
+    "코디 day-write-transaction/qa-2-report.md(로컬 스택 + KOS 데모 · 2026-12-02) 머리(시스템 자리 = 직원 테스트 계정 · 공유 시스템 계정 안 씀)"
+   ]
+  },
+  {
+   "id": "A12",
+   "result": "pass",
+   "evidence": [
+    "AGENTS.md:110 · docs/development/backend-reliability.md:28 — PR #318 에서 갱신(코디 day-write-transaction/code-1-be-report.md 「문서」)"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-000",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-001",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-002",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-003",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-006",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-007",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}

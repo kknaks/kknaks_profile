@@ -1,0 +1,97 @@
+{
+ "delivery_issue": 317,
+ "contract_digest": "sha256:a47f2c93a45a9ea840bebac9e506fab7e8435d926a961c46e443f4c7e6bfa9bd",
+ "contract_version": 2,
+ "spec_baseline_revision": "a41bcaec8354124f37a060363d6684ddc6592058",
+ "code_pr": 318,
+ "code_pr_head_sha": "3e773f945ec37e35ec0c57c4aedca1ce8e633810",
+ "code_merge_sha": "032628247c67880438741a20bcece48f74a75e4b",
+ "acceptance": [
+  {
+   "id": "C1",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/migrations/test_alembic.py:94",
+    "backend/tests/migrations/test_alembic.py:113",
+    "backend/tests/day/test_models.py:108",
+    "migration 20261201_0039_pen_chart · 20261202_0040_pen_chart_request_key(dev 적용 확인 — 코디)"
+   ]
+  },
+  {
+   "id": "C2",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/emr/test_backfill.py:415",
+    "dev 펜차트 백필 끝(코디 상태 2026-12-02)"
+   ]
+  },
+  {
+   "id": "C3",
+   "result": "undetermined",
+   "evidence": [
+    "backend/tests/day/test_redteam_fix4_pure.py:72(이미지 경로 503 · 404 만)",
+    "P1 · P2 목록 · 이미지가 DAY 표에서 KOS 호출 0 으로 나가는지 보는 테스트 · 실물 기록을 찾지 못함"
+   ]
+  },
+  {
+   "id": "C4",
+   "result": "undetermined",
+   "evidence": [
+    "backend/tests/day/board/test_pen_chart_request_key.py:103",
+    "backend/tests/day/board/test_pen_chart_request_key.py:125",
+    "backend/tests/day/board/test_pen_chart_request_key.py:147",
+    "P3 재시도 키 · 저장 길만 — 검사 순서 · KOS 4xx 행 없음 · 파일 지움 · 연결 없는 병원 바로 행을 직접 보는 테스트를 찾지 못함"
+   ]
+  },
+  {
+   "id": "C5",
+   "result": "undetermined",
+   "evidence": [
+    "P4 · P5 · P6(살아 있는 행 · 반영 대기 id 404 · 삭제 큐 · 409) 테스트 · 실물 기록을 찾지 못함"
+   ]
+  },
+  {
+   "id": "C6",
+   "result": "undetermined",
+   "evidence": [
+    "된 것: KOS `AGREEMENT` 올리기 → 목록 보임 → delete-visitor-images 로 사라짐 = 코디 day-write-transaction/code-fix-1-be-report.md 「데모」 표(직원 테스트 계정 · KOS_CLIENT_TAG=local · 끝나면 로그인 해제)(DAY 를 거치지 않는 스크립트 · 한 장)",
+    "안 된 것: DAY ext P3(여러 장) → P6 실물 e2e 기록 없음"
+   ]
+  },
+  {
+   "id": "C7",
+   "result": "pass",
+   "evidence": [
+    "코디 day-write-transaction/review-code-2-report.md 「OpenAPI(생성본 직접) — SPEC 008 · 009 표 대조」"
+   ]
+  },
+  {
+   "id": "테스트",
+   "result": "pass",
+   "evidence": [
+    "scripts/check.sh 전체 통과 — 테스트 3651 · 0 실패 · ruff · format · mypy · Taut · contracts · frontend node 178(증거 .local/checks/20261202-151535-16385 · 코디 day-write-transaction/code-fix-3-fe-report.md) · Code PR #318 본문 「확인 방법과 결과」"
+   ]
+  },
+  {
+   "id": "A9",
+   "result": "pass",
+   "evidence": [
+    "코디 day-write-transaction/code-fix-1-be-report.md 「데모」 표(직원 테스트 계정 · KOS_CLIENT_TAG=local · 끝나면 로그인 해제)",
+    "코디 day-write-transaction/code-fix-8-be-report.md 「실물 정리」 · code-fix-9-be-report.md §4(local 표시 로그인 모두 해제 · 다른 표시 손대지 않음)",
+    "코디 day-write-transaction/qa-2-report.md(로컬 스택 + KOS 데모 · 2026-12-02) 머리(시스템 자리 = 직원 테스트 계정 · 공유 시스템 계정 안 씀)"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-009",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-000",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}

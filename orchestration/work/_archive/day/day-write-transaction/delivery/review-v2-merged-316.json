@@ -1,0 +1,118 @@
+{
+ "delivery_issue": 316,
+ "contract_digest": "sha256:2f4d99e46f87aa8e16a4ad051463d8de42616e5877f0449c21535ceb662fe65e",
+ "contract_version": 2,
+ "spec_baseline_revision": "a41bcaec8354124f37a060363d6684ddc6592058",
+ "code_pr": 318,
+ "code_pr_head_sha": "3e773f945ec37e35ec0c57c4aedca1ce8e633810",
+ "code_merge_sha": "032628247c67880438741a20bcece48f74a75e4b",
+ "acceptance": [
+  {
+   "id": "B1",
+   "result": "undetermined",
+   "evidence": [
+    "backend/tests/day/test_ext_contract.py:96(OpenAPI 경로에 /reservations 없음)",
+    "안 된 것: 제거 전 prod event_log type='ext_reservation' 행 수 1회 읽기(결정 D) — PR #318 본문 「배포 전 확인」에 남음 · 결과 기록 없음"
+   ]
+  },
+  {
+   "id": "B2",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_ext_writes.py:177",
+    "backend/tests/day/test_ext_writes.py:223",
+    "backend/tests/day/emr/test_kos_memo_writes.py:77",
+    "backend/tests/day/test_redteam_fix4_pure.py:22",
+    "코디 day-write-transaction/code-fix-1-be-report.md 「데모」 표(직원 테스트 계정 · KOS_CLIENT_TAG=local · 끝나면 로그인 해제) — ext 상담 메모 → 첫 상담 「상담 메모」 confirmed"
+   ]
+  },
+  {
+   "id": "B3",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_ext_writes.py:162",
+    "backend/tests/day/test_ext_writes.py:177",
+    "코디 day-write-transaction/review-code-2-report.md(검사 순서 코드 직접 확인)"
+   ]
+  },
+  {
+   "id": "B4",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_ext_writes.py:138",
+    "backend/tests/day/board/test_app_write_state.py:36",
+    "backend/tests/day/board/test_app_write_state.py:46",
+    "backend/tests/day/board/test_app_write_state.py:61"
+   ]
+  },
+  {
+   "id": "B5",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_charty_additions.py:110",
+    "backend/tests/day/emr/test_outbox_system_token.py:219",
+    "코디 day-write-transaction/code-fix-2-be-report.md F2(상담 시작 → GET /writes/{writeId})"
+   ]
+  },
+  {
+   "id": "B6",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_ext_reads.py:634",
+    "backend/tests/day/test_ext_history_budget.py:21"
+   ]
+  },
+  {
+   "id": "B7",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/migrations/test_alembic.py:448",
+    "backend/tests/day/test_models.py:108"
+   ]
+  },
+  {
+   "id": "B8",
+   "result": "pass",
+   "evidence": [
+    "코디 day-write-transaction/review-code-2-report.md 「OpenAPI(생성본 직접) — SPEC 008 · 009 표 대조」",
+    "backend/tests/day/test_ext_contract.py:64"
+   ]
+  },
+  {
+   "id": "B9",
+   "result": "undetermined",
+   "evidence": [
+    "된 것: ext 언어 경로 · ext 상담 메모 → KOS 상담 카드 = 코디 day-write-transaction/code-fix-1-be-report.md 「데모」 표(직원 테스트 계정 · KOS_CLIENT_TAG=local · 끝나면 로그인 해제)",
+    "안 된 것: 상담 시작 · ext 상태 조회의 실물 e2e 기록 없음 · ext 오더 메모는 직원 경로로만 데모"
+   ]
+  },
+  {
+   "id": "테스트",
+   "result": "pass",
+   "evidence": [
+    "scripts/check.sh 전체 통과 — 테스트 3651 · 0 실패 · ruff · format · mypy · Taut · contracts · frontend node 178(증거 .local/checks/20261202-151535-16385 · 코디 day-write-transaction/code-fix-3-fe-report.md) · Code PR #318 본문 「확인 방법과 결과」"
+   ]
+  },
+  {
+   "id": "A11",
+   "result": "pass",
+   "evidence": [
+    "코디 day-write-transaction/code-fix-1-be-report.md 「데모」 표(직원 테스트 계정 · KOS_CLIENT_TAG=local · 끝나면 로그인 해제)",
+    "코디 day-write-transaction/code-fix-8-be-report.md 「실물 정리」 · code-fix-9-be-report.md §4(local 표시 로그인 모두 해제 · 다른 표시 손대지 않음)",
+    "코디 day-write-transaction/qa-2-report.md(로컬 스택 + KOS 데모 · 2026-12-02) 머리(시스템 자리 = 직원 테스트 계정 · 공유 시스템 계정 안 씀)"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-008",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-000",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}

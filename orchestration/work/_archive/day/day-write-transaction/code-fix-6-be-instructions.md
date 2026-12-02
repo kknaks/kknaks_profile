@@ -1,0 +1,3 @@
+# [backend] code 고침 6 — 펜차트 P3 Idempotency-Key 범위 결함(문서 검수 F1)
+
+같은 워크트리 · 같은 규칙. 근거 `/Users/kknaks/orca/workspaces/kknaks_profile/day-동의서/orchestration/work/day-write-transaction/review-docs-1-report.md` F1. **(가)**: `pen_charts._replay` 를 **병원 + 키**로 찾게(유일 인덱스 0040 · SPEC-009 L155 와 같게) · 같은 키를 **다른 예약**에 쓰면 409 `idempotency_conflict`(기존 코드 · 새 이름 짓지 말 것 — 없으면 `[질문]`) · `IntegrityError` 경로도 같은 판정 · 500 금지. 회귀 테스트(같은 키 · 다른 예약 / 같은 키 · 같은 예약 · 같은 본문 / 다른 본문). `scripts/check.sh` 전체 통과 → **커밋 · push 해서 PR #318 에 얹어라**(코디 허락 · 커밋 메시지 끝 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` · 머지 금지). 보고 `work/day-write-transaction/code-fix-6-be-report.md` · 완료 보고 두 채널(subject 「backend 완료: code 고침 6」).
