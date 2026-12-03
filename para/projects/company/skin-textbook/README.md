@@ -10,7 +10,8 @@
 | 무엇 | 어디 |
 |---|---|
 | 교과서 본문 · 그림 · 기기 사진 · 빌드 · PDF | `kknaksss/skin-textbook` (로컬 `/Users/kknaks/git/skin-textbook`) |
-| 작업 문서(결정 · 명세 · 브리프 · 검수 리포트) | `orchestration/work/<slug>/` |
+| 작업 문서(결정 · 명세 · 브리프 · 검수 리포트) | `orchestration/work/_archive/skin-textbook/<slug>/` |
+| 출력물(docx · PDF) | 교과서 레포 Release(v0.1 · v0.2) |
 
 ## 이 폴더
 
@@ -18,6 +19,7 @@
 skin-textbook/
 ├── README.md   이 지도
 └── log/        작업 회고 — YYYY-MM-DD-<slug>.md (orchestration config `summary_dest`)
+    └── 2026-12-03-textbook-v1.md   교과서 v0.2(15 장 + 부록 · 299 쪽) — 교차 모델 검수 · 그림 검수 실패와 렌더 전수 판정 · md → docx
 ```
 
 <!-- work-links:start -->
