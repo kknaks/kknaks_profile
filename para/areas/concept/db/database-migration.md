@@ -109,6 +109,14 @@ DAY(2026-11-24): dev 가 `0024_customer_memo` 를 먼저 넣어 우리 `0024_vis
 
 DAY(2026-11-26): 마감 직전 dev 에 다른 사람의 `0029_partner_charty` 가 들어왔고 우리 `0029_display_questionnaire_kos` 도 같은 0028 에서 갈라졌다. 우리 것은 아직 어디에도 배포 전이라 `0030`(down = `0029_partner_charty`)으로 옮겼다(두 head 를 잇는 merge revision 보다 이력이 한 줄로 남는다). 로컬 DB 는 사라진 id 를 가리켜 `Can't locate revision` — 이번엔 표를 지우지 않고 `alembic_version` 만 0028 로 UPDATE → dev 0029 만 `upgrade` → 이미 들어 있는 우리 0030 은 `stamp`. downgrade 길은 우리 downgrade 가 문진 KOS 보냄 상태를 지워 데이터를 잃는다. 겹침은 머지 직전 `git rev-list HEAD..origin/dev` 를 다시 봐서 배포 전에 잡았다. ← [[2026-11-26-day-app-re1]]
 
+## 이전과 배포가 따로 돌면 — 옛 코드가 새 스키마를 만나는 창
+
+DAY prod 는 스키마 이전(`migrate-prod`)과 코드 배포(`deploy-prod` · 검사 13분 포함)가 **따로** 돈다. dev 는 한 실행 안에서 이전 → 바로 새 코드라 창이 몇 초지만, prod 는 그 사이 15 ~ 20분 동안 **옛 코드가 새 스키마 위에서** 돈다. 더하기만 하는 이전(칸 · 표 · 인덱스 추가)은 상관없다. 2026-12-03 판에는 칸 이름 바꾸기(`external_outbox.expect → confirm`)와 표 지우기(`partner_outbox` — 옛 10초 동기화가 읽음)가 있었다 — 그대로 두면 그 창 동안 쓰기 큐 · 동기화가 오류를 낸다.
+
+- 병원이 닫은 뒤, 이전 직전에 옛 worker · scheduler 를 멈추고 → 이전 → 새 코드 배포(새 worker · scheduler 가 같이 뜸). dev 의 「이전 → 바로 새 코드」를 손으로 만든 것이다.
+- **롤백도 같은 문제를 거꾸로 만난다** — 이미지만 되돌리는 롤백은 이름 바꾼 칸 · 지운 표 때문에 옛 코드가 못 돈다. downgrade 를 먼저 해야 하고, 그 경로는 한 번도 돌려 보지 않았으면 믿을 수 없다.
+- 원래 답은 이전을 둘로 쪼개는 것(넓히기 → 코드 전환 → 좁히기 · expand-contract)이다. 한 판에 이름 바꾸기 · 지우기를 같이 넣으면 그 판은 「멈추고 올리는」 배포가 된다.
+
 ## 출처
 
 - [[2025-11-01-database_migration]] — 「마이그레이션 방안」 절이 **세 가지를 장단점 한 줄씩으로 나란히** 놓은 것이 이 개념의 뼈대다 — Dump→Load(쉽지만 손실), DMS+CDC(짧은 중단, 비용), Dual write(손실 없지만 점검 두 번). **「CDC 를 활용하여 실시간 데이터베이스를 업데이트 후 원하는 시점에 DB 주소를 변경하면 된다」**는 한 줄이 왜 두 번째를 골랐는지를 설명한다. 「마이그레이션 단계」가 **Full Load → CDC** 두 단계를 그림으로 갈랐고, 그 전에 원본 쪽 binlog 를 확인·설정하는 SQL(`log_bin` 확인, `binlog retention hours` 를 168시간으로)이 실려 있다. 다만 전환 후 검증 절차와 롤백 계획은 다루지 않았다
@@ -121,3 +129,4 @@ DAY(2026-11-26): 마감 직전 dev 에 다른 사람의 `0029_partner_charty` �
 - [[2026-11-24-day-chart-photo]] §2 — 0024 → 0025(`be-rebase-1-report.md`)
 - [[2026-11-24-day-reservation2]] §2 — 세 번째 번호 밀기(dev #274 · #279 → 0026 ~ 0028) · 충돌은 공용 파일(`day.js` 한 파일)에서
 - [[2026-11-26-day-app-re1]] §2 — 0029 → 0030 · 로컬 버전 표 UPDATE + upgrade + stamp(`merge-dev-3-report.md` §6)
+- [[2026-12-03-day-app-build-re1]] §2 — prod 이전 · 배포 사이 창(0037 이름 바꾸기 · 0038 표 지우기) → 옛 worker · scheduler 멈춤 · 이미지 롤백 불가

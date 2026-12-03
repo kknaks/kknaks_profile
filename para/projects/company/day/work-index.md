@@ -11,6 +11,7 @@
 | [[orchestration/work/_archive/day/day-accept-autostart/README\|day-accept-autostart]] | 아카이브 | [[para/projects/company/day/log/2026-12-02-day-accept-autostart\|회고]] |
 | [[orchestration/work/_archive/day/day-agency-request/README\|day-agency-request]] | 아카이브 | [[para/projects/company/day/log/2026-11-30-day-agency-request\|회고]] |
 | [[orchestration/work/_archive/day/day-app/README\|day-app]] | 아카이브 | [[para/projects/company/day/log/2026-11-11-day-app\|회고]] |
+| [[orchestration/work/_archive/day/day-app-build-re1/README\|day-app-build-re1]] | 아카이브 | [[para/projects/company/day/log/2026-12-03-day-app-build-re1\|회고]] |
 | [[orchestration/work/_archive/day/day-app-re1/README\|day-app-re1]] | 아카이브 | [[para/projects/company/day/log/2026-11-26-day-app-re1\|회고]] |
 | [[orchestration/work/_archive/day/day-cc-mig/README\|day-cc-mig]] | 아카이브 | [[para/projects/company/day/log/2026-11-20-day-cc-mig\|회고]] |
 | [[orchestration/work/_archive/day/day-chart-photo/README\|day-chart-photo]] | 아카이브 | [[para/projects/company/day/log/2026-11-24-day-chart-photo\|회고]] |
