@@ -6,4 +6,4 @@
 
 | 작업 | 보관 위치 | 회고 |
 | --- | --- | --- |
-| [[orchestration/work/textbook-v1/README\|textbook-v1]] | 진행 폴더 | 회고 미확인 |
+| [[orchestration/work/_archive/skin-textbook/textbook-v1/README\|textbook-v1]] | 아카이브 | [[para/projects/company/skin-textbook/log/2026-12-03-textbook-v1\|회고]] |
