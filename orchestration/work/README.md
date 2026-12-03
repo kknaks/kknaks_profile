@@ -18,5 +18,6 @@
 | [[para/projects/company/procedure-hub/README\|procedure-hub]] | [[para/projects/company/procedure-hub/work-index\|작업 목록]] | 0 | 7 |
 | [[para/projects/company/sc-ax/README\|sc-ax]] | [[para/projects/company/sc-ax/work-index\|작업 목록]] | 0 | 6 |
 | [[para/projects/summer-star/sc-rank/README\|sc-rank]] | [[para/projects/summer-star/sc-rank/work-index\|작업 목록]] | 0 | 1 |
+| [[para/projects/company/skin-textbook/README\|skin-textbook]] | [[para/projects/company/skin-textbook/work-index\|작업 목록]] | 0 | 1 |
 | [[para/projects/summer-star/strong-hajin/README\|strong-hajin]] | [[para/projects/summer-star/strong-hajin/work-index\|작업 목록]] | 0 | 12 |
 | [[para/projects/summer-star/task-management/README\|task-management]] | [[para/projects/summer-star/task-management/work-index\|작업 목록]] | 0 | 1 |
