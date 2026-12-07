@@ -612,7 +612,7 @@ para/areas/
 | 499 | `back` | [[para/areas/concept/back/failure-reason-classification\|failure-reason-classification]] | 사유는 판정이 본 만큼만 정확하다. 얕은 판정 · 예외를 False 로 삼킴 · 저장에서 상태 뭉갬 · 판정보다 넓은 문구 |  |
 | 500 | `front` | [[para/areas/concept/front/uv-atlas-overlay\|uv-atlas-overlay]] | 같은 UV 아틀라스의 검출 이미지를 셰이더로 겹쳐 3D 위 필터를 만든다. flipY · 색 공간 · 얇은 선은 팽창 후 max 축소 · hit.uv 로 부위 CSS 크롭 |  |
 | 501 | `front` | [[para/areas/concept/front/broadcast-channel-snapshot-sync\|broadcast-channel-snapshot-sync]] | 한쪽이 전체 스냅샷+seq 를 쏘고 다른 쪽은 받기만. sessionId 예외 · 연결 판정 최악 = 문턱 + tick |  |
-| 502 | `back` | [[para/areas/concept/back/external-write-queue\|external-write-queue]] | 내 상태 먼저 · 원천 쓰기는 op 대기열로. 2xx ≠ 반영 — 다시 읽어 확인 · 재전송 · 3회 실패 · 뒤 op 이 덮으면 앞은 확인 |  |
+| 502 | `back` | [[para/areas/concept/back/external-write-queue\|external-write-queue]] | 내 상태 먼저 · 원천 쓰기는 op 대기열로. 2xx ≠ 반영 — 다시 읽어 확인 · 재전송 · 3회 실패 · 뒤 op 이 덮으면 앞은 확인 · 자동 쓰기는 그 사실을 아는 조작 안에 · 보내기 직전 다시 읽기 |  |
 | 503 | `back` | [[para/areas/concept/back/apns-direct-push\|apns-direct-push]] | FCM 없이 .p8 ES256 JWT(40분)로 APNs HTTP/2 직접. 카테고리 액션은 네이티브가 키체인 토큰으로 · 죽은 토큰 400 · 410 은 행 삭제 |  |
 | 504 | `back` | [[para/areas/concept/back/password-login-hardening\|password-login-hardening]] | bcrypt 해시 · 없는 아이디도 가짜 해시로 같은 401 · 같은 시간 · 연속 실패 잠금 · 로그인 전 계정 목록 표면 제거 |  |
 | 505 | `front` | [[para/areas/concept/front/proportional-ui-scale\|proportional-ui-scale]] | 고정 px 대신 짧은 변 배율 하나를 글자(textScaler) · 높이 · 최소 폭에. 판의 절반은 cqh 같은 비율 단위로 |  |
@@ -641,7 +641,7 @@ para/areas/
 | 528 | `infra` | [[para/areas/concept/infra/secret-store\|secret-store]] | 비밀은 레포 밖 보관소, 서버는 자기 신원으로 읽는다. 외부 시스템 주소도 비밀 · 방화벽은 열면 바로 닫기 |  |
 | 529 | `back` | [[para/areas/concept/back/database-tls-verification\|database-tls-verification]] | libpq 의 sslmode=verify-full 은 asyncpg 에서 안 먹는다. ssl 인자 + 루트 CA 경로 + 기동 검사 · 실제 DB 로 1회 |  |
 | 530 | `back` | [[para/areas/concept/back/pending-write-action-guard\|pending-write-action-guard]] | 외부에 보낸 쓰기가 확인 전이면 엇갈릴 다음 조작을 화면은 숨기고 서버는 거절. 빨라진 결과가 되돌리기 버튼을 앞당긴다 |  |
-| 531 | `infra` | [[para/areas/concept/infra/artifact-promotion\|artifact-promotion]] | prod 에서 다시 빌드하지 않고 dev 에서 확인한 커밋을 fast-forward 로 올림. migration 은 따로 · 첫 배포의 정상 멈춤 |  |
+| 531 | `infra` | [[para/areas/concept/infra/artifact-promotion\|artifact-promotion]] | prod 에서 다시 빌드하지 않고 확인한 커밋을 fast-forward 로 올림. migration 은 따로 · 첫 배포의 정상 멈춤 · stg 관문 검사 한 번 |  |
 | 532 | `infra` | [[para/areas/concept/infra/app-privacy-disclosure\|app-privacy-disclosure]] | App Store 「수집」 = 기기에서 보내 실시간보다 오래 보관. 남에게서 받은 데이터 · 미저장 스트림은 빠짐 · API 없음 |  |
 | 533 | `infra` | [[para/areas/concept/infra/unlisted-app-distribution\|unlisted-app-distribution]] | 검색엔 없고 링크로만 받는 App Store 앱. 웹 신청서 · 이후 버전 모두 · 되돌릴 수 없음 · 보안은 로그인 몫 |  |
 | 534 | `back` | [[para/areas/concept/back/tolerant-reader\|tolerant-reader]] | 읽는 쪽이 쓰는 칸만 꺼내고 모르는 칸 · 없는 칸 · 모르는 값에 안 깨지게. 빼기는 버티고 이름 · 모양 바꾸기는 못 버틴다 |  |

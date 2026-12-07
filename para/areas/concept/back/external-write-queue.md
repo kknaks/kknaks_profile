@@ -20,6 +20,9 @@ aliases:
   - 먼저 넘김
   - 보내는 중
   - 빈 분류 값
+  - 조작 안에 잇기
+  - 보내기 직전 다시 읽기
+  - 감수한 틈
 up:
   - 2026-11-09-day-data-architecture
   - 2026-10-22-myeongdong-poc-v2
@@ -28,6 +31,7 @@ up:
   - 2026-11-26-day-app-re1
   - 2026-11-28-day-reservations-fix
   - 2026-12-01-day-reservations-fix2
+  - 2026-12-07-day-room-hold-stg
 tags:
   - 외부 연동
   - 신뢰성
@@ -172,3 +176,12 @@ DAY 쓰기 원칙(2026-12-02 · SPEC-000 §2.2): 앞 꼴은 2xx 를 받고도 10
 - [[2026-11-28-day-reservations-fix]] §2 — KOS 문진 제출 500 인데 저장됨 · [다시 보내기] 이중 제출 위험 · `crm_error` 에 KOS 오류 이름(`e2e-1-report.md` 5 · `e2e-2-report.md` · OQ-D50)
 - [[2026-12-01-day-reservations-fix2]] §2 — 단계 넘김 먼저 넘김 · `pending_action` · 동시 op · 체인 op 미리 쌓기(피드백 8 · `be-probe-1-report.md` · `review-code-1-report.md` F2) · 유입 `category` 빈 값이 KOS 웹 목록을 깨뜨림(`be-kos-ui-crash-1-report.md` · CENTURION_DAY#310)
 - [[2026-12-02-day-write-transaction]] §2 — 2xx 뒤 바로 다시 읽기 · 재전송 없음 · `unknown` 마무리 · 다시 읽을 일정(`code-fix-8-be-report.md` · `qa-2-report.md`) · 원장 호출 밀려남 `call_overtaken`(`prod-call-1-report.md` · `code-fix-10-be-report.md`) · 쓰기 큐 하나(SPEC-000 §2.2)
+
+## 자동 쓰기는 「다음 동기화」가 아니라 그 사실을 아는 조작 안에 (DAY 2026-12-06)
+
+- 시술이 다 끝나면 KOS 가 방을 빈 방으로 보여 카드 방에 임시 「방 배정」을 만들기로 했다. 처음엔 10초 동기화 회차가 시스템 계정으로 만들었다 → [종료] 뒤 KOS 빈 방 21초 · 그 틈에 KOS 귀가 대기 · 방 이동 · DAY 귀가가 끼어 엇갈림. DAY 는 [종료]를 누른 순간 마지막 시술임을 안다 — 동기화에 맡기면 「쓰기 = 누른 직원」 · 「2xx 뒤 바로 확인」 원칙을 둘 다 어긴다.
+- **그 조작의 쓰기 뒤에 같은 순서 키로 잇는다**(완료 → 만들기 → 방 넣기 · 직원 토큰 · 응답은 확인 뒤 · 4xx 면 조작 전체 실패). 동기화는 원천에서 일어난 일(KOS 에서 끝냄)만 맡는다.
+- **보내기 직전 원천을 다시 읽어 전제가 깨졌으면 보내지 않고 지운다**(`hold_not_needed:<까닭>` — 단계 넘어감 · 방 바뀜 · 이미 점유 · 열린 작업 생김 · 재사용 대상 바뀜 · 읽기 실패). 실패가 아니라 「할 일 없어짐」이다. 이미 만든 것이 있으면 새로 만들지 않고 다시 쓴다(원천에 둘 금지).
+- **틈은 0 이 아니라 실측 · 감수로 닫는다** — 순서 때문에 원천이 「완료」를 먼저 보여 0.5 ~ 2초 빈 방이 남았고, 원천에서 끝낸 경우는 감지 + 다음 회차 보내기로 13 ~ 21초. 원천을 같이 쓰지 않는 운영이라 감수하고 스펙에 숫자로 남겼다.
+- 출처: [[para/projects/company/day/log/2026-12-07-day-room-hold-stg|day-room-hold-stg 회고]] §2
+

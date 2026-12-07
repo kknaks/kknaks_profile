@@ -12,9 +12,12 @@ aliases:
   - internal
   - alpha
   - closed testing
+  - stg 관문
+  - 검사 한 번
 up:
   - 2026-11-12-prod-deploy-re1
   - 2026-11-16-android-app
+  - 2026-12-07-day-room-hold-stg
 tags:
   - 인프라
   - 배포
@@ -54,6 +57,14 @@ DAY 첫 prod 배포에서 `prod` 브랜치는 있었지만 워크플로 파일�
 - 스쿼시 머지는 새 SHA 라 PR 검사 통과를 못 쓰고 dev · prod 워크플로가 검사를 각각 다시 돈다(각 ~10분). 출처: [[2026-11-25-day-kos-call-notify]]
 
 - **핫픽스도 dev 이력을 건너뛰지 못한다** — deploy-prod 는 fast-forward 이면서 dev 배포 성공 이력의 SHA 만 받는다. prod 위에 핫픽스만 얹는 건 불가능하고, dev 에 그 사이 들어간 판이 같이 간다. dev 가 그 뒤 더 나아가면(남의 migration 포함) 승격 대상을 dev 머리가 아니라 **우리 SHA 로 고정**한다. prod checks 가 시간 의존 시험으로 흔들리면 같은 run 의 실패 job 만 재실행한다(`gh run rerun --failed`) — prod 는 그동안 옛 판 그대로. 출처: [[para/projects/company/day/log/2026-12-02-day-accept-autostart|day-accept-autostart 회고]]
+
+### stg 를 사이에 — 검사는 stg push 에서 한 번, prod 는 그 성공을 확인만 (DAY 2026-12-05 ~ 07)
+
+- dev 에서 바로 prod 로 올리면 dev 에 섞인 **미완 작업까지 배포 범위**에 딸려 간다. 브랜치를 prod · stg · dev 로 나눴다(stg = 서버 없는 브랜치). 평소 dev → stg(일반 머지 · 스쿼시 금지 — dev 가 stg 커밋을 조상으로 가져야 다음이 깔끔) → prod(ff). 핫픽스 = stg 에서 → prod + stg → dev 머지.
+- **전체 검사 = stg push 관문 한 번**(`stg-gate.yaml` · 긴급 `skip_checks`). 로컬 check.sh · PR 검사는 선택. prod push 는 ① stg 조상 + ff ② 그 SHA 의 stg 관문 성공 실행을 GitHub API 로 확인만 하고 이미지를 준비해(`prepare-image` — 재사용/빌드) 배포. 첫 실행: 관문 22분 · prod 3분.
+- **클라우드 자격 증명이 환경을 묶는다** — Azure OIDC federated credential 이 environment dev · prod 뿐이라 stg 관문에서 이미지를 못 만든다 → 이미지는 prod push 때. 「stg 가 이미지를 만든다」는 credential 을 늘릴 수 있을 때.
+- **조건 하나를 바꾸면 그걸 쓰는 다른 문도 바뀐다** — `check-promotion` 을 stg 로 바꿨더니 migrate-prod 관문까지 조용히 바뀌었다(검수 F1). 기존 명령은 두고 stg 전용 명령을 새로. stg 머지 commit 은 dev 에 배포된 적이 없어 「dev 배포 이력」 검사(`require_dev_history`)도 prod 에선 뺐다. migration 있는 변경은 dev 부터(관문 정리는 DB 변경이 처음 생길 때).
+- 출처: [[para/projects/company/day/log/2026-12-07-day-room-hold-stg|day-room-hold-stg 회고]] §2
 
 ## 출처
 
