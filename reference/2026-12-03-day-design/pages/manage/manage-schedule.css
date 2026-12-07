@@ -1,0 +1,62 @@
+/* 관리 · 직원 스케줄 — 배치용 손 CSS. 색은 기준판 토큰(var(--ms-*) · var(--day-*))만. */
+.mg-body { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.mg-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 16px; }
+.mg-preview[hidden] { display: none; }
+.mg-preview__list { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; }
+.mg-preview__foot { display: flex; gap: 6px; }
+.mg-scroll { flex: 1; min-height: 0; overflow: auto; padding: 8px 16px 16px; }
+.mg-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--ms-gray-300); border-left: 1px solid var(--ms-gray-300); background: var(--ms-white); }
+.mg-cal > .day-res-cal__wd { height: 28px; border-right: 1px solid var(--ms-gray-300); border-bottom: 1px solid var(--ms-gray-300); }
+.mg-cell { position: relative; display: flex; flex-direction: column; gap: 3px; min-height: 120px; padding: 6px 8px 8px; border-right: 1px solid var(--ms-gray-300); border-bottom: 1px solid var(--ms-gray-300); background: var(--ms-white); cursor: pointer; }
+.mg-cell:hover { background: var(--ms-gray-100); }
+.mg-cell.is-out { background: var(--ms-gray-100); cursor: default; }
+.mg-cell.is-on { background: var(--ms-white); box-shadow: inset 0 0 0 2px var(--ms-primary); }
+.mg-cell__d { font-size: 14px; font-weight: 600; }
+.mg-role { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 3px; font-size: 11px; line-height: 21px; }
+.mg-role__off { display: contents; }
+.mg-role__name { width: 26px; color: var(--day-text-tertiary); font-size: 11px; }
+.mg-role__n { min-width: 26px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.mg-side { overflow-y: auto; }
+.mg-side__table th, .mg-side__table td { padding: 4px 4px; text-align: center; }
+.mg-side__table td:first-child, .mg-side__table th:first-child { text-align: left; padding-left: 12px; }
+.mg-side__table th { position: static; }
+.mg-side__role td { padding-top: 12px; border-top: 0; }
+.mg-side__table td:last-child, .mg-side__table th:last-child { padding-right: 12px; }
+
+.day-page-head__right > .day-seg { margin-left: 6px; }
+.mg-cell__in { flex: 1; flex-wrap: wrap; gap: 2px; min-width: 0; height: auto; min-height: 24px; padding: 1px 4px; cursor: text; }
+.mg-cell__in > input { flex: 1 0 32px; height: 20px; font-size: 11px; }
+.mg-role:has(.mg-cell__in) { flex-wrap: nowrap; align-items: flex-start; }
+.mg-role:has(.mg-cell__in) > .mg-role__name { flex: none; line-height: 24px; }
+.mg-suggest { gap: 2px; width: max-content; min-width: 140px; max-height: 320px; padding: 4px; overflow-y: auto; }
+.mg-suggest[hidden] { display: none; }
+.mg-grp { display: flex; flex-direction: column; gap: 4px; padding: 6px 0 4px; border-top: 1px solid var(--ms-gray-200); }
+.mg-cell__d + .mg-grp { border-top: 0; }
+.mg-grp__head { display: flex; align-items: center; justify-content: space-between; color: var(--day-text-primary); font-size: 13px; font-weight: 600; line-height: 20px; }
+.mg-grp__names { display: flex; flex-wrap: wrap; gap: 3px; padding-left: 12px; }
+.mg-grp__name { color: var(--day-text-primary); }
+/* 출근 기준 — 근무표(예약 현황 판 부품 위에 행 배치만) */
+.mg-scroll.is-board { padding: 0; }
+.mg-sched { --day-res-time-w: 88px; --mg-row-h: 32px; }
+.mg-head { cursor: pointer; align-items: center; padding: 0; }
+.mg-head.is-sat .day-res-col-head__cap { color: var(--ms-primary); }
+.mg-head.is-sun .day-res-col-head__cap { color: var(--ms-red); }
+.mg-head.is-col, .mg-col.is-col { background: var(--ms-primary-100); }
+.mg-axis { height: var(--mg-row-h); padding: 0 12px 0 0; line-height: var(--mg-row-h); color: var(--day-text-primary); font-size: 13px; }
+.mg-axis--grp { color: var(--day-text-tertiary); }
+.mg-axis--grp > b { color: var(--day-text-primary); font-weight: 600; }
+.mg-col { cursor: pointer; }
+.mg-row { display: flex; align-items: center; justify-content: center; height: var(--mg-row-h); border-top: 1px solid var(--ms-gray-200); }
+.mg-row--grp { background: var(--ms-gray-100); }
+.mg-sum { color: var(--day-text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.mg-blk { display: block; width: 20px; height: 18px; border-radius: 4px; background: var(--ms-primary); }
+/* 반만 쉼 — 쉬는 쪽이 주황: 오전 = 위, 오후 = 아래 */
+.mg-blk.is-am { background: linear-gradient(to bottom, var(--ms-yellow) 50%, var(--ms-primary) 50%); }
+.mg-blk.is-pm { background: linear-gradient(to bottom, var(--ms-primary) 50%, var(--ms-yellow) 50%); }
+.mg-side__in { display: flex; flex-direction: column; gap: 16px; padding: 8px 16px 16px; overflow-y: auto; }
+.mg-side__grp { display: flex; flex-direction: column; gap: 6px; }
+.mg-side__grp > .mg-grp__names { padding-left: 0; }
+.mg-row.is-cell { box-shadow: inset 0 0 0 2px var(--ms-primary); }
+.mg-side__edit { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid var(--ms-gray-300); }
+.mg-side__edit .day-opt__job { margin-left: 6px; font-weight: 400; }
+.mg-side__opts { display: flex; flex-direction: column; gap: 2px; }
