@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko" data-product="crm" data-day-mounted=""><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="htmx-config" content="{&quot;allowEval&quot;:false,&quot;allowScriptTags&quot;:false,&quot;includeIndicatorStyles&quot;:false,&quot;historyCacheSize&quot;:0,&quot;refreshOnHistoryMiss&quot;:true,&quot;attributesToSettle&quot;:[&quot;class&quot;,&quot;width&quot;,&quot;height&quot;]}"><meta name="asset-version" content="12da9234da71">
+  <title>로그인 · DAY</title>
+  <link rel="stylesheet" href="../../../assets/medikit.css">
+  <link rel="stylesheet" href="../../../assets/day.css">
+  <script defer="" src="../../../assets/htmx.min.js"></script>
+  <script defer="" src="../../../assets/htmx-ext-sse.js"></script>
+  <script defer="" src="../../../assets/medikit.js"></script>
+  <script defer="" src="../../../assets/day.js"></script>
+  <script defer="" src="../../../assets/static-dialogs.js"></script>
+</head><body>
+  <div id="ms-progress" class="ms-progress" aria-hidden="true"></div>
+<main class="day-login"><section id="login-card" class="day-login__card" aria-labelledby="login-title">
+  <p class="day-login__brand">MediSolve AI</p>
+  <h1 id="login-title" class="day-login__title">DAY</h1><div role="status" class="ms-banner ms-banner--neutral">로그아웃했습니다</div><form class="day-login__form" method="post" action="/login" hx-post="/login" hx-target="#login-card" hx-swap="outerHTML" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+    <label class="ms-field">
+      <span class="ms-label">이메일</span>
+      <span class="ms-input   "><input type="text" inputmode="email" name="email" value="" autocomplete="username" autofocus=""></span>
+    </label>
+    <label class="ms-field">
+      <span class="ms-label">비밀번호</span>
+      <span class="ms-input   "><input type="password" name="password" autocomplete="current-password"></span>
+    </label>
+    <button type="submit" class="ms-btn ms-btn--primary ms-btn--l day-btn--full day-busy">로그인</button>
+  </form>
+</section></main><div id="modal-root"></div>
+  <div id="customer-chart-root"></div>
+  <div id="day-toasts" class="day-toasts" aria-live="polite" popover="manual"></div>
+
+</body></html>

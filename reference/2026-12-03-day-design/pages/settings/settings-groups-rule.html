@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko" data-product="crm" data-day-mounted=""><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="htmx-config" content="{&quot;allowEval&quot;:false,&quot;allowScriptTags&quot;:false,&quot;includeIndicatorStyles&quot;:false,&quot;historyCacheSize&quot;:0,&quot;refreshOnHistoryMiss&quot;:true,&quot;attributesToSettle&quot;:[&quot;class&quot;,&quot;width&quot;,&quot;height&quot;]}"><meta name="asset-version" content="12da9234da71">
+  <title>설정 · DAY</title>
+  <link rel="stylesheet" href="../../assets/medikit.css">
+  <link rel="stylesheet" href="../../assets/day.css">
+  <script defer="" src="../../assets/htmx.min.js"></script>
+  <script defer="" src="../../assets/htmx-ext-sse.js"></script>
+  <script defer="" src="../../assets/medikit.js"></script>
+  <script defer="" src="../../assets/day.js"></script>
+  <script defer="" src="../../assets/static-dialogs.js"></script>
+</head><body hx-headers="{&quot;X-CSRF-Token&quot;: &quot;static&quot;}" data-day-notify="/api/notifications">
+  <div id="ms-progress" class="ms-progress" aria-hidden="true"></div><div class="day-app">
+    <nav class="day-rail" aria-label="메뉴">
+      <a class="day-rail__item" href="../status/reservation-board/reservations.html" data-day-rail-menu="status"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V8.66667C10 8.48986 9.92976 8.32029 9.80474 8.19526C9.67971 8.07024 9.51014 8 9.33333 8H6.66667C6.48986 8 6.32029 8.07024 6.19526 8.19526C6.07024 8.32029 6 8.48986 6 8.66667V14M2 6.66667C1.99995 6.47271 2.04222 6.28108 2.12386 6.10514C2.20549 5.92921 2.32453 5.7732 2.47267 5.648L7.13933 1.648C7.37999 1.44461 7.6849 1.33301 8 1.33301C8.3151 1.33301 8.62001 1.44461 8.86067 1.648L13.5273 5.648C13.6755 5.7732 13.7945 5.92921 13.8761 6.10514C13.9578 6.28108 14 6.47271 14 6.66667V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V6.66667Z"></path></svg>현황</a>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.33333 1.33333V3.33333M10.6667 1.33333V3.33333M2 6H14M5.33333 8.66667H5.34M8 8.66667H8.00667M10.6667 8.66667H10.6733M5.33333 11.3333H5.34M8 11.3333H8.00667M10.6667 11.3333H10.6733M3.33333 2H12.6667C13.403 2 14 2.59695 14 3.33333V12.6667C14 13.403 13.403 14 12.6667 14H3.33333C2.59695 14 2 13.403 2 12.6667V3.33333C2 2.59695 2.59695 2 3.33333 2Z"></path></svg>예약</span>
+      <a class="day-rail__item" href="../customer/customers.html" data-day-rail-menu="customer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.66667C9.84095 8.66667 11.3333 7.17428 11.3333 5.33333C11.3333 3.49238 9.84095 2 8 2C6.15905 2 4.66667 3.49238 4.66667 5.33333C4.66667 7.17428 6.15905 8.66667 8 8.66667ZM8 8.66667C9.41449 8.66667 10.771 9.22857 11.7712 10.2288C12.7714 11.229 13.3333 12.5855 13.3333 14M8 8.66667C6.58551 8.66667 5.22896 9.22857 4.22876 10.2288C3.22857 11.229 2.66667 12.5855 2.66667 14"></path></svg>고객</a>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.3333 1.33333V4M14.6667 2.66667H12M7.34467 1.876C7.37323 1.72307 7.45438 1.58494 7.57407 1.48555C7.69375 1.38615 7.84442 1.33174 8 1.33174C8.15558 1.33174 8.30625 1.38615 8.42594 1.48555C8.54562 1.58494 8.62677 1.72307 8.65533 1.876L9.356 5.58133C9.40576 5.84477 9.53378 6.08708 9.72335 6.27665C9.91292 6.46622 10.1552 6.59424 10.4187 6.644L14.124 7.34467C14.2769 7.37323 14.4151 7.45438 14.5145 7.57407C14.6139 7.69375 14.6683 7.84442 14.6683 8C14.6683 8.15558 14.6139 8.30625 14.5145 8.42594C14.4151 8.54562 14.2769 8.62677 14.124 8.65533L10.4187 9.356C10.1552 9.40576 9.91292 9.53378 9.72335 9.72335C9.53378 9.91292 9.40576 10.1552 9.356 10.4187L8.65533 14.124C8.62677 14.2769 8.54562 14.4151 8.42594 14.5145C8.30625 14.6139 8.15558 14.6683 8 14.6683C7.84442 14.6683 7.69375 14.6139 7.57407 14.5145C7.45438 14.4151 7.37323 14.2769 7.34467 14.124L6.644 10.4187C6.59424 10.1552 6.46622 9.91292 6.27665 9.72335C6.08708 9.53378 5.84477 9.40576 5.58133 9.356L1.876 8.65533C1.72307 8.62677 1.58494 8.54562 1.48555 8.42594C1.38615 8.30625 1.33174 8.15558 1.33174 8C1.33174 7.84442 1.38615 7.69375 1.48555 7.57407C1.58494 7.45438 1.72307 7.37323 1.876 7.34467L5.58133 6.644C5.84477 6.59424 6.08708 6.46622 6.27665 6.27665C6.46622 6.08708 6.59424 5.84477 6.644 5.58133L7.34467 1.876ZM4 13.3333C4 14.0697 3.40305 14.6667 2.66667 14.6667C1.93029 14.6667 1.33333 14.0697 1.33333 13.3333C1.33333 12.597 1.93029 12 2.66667 12C3.40305 12 4 12.597 4 13.3333Z"></path></svg>시술</span>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.33333 8C1.33302 8.12751 1.36928 8.25244 1.43781 8.35997C1.50635 8.46749 1.60428 8.55311 1.72 8.60667L7.45333 11.2133C7.62613 11.2916 7.81364 11.3321 8.00333 11.3321C8.19302 11.3321 8.38053 11.2916 8.55333 11.2133L14.2733 8.61333C14.3913 8.56029 14.4914 8.47406 14.5612 8.36516C14.631 8.25625 14.6677 8.12937 14.6667 8M1.33333 11.3333C1.33302 11.4608 1.36928 11.5858 1.43781 11.6933C1.50635 11.8008 1.60428 11.8864 1.72 11.94L7.45333 14.5467C7.62613 14.6249 7.81364 14.6654 8.00333 14.6654C8.19302 14.6654 8.38053 14.6249 8.55333 14.5467L14.2733 11.9467C14.3913 11.8936 14.4914 11.8074 14.5612 11.6985C14.631 11.5896 14.6677 11.4627 14.6667 11.3333M8.55333 1.45333C8.37962 1.3741 8.19093 1.3331 8 1.3331C7.80907 1.3331 7.62037 1.3741 7.44667 1.45333L1.73333 4.05333C1.61503 4.1055 1.51445 4.19093 1.44384 4.29924C1.37323 4.40754 1.33564 4.53404 1.33564 4.66333C1.33564 4.79262 1.37323 4.91912 1.44384 5.02743C1.51445 5.13573 1.61503 5.22117 1.73333 5.27333L7.45333 7.88C7.62704 7.95923 7.81574 8.00024 8.00667 8.00024C8.19759 8.00024 8.38629 7.95923 8.56 7.88L14.28 5.28C14.3983 5.22784 14.4989 5.1424 14.5695 5.0341C14.6401 4.92579 14.6777 4.79929 14.6777 4.67C14.6777 4.54071 14.6401 4.41421 14.5695 4.3059C14.4989 4.1976 14.3983 4.11216 14.28 4.06L8.55333 1.45333Z"></path></svg>매출</span>
+      <a class="day-rail__item" href="settings-hospital.html" data-day-rail-menu="settings" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.33333 11.3333H3.33333M9.33333 11.3333C9.33333 12.4379 10.2288 13.3333 11.3333 13.3333C12.4379 13.3333 13.3333 12.4379 13.3333 11.3333C13.3333 10.2288 12.4379 9.33333 11.3333 9.33333C10.2288 9.33333 9.33333 10.2288 9.33333 11.3333ZM12.6667 4.66667H6.66667M6.66667 4.66667C6.66667 5.77124 5.77124 6.66667 4.66667 6.66667C3.5621 6.66667 2.66667 5.77124 2.66667 4.66667C2.66667 3.5621 3.5621 2.66667 4.66667 2.66667C5.77124 2.66667 6.66667 3.5621 6.66667 4.66667Z"></path></svg>설정</a>
+    </nav>
+    <div class="day-main" id="workspace" data-day-menu="settings">
+      <header class="day-header" data-day-asset-v="12da9234da71"><div class="day-hospital">KOS 데모 지점<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"></path></svg></div>
+        <nav class="day-tabs" aria-label="화면">
+          <a class="day-tab" href="settings-hospital.html">병원 정보</a>
+          <a class="day-tab" href="settings-rooms.html">구역 · 방</a>
+          <a class="day-tab" href="settings-groups.html" aria-current="page">예약 그룹</a>
+          <a class="day-tab" href="settings-customer.html">고객 · 유입 분류</a>
+          <a class="day-tab" href="settings-agreements.html">동의서 양식</a>
+          <a class="day-tab" href="settings-ops.html">운영 기준값</a>
+        </nav>
+        <div class="day-header__tools">
+          <span class="day-header__who" data-day-header-staff="">황윤다<span class="day-opt__job">원장</span></span><form method="post" action="/logout" hx-post="/logout" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+            <input type="hidden" name="csrf_token" value="static">
+            <button type="submit" class="ms-btn ms-btn--gray ms-btn--ss ">로그아웃</button>
+          </form>
+        </div>
+      </header>
+      <main id="day-page" class="day-page" tabindex="-1">
+<section class="cc-list">
+<h1 class="ms-t-title-sm flex items-center gap-2" tabindex="-1"><a class="cc-back" href="settings-groups.html" aria-label="예약 그룹"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5L5 12L12 19M5 12H19"></path></svg></a>새 예약 규칙<span class="ms-badge ms-badge--sm ms-badge--primary">사용</span><span class="ms-badge ms-badge--sm ms-badge--primary">기본</span><span class="day-page-head__right"><button type="button" class="ms-btn ms-btn--gray ms-btn--ss">수정</button></span></h1>
+<section class="cc-section mb-3">
+  <h2>규칙 정보</h2>
+<div class="cc-info-columns">
+<dl class="cc-info-column cc-info-grid">
+<div class="cc-info-field"><dt>세트 이름</dt><dd>기본 세트</dd></div>
+<div class="cc-info-field"><dt>희망 시술 반복 방식</dt><dd>예약당 한 번</dd></div>
+<div class="cc-info-field"><dt>점유 방식</dt><dd>맞는 그룹 차례로</dd></div>
+</dl>
+<dl class="cc-info-column cc-info-grid">
+<div class="cc-info-field"><dt>구역 점유 방식</dt><dd>한 구역만</dd></div>
+<div class="cc-info-field"><dt>마지막 수정</dt><dd><span class="day-empty-value">—</span></dd></div>
+<div class="cc-info-field"><dt>수정 시각</dt><dd>2026.11.20 17:53</dd></div>
+</dl>
+</div>
+</section>
+<section class="cc-section mb-3">
+  <h2>구성 <small>1</small></h2>
+<div class="ms-table-wrap">
+<table class="ms-table cc-list-table" aria-label="구성">
+<thead><tr><th>순서</th><th>제목</th><th>예약 그룹</th><th>희망 시술 반복 방식</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>새 규칙</td><td>국내</td><td>예약당 한 번</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="cc-section mb-3"><section class="day-acc"><button type="button" class="day-acc__head" data-day-acc="" aria-expanded="false" aria-controls="st-hist"><span class="day-acc__title">이력<em class="day-acc__count">12</em></span><span class="day-acc__chev"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"></path></svg></span></button><div class="day-acc__body" id="st-hist"><div class="day-acc__inner"><div class="ms-table-wrap">
+<table class="ms-table cc-list-table" aria-label="이력">
+<thead><tr><th>시각</th><th>종류</th><th>직원</th></tr></thead>
+<tbody>
+<tr><td>2026.09.07 14:11</td><td>세트 변경</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 14:10</td><td>세트 변경</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 14:10</td><td>세트 변경</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 13:39</td><td>세트 변경</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 13:24</td><td>세트 변경</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 13:12</td><td>세트 변경</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 13:11</td><td>기본 세트</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 13:07</td><td>세트 변경</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 13:04</td><td>켬</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 13:04</td><td>세트 변경</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 13:03</td><td>세트 변경</td><td><span class="day-empty-value">—</span></td></tr>
+<tr><td>2026.09.07 13:03</td><td>만듦</td><td><span class="day-empty-value">—</span></td></tr>
+</tbody>
+</table>
+</div></div></div></section></section>
+</section>
+
+</main>
+    </div>
+  </div><div id="modal-root"></div>
+  <div id="customer-chart-root"></div>
+  <div id="day-toasts" class="day-toasts" aria-live="polite" popover="manual"></div>
+
+</body></html>

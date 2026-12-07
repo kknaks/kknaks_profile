@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko" data-product="crm" data-day-mounted=""><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="htmx-config" content="{&quot;allowEval&quot;:false,&quot;allowScriptTags&quot;:false,&quot;includeIndicatorStyles&quot;:false,&quot;historyCacheSize&quot;:0,&quot;refreshOnHistoryMiss&quot;:true,&quot;attributesToSettle&quot;:[&quot;class&quot;,&quot;width&quot;,&quot;height&quot;]}"><meta name="asset-version" content="12da9234da71">
+  <title>시술 현황 · DAY</title>
+  <link rel="stylesheet" href="../../../assets/medikit.css">
+  <link rel="stylesheet" href="../../../assets/day.css">
+  <script defer="" src="../../../assets/htmx.min.js"></script>
+  <script defer="" src="../../../assets/htmx-ext-sse.js"></script>
+  <script defer="" src="../../../assets/medikit.js"></script>
+  <script defer="" src="../../../assets/day.js"></script>
+  <script defer="" src="../../../assets/static-dialogs.js"></script>
+</head><body hx-headers="{&quot;X-CSRF-Token&quot;: &quot;static&quot;}" data-day-notify="/api/notifications">
+  <div id="ms-progress" class="ms-progress" aria-hidden="true"></div><div class="day-app">
+    <nav class="day-rail" aria-label="메뉴">
+      <a class="day-rail__item" href="../../status/reservation-board/reservations.html" data-day-rail-menu="status" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V8.66667C10 8.48986 9.92976 8.32029 9.80474 8.19526C9.67971 8.07024 9.51014 8 9.33333 8H6.66667C6.48986 8 6.32029 8.07024 6.19526 8.19526C6.07024 8.32029 6 8.48986 6 8.66667V14M2 6.66667C1.99995 6.47271 2.04222 6.28108 2.12386 6.10514C2.20549 5.92921 2.32453 5.7732 2.47267 5.648L7.13933 1.648C7.37999 1.44461 7.6849 1.33301 8 1.33301C8.3151 1.33301 8.62001 1.44461 8.86067 1.648L13.5273 5.648C13.6755 5.7732 13.7945 5.92921 13.8761 6.10514C13.9578 6.28108 14 6.47271 14 6.66667V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V6.66667Z"></path></svg>현황</a>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.33333 1.33333V3.33333M10.6667 1.33333V3.33333M2 6H14M5.33333 8.66667H5.34M8 8.66667H8.00667M10.6667 8.66667H10.6733M5.33333 11.3333H5.34M8 11.3333H8.00667M10.6667 11.3333H10.6733M3.33333 2H12.6667C13.403 2 14 2.59695 14 3.33333V12.6667C14 13.403 13.403 14 12.6667 14H3.33333C2.59695 14 2 13.403 2 12.6667V3.33333C2 2.59695 2.59695 2 3.33333 2Z"></path></svg>예약</span>
+      <a class="day-rail__item" href="../../customer/customers.html" data-day-rail-menu="customer" hx-boost="true" hx-target="#workspace" hx-select="#workspace" hx-swap="outerHTML" hx-sync="#workspace:replace"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.66667C9.84095 8.66667 11.3333 7.17428 11.3333 5.33333C11.3333 3.49238 9.84095 2 8 2C6.15905 2 4.66667 3.49238 4.66667 5.33333C4.66667 7.17428 6.15905 8.66667 8 8.66667ZM8 8.66667C9.41449 8.66667 10.771 9.22857 11.7712 10.2288C12.7714 11.229 13.3333 12.5855 13.3333 14M8 8.66667C6.58551 8.66667 5.22896 9.22857 4.22876 10.2288C3.22857 11.229 2.66667 12.5855 2.66667 14"></path></svg>고객</a>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.3333 1.33333V4M14.6667 2.66667H12M7.34467 1.876C7.37323 1.72307 7.45438 1.58494 7.57407 1.48555C7.69375 1.38615 7.84442 1.33174 8 1.33174C8.15558 1.33174 8.30625 1.38615 8.42594 1.48555C8.54562 1.58494 8.62677 1.72307 8.65533 1.876L9.356 5.58133C9.40576 5.84477 9.53378 6.08708 9.72335 6.27665C9.91292 6.46622 10.1552 6.59424 10.4187 6.644L14.124 7.34467C14.2769 7.37323 14.4151 7.45438 14.5145 7.57407C14.6139 7.69375 14.6683 7.84442 14.6683 8C14.6683 8.15558 14.6139 8.30625 14.5145 8.42594C14.4151 8.54562 14.2769 8.62677 14.124 8.65533L10.4187 9.356C10.1552 9.40576 9.91292 9.53378 9.72335 9.72335C9.53378 9.91292 9.40576 10.1552 9.356 10.4187L8.65533 14.124C8.62677 14.2769 8.54562 14.4151 8.42594 14.5145C8.30625 14.6139 8.15558 14.6683 8 14.6683C7.84442 14.6683 7.69375 14.6139 7.57407 14.5145C7.45438 14.4151 7.37323 14.2769 7.34467 14.124L6.644 10.4187C6.59424 10.1552 6.46622 9.91292 6.27665 9.72335C6.08708 9.53378 5.84477 9.40576 5.58133 9.356L1.876 8.65533C1.72307 8.62677 1.58494 8.54562 1.48555 8.42594C1.38615 8.30625 1.33174 8.15558 1.33174 8C1.33174 7.84442 1.38615 7.69375 1.48555 7.57407C1.58494 7.45438 1.72307 7.37323 1.876 7.34467L5.58133 6.644C5.84477 6.59424 6.08708 6.46622 6.27665 6.27665C6.46622 6.08708 6.59424 5.84477 6.644 5.58133L7.34467 1.876ZM4 13.3333C4 14.0697 3.40305 14.6667 2.66667 14.6667C1.93029 14.6667 1.33333 14.0697 1.33333 13.3333C1.33333 12.597 1.93029 12 2.66667 12C3.40305 12 4 12.597 4 13.3333Z"></path></svg>시술</span>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.33333 8C1.33302 8.12751 1.36928 8.25244 1.43781 8.35997C1.50635 8.46749 1.60428 8.55311 1.72 8.60667L7.45333 11.2133C7.62613 11.2916 7.81364 11.3321 8.00333 11.3321C8.19302 11.3321 8.38053 11.2916 8.55333 11.2133L14.2733 8.61333C14.3913 8.56029 14.4914 8.47406 14.5612 8.36516C14.631 8.25625 14.6677 8.12937 14.6667 8M1.33333 11.3333C1.33302 11.4608 1.36928 11.5858 1.43781 11.6933C1.50635 11.8008 1.60428 11.8864 1.72 11.94L7.45333 14.5467C7.62613 14.6249 7.81364 14.6654 8.00333 14.6654C8.19302 14.6654 8.38053 14.6249 8.55333 14.5467L14.2733 11.9467C14.3913 11.8936 14.4914 11.8074 14.5612 11.6985C14.631 11.5896 14.6677 11.4627 14.6667 11.3333M8.55333 1.45333C8.37962 1.3741 8.19093 1.3331 8 1.3331C7.80907 1.3331 7.62037 1.3741 7.44667 1.45333L1.73333 4.05333C1.61503 4.1055 1.51445 4.19093 1.44384 4.29924C1.37323 4.40754 1.33564 4.53404 1.33564 4.66333C1.33564 4.79262 1.37323 4.91912 1.44384 5.02743C1.51445 5.13573 1.61503 5.22117 1.73333 5.27333L7.45333 7.88C7.62704 7.95923 7.81574 8.00024 8.00667 8.00024C8.19759 8.00024 8.38629 7.95923 8.56 7.88L14.28 5.28C14.3983 5.22784 14.4989 5.1424 14.5695 5.0341C14.6401 4.92579 14.6777 4.79929 14.6777 4.67C14.6777 4.54071 14.6401 4.41421 14.5695 4.3059C14.4989 4.1976 14.3983 4.11216 14.28 4.06L8.55333 1.45333Z"></path></svg>매출</span>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.33333 11.3333H3.33333M9.33333 11.3333C9.33333 12.4379 10.2288 13.3333 11.3333 13.3333C12.4379 13.3333 13.3333 12.4379 13.3333 11.3333C13.3333 10.2288 12.4379 9.33333 11.3333 9.33333C10.2288 9.33333 9.33333 10.2288 9.33333 11.3333ZM12.6667 4.66667H6.66667M6.66667 4.66667C6.66667 5.77124 5.77124 6.66667 4.66667 6.66667C3.5621 6.66667 2.66667 5.77124 2.66667 4.66667C2.66667 3.5621 3.5621 2.66667 4.66667 2.66667C5.77124 2.66667 6.66667 3.5621 6.66667 4.66667Z"></path></svg>설정</span>
+    </nav>
+    <div class="day-main" id="workspace" data-day-menu="status">
+      <header class="day-header" data-day-asset-v="12da9234da71"><div class="day-hospital">KOS 데모 지점<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"></path></svg></div>
+        <nav class="day-tabs" aria-label="화면">
+          <a class="day-tab" href="../../status/reservation-board/reservations.html">예약 현황</a>
+          <span class="day-tab" aria-disabled="true">원내 현황</span>
+          <a class="day-tab" href="../../status/procedure-board/board.html" aria-current="page">시술 현황</a>
+        </nav>
+        <div class="day-header__tools">
+          <span class="day-header__who" data-day-header-staff="">황윤다<span class="day-opt__job">원장</span></span><form method="post" action="/logout" hx-post="/logout" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+            <input type="hidden" name="csrf_token" value="static">
+            <button type="submit" class="ms-btn ms-btn--gray ms-btn--ss ">로그아웃</button>
+          </form>
+        </div>
+      </header>
+      <main id="day-page" class="day-page" tabindex="-1">
+        
+<div id="board-root" class="day-page"><div id="board-main" class="day-page" data-day-refresh="" hx-sync="this:queue last" hx-target="#board-main" hx-swap="innerHTML" hx-params="none"><span hidden="" data-day-asset-v="12da9234da71"></span>
+<span id="board-version" hidden="" data-day-version="1796298404347"></span><div class="day-page-head">
+  <span>시술 현황</span><span class="day-divider-v" aria-hidden="true"></span>
+  <span>2026-12-03 (목)</span><div class="day-page-head__right">
+<nav class="day-seg" aria-label="정렬">
+  <a class="day-seg__item" href="kit-board.html" aria-current="page">시술대기 순</a>
+  <a class="day-seg__item" href="kit-board.html">방별 순</a>
+</nav></div>
+</div>
+
+<div class="day-content"><aside class="day-inbox" aria-label="인박스" data-day-keep-scroll="inbox">
+    <div id="inbox-tabbar"><div class="day-tabs day-tabs--inbox" role="tablist" data-day-tabs="inbox" aria-label="인박스">
+  <button type="button" class="day-tab" role="tab" data-day-tab="now" id="inbox-tab-now" aria-controls="inbox-panel-now" aria-selected="true" tabindex="0">확인 필요 4</button>
+  <button type="button" class="day-tab" role="tab" data-day-tab="call" id="inbox-tab-call" aria-controls="inbox-panel-call" aria-selected="false" tabindex="-1">수락 대기 1</button>
+  <button type="button" class="day-tab" role="tab" data-day-tab="done" id="inbox-tab-done" aria-controls="inbox-panel-done" aria-selected="false" tabindex="-1">시술 완료 1</button>
+</div></div><div class="day-tab-panel" role="tabpanel" data-day-tab-panel="inbox:now" id="inbox-panel-now" aria-labelledby="inbox-tab-now"><div class="day-inbox__list" id="inbox-now-list">
+  <div class="day-acc__cards"><div class="day-card day-card--inbox is-late" data-day-card="0b93a19b-bed7-5373-9033-c75b0dad3e7b" data-day-need="0b93a19b-bed7-5373-9033-c75b0dad3e7b:wait:">
+  <button type="button" class="day-card__main" data-day-goto="0b93a19b-bed7-5373-9033-c75b0dad3e7b"><span class="day-card__head"><span class="day-card__title">시술실 C</span><span class="day-badge day-badge--red day-badge--solid" data-day-need-why="wait">대기<span><span class="day-elapsed" data-day-since="2026-12-03T11:36:44.347933+00:00" data-day-format="min">10</span>분째</span></span></span>
+    <span class="day-card__body">
+      <span class="day-line"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.66667C9.84095 8.66667 11.3333 7.17428 11.3333 5.33333C11.3333 3.49238 9.84095 2 8 2C6.15905 2 4.66667 3.49238 4.66667 5.33333C4.66667 7.17428 6.15905 8.66667 8 8.66667ZM8 8.66667C9.41449 8.66667 10.771 9.22857 11.7712 10.2288C12.7714 11.229 13.3333 12.5855 13.3333 14M8 8.66667C6.58551 8.66667 5.22896 9.22857 4.22876 10.2288C3.22857 11.229 2.66667 12.5855 2.66667 14"></path></svg><span class="day-line__name">윤다온</span></span>
+    </span>
+  </button></div><div class="day-card day-card--inbox is-late" data-day-card="2964e5f9-0053-58bf-93b9-5698dad7ad8b" data-day-need="2964e5f9-0053-58bf-93b9-5698dad7ad8b:home:">
+  <button type="button" class="day-card__main" data-day-goto="2964e5f9-0053-58bf-93b9-5698dad7ad8b"><span class="day-card__head"><span class="day-card__title">레이저실 3</span><span class="day-badge day-badge--red day-badge--solid" data-day-need-why="home">귀가대기</span></span>
+    <span class="day-card__body">
+      <span class="day-line"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.66667C9.84095 8.66667 11.3333 7.17428 11.3333 5.33333C11.3333 3.49238 9.84095 2 8 2C6.15905 2 4.66667 3.49238 4.66667 5.33333C4.66667 7.17428 6.15905 8.66667 8 8.66667ZM8 8.66667C9.41449 8.66667 10.771 9.22857 11.7712 10.2288C12.7714 11.229 13.3333 12.5855 13.3333 14M8 8.66667C6.58551 8.66667 5.22896 9.22857 4.22876 10.2288C3.22857 11.229 2.66667 12.5855 2.66667 14"></path></svg><span class="day-line__name">서지안</span></span>
+    </span>
+  </button></div><div class="day-card day-card--inbox is-late" data-day-card="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" data-day-need="a8dc25af-dfe2-58dc-a15c-744fff96b0b2:anes:">
+  <button type="button" class="day-card__main" data-day-goto="a8dc25af-dfe2-58dc-a15c-744fff96b0b2"><span class="day-card__head"><span class="day-card__title">시술실 A</span><span class="day-badge day-badge--red day-badge--solid" data-day-need-why="anes">마취<span><span class="day-elapsed" data-day-since="2026-12-03T11:23:44.347933+00:00" data-day-format="min">23</span>분째</span></span></span>
+    <span class="day-card__body">
+      <span class="day-line"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.66667C9.84095 8.66667 11.3333 7.17428 11.3333 5.33333C11.3333 3.49238 9.84095 2 8 2C6.15905 2 4.66667 3.49238 4.66667 5.33333C4.66667 7.17428 6.15905 8.66667 8 8.66667ZM8 8.66667C9.41449 8.66667 10.771 9.22857 11.7712 10.2288C12.7714 11.229 13.3333 12.5855 13.3333 14M8 8.66667C6.58551 8.66667 5.22896 9.22857 4.22876 10.2288C3.22857 11.229 2.66667 12.5855 2.66667 14"></path></svg><span class="day-line__name">김하나</span><span class="day-line__local">キム・ハナ</span></span>
+    </span>
+  </button></div><div class="day-card day-card--inbox is-late" data-day-card="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" data-day-need="a8dc25af-dfe2-58dc-a15c-744fff96b0b2:call:f0604e07-ecca-5aed-a17b-d96d57b69114">
+  <button type="button" class="day-card__main" data-day-goto="a8dc25af-dfe2-58dc-a15c-744fff96b0b2"><span class="day-card__head"><span class="day-card__title">시술실 A</span><span class="day-badge day-badge--red day-badge--solid" data-day-need-why="call">호출<span><span class="day-elapsed" data-day-since="2026-12-03T11:40:44.347933+00:00" data-day-format="min">6</span>분째</span></span></span>
+    <span class="day-card__body">
+      <span class="day-line"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.66667C9.84095 8.66667 11.3333 7.17428 11.3333 5.33333C11.3333 3.49238 9.84095 2 8 2C6.15905 2 4.66667 3.49238 4.66667 5.33333C4.66667 7.17428 6.15905 8.66667 8 8.66667ZM8 8.66667C9.41449 8.66667 10.771 9.22857 11.7712 10.2288C12.7714 11.229 13.3333 12.5855 13.3333 14M8 8.66667C6.58551 8.66667 5.22896 9.22857 4.22876 10.2288C3.22857 11.229 2.66667 12.5855 2.66667 14"></path></svg><span class="day-line__name">김하나</span><span class="day-line__local">キム・ハナ</span></span>
+    </span>
+  </button><div class="day-card__actions"><button type="button" class="ms-btn day-btn--black ms-btn--ss " hx-post="/board/calls/f0604e07-ecca-5aed-a17b-d96d57b69114/recall" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">재호출</button></div></div></div>
+</div></div><div class="day-tab-panel" role="tabpanel" data-day-tab-panel="inbox:call" id="inbox-panel-call" aria-labelledby="inbox-tab-call" hidden=""><div class="day-inbox__list" id="inbox-call-list">
+  <div class="day-acc__cards"><div class="day-card day-card--inbox " data-day-card="a8dc25af-dfe2-58dc-a15c-744fff96b0b2">
+  <button type="button" class="day-card__main" data-day-goto="a8dc25af-dfe2-58dc-a15c-744fff96b0b2">
+    <span class="day-card__head"><span class="day-card__title">시술실 A</span></span>
+    <span class="day-card__body">
+      <span class="day-line"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.66667C9.84095 8.66667 11.3333 7.17428 11.3333 5.33333C11.3333 3.49238 9.84095 2 8 2C6.15905 2 4.66667 3.49238 4.66667 5.33333C4.66667 7.17428 6.15905 8.66667 8 8.66667ZM8 8.66667C9.41449 8.66667 10.771 9.22857 11.7712 10.2288C12.7714 11.229 13.3333 12.5855 13.3333 14M8 8.66667C6.58551 8.66667 5.22896 9.22857 4.22876 10.2288C3.22857 11.229 2.66667 12.5855 2.66667 14"></path></svg><span class="day-line__name">김하나</span><span class="day-line__local">キム・ハナ</span></span>
+      <span class="day-dots"><span class="day-dots__item">울쎄라 300샷</span></span>
+      <span class="day-line"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.33333 1.33333V2.66667M3.33333 1.33333V2.66667M3.33333 2H2.66667C2.31304 2 1.97391 2.14048 1.72386 2.39052C1.47381 2.64057 1.33333 2.97971 1.33333 3.33333V6C1.33333 7.06087 1.75476 8.07828 2.50491 8.82843C3.25505 9.57857 4.27247 10 5.33333 10M5.33333 10C6.3942 10 7.41161 9.57857 8.16176 8.82843C8.91191 8.07828 9.33333 7.06087 9.33333 6V3.33333C9.33333 2.97971 9.19286 2.64057 8.94281 2.39052C8.69276 2.14048 8.35362 2 8 2H7.33333M5.33333 10C5.33333 11.0609 5.75476 12.0783 6.50491 12.8284C7.25505 13.5786 8.27247 14 9.33333 14C10.3942 14 11.4116 13.5786 12.1618 12.8284C12.9119 12.0783 13.3333 11.0609 13.3333 10V8M13.3333 8C14.0697 8 14.6667 7.40305 14.6667 6.66667C14.6667 5.93029 14.0697 5.33333 13.3333 5.33333C12.597 5.33333 12 5.93029 12 6.66667C12 7.40305 12.597 8 13.3333 8Z"></path></svg><span>전체 의사</span><span class="day-line__note">호출 <span class="day-elapsed" data-day-since="2026-12-03T11:40:44.347933+00:00" data-day-format="mmss">+06:00</span></span></span>
+    </span>
+  </button>
+  <div class="day-card__actions"><button type="button" class="ms-btn ms-btn--primary ms-btn--ss " data-day-pop="accept-f0604e07-ecca-5aed-a17b-d96d57b69114" aria-haspopup="true" aria-expanded="false" aria-controls="accept-f0604e07-ecca-5aed-a17b-d96d57b69114">수락</button></div></div></div>
+</div></div><div class="day-tab-panel" role="tabpanel" data-day-tab-panel="inbox:done" id="inbox-panel-done" aria-labelledby="inbox-tab-done" hidden="">
+    <div class="day-inbox__list"><label class="ms-input ms-input--m  ">
+  <input type="search" name="q" value="" placeholder="고객 · 원장 · 관리실" aria-label="고객 · 원장 · 관리실" autocomplete="off" data-day-clearable="" id="done-q" data-day-keep="done-q" data-day-search-server="done-list" hx-get="/board/search" hx-trigger="input changed delay:300ms, search, day:research" hx-target="#done-list" hx-swap="innerHTML" hx-params="q" hx-sync="this:replace" data-day-read="">
+  <button type="button" class="day-input__clear" data-day-clear="" aria-label="입력 삭제" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14L11.1067 11.1067M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z"></path></svg>
+</label>
+      <div class="day-acc__cards" id="done-list"><section class="day-acc">
+  <button type="button" class="day-acc__head" data-day-acc="" aria-expanded="true" aria-controls="done-room-3ccec027-800e-5892-900a-410e797678aa">
+    <span class="day-acc__title">회복실<em class="day-acc__count">1</em></span>
+    <span class="day-acc__chev"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"></path></svg></span>
+  </button>
+  <div class="day-acc__body" id="done-room-3ccec027-800e-5892-900a-410e797678aa"><div class="day-acc__inner"><div class="day-acc__cards"><div class="day-card day-card--inbox " data-day-done="e352ff5c-6ef7-56a3-93c9-4be2680c6abc"><span class="day-card__head"><span class="day-card__time">19:26-20:41</span><span class="day-badge day-badge--going-wait day-badge--solid">귀가 대기</span><button type="button" class="day-proc__more" data-day-pop="home-more-e352ff5c-6ef7-56a3-93c9-4be2680c6abc" aria-haspopup="true" aria-expanded="false" aria-controls="home-more-e352ff5c-6ef7-56a3-93c9-4be2680c6abc" aria-label="정하람 더보기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button></span>
+  <span class="day-card__body">
+    <span class="day-line"><span class="day-line__name" data-day-search-mark="" data-day-search-mark-text="정하람">정하람</span></span>
+    <span class="day-linkrow day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/e352ff5c-6ef7-56a3-93c9-4be2680c6abc/chart?sec=%EC%8A%88%EB%A7%81%ED%81%AC%20300%EC%83%B7" hx-get="/board/visits/e352ff5c-6ef7-56a3-93c9-4be2680c6abc/chart?sec=%EC%8A%88%EB%A7%81%ED%81%AC%20300%EC%83%B7" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read=""><button type="button" class="day-linkrow__name day-proc__chart" aria-label="슈링크 300샷 차트 작성" data-day-row-get="/board/visits/e352ff5c-6ef7-56a3-93c9-4be2680c6abc/chart?sec=%EC%8A%88%EB%A7%81%ED%81%AC%20300%EC%83%B7" hx-get="/board/visits/e352ff5c-6ef7-56a3-93c9-4be2680c6abc/chart?sec=%EC%8A%88%EB%A7%81%ED%81%AC%20300%EC%83%B7" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">슈링크 300샷</button><span class="day-proc__icons"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic day-ic--brand" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="간호관리차트 있음"><path d="M8 2H3.33333C2.97971 2 2.64057 2.14048 2.39052 2.39052C2.14048 2.64057 2 2.97971 2 3.33333V12.6667C2 13.0203 2.14048 13.3594 2.39052 13.6095C2.64057 13.8595 2.97971 14 3.33333 14H12.6667C13.0203 14 13.3594 13.8595 13.6095 13.6095C13.8595 13.3594 14 13.0203 14 12.6667V8M12.25 1.75C12.5152 1.48478 12.8749 1.33579 13.25 1.33579C13.6251 1.33579 13.9848 1.48478 14.25 1.75C14.5152 2.01522 14.6642 2.37493 14.6642 2.75C14.6642 3.12507 14.5152 3.48478 14.25 3.75L8.24133 9.75933C8.08303 9.9175 7.88747 10.0333 7.67267 10.096L5.75733 10.656C5.69997 10.6727 5.63916 10.6737 5.58127 10.6589C5.52339 10.6441 5.47055 10.614 5.4283 10.5717C5.38604 10.5294 5.35593 10.4766 5.3411 10.4187C5.32627 10.3608 5.32727 10.3 5.344 10.2427L5.904 8.32733C5.96702 8.1127 6.08302 7.91737 6.24133 7.75933L12.25 1.75Z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic day-ic--brand" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="의사차트 있음"><path d="M7.33333 1.33333V2.66667M3.33333 1.33333V2.66667M3.33333 2H2.66667C2.31304 2 1.97391 2.14048 1.72386 2.39052C1.47381 2.64057 1.33333 2.97971 1.33333 3.33333V6C1.33333 7.06087 1.75476 8.07828 2.50491 8.82843C3.25505 9.57857 4.27247 10 5.33333 10M5.33333 10C6.3942 10 7.41161 9.57857 8.16176 8.82843C8.91191 8.07828 9.33333 7.06087 9.33333 6V3.33333C9.33333 2.97971 9.19286 2.64057 8.94281 2.39052C8.69276 2.14048 8.35362 2 8 2H7.33333M5.33333 10C5.33333 11.0609 5.75476 12.0783 6.50491 12.8284C7.25505 13.5786 8.27247 14 9.33333 14C10.3942 14 11.4116 13.5786 12.1618 12.8284C12.9119 12.0783 13.3333 11.0609 13.3333 10V8M13.3333 8C14.0697 8 14.6667 7.40305 14.6667 6.66667C14.6667 5.93029 14.0697 5.33333 13.3333 5.33333C12.597 5.33333 12 5.93029 12 6.66667C12 7.40305 12.597 8 13.3333 8Z"></path></svg></span></span>
+  </span></div><div id="home-more-e352ff5c-6ef7-56a3-93c9-4be2680c6abc" class="day-pop day-menu" role="menu" aria-label="정하람 더보기" hidden=""><button type="button" class="day-menu__row" role="menuitem" hx-post="/board/visits/e352ff5c-6ef7-56a3-93c9-4be2680c6abc/undo-home" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">귀가 대기 취소</button></div></div></div></div>
+</section><div class="day-card day-card--inbox " data-day-done="b7832bb5-2b26-53a5-a4c9-763b129c2e32"><span class="day-card__head"><span class="day-card__time">18:16-19:46</span><span class="day-badge day-badge--gray day-badge--solid">귀가</span></span>
+  <span class="day-card__body">
+    <span class="day-line"><span class="day-line__name" data-day-search-mark="" data-day-search-mark-text="한아름">한아름</span><span class="day-line__local" data-day-search-mark="" data-day-search-mark-text="ハン・アルム">ハン・アルム</span></span>
+    <span class="day-linkrow day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/b7832bb5-2b26-53a5-a4c9-763b129c2e32/chart?sec=%EB%B3%B4%ED%86%A1%EC%8A%A4%20%EC%9D%B4%EB%A7%88" hx-get="/board/visits/b7832bb5-2b26-53a5-a4c9-763b129c2e32/chart?sec=%EB%B3%B4%ED%86%A1%EC%8A%A4%20%EC%9D%B4%EB%A7%88" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read=""><button type="button" class="day-linkrow__name day-proc__chart" aria-label="보톡스 이마 차트 작성" data-day-row-get="/board/visits/b7832bb5-2b26-53a5-a4c9-763b129c2e32/chart?sec=%EB%B3%B4%ED%86%A1%EC%8A%A4%20%EC%9D%B4%EB%A7%88" hx-get="/board/visits/b7832bb5-2b26-53a5-a4c9-763b129c2e32/chart?sec=%EB%B3%B4%ED%86%A1%EC%8A%A4%20%EC%9D%B4%EB%A7%88" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">보톡스 이마</button><span class="day-proc__icons"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic day-ic--brand" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="의사차트 있음"><path d="M7.33333 1.33333V2.66667M3.33333 1.33333V2.66667M3.33333 2H2.66667C2.31304 2 1.97391 2.14048 1.72386 2.39052C1.47381 2.64057 1.33333 2.97971 1.33333 3.33333V6C1.33333 7.06087 1.75476 8.07828 2.50491 8.82843C3.25505 9.57857 4.27247 10 5.33333 10M5.33333 10C6.3942 10 7.41161 9.57857 8.16176 8.82843C8.91191 8.07828 9.33333 7.06087 9.33333 6V3.33333C9.33333 2.97971 9.19286 2.64057 8.94281 2.39052C8.69276 2.14048 8.35362 2 8 2H7.33333M5.33333 10C5.33333 11.0609 5.75476 12.0783 6.50491 12.8284C7.25505 13.5786 8.27247 14 9.33333 14C10.3942 14 11.4116 13.5786 12.1618 12.8284C12.9119 12.0783 13.3333 11.0609 13.3333 10V8M13.3333 8C14.0697 8 14.6667 7.40305 14.6667 6.66667C14.6667 5.93029 14.0697 5.33333 13.3333 5.33333C12.597 5.33333 12 5.93029 12 6.66667C12 7.40305 12.597 8 13.3333 8Z"></path></svg></span></span>
+  </span></div></div>
+    </div></div>
+  </aside><main class="day-board" aria-label="판" data-day-keep-scroll="board">
+    <form class="day-board__grid" data-day-sort="board" hx-put="/board/order" hx-trigger="day:sorted" hx-params="visitIds" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write=""><div id="card-565689b5-bf2c-52b4-8a94-6ad7794abb4e" data-day-sort-item="565689b5-bf2c-52b4-8a94-6ad7794abb4e" hx-params="none"><input type="hidden" name="visitIds" value="565689b5-bf2c-52b4-8a94-6ad7794abb4e"><article class="day-card day-card--room " data-day-card="565689b5-bf2c-52b4-8a94-6ad7794abb4e" data-visit-id="565689b5-bf2c-52b4-8a94-6ad7794abb4e" aria-label="레이저실 1 이두리">
+    <div class="day-card__head">
+      <span class="day-card__title-wrap"><button type="button" class="day-icon-btn day-grip" data-day-sort-handle="" aria-label="레이저실 1 순서 바꾸기 — 끌거나 화살표 키"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg></button>
+        <button type="button" class="day-card__title day-card__room" data-day-pop="room-565689b5-bf2c-52b4-8a94-6ad7794abb4e" aria-haspopup="true" aria-expanded="false" aria-controls="room-565689b5-bf2c-52b4-8a94-6ad7794abb4e">레이저실 1</button>
+      </span>
+      <button type="button" class="day-badge day-badge--primary day-badge--outline" hx-post="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/anesthesia/start" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">마취 시작</button>
+    </div>
+    <div class="day-card__scroll" data-day-keep-scroll="card-565689b5-bf2c-52b4-8a94-6ad7794abb4e">
+      <div class="day-card__customer"><div class="flex items-center gap-1"><span class="day-cust"><span class="day-cust__name">이두리</span><span class="day-cust__local">イ・ドゥリ</span></span></div><div class="day-vital"><span>남</span><span class="day-divider-v day-divider-v--sm" aria-hidden="true"></span><span>만 41세</span></div>
+</div><div class="day-memo" data-day-keep="memo-565689b5-bf2c-52b4-8a94-6ad7794abb4e">
+  <div class="day-memo__head">
+    <span class="day-memo__title">오더 메모</span><span class="day-badge day-badge--gray day-badge--solid">구지윤</span><button type="button" class="day-memo__more" data-day-memo-toggle="" aria-expanded="false" hidden="">펼치기</button>
+  </div>
+  <div class="day-memo__box">써마지 FLX 600샷
+인모드 FX</div>
+</div>
+      <div class="day-proc-head"><label class="day-selall"><input type="checkbox" class="ms-checkbox" data-day-check-all="565689b5-bf2c-52b4-8a94-6ad7794abb4e" disabled="">전체 선택</label></div>
+      <div class="day-proc-list"><div class="day-proc" data-day-flash-sec="인모드 FX" data-day-flip="t:4f7628dc-c942-5b08-8afc-ac4b4c13ab91"><input type="checkbox" class="ms-checkbox" name="task" value="4f7628dc-c942-5b08-8afc-ac4b4c13ab91" aria-label="인모드 FX" disabled="">
+  <span class="day-proc__text day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=%EC%9D%B8%EB%AA%A8%EB%93%9C%20FX" hx-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=%EC%9D%B8%EB%AA%A8%EB%93%9C%20FX" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">
+    <span class="day-proc__name"><button type="button" class="day-proc__label day-proc__chart" aria-label="인모드 FX 차트 작성" data-day-row-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=%EC%9D%B8%EB%AA%A8%EB%93%9C%20FX" hx-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=%EC%9D%B8%EB%AA%A8%EB%93%9C%20FX" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">인모드 FX</button></span>
+    <span class="day-proc__meta"><span><button type="button" class="day-proc__doc" aria-label="이서연 원장 변경" data-tip="원장 변경" data-day-pop="doctor-4f7628dc-c942-5b08-8afc-ac4b4c13ab91" aria-haspopup="true" aria-expanded="false" aria-controls="doctor-4f7628dc-c942-5b08-8afc-ac4b4c13ab91">이서연</button> <span class="day-proc__ok">· 진행 <span class="day-elapsed" data-day-since="2026-12-03T11:34:44.347933+00:00" data-day-format="clock">12:00</span></span></span></span>
+  </span><button type="button" class="ms-btn day-btn--black day-btn--xs " hx-post="/board/tasks/4f7628dc-c942-5b08-8afc-ac4b4c13ab91/finish" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">종료</button><button type="button" class="day-proc__more" data-day-pop="more-4f7628dc-c942-5b08-8afc-ac4b4c13ab91" aria-haspopup="true" aria-expanded="false" aria-controls="more-4f7628dc-c942-5b08-8afc-ac4b4c13ab91" aria-label="인모드 FX 더보기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
+</div><div class="day-proc" data-day-flash-sec="써마지 FLX 600샷" data-day-flip="t:756044ff-6453-555e-8a9d-a615fb118edb"><input type="checkbox" class="ms-checkbox" name="task" value="756044ff-6453-555e-8a9d-a615fb118edb" aria-label="써마지 FLX 600샷" disabled="">
+  <span class="day-proc__text day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=%EC%8D%A8%EB%A7%88%EC%A7%80%20FLX%20600%EC%83%B7" hx-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=%EC%8D%A8%EB%A7%88%EC%A7%80%20FLX%20600%EC%83%B7" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">
+    <span class="day-proc__name"><button type="button" class="day-proc__label day-proc__chart" aria-label="써마지 FLX 600샷 차트 작성" data-day-row-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=%EC%8D%A8%EB%A7%88%EC%A7%80%20FLX%20600%EC%83%B7" hx-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=%EC%8D%A8%EB%A7%88%EC%A7%80%20FLX%20600%EC%83%B7" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">써마지 FLX 600샷</button></span>
+    <span class="day-proc__meta"><span><button type="button" class="day-proc__doc" aria-label="김도윤 원장 변경" data-tip="원장 변경" data-day-pop="doctor-756044ff-6453-555e-8a9d-a615fb118edb" aria-haspopup="true" aria-expanded="false" aria-controls="doctor-756044ff-6453-555e-8a9d-a615fb118edb">김도윤</button> <span class="day-proc__ok">수락 완료 20:40</span></span></span>
+  </span><button type="button" class="ms-btn ms-btn--primary day-btn--xs " hx-post="/board/tasks/756044ff-6453-555e-8a9d-a615fb118edb/start" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">시작</button>
+</div></div><div class="day-proc-list day-proc-list--done"><div class="day-proc day-proc--done" data-day-flash-sec="LDM 진정" data-day-flip="t:c61398fd-97be-58c8-9c21-2d7fb9f2f9d9"><input type="checkbox" class="ms-checkbox" name="task" value="c61398fd-97be-58c8-9c21-2d7fb9f2f9d9" aria-label="LDM 진정 완료" checked="" disabled="">
+  <span class="day-proc__name day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=LDM%20%EC%A7%84%EC%A0%95" hx-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=LDM%20%EC%A7%84%EC%A0%95" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read=""><button type="button" class="day-proc__label day-proc__chart" aria-label="LDM 진정 차트 작성" data-day-row-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=LDM%20%EC%A7%84%EC%A0%95" hx-get="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/chart?sec=LDM%20%EC%A7%84%EC%A0%95" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">LDM 진정</button><span class="day-proc__icons"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic day-ic--brand" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="간호관리차트 있음"><path d="M8 2H3.33333C2.97971 2 2.64057 2.14048 2.39052 2.39052C2.14048 2.64057 2 2.97971 2 3.33333V12.6667C2 13.0203 2.14048 13.3594 2.39052 13.6095C2.64057 13.8595 2.97971 14 3.33333 14H12.6667C13.0203 14 13.3594 13.8595 13.6095 13.6095C13.8595 13.3594 14 13.0203 14 12.6667V8M12.25 1.75C12.5152 1.48478 12.8749 1.33579 13.25 1.33579C13.6251 1.33579 13.9848 1.48478 14.25 1.75C14.5152 2.01522 14.6642 2.37493 14.6642 2.75C14.6642 3.12507 14.5152 3.48478 14.25 3.75L8.24133 9.75933C8.08303 9.9175 7.88747 10.0333 7.67267 10.096L5.75733 10.656C5.69997 10.6727 5.63916 10.6737 5.58127 10.6589C5.52339 10.6441 5.47055 10.614 5.4283 10.5717C5.38604 10.5294 5.35593 10.4766 5.3411 10.4187C5.32627 10.3608 5.32727 10.3 5.344 10.2427L5.904 8.32733C5.96702 8.1127 6.08302 7.91737 6.24133 7.75933L12.25 1.75Z"></path></svg></span></span><span class="day-time" title="20:06-20:24"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3V6H8M11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6Z"></path></svg>김도윤 · 18분</span><button type="button" class="day-proc__more" data-day-pop="more-c61398fd-97be-58c8-9c21-2d7fb9f2f9d9" aria-haspopup="true" aria-expanded="false" aria-controls="more-c61398fd-97be-58c8-9c21-2d7fb9f2f9d9" aria-label="LDM 진정 더보기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
+</div></div>
+    </div><div class="day-actionbar" role="region" aria-label="선택한 시술" data-day-actionbar="565689b5-bf2c-52b4-8a94-6ad7794abb4e" inert=""><button type="button" class="ms-btn ms-btn--primary day-btn--m " data-day-pop="call-565689b5-bf2c-52b4-8a94-6ad7794abb4e" aria-haspopup="true" aria-expanded="false" aria-controls="call-565689b5-bf2c-52b4-8a94-6ad7794abb4e"><span>의사 호출 · <span data-day-count="">0</span>건</span></button><button type="button" class="ms-btn ms-btn--outline day-btn--m " hx-post="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/quick-start" hx-params="taskIds" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="" hx-include="[data-day-quick='565689b5-bf2c-52b4-8a94-6ad7794abb4e']" data-day-quick-start="565689b5-bf2c-52b4-8a94-6ad7794abb4e" data-day-clear-checks="565689b5-bf2c-52b4-8a94-6ad7794abb4e" disabled=""><span>바로 시작 · <span data-day-quick-count="">0</span>건</span></button></div></article></div><div id="card-a8dc25af-dfe2-58dc-a15c-744fff96b0b2" data-day-sort-item="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" hx-params="none"><input type="hidden" name="visitIds" value="a8dc25af-dfe2-58dc-a15c-744fff96b0b2"><article class="day-card day-card--room " data-day-card="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" data-visit-id="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" aria-label="시술실 A 김하나">
+    <div class="day-card__head">
+      <span class="day-card__title-wrap"><button type="button" class="day-icon-btn day-grip" data-day-sort-handle="" aria-label="시술실 A 순서 바꾸기 — 끌거나 화살표 키"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg></button>
+        <button type="button" class="day-card__title day-card__room" data-day-pop="room-a8dc25af-dfe2-58dc-a15c-744fff96b0b2" aria-haspopup="true" aria-expanded="false" aria-controls="room-a8dc25af-dfe2-58dc-a15c-744fff96b0b2">시술실 A</button>
+      </span>
+      <span class="day-badge day-badge--red day-badge--solid">마취중<span class="day-elapsed is-late" data-day-since="2026-12-03T11:23:44.347933+00:00" data-day-format="clock" data-day-late-at="2026-12-03T11:43:44.347933+00:00">23:00</span></span><button type="button" class="day-badge day-badge--primary day-badge--outline" hx-post="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/anesthesia/end" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">마취 종료</button>
+    </div>
+    <div class="day-card__scroll" data-day-keep-scroll="card-a8dc25af-dfe2-58dc-a15c-744fff96b0b2">
+      <div class="day-card__customer"><div class="flex items-center gap-1"><span class="day-cust"><span class="day-cust__name">김하나</span><span class="day-cust__local">キム・ハナ</span></span><span class="day-badge day-badge--yellow day-badge--solid">수납 필요</span></div><div class="day-vital"><span>여</span><span class="day-divider-v day-divider-v--sm" aria-hidden="true"></span><span>만 33세</span></div>
+</div><div class="day-memo" data-day-keep="memo-a8dc25af-dfe2-58dc-a15c-744fff96b0b2">
+  <div class="day-memo__head">
+    <span class="day-memo__title">오더 메모</span><span class="day-badge day-badge--gray day-badge--solid">구지윤</span><span class="day-badge day-badge--gray day-badge--solid">한소라</span><button type="button" class="day-memo__more" data-day-memo-toggle="" aria-expanded="false">펼치기</button>
+  </div>
+  <div class="day-memo__box">보톡스 사각턱 50u
+리쥬란 2cc
+마취크림 20분
+통증 민감 — 출력 낮게
+시술 후 진정팩
+다음 예약 2주 뒤</div>
+</div>
+      <div class="day-proc-head"><label class="day-selall"><input type="checkbox" class="ms-checkbox" data-day-check-all="a8dc25af-dfe2-58dc-a15c-744fff96b0b2">전체 선택</label></div>
+      <div class="day-proc-list"><div class="day-proc" data-day-flash-sec="보톡스 사각턱" data-day-flip="t:ad68bc7f-054d-5c66-8263-62f3a4698699"><input type="checkbox" class="ms-checkbox" name="taskIds" value="ad68bc7f-054d-5c66-8263-62f3a4698699" aria-label="보톡스 사각턱 선택" form="call-a8dc25af-dfe2-58dc-a15c-744fff96b0b2-form" data-day-title="보톡스 사각턱" data-day-check="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" data-day-quick="a8dc25af-dfe2-58dc-a15c-744fff96b0b2">
+  <span class="day-proc__text day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EB%B3%B4%ED%86%A1%EC%8A%A4%20%EC%82%AC%EA%B0%81%ED%84%B1" hx-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EB%B3%B4%ED%86%A1%EC%8A%A4%20%EC%82%AC%EA%B0%81%ED%84%B1" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">
+    <span class="day-proc__name"><button type="button" class="day-proc__label day-proc__chart" aria-label="보톡스 사각턱 차트 작성" data-day-row-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EB%B3%B4%ED%86%A1%EC%8A%A4%20%EC%82%AC%EA%B0%81%ED%84%B1" hx-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EB%B3%B4%ED%86%A1%EC%8A%A4%20%EC%82%AC%EA%B0%81%ED%84%B1" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">보톡스 사각턱</button></span>
+    <span class="day-proc__meta"><span>준비중</span></span>
+  </span>
+</div><div class="day-proc" data-day-flash-sec="스킨부스터 리쥬란" data-day-flip="t:9b966b3d-2dd3-540e-a843-d867086f3ecf"><input type="checkbox" class="ms-checkbox" name="taskIds" value="9b966b3d-2dd3-540e-a843-d867086f3ecf" aria-label="스킨부스터 리쥬란 선택" form="call-a8dc25af-dfe2-58dc-a15c-744fff96b0b2-form" data-day-title="스킨부스터 리쥬란" data-day-check="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" data-day-quick="a8dc25af-dfe2-58dc-a15c-744fff96b0b2">
+  <span class="day-proc__text day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EC%8A%A4%ED%82%A8%EB%B6%80%EC%8A%A4%ED%84%B0%20%EB%A6%AC%EC%A5%AC%EB%9E%80" hx-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EC%8A%A4%ED%82%A8%EB%B6%80%EC%8A%A4%ED%84%B0%20%EB%A6%AC%EC%A5%AC%EB%9E%80" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">
+    <span class="day-proc__name"><button type="button" class="day-proc__label day-proc__chart" aria-label="스킨부스터 리쥬란 차트 작성" data-day-row-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EC%8A%A4%ED%82%A8%EB%B6%80%EC%8A%A4%ED%84%B0%20%EB%A6%AC%EC%A5%AC%EB%9E%80" hx-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EC%8A%A4%ED%82%A8%EB%B6%80%EC%8A%A4%ED%84%B0%20%EB%A6%AC%EC%A5%AC%EB%9E%80" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">스킨부스터 리쥬란</button></span>
+    <span class="day-proc__meta"><span>준비중</span></span>
+  </span>
+</div><div class="day-proc" data-day-flash-sec="울쎄라 300샷" data-day-flip="t:1067c749-b3e5-5166-98d0-f888b7d13c00"><input type="checkbox" class="ms-checkbox" name="taskIds" value="1067c749-b3e5-5166-98d0-f888b7d13c00" aria-label="울쎄라 300샷 선택" form="call-a8dc25af-dfe2-58dc-a15c-744fff96b0b2-form" data-day-title="울쎄라 300샷" data-day-check="a8dc25af-dfe2-58dc-a15c-744fff96b0b2">
+  <span class="day-proc__text day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EC%9A%B8%EC%8E%84%EB%9D%BC%20300%EC%83%B7" hx-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EC%9A%B8%EC%8E%84%EB%9D%BC%20300%EC%83%B7" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">
+    <span class="day-proc__name"><button type="button" class="day-proc__label day-proc__chart" aria-label="울쎄라 300샷 차트 작성" data-day-row-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EC%9A%B8%EC%8E%84%EB%9D%BC%20300%EC%83%B7" hx-get="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/chart?sec=%EC%9A%B8%EC%8E%84%EB%9D%BC%20300%EC%83%B7" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">울쎄라 300샷</button></span>
+    <span class="day-proc__meta"><span>전체</span><span class="day-proc__call">호출</span></span>
+  </span><span class="day-time"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3V6H8M11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6Z"></path></svg><span class="day-elapsed is-late" data-day-since="2026-12-03T11:37:44.347933+00:00" data-day-format="short" data-day-late-at="2026-12-03T11:45:44.347933+00:00">9분</span></span><button type="button" class="day-proc__more" data-day-pop="more-1067c749-b3e5-5166-98d0-f888b7d13c00" aria-haspopup="true" aria-expanded="false" aria-controls="more-1067c749-b3e5-5166-98d0-f888b7d13c00" aria-label="울쎄라 300샷 더보기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
+</div></div>
+    </div><div class="day-actionbar" role="region" aria-label="선택한 시술" data-day-actionbar="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" inert=""><button type="button" class="ms-btn ms-btn--primary day-btn--m " data-day-pop="call-a8dc25af-dfe2-58dc-a15c-744fff96b0b2" aria-haspopup="true" aria-expanded="false" aria-controls="call-a8dc25af-dfe2-58dc-a15c-744fff96b0b2"><span>의사 호출 · <span data-day-count="">0</span>건</span></button><button type="button" class="ms-btn ms-btn--outline day-btn--m " hx-post="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/quick-start" hx-params="taskIds" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="" hx-include="[data-day-quick='a8dc25af-dfe2-58dc-a15c-744fff96b0b2']" data-day-quick-start="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" data-day-clear-checks="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" disabled=""><span>바로 시작 · <span data-day-quick-count="">0</span>건</span></button></div></article></div><div id="card-70a36359-79ea-5e38-ab67-ba8b68dcbc7c" data-day-sort-item="70a36359-79ea-5e38-ab67-ba8b68dcbc7c" hx-params="none"><input type="hidden" name="visitIds" value="70a36359-79ea-5e38-ab67-ba8b68dcbc7c"><article class="day-card day-card--room " data-day-card="70a36359-79ea-5e38-ab67-ba8b68dcbc7c" data-visit-id="70a36359-79ea-5e38-ab67-ba8b68dcbc7c" aria-label="레이저실 2 박세나">
+    <div class="day-card__head">
+      <span class="day-card__title-wrap"><button type="button" class="day-icon-btn day-grip" data-day-sort-handle="" aria-label="레이저실 2 순서 바꾸기 — 끌거나 화살표 키"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg></button>
+        <button type="button" class="day-card__title day-card__room" data-day-pop="room-70a36359-79ea-5e38-ab67-ba8b68dcbc7c" aria-haspopup="true" aria-expanded="false" aria-controls="room-70a36359-79ea-5e38-ab67-ba8b68dcbc7c">레이저실 2</button>
+      </span>
+      <span class="day-badge day-badge--gray day-badge--solid">마취 완료 20:00</span><button type="button" class="day-badge day-badge--primary day-badge--outline" hx-post="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/anesthesia/start" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">마취 시작</button>
+    </div>
+    <div class="day-card__scroll" data-day-keep-scroll="card-70a36359-79ea-5e38-ab67-ba8b68dcbc7c">
+      <div class="day-card__customer"><div class="flex items-center gap-1"><span class="day-cust"><span class="day-cust__name">박세나</span></span></div><div class="day-vital"><span>만 26세</span></div>
+</div><div class="day-memo" data-day-keep="memo-70a36359-79ea-5e38-ab67-ba8b68dcbc7c">
+  <div class="day-memo__head">
+    <span class="day-memo__title">오더 메모</span><button type="button" class="day-memo__more" data-day-memo-toggle="" aria-expanded="false" hidden="">펼치기</button>
+  </div>
+  <div class="day-memo__box">울쎄라 300샷 하안면</div>
+</div>
+      <div class="day-proc-head"><label class="day-selall"><input type="checkbox" class="ms-checkbox" data-day-check-all="70a36359-79ea-5e38-ab67-ba8b68dcbc7c">전체 선택</label></div>
+      <div class="day-proc-list"><div class="day-proc" data-day-flash-sec="아쿠아필" data-day-flip="t:cb61ba43-2a90-5378-adef-2763ad9e7b08"><input type="checkbox" class="ms-checkbox" name="taskIds" value="cb61ba43-2a90-5378-adef-2763ad9e7b08" aria-label="아쿠아필 선택" form="call-70a36359-79ea-5e38-ab67-ba8b68dcbc7c-form" data-day-title="아쿠아필" data-day-check="70a36359-79ea-5e38-ab67-ba8b68dcbc7c" data-day-quick="70a36359-79ea-5e38-ab67-ba8b68dcbc7c">
+  <span class="day-proc__text day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EC%95%84%EC%BF%A0%EC%95%84%ED%95%84" hx-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EC%95%84%EC%BF%A0%EC%95%84%ED%95%84" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">
+    <span class="day-proc__name"><button type="button" class="day-proc__label day-proc__chart" aria-label="아쿠아필 차트 작성" data-day-row-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EC%95%84%EC%BF%A0%EC%95%84%ED%95%84" hx-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EC%95%84%EC%BF%A0%EC%95%84%ED%95%84" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">아쿠아필</button></span>
+    <span class="day-proc__meta"><span>박지호</span><span>준비중</span></span>
+  </span><button type="button" class="ms-btn ms-btn--primary day-btn--xs " hx-post="/board/tasks/cb61ba43-2a90-5378-adef-2763ad9e7b08/start" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">시작</button>
+</div><div class="day-proc" data-day-flash-sec="스킨보톡스" data-day-flip="t:33063af7-af53-5f64-9001-4e50d4ca4878"><input type="checkbox" class="ms-checkbox" name="taskIds" value="33063af7-af53-5f64-9001-4e50d4ca4878" aria-label="스킨보톡스 선택" form="call-70a36359-79ea-5e38-ab67-ba8b68dcbc7c-form" data-day-title="스킨보톡스" data-day-check="70a36359-79ea-5e38-ab67-ba8b68dcbc7c" data-day-quick="70a36359-79ea-5e38-ab67-ba8b68dcbc7c">
+  <span class="day-proc__text day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EC%8A%A4%ED%82%A8%EB%B3%B4%ED%86%A1%EC%8A%A4" hx-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EC%8A%A4%ED%82%A8%EB%B3%B4%ED%86%A1%EC%8A%A4" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">
+    <span class="day-proc__name"><button type="button" class="day-proc__label day-proc__chart" aria-label="스킨보톡스 차트 작성" data-day-row-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EC%8A%A4%ED%82%A8%EB%B3%B4%ED%86%A1%EC%8A%A4" hx-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EC%8A%A4%ED%82%A8%EB%B3%B4%ED%86%A1%EC%8A%A4" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">스킨보톡스</button></span>
+    <span class="day-proc__meta"><span>준비중</span></span>
+  </span>
+</div><div class="day-proc" data-day-flash-sec="모델링팩" data-day-flip="t:b833daae-d219-5e0e-a498-855feebac18f"><input type="checkbox" class="ms-checkbox" name="taskIds" value="b833daae-d219-5e0e-a498-855feebac18f" aria-label="모델링팩 선택" form="call-70a36359-79ea-5e38-ab67-ba8b68dcbc7c-form" data-day-title="모델링팩" data-day-check="70a36359-79ea-5e38-ab67-ba8b68dcbc7c" data-day-quick="70a36359-79ea-5e38-ab67-ba8b68dcbc7c">
+  <span class="day-proc__text day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EB%AA%A8%EB%8D%B8%EB%A7%81%ED%8C%A9" hx-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EB%AA%A8%EB%8D%B8%EB%A7%81%ED%8C%A9" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">
+    <span class="day-proc__name"><button type="button" class="day-proc__label day-proc__chart" aria-label="모델링팩 차트 작성" data-day-row-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EB%AA%A8%EB%8D%B8%EB%A7%81%ED%8C%A9" hx-get="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/chart?sec=%EB%AA%A8%EB%8D%B8%EB%A7%81%ED%8C%A9" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">모델링팩</button></span>
+    <span class="day-proc__meta"><span>준비중</span></span>
+  </span>
+</div></div>
+    </div><div class="day-actionbar" role="region" aria-label="선택한 시술" data-day-actionbar="70a36359-79ea-5e38-ab67-ba8b68dcbc7c" inert=""><button type="button" class="ms-btn ms-btn--primary day-btn--m " data-day-pop="call-70a36359-79ea-5e38-ab67-ba8b68dcbc7c" aria-haspopup="true" aria-expanded="false" aria-controls="call-70a36359-79ea-5e38-ab67-ba8b68dcbc7c"><span>의사 호출 · <span data-day-count="">0</span>건</span></button><button type="button" class="ms-btn ms-btn--outline day-btn--m " hx-post="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/quick-start" hx-params="taskIds" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="" hx-include="[data-day-quick='70a36359-79ea-5e38-ab67-ba8b68dcbc7c']" data-day-quick-start="70a36359-79ea-5e38-ab67-ba8b68dcbc7c" data-day-clear-checks="70a36359-79ea-5e38-ab67-ba8b68dcbc7c" disabled=""><span>바로 시작 · <span data-day-quick-count="">0</span>건</span></button></div></article></div><div id="card-146d8304-d0a4-5de8-bdd6-cd3ca89716eb" data-day-sort-item="146d8304-d0a4-5de8-bdd6-cd3ca89716eb" hx-params="none"><input type="hidden" name="visitIds" value="146d8304-d0a4-5de8-bdd6-cd3ca89716eb"><article class="day-card day-card--room " data-day-card="146d8304-d0a4-5de8-bdd6-cd3ca89716eb" data-visit-id="146d8304-d0a4-5de8-bdd6-cd3ca89716eb" aria-label="시술실 B 최유진">
+    <div class="day-card__head">
+      <span class="day-card__title-wrap"><button type="button" class="day-icon-btn day-grip" data-day-sort-handle="" aria-label="시술실 B 순서 바꾸기 — 끌거나 화살표 키"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg></button>
+        <button type="button" class="day-card__title day-card__room" data-day-pop="room-146d8304-d0a4-5de8-bdd6-cd3ca89716eb" aria-haspopup="true" aria-expanded="false" aria-controls="room-146d8304-d0a4-5de8-bdd6-cd3ca89716eb">시술실 B</button>
+      </span>
+      <button type="button" class="day-badge day-badge--primary day-badge--outline" hx-post="/board/visits/146d8304-d0a4-5de8-bdd6-cd3ca89716eb/anesthesia/start" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">마취 시작</button>
+    </div>
+    <div class="day-card__hold">
+      <span class="day-card__hold-room">시술실 D</span><button type="button" class="ms-btn ms-btn--primary day-btn--xs " hx-post="/board/visits/146d8304-d0a4-5de8-bdd6-cd3ca89716eb/room-return" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">복귀하기</button>
+    </div>
+    <div class="day-card__scroll" data-day-keep-scroll="card-146d8304-d0a4-5de8-bdd6-cd3ca89716eb">
+      <div class="day-card__customer"><div class="flex items-center gap-1"><span class="day-cust"><span class="day-cust__name">최유진</span></span></div><div class="day-vital"><span>여</span></div>
+</div>
+      <div class="day-proc-head"><label class="day-selall"><input type="checkbox" class="ms-checkbox" data-day-check-all="146d8304-d0a4-5de8-bdd6-cd3ca89716eb" disabled="">전체 선택</label></div>
+      <div class="day-proc-list"><div class="day-proc" data-day-flash-sec="레이저 토닝" data-day-flip="t:8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed"><input type="checkbox" class="ms-checkbox" name="task" value="8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed" aria-label="레이저 토닝" disabled="">
+  <span class="day-proc__text day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/146d8304-d0a4-5de8-bdd6-cd3ca89716eb/chart?sec=%EB%A0%88%EC%9D%B4%EC%A0%80%20%ED%86%A0%EB%8B%9D" hx-get="/board/visits/146d8304-d0a4-5de8-bdd6-cd3ca89716eb/chart?sec=%EB%A0%88%EC%9D%B4%EC%A0%80%20%ED%86%A0%EB%8B%9D" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">
+    <span class="day-proc__name"><button type="button" class="day-proc__label day-proc__chart" aria-label="레이저 토닝 차트 작성" data-day-row-get="/board/visits/146d8304-d0a4-5de8-bdd6-cd3ca89716eb/chart?sec=%EB%A0%88%EC%9D%B4%EC%A0%80%20%ED%86%A0%EB%8B%9D" hx-get="/board/visits/146d8304-d0a4-5de8-bdd6-cd3ca89716eb/chart?sec=%EB%A0%88%EC%9D%B4%EC%A0%80%20%ED%86%A0%EB%8B%9D" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">레이저 토닝</button></span>
+    <span class="day-proc__meta"><span><button type="button" class="day-proc__doc" aria-label="김도윤 원장 변경" data-tip="원장 변경" data-day-pop="doctor-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed" aria-haspopup="true" aria-expanded="false" aria-controls="doctor-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed">김도윤</button> <span class="day-proc__ok">· 진행 <span class="day-elapsed" data-day-since="2026-12-03T11:38:44.347933+00:00" data-day-format="clock">08:00</span></span></span></span>
+  </span><button type="button" class="ms-btn day-btn--black day-btn--xs " hx-post="/board/tasks/8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed/finish" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">종료</button><button type="button" class="day-proc__more" data-day-pop="more-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed" aria-haspopup="true" aria-expanded="false" aria-controls="more-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed" aria-label="레이저 토닝 더보기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
+</div></div>
+    </div><div class="day-actionbar" role="region" aria-label="선택한 시술" data-day-actionbar="146d8304-d0a4-5de8-bdd6-cd3ca89716eb" inert=""><button type="button" class="ms-btn ms-btn--primary day-btn--m " data-day-pop="call-146d8304-d0a4-5de8-bdd6-cd3ca89716eb" aria-haspopup="true" aria-expanded="false" aria-controls="call-146d8304-d0a4-5de8-bdd6-cd3ca89716eb"><span>의사 호출 · <span data-day-count="">0</span>건</span></button><button type="button" class="ms-btn ms-btn--outline day-btn--m " hx-post="/board/visits/146d8304-d0a4-5de8-bdd6-cd3ca89716eb/quick-start" hx-params="taskIds" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="" hx-include="[data-day-quick='146d8304-d0a4-5de8-bdd6-cd3ca89716eb']" data-day-quick-start="146d8304-d0a4-5de8-bdd6-cd3ca89716eb" data-day-clear-checks="146d8304-d0a4-5de8-bdd6-cd3ca89716eb" disabled=""><span>바로 시작 · <span data-day-quick-count="">0</span>건</span></button></div></article></div><div id="card-2964e5f9-0053-58bf-93b9-5698dad7ad8b" data-day-sort-item="2964e5f9-0053-58bf-93b9-5698dad7ad8b" hx-params="none"><input type="hidden" name="visitIds" value="2964e5f9-0053-58bf-93b9-5698dad7ad8b"><article class="day-card day-card--room " data-day-card="2964e5f9-0053-58bf-93b9-5698dad7ad8b" data-visit-id="2964e5f9-0053-58bf-93b9-5698dad7ad8b" aria-label="레이저실 3 서지안">
+    <div class="day-card__head">
+      <span class="day-card__title-wrap"><button type="button" class="day-icon-btn day-grip" data-day-sort-handle="" aria-label="레이저실 3 순서 바꾸기 — 끌거나 화살표 키"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg></button>
+        <button type="button" class="day-card__title day-card__room" data-day-pop="room-2964e5f9-0053-58bf-93b9-5698dad7ad8b" aria-haspopup="true" aria-expanded="false" aria-controls="room-2964e5f9-0053-58bf-93b9-5698dad7ad8b">레이저실 3</button>
+      </span>
+      <button type="button" class="day-badge day-badge--primary day-badge--outline" hx-post="/board/visits/2964e5f9-0053-58bf-93b9-5698dad7ad8b/anesthesia/start" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">마취 시작</button>
+    </div>
+    <div class="day-card__scroll" data-day-keep-scroll="card-2964e5f9-0053-58bf-93b9-5698dad7ad8b">
+      <div class="day-card__customer"><div class="flex items-center gap-1"><span class="day-cust"><span class="day-cust__name">서지안</span></span></div><div class="day-vital"></div>
+</div>
+      <div class="day-proc-head"><label class="day-selall"><input type="checkbox" class="ms-checkbox" data-day-check-all="2964e5f9-0053-58bf-93b9-5698dad7ad8b" disabled="">전체 선택</label></div>
+      <div class="day-proc-list"></div><div class="day-proc-list day-proc-list--done"><div class="day-proc day-proc--done" data-day-flash-sec="물광주사" data-day-flip="t:6199e82e-d0bf-58f7-80d5-a0cf9ca57bdb"><input type="checkbox" class="ms-checkbox" name="task" value="6199e82e-d0bf-58f7-80d5-a0cf9ca57bdb" aria-label="물광주사 완료" checked="" disabled="">
+  <span class="day-proc__name day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/2964e5f9-0053-58bf-93b9-5698dad7ad8b/chart?sec=%EB%AC%BC%EA%B4%91%EC%A3%BC%EC%82%AC" hx-get="/board/visits/2964e5f9-0053-58bf-93b9-5698dad7ad8b/chart?sec=%EB%AC%BC%EA%B4%91%EC%A3%BC%EC%82%AC" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read=""><button type="button" class="day-proc__label day-proc__chart" aria-label="물광주사 차트 작성" data-day-row-get="/board/visits/2964e5f9-0053-58bf-93b9-5698dad7ad8b/chart?sec=%EB%AC%BC%EA%B4%91%EC%A3%BC%EC%82%AC" hx-get="/board/visits/2964e5f9-0053-58bf-93b9-5698dad7ad8b/chart?sec=%EB%AC%BC%EA%B4%91%EC%A3%BC%EC%82%AC" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">물광주사</button></span><span class="day-time" title="20:21-20:43"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3V6H8M11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1C8.76142 1 11 3.23858 11 6Z"></path></svg>이서연 · 22분</span><button type="button" class="day-proc__more" data-day-pop="more-6199e82e-d0bf-58f7-80d5-a0cf9ca57bdb" aria-haspopup="true" aria-expanded="false" aria-controls="more-6199e82e-d0bf-58f7-80d5-a0cf9ca57bdb" aria-label="물광주사 더보기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
+</div></div>
+    </div><div class="day-actionbar is-on" role="region" aria-label="귀가 대기"><button type="button" class="ms-btn ms-btn--filled day-btn--m " hx-post="/board/visits/2964e5f9-0053-58bf-93b9-5698dad7ad8b/home" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">귀가 대기</button></div></article></div><div id="card-0b93a19b-bed7-5373-9033-c75b0dad3e7b" data-day-sort-item="0b93a19b-bed7-5373-9033-c75b0dad3e7b" hx-params="none"><input type="hidden" name="visitIds" value="0b93a19b-bed7-5373-9033-c75b0dad3e7b"><article class="day-card day-card--room " data-day-card="0b93a19b-bed7-5373-9033-c75b0dad3e7b" data-visit-id="0b93a19b-bed7-5373-9033-c75b0dad3e7b" aria-label="시술실 C 윤다온">
+    <div class="day-card__head">
+      <span class="day-card__title-wrap"><button type="button" class="day-icon-btn day-grip" data-day-sort-handle="" aria-label="시술실 C 순서 바꾸기 — 끌거나 화살표 키"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg></button>
+        <button type="button" class="day-card__title day-card__room" data-day-pop="room-0b93a19b-bed7-5373-9033-c75b0dad3e7b" aria-haspopup="true" aria-expanded="false" aria-controls="room-0b93a19b-bed7-5373-9033-c75b0dad3e7b">시술실 C</button>
+      </span>
+      <button type="button" class="day-badge day-badge--primary day-badge--outline" hx-post="/board/visits/0b93a19b-bed7-5373-9033-c75b0dad3e7b/anesthesia/start" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">마취 시작</button>
+    </div>
+    <div class="day-card__scroll" data-day-keep-scroll="card-0b93a19b-bed7-5373-9033-c75b0dad3e7b">
+      <div class="day-card__customer"><div class="flex items-center gap-1"><span class="day-cust"><span class="day-cust__name">윤다온</span></span></div><div class="day-vital"></div>
+</div>
+      <div class="day-proc-head"><label class="day-selall"><input type="checkbox" class="ms-checkbox" data-day-check-all="0b93a19b-bed7-5373-9033-c75b0dad3e7b">전체 선택</label></div>
+      <div class="day-proc-list"><div class="day-proc" data-day-flash-sec="피코토닝" data-day-flip="t:cda4701b-84ca-5651-9482-d77360bc5377"><input type="checkbox" class="ms-checkbox" name="taskIds" value="cda4701b-84ca-5651-9482-d77360bc5377" aria-label="피코토닝 선택" form="call-0b93a19b-bed7-5373-9033-c75b0dad3e7b-form" data-day-title="피코토닝" data-day-check="0b93a19b-bed7-5373-9033-c75b0dad3e7b" data-day-quick="0b93a19b-bed7-5373-9033-c75b0dad3e7b">
+  <span class="day-proc__text day-proc__hit" data-tip="차트 작성" data-day-row-get="/board/visits/0b93a19b-bed7-5373-9033-c75b0dad3e7b/chart?sec=%ED%94%BC%EC%BD%94%ED%86%A0%EB%8B%9D" hx-get="/board/visits/0b93a19b-bed7-5373-9033-c75b0dad3e7b/chart?sec=%ED%94%BC%EC%BD%94%ED%86%A0%EB%8B%9D" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">
+    <span class="day-proc__name"><button type="button" class="day-proc__label day-proc__chart" aria-label="피코토닝 차트 작성" data-day-row-get="/board/visits/0b93a19b-bed7-5373-9033-c75b0dad3e7b/chart?sec=%ED%94%BC%EC%BD%94%ED%86%A0%EB%8B%9D" hx-get="/board/visits/0b93a19b-bed7-5373-9033-c75b0dad3e7b/chart?sec=%ED%94%BC%EC%BD%94%ED%86%A0%EB%8B%9D" hx-trigger="day:open-chart consume" hx-target="#modal-root" hx-swap="innerHTML" hx-sync="#modal-root:replace" data-day-read="">피코토닝</button></span>
+    <span class="day-proc__meta"><span>준비중</span></span>
+  </span>
+</div></div>
+    </div><div class="day-actionbar" role="region" aria-label="선택한 시술" data-day-actionbar="0b93a19b-bed7-5373-9033-c75b0dad3e7b" inert=""><button type="button" class="ms-btn ms-btn--primary day-btn--m " data-day-pop="call-0b93a19b-bed7-5373-9033-c75b0dad3e7b" aria-haspopup="true" aria-expanded="false" aria-controls="call-0b93a19b-bed7-5373-9033-c75b0dad3e7b"><span>의사 호출 · <span data-day-count="">0</span>건</span></button><button type="button" class="ms-btn ms-btn--outline day-btn--m " hx-post="/board/visits/0b93a19b-bed7-5373-9033-c75b0dad3e7b/quick-start" hx-params="taskIds" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="" hx-include="[data-day-quick='0b93a19b-bed7-5373-9033-c75b0dad3e7b']" data-day-quick-start="0b93a19b-bed7-5373-9033-c75b0dad3e7b" data-day-clear-checks="0b93a19b-bed7-5373-9033-c75b0dad3e7b" disabled=""><span>바로 시작 · <span data-day-quick-count="">0</span>건</span></button></div></article></div>
+    </form>
+  </main>
+</div><div id="board-pops">
+<div id="room-565689b5-bf2c-52b4-8a94-6ad7794abb4e" class="day-pop day-pick day-pick--single" role="dialog" aria-label="레이저실 1" data-day-pop-align="start" hidden="">
+<form class="day-call__form" data-day-room="" hx-post="/board/visits/565689b5-bf2c-52b4-8a94-6ad7794abb4e/room-move" hx-params="mode,roomId" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+  <div class="day-call__list">
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="9716f9c1-128b-54b5-81c5-2a1e4c2ac10b"><span class="day-opt__text"><span class="day-opt__name">시술실 E</span></span><span class="day-opt__status is-free">비어 있음</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="dc8bac9a-e124-589e-8272-bcd80bc0b13b"><span class="day-opt__text"><span class="day-opt__name">시술실 A</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="263c5a99-26f0-565a-ab0e-9f4c018d0f6d"><span class="day-opt__text"><span class="day-opt__name">시술실 B</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="f4d3d869-d48b-5187-8da2-4eb4a559f4c7"><span class="day-opt__text"><span class="day-opt__name">시술실 C</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="559b2862-250b-529a-8532-a880349c1004"><span class="day-opt__text"><span class="day-opt__name">시술실 D</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="bbb4db5c-bc5b-5a6e-b4a2-6f05bbb6f57b"><span class="day-opt__text"><span class="day-opt__name">레이저실 2</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="eb8b66af-5c8d-5f48-bcd1-9e69f33c2109"><span class="day-opt__text"><span class="day-opt__name">레이저실 3</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="3ccec027-800e-5892-900a-410e797678aa"><span class="day-opt__text"><span class="day-opt__name">회복실</span></span><span class="day-opt__status">배정됨</span></label>
+  </div>
+  <div class="day-call__foot day-roompick__foot"><button type="submit" name="mode" value="hold" class="ms-btn ms-btn--outline ms-btn--s day-btn--full" data-day-room-submit="" disabled="">점유 이동</button>
+    <button type="submit" name="mode" value="all" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-room-submit="" disabled="">이동</button>
+  </div>
+</form></div><div id="more-4f7628dc-c942-5b08-8afc-ac4b4c13ab91" class="day-pop day-menu" role="menu" aria-label="인모드 FX 더보기" hidden=""><button type="button" class="day-menu__row" role="menuitem" data-day-open-dialog="confirm-4f7628dc-c942-5b08-8afc-ac4b4c13ab91">시작 취소</button></div><dialog id="confirm-4f7628dc-c942-5b08-8afc-ac4b4c13ab91" class="ms-modal day-modal day-modal--confirm" role="alertdialog" aria-labelledby="confirm-4f7628dc-c942-5b08-8afc-ac4b4c13ab91-title">
+  <div class="day-confirm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" class="day-ic day-ic--red" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.21351 2.06689C7.71406 1.84402 8.28567 1.84402 8.78622 2.06689C9.1351 2.22222 9.38697 2.50695 9.60587 2.81677C9.82287 3.12392 10.0616 3.53748 10.3521 4.04064L13.7594 9.94217C14.0499 10.4453 14.2886 10.8589 14.4461 11.2004C14.605 11.5449 14.7256 11.9053 14.6857 12.2852C14.6284 12.8301 14.3426 13.3251 13.8994 13.6472C13.5904 13.8716 13.2179 13.9474 12.8401 13.9821C12.4656 14.0164 11.9881 14.0164 11.4071 14.0164H4.59264C4.01164 14.0164 3.53411 14.0164 3.15961 13.9821C2.78185 13.9474 2.40933 13.8716 2.10036 13.6472C1.65708 13.3251 1.37128 12.8301 1.31401 12.2852C1.27409 11.9053 1.39474 11.5449 1.5536 11.2004C1.7111 10.8589 1.94987 10.4453 2.24038 9.94216L5.64761 4.04064C5.9381 3.53748 6.17685 3.12392 6.39386 2.81677C6.61275 2.50695 6.86462 2.22222 7.21351 2.06689ZM7.99997 5.39974C8.33134 5.39974 8.59997 5.66837 8.59997 5.99974V8.66641C8.59997 8.99778 8.33134 9.26641 7.99997 9.26641C7.6686 9.26641 7.39997 8.99778 7.39997 8.66641V5.99974C7.39997 5.66837 7.6686 5.39974 7.99997 5.39974ZM8.66655 10.9997C8.66655 11.3679 8.36807 11.6664 7.99989 11.6664C7.6317 11.6664 7.33322 11.3679 7.33322 10.9997C7.33322 10.6315 7.6317 10.3331 7.99989 10.3331C8.36807 10.3331 8.66655 10.6315 8.66655 10.9997Z"></path></svg>
+    <h2 class="day-confirm__title" id="confirm-4f7628dc-c942-5b08-8afc-ac4b4c13ab91-title">인모드 FX 시작을 취소할까요?</h2>
+    <div class="day-confirm__foot">
+      <button type="button" class="ms-btn day-btn--black ms-btn--s day-btn--full" data-close-dialog="">닫기</button>
+      <button type="button" class="ms-btn day-btn--solid-red ms-btn--s day-btn--full" data-close-dialog="" hx-post="/board/tasks/4f7628dc-c942-5b08-8afc-ac4b4c13ab91/undo-start" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">시작 취소</button>
+    </div>
+  </div>
+</dialog><div id="doctor-4f7628dc-c942-5b08-8afc-ac4b4c13ab91" class="day-pop day-pick day-pick--single" role="dialog" aria-label="원장 변경" data-day-pop-align="start" hidden=""><form class="day-call__form" data-day-pick="" hx-post="/board/tasks/4f7628dc-c942-5b08-8afc-ac4b4c13ab91/doctor" hx-params="doctorStaffId" hx-target="#board-main" hx-swap="innerHTML" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+    <input type="hidden" name="target" value="" data-day-pick-target="">
+    <input type="hidden" name="doctorStaffId" value="" data-day-pick-doctor="">
+    <div class="day-call__head">
+      <h2 class="day-call__title" id="doctor-4f7628dc-c942-5b08-8afc-ac4b4c13ab91-title">원장 변경</h2><span class="day-call__where"></span>
+      <button type="button" class="day-modal__close" data-day-pop-close="" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+    </div>
+    <div class="day-call__cols">
+      <div class="day-call__pick">
+        <label class="ms-input ms-input--m  ">
+  <input type="search" name="doctor_q" value="" placeholder="검색" aria-label="의사 검색" autocomplete="off" data-day-clearable="" data-filter-list="doctor-4f7628dc-c942-5b08-8afc-ac4b4c13ab91-list">
+  <button type="button" class="day-input__clear" data-day-clear="" aria-label="입력 삭제" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14L11.1067 11.1067M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z"></path></svg>
+</label>
+        <div class="day-call__list" id="doctor-4f7628dc-c942-5b08-8afc-ac4b4c13ab91-list">
+          <div class="day-call__label">선택됨</div>
+          <div class="day-call__picked is-empty" data-day-picked=""></div>
+          <div class="day-call__label">전체</div><label class="day-opt" data-filter-text="박지호">
+            <input type="radio" class="day-opt__radio" name="pick" value="d3b892a4-364d-5826-b99b-a1e3c073caa5">
+            <span class="day-avatar day-avatar--1" aria-hidden="true">지호</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">박지호</span></span>
+            <span class="day-opt__status is-free">비어 있음</span>
+          </label><label class="day-opt" data-filter-text="김도윤">
+            <input type="radio" class="day-opt__radio" name="pick" value="83f0c7ff-cef5-56a1-9536-da2f36819080">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">도윤</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">김도윤</span></span>
+            <span class="day-opt__status">시술실 B 시술 중</span>
+          </label><label class="day-opt" data-filter-text="이서연">
+            <input type="radio" class="day-opt__radio" name="pick" value="4de87e75-ac00-5706-beae-1959b5387257">
+            <span class="day-avatar day-avatar--2" aria-hidden="true">서연</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">이서연</span></span>
+            <span class="day-opt__status">레이저실 1 시술 중</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="day-call__foot">
+      <button type="submit" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-pick-submit="" data-label="원장 변경" data-empty-label="의사를 선택하세요" disabled="">의사를 선택하세요</button>
+    </div>
+  </form></div><div id="doctor-756044ff-6453-555e-8a9d-a615fb118edb" class="day-pop day-pick day-pick--single" role="dialog" aria-label="원장 변경" data-day-pop-align="start" hidden=""><form class="day-call__form" data-day-pick="" hx-post="/board/tasks/756044ff-6453-555e-8a9d-a615fb118edb/doctor" hx-params="doctorStaffId" hx-target="#board-main" hx-swap="innerHTML" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+    <input type="hidden" name="target" value="" data-day-pick-target="">
+    <input type="hidden" name="doctorStaffId" value="" data-day-pick-doctor="">
+    <div class="day-call__head">
+      <h2 class="day-call__title" id="doctor-756044ff-6453-555e-8a9d-a615fb118edb-title">원장 변경</h2><span class="day-call__where"></span>
+      <button type="button" class="day-modal__close" data-day-pop-close="" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+    </div>
+    <div class="day-call__cols">
+      <div class="day-call__pick">
+        <label class="ms-input ms-input--m  ">
+  <input type="search" name="doctor_q" value="" placeholder="검색" aria-label="의사 검색" autocomplete="off" data-day-clearable="" data-filter-list="doctor-756044ff-6453-555e-8a9d-a615fb118edb-list">
+  <button type="button" class="day-input__clear" data-day-clear="" aria-label="입력 삭제" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14L11.1067 11.1067M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z"></path></svg>
+</label>
+        <div class="day-call__list" id="doctor-756044ff-6453-555e-8a9d-a615fb118edb-list">
+          <div class="day-call__label">선택됨</div>
+          <div class="day-call__picked is-empty" data-day-picked=""></div>
+          <div class="day-call__label">전체</div><label class="day-opt" data-filter-text="박지호">
+            <input type="radio" class="day-opt__radio" name="pick" value="d3b892a4-364d-5826-b99b-a1e3c073caa5">
+            <span class="day-avatar day-avatar--1" aria-hidden="true">지호</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">박지호</span></span>
+            <span class="day-opt__status is-free">비어 있음</span>
+          </label><label class="day-opt" data-filter-text="김도윤">
+            <input type="radio" class="day-opt__radio" name="pick" value="83f0c7ff-cef5-56a1-9536-da2f36819080">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">도윤</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">김도윤</span></span>
+            <span class="day-opt__status">시술실 B 시술 중</span>
+          </label><label class="day-opt" data-filter-text="이서연">
+            <input type="radio" class="day-opt__radio" name="pick" value="4de87e75-ac00-5706-beae-1959b5387257">
+            <span class="day-avatar day-avatar--2" aria-hidden="true">서연</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">이서연</span></span>
+            <span class="day-opt__status">레이저실 1 시술 중</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="day-call__foot">
+      <button type="submit" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-pick-submit="" data-label="원장 변경" data-empty-label="의사를 선택하세요" disabled="">의사를 선택하세요</button>
+    </div>
+  </form></div><div id="more-c61398fd-97be-58c8-9c21-2d7fb9f2f9d9" class="day-pop day-menu" role="menu" aria-label="LDM 진정 더보기" hidden=""><button type="button" class="day-menu__row" role="menuitem" data-day-open-dialog="confirm-c61398fd-97be-58c8-9c21-2d7fb9f2f9d9">완료 취소</button></div><dialog id="confirm-c61398fd-97be-58c8-9c21-2d7fb9f2f9d9" class="ms-modal day-modal day-modal--confirm" role="alertdialog" aria-labelledby="confirm-c61398fd-97be-58c8-9c21-2d7fb9f2f9d9-title">
+  <div class="day-confirm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" class="day-ic day-ic--red" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.21351 2.06689C7.71406 1.84402 8.28567 1.84402 8.78622 2.06689C9.1351 2.22222 9.38697 2.50695 9.60587 2.81677C9.82287 3.12392 10.0616 3.53748 10.3521 4.04064L13.7594 9.94217C14.0499 10.4453 14.2886 10.8589 14.4461 11.2004C14.605 11.5449 14.7256 11.9053 14.6857 12.2852C14.6284 12.8301 14.3426 13.3251 13.8994 13.6472C13.5904 13.8716 13.2179 13.9474 12.8401 13.9821C12.4656 14.0164 11.9881 14.0164 11.4071 14.0164H4.59264C4.01164 14.0164 3.53411 14.0164 3.15961 13.9821C2.78185 13.9474 2.40933 13.8716 2.10036 13.6472C1.65708 13.3251 1.37128 12.8301 1.31401 12.2852C1.27409 11.9053 1.39474 11.5449 1.5536 11.2004C1.7111 10.8589 1.94987 10.4453 2.24038 9.94216L5.64761 4.04064C5.9381 3.53748 6.17685 3.12392 6.39386 2.81677C6.61275 2.50695 6.86462 2.22222 7.21351 2.06689ZM7.99997 5.39974C8.33134 5.39974 8.59997 5.66837 8.59997 5.99974V8.66641C8.59997 8.99778 8.33134 9.26641 7.99997 9.26641C7.6686 9.26641 7.39997 8.99778 7.39997 8.66641V5.99974C7.39997 5.66837 7.6686 5.39974 7.99997 5.39974ZM8.66655 10.9997C8.66655 11.3679 8.36807 11.6664 7.99989 11.6664C7.6317 11.6664 7.33322 11.3679 7.33322 10.9997C7.33322 10.6315 7.6317 10.3331 7.99989 10.3331C8.36807 10.3331 8.66655 10.6315 8.66655 10.9997Z"></path></svg>
+    <h2 class="day-confirm__title" id="confirm-c61398fd-97be-58c8-9c21-2d7fb9f2f9d9-title">LDM 진정 완료를 취소할까요?</h2>
+    <div class="day-confirm__foot">
+      <button type="button" class="ms-btn day-btn--black ms-btn--s day-btn--full" data-close-dialog="">닫기</button>
+      <button type="button" class="ms-btn day-btn--solid-red ms-btn--s day-btn--full" data-close-dialog="" hx-post="/board/tasks/c61398fd-97be-58c8-9c21-2d7fb9f2f9d9/undo-finish" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">완료 취소</button>
+    </div>
+  </div>
+</dialog><div id="call-a8dc25af-dfe2-58dc-a15c-744fff96b0b2" class="day-pop day-pick day-pick--wide" role="dialog" aria-label="의사 호출" data-day-pop-align="start" hidden=""><form class="day-call__form" data-day-pick="" id="call-a8dc25af-dfe2-58dc-a15c-744fff96b0b2-form" data-day-clear-checks="a8dc25af-dfe2-58dc-a15c-744fff96b0b2" hx-post="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/calls" hx-params="taskIds,target,doctorStaffId" hx-target="#board-main" hx-swap="innerHTML" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+    <input type="hidden" name="target" value="" data-day-pick-target="">
+    <input type="hidden" name="doctorStaffId" value="" data-day-pick-doctor="">
+    <div class="day-call__head">
+      <h2 class="day-call__title" id="call-a8dc25af-dfe2-58dc-a15c-744fff96b0b2-title">의사 호출</h2><span class="day-call__where">시술실 A · 김하나</span>
+      <button type="button" class="day-modal__close" data-day-pop-close="" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+    </div>
+    <div class="day-call__cols">
+      <div class="day-call__pick">
+        <label class="ms-input ms-input--m  ">
+  <input type="search" name="doctor_q" value="" placeholder="검색" aria-label="의사 검색" autocomplete="off" data-day-clearable="" data-filter-list="call-a8dc25af-dfe2-58dc-a15c-744fff96b0b2-list">
+  <button type="button" class="day-input__clear" data-day-clear="" aria-label="입력 삭제" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14L11.1067 11.1067M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z"></path></svg>
+</label>
+        <div class="day-call__list" id="call-a8dc25af-dfe2-58dc-a15c-744fff96b0b2-list"><div class="day-call__label">추천</div>
+          <label class="day-opt" data-filter-text="모든 의사">
+            <input type="radio" class="day-opt__radio" name="pick" value="all">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">ALL</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">모든 의사</span><span class="day-opt__sub">콜 잡은 원장이 집도</span></span>
+          </label><div class="day-call__label">전체</div><label class="day-opt" data-filter-text="박지호">
+            <input type="radio" class="day-opt__radio" name="pick" value="d3b892a4-364d-5826-b99b-a1e3c073caa5">
+            <span class="day-avatar day-avatar--1" aria-hidden="true">지호</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">박지호</span></span>
+            <span class="day-opt__status is-free">비어 있음</span>
+          </label><label class="day-opt" data-filter-text="김도윤">
+            <input type="radio" class="day-opt__radio" name="pick" value="83f0c7ff-cef5-56a1-9536-da2f36819080">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">도윤</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">김도윤</span></span>
+            <span class="day-opt__status">시술실 B 시술 중</span>
+          </label><label class="day-opt" data-filter-text="이서연">
+            <input type="radio" class="day-opt__radio" name="pick" value="4de87e75-ac00-5706-beae-1959b5387257">
+            <span class="day-avatar day-avatar--2" aria-hidden="true">서연</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">이서연</span></span>
+            <span class="day-opt__status">레이저실 1 시술 중</span>
+          </label>
+        </div>
+      </div>
+      <div class="day-call__side">
+        <div class="day-call__label">선택됨</div>
+        <div class="day-call__picked is-empty" data-day-picked=""></div>
+        <div class="day-call__label">호출할 시술 · <span data-day-pick-count="">0</span>개</div>
+        <ul class="day-call__procs" data-day-pick-procs=""></ul>
+      </div>
+    </div>
+    <div class="day-call__foot">
+      <button type="submit" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-pick-submit="" data-label="호출" data-empty-label="의사를 선택하세요" disabled="">의사를 선택하세요</button>
+    </div>
+  </form></div>
+<div id="room-a8dc25af-dfe2-58dc-a15c-744fff96b0b2" class="day-pop day-pick day-pick--single" role="dialog" aria-label="시술실 A" data-day-pop-align="start" hidden="">
+<form class="day-call__form" data-day-room="" hx-post="/board/visits/a8dc25af-dfe2-58dc-a15c-744fff96b0b2/room-move" hx-params="mode,roomId" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+  <div class="day-call__list">
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="9716f9c1-128b-54b5-81c5-2a1e4c2ac10b"><span class="day-opt__text"><span class="day-opt__name">시술실 E</span></span><span class="day-opt__status is-free">비어 있음</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="263c5a99-26f0-565a-ab0e-9f4c018d0f6d"><span class="day-opt__text"><span class="day-opt__name">시술실 B</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="f4d3d869-d48b-5187-8da2-4eb4a559f4c7"><span class="day-opt__text"><span class="day-opt__name">시술실 C</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="559b2862-250b-529a-8532-a880349c1004"><span class="day-opt__text"><span class="day-opt__name">시술실 D</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="a93fcff7-0c23-57f1-a413-4c7908b72e4c"><span class="day-opt__text"><span class="day-opt__name">레이저실 1</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="bbb4db5c-bc5b-5a6e-b4a2-6f05bbb6f57b"><span class="day-opt__text"><span class="day-opt__name">레이저실 2</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="eb8b66af-5c8d-5f48-bcd1-9e69f33c2109"><span class="day-opt__text"><span class="day-opt__name">레이저실 3</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="3ccec027-800e-5892-900a-410e797678aa"><span class="day-opt__text"><span class="day-opt__name">회복실</span></span><span class="day-opt__status">배정됨</span></label>
+  </div>
+  <div class="day-call__foot day-roompick__foot"><button type="submit" name="mode" value="hold" class="ms-btn ms-btn--outline ms-btn--s day-btn--full" data-day-room-submit="" disabled="">점유 이동</button>
+    <button type="submit" name="mode" value="all" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-room-submit="" disabled="">이동</button>
+  </div>
+</form></div><div id="more-1067c749-b3e5-5166-98d0-f888b7d13c00" class="day-pop day-menu" role="menu" aria-label="울쎄라 300샷 더보기" hidden=""><button type="button" class="day-menu__row" role="menuitem" hx-post="/board/tasks/1067c749-b3e5-5166-98d0-f888b7d13c00/cancel-call" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">호출 취소</button></div><div id="call-70a36359-79ea-5e38-ab67-ba8b68dcbc7c" class="day-pop day-pick day-pick--wide" role="dialog" aria-label="의사 호출" data-day-pop-align="start" hidden=""><form class="day-call__form" data-day-pick="" id="call-70a36359-79ea-5e38-ab67-ba8b68dcbc7c-form" data-day-clear-checks="70a36359-79ea-5e38-ab67-ba8b68dcbc7c" hx-post="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/calls" hx-params="taskIds,target,doctorStaffId" hx-target="#board-main" hx-swap="innerHTML" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+    <input type="hidden" name="target" value="" data-day-pick-target="">
+    <input type="hidden" name="doctorStaffId" value="" data-day-pick-doctor="">
+    <div class="day-call__head">
+      <h2 class="day-call__title" id="call-70a36359-79ea-5e38-ab67-ba8b68dcbc7c-title">의사 호출</h2><span class="day-call__where">레이저실 2 · 박세나</span>
+      <button type="button" class="day-modal__close" data-day-pop-close="" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+    </div>
+    <div class="day-call__cols">
+      <div class="day-call__pick">
+        <label class="ms-input ms-input--m  ">
+  <input type="search" name="doctor_q" value="" placeholder="검색" aria-label="의사 검색" autocomplete="off" data-day-clearable="" data-filter-list="call-70a36359-79ea-5e38-ab67-ba8b68dcbc7c-list">
+  <button type="button" class="day-input__clear" data-day-clear="" aria-label="입력 삭제" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14L11.1067 11.1067M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z"></path></svg>
+</label>
+        <div class="day-call__list" id="call-70a36359-79ea-5e38-ab67-ba8b68dcbc7c-list"><div class="day-call__label">추천</div>
+          <label class="day-opt" data-filter-text="모든 의사">
+            <input type="radio" class="day-opt__radio" name="pick" value="all">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">ALL</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">모든 의사</span><span class="day-opt__sub">콜 잡은 원장이 집도</span></span>
+          </label><div class="day-call__label">전체</div><label class="day-opt" data-filter-text="박지호">
+            <input type="radio" class="day-opt__radio" name="pick" value="d3b892a4-364d-5826-b99b-a1e3c073caa5">
+            <span class="day-avatar day-avatar--1" aria-hidden="true">지호</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">박지호</span></span>
+            <span class="day-opt__status is-free">비어 있음</span>
+          </label><label class="day-opt" data-filter-text="김도윤">
+            <input type="radio" class="day-opt__radio" name="pick" value="83f0c7ff-cef5-56a1-9536-da2f36819080">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">도윤</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">김도윤</span></span>
+            <span class="day-opt__status">시술실 B 시술 중</span>
+          </label><label class="day-opt" data-filter-text="이서연">
+            <input type="radio" class="day-opt__radio" name="pick" value="4de87e75-ac00-5706-beae-1959b5387257">
+            <span class="day-avatar day-avatar--2" aria-hidden="true">서연</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">이서연</span></span>
+            <span class="day-opt__status">레이저실 1 시술 중</span>
+          </label>
+        </div>
+      </div>
+      <div class="day-call__side">
+        <div class="day-call__label">선택됨</div>
+        <div class="day-call__picked is-empty" data-day-picked=""></div>
+        <div class="day-call__label">호출할 시술 · <span data-day-pick-count="">0</span>개</div>
+        <ul class="day-call__procs" data-day-pick-procs=""></ul>
+      </div>
+    </div>
+    <div class="day-call__foot">
+      <button type="submit" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-pick-submit="" data-label="호출" data-empty-label="의사를 선택하세요" disabled="">의사를 선택하세요</button>
+    </div>
+  </form></div>
+<div id="room-70a36359-79ea-5e38-ab67-ba8b68dcbc7c" class="day-pop day-pick day-pick--single" role="dialog" aria-label="레이저실 2" data-day-pop-align="start" hidden="">
+<form class="day-call__form" data-day-room="" hx-post="/board/visits/70a36359-79ea-5e38-ab67-ba8b68dcbc7c/room-move" hx-params="mode,roomId" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+  <div class="day-call__list">
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="9716f9c1-128b-54b5-81c5-2a1e4c2ac10b"><span class="day-opt__text"><span class="day-opt__name">시술실 E</span></span><span class="day-opt__status is-free">비어 있음</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="dc8bac9a-e124-589e-8272-bcd80bc0b13b"><span class="day-opt__text"><span class="day-opt__name">시술실 A</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="263c5a99-26f0-565a-ab0e-9f4c018d0f6d"><span class="day-opt__text"><span class="day-opt__name">시술실 B</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="f4d3d869-d48b-5187-8da2-4eb4a559f4c7"><span class="day-opt__text"><span class="day-opt__name">시술실 C</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="559b2862-250b-529a-8532-a880349c1004"><span class="day-opt__text"><span class="day-opt__name">시술실 D</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="a93fcff7-0c23-57f1-a413-4c7908b72e4c"><span class="day-opt__text"><span class="day-opt__name">레이저실 1</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="eb8b66af-5c8d-5f48-bcd1-9e69f33c2109"><span class="day-opt__text"><span class="day-opt__name">레이저실 3</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="3ccec027-800e-5892-900a-410e797678aa"><span class="day-opt__text"><span class="day-opt__name">회복실</span></span><span class="day-opt__status">배정됨</span></label>
+  </div>
+  <div class="day-call__foot day-roompick__foot"><button type="submit" name="mode" value="hold" class="ms-btn ms-btn--outline ms-btn--s day-btn--full" data-day-room-submit="" disabled="">점유 이동</button>
+    <button type="submit" name="mode" value="all" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-room-submit="" disabled="">이동</button>
+  </div>
+</form></div>
+<div id="room-146d8304-d0a4-5de8-bdd6-cd3ca89716eb" class="day-pop day-pick day-pick--single" role="dialog" aria-label="시술실 B" data-day-pop-align="start" hidden="">
+<div class="day-call__foot"><button type="button" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" hx-post="/board/visits/146d8304-d0a4-5de8-bdd6-cd3ca89716eb/room-return" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">복귀하기</button></div></div><div id="more-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed" class="day-pop day-menu" role="menu" aria-label="레이저 토닝 더보기" hidden=""><button type="button" class="day-menu__row" role="menuitem" data-day-open-dialog="confirm-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed">시작 취소</button></div><dialog id="confirm-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed" class="ms-modal day-modal day-modal--confirm" role="alertdialog" aria-labelledby="confirm-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed-title">
+  <div class="day-confirm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" class="day-ic day-ic--red" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.21351 2.06689C7.71406 1.84402 8.28567 1.84402 8.78622 2.06689C9.1351 2.22222 9.38697 2.50695 9.60587 2.81677C9.82287 3.12392 10.0616 3.53748 10.3521 4.04064L13.7594 9.94217C14.0499 10.4453 14.2886 10.8589 14.4461 11.2004C14.605 11.5449 14.7256 11.9053 14.6857 12.2852C14.6284 12.8301 14.3426 13.3251 13.8994 13.6472C13.5904 13.8716 13.2179 13.9474 12.8401 13.9821C12.4656 14.0164 11.9881 14.0164 11.4071 14.0164H4.59264C4.01164 14.0164 3.53411 14.0164 3.15961 13.9821C2.78185 13.9474 2.40933 13.8716 2.10036 13.6472C1.65708 13.3251 1.37128 12.8301 1.31401 12.2852C1.27409 11.9053 1.39474 11.5449 1.5536 11.2004C1.7111 10.8589 1.94987 10.4453 2.24038 9.94216L5.64761 4.04064C5.9381 3.53748 6.17685 3.12392 6.39386 2.81677C6.61275 2.50695 6.86462 2.22222 7.21351 2.06689ZM7.99997 5.39974C8.33134 5.39974 8.59997 5.66837 8.59997 5.99974V8.66641C8.59997 8.99778 8.33134 9.26641 7.99997 9.26641C7.6686 9.26641 7.39997 8.99778 7.39997 8.66641V5.99974C7.39997 5.66837 7.6686 5.39974 7.99997 5.39974ZM8.66655 10.9997C8.66655 11.3679 8.36807 11.6664 7.99989 11.6664C7.6317 11.6664 7.33322 11.3679 7.33322 10.9997C7.33322 10.6315 7.6317 10.3331 7.99989 10.3331C8.36807 10.3331 8.66655 10.6315 8.66655 10.9997Z"></path></svg>
+    <h2 class="day-confirm__title" id="confirm-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed-title">레이저 토닝 시작을 취소할까요?</h2>
+    <div class="day-confirm__foot">
+      <button type="button" class="ms-btn day-btn--black ms-btn--s day-btn--full" data-close-dialog="">닫기</button>
+      <button type="button" class="ms-btn day-btn--solid-red ms-btn--s day-btn--full" data-close-dialog="" hx-post="/board/tasks/8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed/undo-start" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">시작 취소</button>
+    </div>
+  </div>
+</dialog><div id="doctor-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed" class="day-pop day-pick day-pick--single" role="dialog" aria-label="원장 변경" data-day-pop-align="start" hidden=""><form class="day-call__form" data-day-pick="" hx-post="/board/tasks/8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed/doctor" hx-params="doctorStaffId" hx-target="#board-main" hx-swap="innerHTML" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+    <input type="hidden" name="target" value="" data-day-pick-target="">
+    <input type="hidden" name="doctorStaffId" value="" data-day-pick-doctor="">
+    <div class="day-call__head">
+      <h2 class="day-call__title" id="doctor-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed-title">원장 변경</h2><span class="day-call__where"></span>
+      <button type="button" class="day-modal__close" data-day-pop-close="" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+    </div>
+    <div class="day-call__cols">
+      <div class="day-call__pick">
+        <label class="ms-input ms-input--m  ">
+  <input type="search" name="doctor_q" value="" placeholder="검색" aria-label="의사 검색" autocomplete="off" data-day-clearable="" data-filter-list="doctor-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed-list">
+  <button type="button" class="day-input__clear" data-day-clear="" aria-label="입력 삭제" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14L11.1067 11.1067M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z"></path></svg>
+</label>
+        <div class="day-call__list" id="doctor-8bdfc0a0-1987-5ca7-9151-82c5ed33a3ed-list">
+          <div class="day-call__label">선택됨</div>
+          <div class="day-call__picked is-empty" data-day-picked=""></div>
+          <div class="day-call__label">전체</div><label class="day-opt" data-filter-text="박지호">
+            <input type="radio" class="day-opt__radio" name="pick" value="d3b892a4-364d-5826-b99b-a1e3c073caa5">
+            <span class="day-avatar day-avatar--1" aria-hidden="true">지호</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">박지호</span></span>
+            <span class="day-opt__status is-free">비어 있음</span>
+          </label><label class="day-opt" data-filter-text="김도윤">
+            <input type="radio" class="day-opt__radio" name="pick" value="83f0c7ff-cef5-56a1-9536-da2f36819080">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">도윤</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">김도윤</span></span>
+            <span class="day-opt__status">시술실 B 시술 중</span>
+          </label><label class="day-opt" data-filter-text="이서연">
+            <input type="radio" class="day-opt__radio" name="pick" value="4de87e75-ac00-5706-beae-1959b5387257">
+            <span class="day-avatar day-avatar--2" aria-hidden="true">서연</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">이서연</span></span>
+            <span class="day-opt__status">레이저실 1 시술 중</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="day-call__foot">
+      <button type="submit" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-pick-submit="" data-label="원장 변경" data-empty-label="의사를 선택하세요" disabled="">의사를 선택하세요</button>
+    </div>
+  </form></div>
+<div id="room-2964e5f9-0053-58bf-93b9-5698dad7ad8b" class="day-pop day-pick day-pick--single" role="dialog" aria-label="레이저실 3" data-day-pop-align="start" hidden="">
+<form class="day-call__form" data-day-room="" hx-post="/board/visits/2964e5f9-0053-58bf-93b9-5698dad7ad8b/room-move" hx-params="mode,roomId" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+  <div class="day-call__list">
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="9716f9c1-128b-54b5-81c5-2a1e4c2ac10b"><span class="day-opt__text"><span class="day-opt__name">시술실 E</span></span><span class="day-opt__status is-free">비어 있음</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="dc8bac9a-e124-589e-8272-bcd80bc0b13b"><span class="day-opt__text"><span class="day-opt__name">시술실 A</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="263c5a99-26f0-565a-ab0e-9f4c018d0f6d"><span class="day-opt__text"><span class="day-opt__name">시술실 B</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="f4d3d869-d48b-5187-8da2-4eb4a559f4c7"><span class="day-opt__text"><span class="day-opt__name">시술실 C</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="559b2862-250b-529a-8532-a880349c1004"><span class="day-opt__text"><span class="day-opt__name">시술실 D</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="a93fcff7-0c23-57f1-a413-4c7908b72e4c"><span class="day-opt__text"><span class="day-opt__name">레이저실 1</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="bbb4db5c-bc5b-5a6e-b4a2-6f05bbb6f57b"><span class="day-opt__text"><span class="day-opt__name">레이저실 2</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="3ccec027-800e-5892-900a-410e797678aa"><span class="day-opt__text"><span class="day-opt__name">회복실</span></span><span class="day-opt__status">배정됨</span></label>
+  </div>
+  <div class="day-call__foot day-roompick__foot"><button type="submit" name="mode" value="hold" class="ms-btn ms-btn--outline ms-btn--s day-btn--full" data-day-room-submit="" disabled="">점유 이동</button>
+    <button type="submit" name="mode" value="all" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-room-submit="" disabled="">이동</button>
+  </div>
+</form></div><div id="more-6199e82e-d0bf-58f7-80d5-a0cf9ca57bdb" class="day-pop day-menu" role="menu" aria-label="물광주사 더보기" hidden=""><button type="button" class="day-menu__row" role="menuitem" data-day-open-dialog="confirm-6199e82e-d0bf-58f7-80d5-a0cf9ca57bdb">완료 취소</button></div><dialog id="confirm-6199e82e-d0bf-58f7-80d5-a0cf9ca57bdb" class="ms-modal day-modal day-modal--confirm" role="alertdialog" aria-labelledby="confirm-6199e82e-d0bf-58f7-80d5-a0cf9ca57bdb-title">
+  <div class="day-confirm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" class="day-ic day-ic--red" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.21351 2.06689C7.71406 1.84402 8.28567 1.84402 8.78622 2.06689C9.1351 2.22222 9.38697 2.50695 9.60587 2.81677C9.82287 3.12392 10.0616 3.53748 10.3521 4.04064L13.7594 9.94217C14.0499 10.4453 14.2886 10.8589 14.4461 11.2004C14.605 11.5449 14.7256 11.9053 14.6857 12.2852C14.6284 12.8301 14.3426 13.3251 13.8994 13.6472C13.5904 13.8716 13.2179 13.9474 12.8401 13.9821C12.4656 14.0164 11.9881 14.0164 11.4071 14.0164H4.59264C4.01164 14.0164 3.53411 14.0164 3.15961 13.9821C2.78185 13.9474 2.40933 13.8716 2.10036 13.6472C1.65708 13.3251 1.37128 12.8301 1.31401 12.2852C1.27409 11.9053 1.39474 11.5449 1.5536 11.2004C1.7111 10.8589 1.94987 10.4453 2.24038 9.94216L5.64761 4.04064C5.9381 3.53748 6.17685 3.12392 6.39386 2.81677C6.61275 2.50695 6.86462 2.22222 7.21351 2.06689ZM7.99997 5.39974C8.33134 5.39974 8.59997 5.66837 8.59997 5.99974V8.66641C8.59997 8.99778 8.33134 9.26641 7.99997 9.26641C7.6686 9.26641 7.39997 8.99778 7.39997 8.66641V5.99974C7.39997 5.66837 7.6686 5.39974 7.99997 5.39974ZM8.66655 10.9997C8.66655 11.3679 8.36807 11.6664 7.99989 11.6664C7.6317 11.6664 7.33322 11.3679 7.33322 10.9997C7.33322 10.6315 7.6317 10.3331 7.99989 10.3331C8.36807 10.3331 8.66655 10.6315 8.66655 10.9997Z"></path></svg>
+    <h2 class="day-confirm__title" id="confirm-6199e82e-d0bf-58f7-80d5-a0cf9ca57bdb-title">물광주사 완료를 취소할까요?</h2>
+    <div class="day-confirm__foot">
+      <button type="button" class="ms-btn day-btn--black ms-btn--s day-btn--full" data-close-dialog="">닫기</button>
+      <button type="button" class="ms-btn day-btn--solid-red ms-btn--s day-btn--full" data-close-dialog="" hx-post="/board/tasks/6199e82e-d0bf-58f7-80d5-a0cf9ca57bdb/undo-finish" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="this" data-day-write="">완료 취소</button>
+    </div>
+  </div>
+</dialog><div id="call-0b93a19b-bed7-5373-9033-c75b0dad3e7b" class="day-pop day-pick day-pick--wide" role="dialog" aria-label="의사 호출" data-day-pop-align="start" hidden=""><form class="day-call__form" data-day-pick="" id="call-0b93a19b-bed7-5373-9033-c75b0dad3e7b-form" data-day-clear-checks="0b93a19b-bed7-5373-9033-c75b0dad3e7b" hx-post="/board/visits/0b93a19b-bed7-5373-9033-c75b0dad3e7b/calls" hx-params="taskIds,target,doctorStaffId" hx-target="#board-main" hx-swap="innerHTML" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+    <input type="hidden" name="target" value="" data-day-pick-target="">
+    <input type="hidden" name="doctorStaffId" value="" data-day-pick-doctor="">
+    <div class="day-call__head">
+      <h2 class="day-call__title" id="call-0b93a19b-bed7-5373-9033-c75b0dad3e7b-title">의사 호출</h2><span class="day-call__where">시술실 C · 윤다온</span>
+      <button type="button" class="day-modal__close" data-day-pop-close="" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+    </div>
+    <div class="day-call__cols">
+      <div class="day-call__pick">
+        <label class="ms-input ms-input--m  ">
+  <input type="search" name="doctor_q" value="" placeholder="검색" aria-label="의사 검색" autocomplete="off" data-day-clearable="" data-filter-list="call-0b93a19b-bed7-5373-9033-c75b0dad3e7b-list">
+  <button type="button" class="day-input__clear" data-day-clear="" aria-label="입력 삭제" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14L11.1067 11.1067M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z"></path></svg>
+</label>
+        <div class="day-call__list" id="call-0b93a19b-bed7-5373-9033-c75b0dad3e7b-list"><div class="day-call__label">추천</div>
+          <label class="day-opt" data-filter-text="모든 의사">
+            <input type="radio" class="day-opt__radio" name="pick" value="all">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">ALL</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">모든 의사</span><span class="day-opt__sub">콜 잡은 원장이 집도</span></span>
+          </label><div class="day-call__label">전체</div><label class="day-opt" data-filter-text="박지호">
+            <input type="radio" class="day-opt__radio" name="pick" value="d3b892a4-364d-5826-b99b-a1e3c073caa5">
+            <span class="day-avatar day-avatar--1" aria-hidden="true">지호</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">박지호</span></span>
+            <span class="day-opt__status is-free">비어 있음</span>
+          </label><label class="day-opt" data-filter-text="김도윤">
+            <input type="radio" class="day-opt__radio" name="pick" value="83f0c7ff-cef5-56a1-9536-da2f36819080">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">도윤</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">김도윤</span></span>
+            <span class="day-opt__status">시술실 B 시술 중</span>
+          </label><label class="day-opt" data-filter-text="이서연">
+            <input type="radio" class="day-opt__radio" name="pick" value="4de87e75-ac00-5706-beae-1959b5387257">
+            <span class="day-avatar day-avatar--2" aria-hidden="true">서연</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">이서연</span></span>
+            <span class="day-opt__status">레이저실 1 시술 중</span>
+          </label>
+        </div>
+      </div>
+      <div class="day-call__side">
+        <div class="day-call__label">선택됨</div>
+        <div class="day-call__picked is-empty" data-day-picked=""></div>
+        <div class="day-call__label">호출할 시술 · <span data-day-pick-count="">0</span>개</div>
+        <ul class="day-call__procs" data-day-pick-procs=""></ul>
+      </div>
+    </div>
+    <div class="day-call__foot">
+      <button type="submit" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-pick-submit="" data-label="호출" data-empty-label="의사를 선택하세요" disabled="">의사를 선택하세요</button>
+    </div>
+  </form></div>
+<div id="room-0b93a19b-bed7-5373-9033-c75b0dad3e7b" class="day-pop day-pick day-pick--single" role="dialog" aria-label="시술실 C" data-day-pop-align="start" hidden="">
+<form class="day-call__form" data-day-room="" hx-post="/board/visits/0b93a19b-bed7-5373-9033-c75b0dad3e7b/room-move" hx-params="mode,roomId" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+  <div class="day-call__list">
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="9716f9c1-128b-54b5-81c5-2a1e4c2ac10b"><span class="day-opt__text"><span class="day-opt__name">시술실 E</span></span><span class="day-opt__status is-free">비어 있음</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="dc8bac9a-e124-589e-8272-bcd80bc0b13b"><span class="day-opt__text"><span class="day-opt__name">시술실 A</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="263c5a99-26f0-565a-ab0e-9f4c018d0f6d"><span class="day-opt__text"><span class="day-opt__name">시술실 B</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="559b2862-250b-529a-8532-a880349c1004"><span class="day-opt__text"><span class="day-opt__name">시술실 D</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="a93fcff7-0c23-57f1-a413-4c7908b72e4c"><span class="day-opt__text"><span class="day-opt__name">레이저실 1</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="bbb4db5c-bc5b-5a6e-b4a2-6f05bbb6f57b"><span class="day-opt__text"><span class="day-opt__name">레이저실 2</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="eb8b66af-5c8d-5f48-bcd1-9e69f33c2109"><span class="day-opt__text"><span class="day-opt__name">레이저실 3</span></span><span class="day-opt__status">배정됨</span></label>
+    <label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId" value="3ccec027-800e-5892-900a-410e797678aa"><span class="day-opt__text"><span class="day-opt__name">회복실</span></span><span class="day-opt__status">배정됨</span></label>
+  </div>
+  <div class="day-call__foot day-roompick__foot"><button type="submit" name="mode" value="hold" class="ms-btn ms-btn--outline ms-btn--s day-btn--full" data-day-room-submit="" disabled="">점유 이동</button>
+    <button type="submit" name="mode" value="all" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-room-submit="" disabled="">이동</button>
+  </div>
+</form></div>
+<div id="accept-7bcc9cf1-f16f-59ed-a322-ebc902ddc4d2" class="day-pop day-pick day-pick--single" role="dialog" aria-label="수락할 원장" data-day-pop-align="start" hidden=""><form class="day-call__form" data-day-pick="" hx-post="/board/calls/7bcc9cf1-f16f-59ed-a322-ebc902ddc4d2/accept" hx-params="doctorStaffId" hx-target="#board-main" hx-swap="innerHTML" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+    <input type="hidden" name="target" value="" data-day-pick-target="">
+    <input type="hidden" name="doctorStaffId" value="" data-day-pick-doctor="">
+    <div class="day-call__head">
+      <h2 class="day-call__title" id="accept-7bcc9cf1-f16f-59ed-a322-ebc902ddc4d2-title">수락할 원장</h2><span class="day-call__where"></span>
+      <button type="button" class="day-modal__close" data-day-pop-close="" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+    </div>
+    <div class="day-call__cols">
+      <div class="day-call__pick">
+        <label class="ms-input ms-input--m  ">
+  <input type="search" name="doctor_q" value="" placeholder="검색" aria-label="의사 검색" autocomplete="off" data-day-clearable="" data-filter-list="accept-7bcc9cf1-f16f-59ed-a322-ebc902ddc4d2-list">
+  <button type="button" class="day-input__clear" data-day-clear="" aria-label="입력 삭제" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14L11.1067 11.1067M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z"></path></svg>
+</label>
+        <div class="day-call__list" id="accept-7bcc9cf1-f16f-59ed-a322-ebc902ddc4d2-list">
+          <div class="day-call__label">선택됨</div>
+          <div class="day-call__picked is-empty" data-day-picked=""></div>
+          <div class="day-call__label">전체</div><label class="day-opt" data-filter-text="박지호">
+            <input type="radio" class="day-opt__radio" name="pick" value="d3b892a4-364d-5826-b99b-a1e3c073caa5">
+            <span class="day-avatar day-avatar--1" aria-hidden="true">지호</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">박지호</span></span>
+            <span class="day-opt__status is-free">비어 있음</span>
+          </label><label class="day-opt" data-filter-text="김도윤">
+            <input type="radio" class="day-opt__radio" name="pick" value="83f0c7ff-cef5-56a1-9536-da2f36819080">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">도윤</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">김도윤</span></span>
+            <span class="day-opt__status">시술실 B 시술 중</span>
+          </label><label class="day-opt" data-filter-text="이서연">
+            <input type="radio" class="day-opt__radio" name="pick" value="4de87e75-ac00-5706-beae-1959b5387257">
+            <span class="day-avatar day-avatar--2" aria-hidden="true">서연</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">이서연</span></span>
+            <span class="day-opt__status">레이저실 1 시술 중</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="day-call__foot">
+      <button type="submit" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-pick-submit="" data-label="수락" data-empty-label="의사를 선택하세요" disabled="">의사를 선택하세요</button>
+    </div>
+  </form></div>
+<div id="accept-f0604e07-ecca-5aed-a17b-d96d57b69114" class="day-pop day-pick day-pick--single" role="dialog" aria-label="수락할 원장" data-day-pop-align="start" hidden=""><form class="day-call__form" data-day-pick="" hx-post="/board/calls/f0604e07-ecca-5aed-a17b-d96d57b69114/accept" hx-params="doctorStaffId" hx-target="#board-main" hx-swap="innerHTML" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+    <input type="hidden" name="target" value="" data-day-pick-target="">
+    <input type="hidden" name="doctorStaffId" value="" data-day-pick-doctor="">
+    <div class="day-call__head">
+      <h2 class="day-call__title" id="accept-f0604e07-ecca-5aed-a17b-d96d57b69114-title">수락할 원장</h2><span class="day-call__where"></span>
+      <button type="button" class="day-modal__close" data-day-pop-close="" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+    </div>
+    <div class="day-call__cols">
+      <div class="day-call__pick">
+        <label class="ms-input ms-input--m  ">
+  <input type="search" name="doctor_q" value="" placeholder="검색" aria-label="의사 검색" autocomplete="off" data-day-clearable="" data-filter-list="accept-f0604e07-ecca-5aed-a17b-d96d57b69114-list">
+  <button type="button" class="day-input__clear" data-day-clear="" aria-label="입력 삭제" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14L11.1067 11.1067M12.6667 7.33333C12.6667 10.2789 10.2789 12.6667 7.33333 12.6667C4.38781 12.6667 2 10.2789 2 7.33333C2 4.38781 4.38781 2 7.33333 2C10.2789 2 12.6667 4.38781 12.6667 7.33333Z"></path></svg>
+</label>
+        <div class="day-call__list" id="accept-f0604e07-ecca-5aed-a17b-d96d57b69114-list">
+          <div class="day-call__label">선택됨</div>
+          <div class="day-call__picked is-empty" data-day-picked=""></div>
+          <div class="day-call__label">전체</div><label class="day-opt" data-filter-text="박지호">
+            <input type="radio" class="day-opt__radio" name="pick" value="d3b892a4-364d-5826-b99b-a1e3c073caa5">
+            <span class="day-avatar day-avatar--1" aria-hidden="true">지호</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">박지호</span></span>
+            <span class="day-opt__status is-free">비어 있음</span>
+          </label><label class="day-opt" data-filter-text="김도윤">
+            <input type="radio" class="day-opt__radio" name="pick" value="83f0c7ff-cef5-56a1-9536-da2f36819080">
+            <span class="day-avatar day-avatar--0" aria-hidden="true">도윤</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">김도윤</span></span>
+            <span class="day-opt__status">시술실 B 시술 중</span>
+          </label><label class="day-opt" data-filter-text="이서연">
+            <input type="radio" class="day-opt__radio" name="pick" value="4de87e75-ac00-5706-beae-1959b5387257">
+            <span class="day-avatar day-avatar--2" aria-hidden="true">서연</span>
+            <span class="day-opt__text"><span class="day-opt__name" data-day-pick-name="">이서연</span></span>
+            <span class="day-opt__status">레이저실 1 시술 중</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="day-call__foot">
+      <button type="submit" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" data-day-pick-submit="" data-label="수락" data-empty-label="의사를 선택하세요" disabled="">의사를 선택하세요</button>
+    </div>
+  </form></div>
+</div>
+  </div><template data-day-toast-on="403"><div class="day-toast day-toast--error" data-day-toast="" role="alert"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16" class="day-ic" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.21351 2.06689C7.71406 1.84402 8.28567 1.84402 8.78622 2.06689C9.1351 2.22222 9.38697 2.50695 9.60587 2.81677C9.82287 3.12392 10.0616 3.53748 10.3521 4.04064L13.7594 9.94217C14.0499 10.4453 14.2886 10.8589 14.4461 11.2004C14.605 11.5449 14.7256 11.9053 14.6857 12.2852C14.6284 12.8301 14.3426 13.3251 13.8994 13.6472C13.5904 13.8716 13.2179 13.9474 12.8401 13.9821C12.4656 14.0164 11.9881 14.0164 11.4071 14.0164H4.59264C4.01164 14.0164 3.53411 14.0164 3.15961 13.9821C2.78185 13.9474 2.40933 13.8716 2.10036 13.6472C1.65708 13.3251 1.37128 12.8301 1.31401 12.2852C1.27409 11.9053 1.39474 11.5449 1.5536 11.2004C1.7111 10.8589 1.94987 10.4453 2.24038 9.94216L5.64761 4.04064C5.9381 3.53748 6.17685 3.12392 6.39386 2.81677C6.61275 2.50695 6.86462 2.22222 7.21351 2.06689ZM7.99997 5.39974C8.33134 5.39974 8.59997 5.66837 8.59997 5.99974V8.66641C8.59997 8.99778 8.33134 9.26641 7.99997 9.26641C7.6686 9.26641 7.39997 8.99778 7.39997 8.66641V5.99974C7.39997 5.66837 7.6686 5.39974 7.99997 5.39974ZM8.66655 10.9997C8.66655 11.3679 8.36807 11.6664 7.99989 11.6664C7.6317 11.6664 7.33322 11.3679 7.33322 10.9997C7.33322 10.6315 7.6317 10.3331 7.99989 10.3331C8.36807 10.3331 8.66655 10.6315 8.66655 10.9997Z"></path></svg><span>이 화면을 볼 권한이 없습니다. 관리자에게 문의해 주세요</span></div></template><template data-day-toast-on="413"><div class="day-toast day-toast--error" data-day-toast="" role="alert"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16" class="day-ic" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.21351 2.06689C7.71406 1.84402 8.28567 1.84402 8.78622 2.06689C9.1351 2.22222 9.38697 2.50695 9.60587 2.81677C9.82287 3.12392 10.0616 3.53748 10.3521 4.04064L13.7594 9.94217C14.0499 10.4453 14.2886 10.8589 14.4461 11.2004C14.605 11.5449 14.7256 11.9053 14.6857 12.2852C14.6284 12.8301 14.3426 13.3251 13.8994 13.6472C13.5904 13.8716 13.2179 13.9474 12.8401 13.9821C12.4656 14.0164 11.9881 14.0164 11.4071 14.0164H4.59264C4.01164 14.0164 3.53411 14.0164 3.15961 13.9821C2.78185 13.9474 2.40933 13.8716 2.10036 13.6472C1.65708 13.3251 1.37128 12.8301 1.31401 12.2852C1.27409 11.9053 1.39474 11.5449 1.5536 11.2004C1.7111 10.8589 1.94987 10.4453 2.24038 9.94216L5.64761 4.04064C5.9381 3.53748 6.17685 3.12392 6.39386 2.81677C6.61275 2.50695 6.86462 2.22222 7.21351 2.06689ZM7.99997 5.39974C8.33134 5.39974 8.59997 5.66837 8.59997 5.99974V8.66641C8.59997 8.99778 8.33134 9.26641 7.99997 9.26641C7.6686 9.26641 7.39997 8.99778 7.39997 8.66641V5.99974C7.39997 5.66837 7.6686 5.39974 7.99997 5.39974ZM8.66655 10.9997C8.66655 11.3679 8.36807 11.6664 7.99989 11.6664C7.6317 11.6664 7.33322 11.3679 7.33322 10.9997C7.33322 10.6315 7.6317 10.3331 7.99989 10.3331C8.36807 10.3331 8.66655 10.6315 8.66655 10.9997Z"></path></svg><span>한 번에 올릴 수 있는 용량(100MB)을 넘었습니다</span></div></template><template data-day-toast-on="500"><div class="day-toast day-toast--error" data-day-toast="" role="alert"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16" class="day-ic" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.21351 2.06689C7.71406 1.84402 8.28567 1.84402 8.78622 2.06689C9.1351 2.22222 9.38697 2.50695 9.60587 2.81677C9.82287 3.12392 10.0616 3.53748 10.3521 4.04064L13.7594 9.94217C14.0499 10.4453 14.2886 10.8589 14.4461 11.2004C14.605 11.5449 14.7256 11.9053 14.6857 12.2852C14.6284 12.8301 14.3426 13.3251 13.8994 13.6472C13.5904 13.8716 13.2179 13.9474 12.8401 13.9821C12.4656 14.0164 11.9881 14.0164 11.4071 14.0164H4.59264C4.01164 14.0164 3.53411 14.0164 3.15961 13.9821C2.78185 13.9474 2.40933 13.8716 2.10036 13.6472C1.65708 13.3251 1.37128 12.8301 1.31401 12.2852C1.27409 11.9053 1.39474 11.5449 1.5536 11.2004C1.7111 10.8589 1.94987 10.4453 2.24038 9.94216L5.64761 4.04064C5.9381 3.53748 6.17685 3.12392 6.39386 2.81677C6.61275 2.50695 6.86462 2.22222 7.21351 2.06689ZM7.99997 5.39974C8.33134 5.39974 8.59997 5.66837 8.59997 5.99974V8.66641C8.59997 8.99778 8.33134 9.26641 7.99997 9.26641C7.6686 9.26641 7.39997 8.99778 7.39997 8.66641V5.99974C7.39997 5.66837 7.6686 5.39974 7.99997 5.39974ZM8.66655 10.9997C8.66655 11.3679 8.36807 11.6664 7.99989 11.6664C7.6317 11.6664 7.33322 11.3679 7.33322 10.9997C7.33322 10.6315 7.6317 10.3331 7.99989 10.3331C8.36807 10.3331 8.66655 10.6315 8.66655 10.9997Z"></path></svg><span>일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.</span></div></template>
+</div>
+      </main>
+    </div>
+  </div><div id="modal-root"></div>
+  <div id="customer-chart-root"></div>
+  <div id="day-toasts" class="day-toasts" aria-live="polite" popover="manual"></div>
+
+</body></html>

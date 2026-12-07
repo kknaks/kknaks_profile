@@ -1,0 +1,376 @@
+{
+ "folders": [
+  "status",
+  "status/reservation-board",
+  "status/hospital-board",
+  "status/procedure-board",
+  "reservation",
+  "customer",
+  "procedure",
+  "sales",
+  "settings",
+  "_no-rail",
+  "_no-rail/auth",
+  "_no-rail/public",
+  "_no-rail/agency",
+  "_no-rail/kit"
+ ],
+ "labels": {
+  "status": "현황",
+  "status/reservation-board": "현황 · 예약 현황",
+  "status/hospital-board": "현황 · 원내 현황",
+  "status/procedure-board": "현황 · 시술 현황",
+  "reservation": "예약",
+  "customer": "고객",
+  "procedure": "시술",
+  "sales": "매출",
+  "settings": "설정",
+  "_no-rail": "레일 밖",
+  "_no-rail/auth": "로그인 · 권한 없음 — 레일 밖(로그인 전 · 권한 없음 셸)",
+  "_no-rail/public": "공개 안내 · 고객 문진 — 로그인 없이 여는 화면",
+  "_no-rail/agency": "에이전시 전용 셸(`/agency`, day.js 가 그리는 화면)",
+  "_no-rail/kit": "dev 컴포넌트 견본(`/dev/kit`) — 업무 화면 아님"
+ },
+ "pages": {
+  "agency-detail": {
+   "folder": "_no-rail/agency",
+   "why": "레일 밖"
+  },
+  "agency-home": {
+   "folder": "_no-rail/agency",
+   "why": "레일 밖"
+  },
+  "agency-list": {
+   "folder": "_no-rail/agency",
+   "why": "레일 밖"
+  },
+  "agency-login": {
+   "folder": "_no-rail/agency",
+   "why": "레일 밖"
+  },
+  "agency-new": {
+   "folder": "_no-rail/agency",
+   "why": "레일 밖"
+  },
+  "board-chart-assignee": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-chart-customer": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-chart-doctor": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-chart-photos": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-done-search-empty": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-inbox-call": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-inbox-done": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-memo-open": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-pop-call": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-pop-doctor": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-pop-more": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-pop-room": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-room": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board-toast-kos-failed": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "board": {
+   "folder": "status/procedure-board",
+   "why": "레일 status · 헤더 탭 시술 현황"
+  },
+  "chart-catalog-charge": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-catalog-purchase": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-info": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-memo-add": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-memo-empty-toast": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-pay-day": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-pay-filter": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-pay": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-visit-all": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-visit-filter": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-visit-memo": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-visit-search": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "chart-visit": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "customers-empty": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "customers-page2": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "customers-search": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "customers": {
+   "folder": "customer",
+   "why": "레일 customer"
+  },
+  "forbidden": {
+   "folder": "_no-rail/auth",
+   "why": "레일 밖"
+  },
+  "kit-board": {
+   "folder": "_no-rail/kit",
+   "why": "레일 밖"
+  },
+  "kit-modal": {
+   "folder": "_no-rail/kit",
+   "why": "레일 밖"
+  },
+  "kit": {
+   "folder": "_no-rail/kit",
+   "why": "레일 밖"
+  },
+  "login-expired": {
+   "folder": "_no-rail/auth",
+   "why": "레일 밖"
+  },
+  "login-failed": {
+   "folder": "_no-rail/auth",
+   "why": "레일 밖"
+  },
+  "login-logged-out": {
+   "folder": "_no-rail/auth",
+   "why": "레일 밖"
+  },
+  "login": {
+   "folder": "_no-rail/auth",
+   "why": "레일 밖"
+  },
+  "privacy": {
+   "folder": "_no-rail/public",
+   "why": "레일 밖"
+  },
+  "questionnaire-no-token": {
+   "folder": "_no-rail/public",
+   "why": "레일 밖"
+  },
+  "questionnaire": {
+   "folder": "_no-rail/public",
+   "why": "레일 밖"
+  },
+  "res-book-edit": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-book-new": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-book-who": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-ctx-cancel": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-ctx-companion": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-ctx": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-cancel": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-canceled": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-companion": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-completed": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-consultation-waiting": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-consultation": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-counselor": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-discharge": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-doctor": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-payreq-open": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-procedure-done": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-procedure-waiting": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-procedure": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-qr": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-reception": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-reserved": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-room": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-detail-scan": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-request-canceled": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-request-closed": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-request-confirmed": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-request-requested": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-toast-kos-failed": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "res-today-shifted": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "reservations-busy": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "reservations-calendar": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "reservations-filter": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "reservations-here": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "reservations-notice-edit": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "reservations": {
+   "folder": "status/reservation-board",
+   "why": "레일 status · 헤더 탭 예약 현황"
+  },
+  "support": {
+   "folder": "_no-rail/public",
+   "why": "레일 밖"
+  }
+ }
+}
