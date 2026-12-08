@@ -1,0 +1,86 @@
+{
+ "idempotency_key": "day/day-reservations-fix3-c-detail",
+ "title": "C. 예약 상세 — 예약 단계 바닥 · 지정원장 · 버튼 자리 · 고객 정보 수정 · 문진 날짜 + 시각 · 저장된 통역 · 귀가희망시각 · 희망시술 줄 (DAY-SPEC-007 고침 19 D1 · D3 ~ D7 · T3 · OQ-D80 · 000 ⑬ · 003 ㉖)",
+ "product_id": "day",
+ "document_root": "products/day",
+ "contract_version": 1,
+ "risk_level": "L3",
+ "target_specs": [
+  "DAY-SPEC-007",
+  "DAY-SPEC-003",
+  "DAY-SPEC-000"
+ ],
+ "spec_baseline_revision": "45a2e7e3924d303a43b71a52a5a2bdca8f473d2e",
+ "target_delta": [
+  "[계약 원천] mediness draft PR #981 브랜치 kknaksss/day-reservations-fix3-spec ccc55604e337ca2947fb8b4185504fb6000c2c02(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — DAY-SPEC-007 고침 19(+ 보충 · 고침 2) · 006 개정 ㉑ · 000 개정 ⑬ · 003 개정 ㉖ · 008 개정 ⑤ · 문서 검수 review-doc-1 · 2 반영 · 미머지(최초 Delivery = spec-baseline:pending · 구현 끝난 뒤 사람이 머지 · 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속). main(45a2e7e3) 판 DAY-SPEC-000 · 003 · 006 · 007 · 008 은 개정 전이라 이 계약의 근거가 아니다. 사용자 결정 2026-12-08: 큰 묶음 3개(A 예약 등록 · 통역 데이터 · B 현황판 · C 예약 상세) · 한 Issue 안에 BE · 웹 · 앱 · 테스트 = 건드린 부분만 · C 는 A migration 뒤 · B 독립 · 코드 기준 CENTURION_DAY origin/dev d855df18(alembic head 0044_prescriptions_checked).",
+  "[D1] DAY-SPEC-007 §3 고침 19 「D1」 · U-5 · U-9 · 경계 표: 예약 단계(오늘 · 앞날) 바닥 [상담사 ▴] · [관리실 ▴] 없음 · 접수부터 그대로 · 서버 쓰기 그대로([접수] = W6 한 건) · `templates/partials/reservations_detail.html:286-302` 조건 · 앞날 빈 바닥 줄 모양 = OQ-D82(SPEC 미정 — 구현 때 모양을 Issue 에 적고 사람 확인).",
+  "[D3] 「의사 지정」 → 「지정원장」: 상세 줄 이름(`reservations_detail.html:184`) · 값 단추 title 「지정원장 바꾸기」(:188) · 알림 「지정원장 · {값}」(`routers/reservation_detail.py:112`) · 앱 `app/lib/core/reservation_copy.dart:98` · 글자 대조 시험 · 「담당의」 그대로.",
+  "[D4] [여권 스캔] = 「신분확인」 줄 오른쪽 · [문진 QR] = 「초진 문진」 줄 오른쪽(`reservations_detail.html:120-123` `display_buttons` → `:131-141`) · 조건 · 팝오버 그대로 · 앱 같은 자리(`app/lib/ui/reservation_detail.dart:155` · `:243-251` · `:349` · `display_flows.dart`).",
+  "[D5] DAY-SPEC-007 §3 고침 19 「D5」 · Rule 19 · API 두 줄: 이름 줄 오른쪽 [고객 정보 수정](모든 단계 · 모든 날짜 · `reservation.detail` edit) · 그 자리 수정(성명(여권) 인풋 · 연락처 국가번호 셀렉트 + 번호(`phoneFormat`) · 생년월일 + 성별 · 국적 + 통역) · [취소] · [저장] · 고객 칸 6줄 보기 · 수정 모두 28px 줄(모달 크기 안 변함 — 시안 measure D1 = D2) · `GET /reservations/visits/{visit_id}/customer/edit` · `PUT /reservations/visits/{visit_id}/customer`(이름 제안) · 바뀐 칸만 · KOS 칸 = `services/customer_personal.py:42-85` `queue()` 한 행(`profile` 이름 · 휴대폰 + `passport` 생년월일 · 성별 · 국적 · 순서 키 `customer:{id}`) · 통역 = DAY 만 · 고객 언어 안 건드림 · 갈래 = 고객 차트 편집 `services/customer_profile.py` `save()` 와 같음(연결 없는 병원 = DAY 바로 저장 · confirmed / KOS 고객 연결 없음 = 409 코드 이름 없음 · 「연결된 고객 정보를 확인할 수 없어요.」) · 한도 = `customer_profile.py:36-48` · `normalize_phone` · 방문 날짜 · 단계 검사 없음 · 결과 SSE.",
+  "[D6] 「제출됨 · YYYY.MM.DD HH:MM」(`services/questionnaire_reads.py:74` 값 꼴 · `dotted()`) · 진행 줄 「고객이 입력 중 · YYYY.MM.DD HH:MM」 · 「제출됨 · …」(`services/displays.py:572-573`) · 앱 진행 줄 = ISO → KST 같은 꼴(`display_flows.dart:87-88`) · OQ-D48 닫음.",
+  "[D7 · T3] 「국적/통역」 = `{국적} / {언어 이름}` · 비면 국적만 · 「외국인 = 통역필요」 추정 없앰(`reservations_detail.html:130` · 앱 `reservation_detail.dart:316-318` · `reservation_copy.dart:73-74`).",
+  "[OQ-D80 · 사용자 결정 12-08] 「예약 정보」 유입채널 아래 보기 전용 두 줄 「귀가희망시각」(`visit.desired_discharge_at` KST `HH:MM`) · 「희망시술」(`visit.desired_procedure_note` 여러 줄) · 라벨 = 등록 창 라벨 · 없음 「—」 · 모든 단계 · 웹 · 앱 · 고치는 동작 없음(OQ-D79).",
+  "[BE ↔ 웹 · 앱 계약 — 이름 그대로 · DAY-SPEC-007 「앱 JSON 짝」 고침 19 · 보충 · DAY-SPEC-003 개정 ㉖] 앱 `GET /api/reservations/visits/{visit_id}`: `customer.interpreterLanguage{code, name} | null` · `questionnaire.time` 값 꼴 = `YYYY.MM.DD HH:MM`(칸 이름 그대로) · `reservation.desiredDischargeAt`(`HH:MM` | null) · `reservation.desiredProcedureNote`(글 | null) · `actions` 그대로 · D5 수정 칸 · 경로는 앱에 없음."
+ ],
+ "acceptance": [
+  "A1(D1 · D3 · D4): 예약 단계 바닥 셀렉터 없음 · 접수 그대로 · 「지정원장」 셋 · 버튼 자리 — 상세 화면 시험 · 글자 대조 시험(기대값 바꾼 것만).",
+  "A2(D5 웹): 버튼 모든 단계 · 날짜 · 권한 없으면 없음 · 수정 꼴 · 28px · 통역만 = DAY 저장 · KOS 칸 = 큐 한 행(profile + passport) · 연결 없는 병원 = 바로 confirmed · KOS 연결 없음 = 409 글자 · 400 한도 · 반영 대기 409 conflict · 국적 바꿈 판정 · [취소] — pytest · 화면 시험.",
+  "A3(D6 · D7 · OQ-D80): 날짜 + 시각(오늘 · 지난 날) · 진행 줄 · 통역 줄 · 국적만 · 두 줄 「—」 · 모든 단계 — pytest.",
+  "A4(앱): `interpreterLanguage` · `questionnaire.time` 꼴 · 진행 줄 ISO → 날짜 + 시각 · 두 줄 · 「지정원장」 · 버튼 자리 — 바꾼 앱 시험만(`reservation_ui_test.dart` · `reservation_model_test.dart`).",
+  "A5(완료 조건 · 실물): 로컬 스택 + KOS DEMO 지점 실물 e2e 1회(데모 지점 키만 · 명동점 금지 · KOS 화면 · DB · outbox 행 증거) — [고객 정보 수정]으로 이름 · 연락처 · 생년월일 · 성별 · 국적을 한 번에 저장 → KOS `update-visitor-personal-information` 한 행 200 · `get-visitor` 다시 읽기 일치 · DAY 사본 일치(OQ-D85 ③ 닫음) · 통역 · 상세 두 줄 표시 확인. 결과는 spec-sync 에서 SPEC 반영."
+ ],
+ "non_goals": [
+  "D2(시술 목록 옆 [시술만 진행] 먼저) — 안 함(사용자 12-08 · 고침 10 ⑭ 그대로).",
+  "공개(open) KOS 경로 호출 · 새 KOS 경로 — 없음(DAY 는 내부 API 만).",
+  "화면 글자 짓기 — SPEC · 승인 시안(fix3-review)에 없는 글자는 비움(OQ-D17 방식).",
+  "전체 테스트 스위트 반복 — 바꾼 파일 · 그 테스트만(사용자 12-08).",
+  "dev → prod 배포 · migrate-prod · SPEC PR #981 머지 — 이 Delivery 밖(사람 gate).",
+  "내국인 이름 수정 칸(OQ-D83 — 지금 = 고객 차트 편집) · 상세 두 줄 고치기(OQ-D79).",
+  "앱 [고객 정보 수정](앱 읽기 전용).",
+  "등록 창 · migration — A 몫 · 현황판 — B 몫."
+ ],
+ "review_surface": [
+  "[계약 원천] mediness draft PR #981 브랜치 kknaksss/day-reservations-fix3-spec ccc55604e337ca2947fb8b4185504fb6000c2c02(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — DAY-SPEC-007 고침 19(+ 보충 · 고침 2) · 006 개정 ㉑ · 000 개정 ⑬ · 003 개정 ㉖ · 008 개정 ⑤ · 문서 검수 review-doc-1 · 2 반영 · 미머지(최초 Delivery = spec-baseline:pending · 구현 끝난 뒤 사람이 머지 · 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속). main(45a2e7e3) 판 DAY-SPEC-000 · 003 · 006 · 007 · 008 은 개정 전이라 이 계약의 근거가 아니다. 사용자 결정 2026-12-08: 큰 묶음 3개(A 예약 등록 · 통역 데이터 · B 현황판 · C 예약 상세) · 한 Issue 안에 BE · 웹 · 앱 · 테스트 = 건드린 부분만 · C 는 A migration 뒤 · B 독립 · 코드 기준 CENTURION_DAY origin/dev d855df18(alembic head 0044_prescriptions_checked).",
+  "위험 L3 근거: 새 웹 입구가 KOS 고객 개인정보를 쓴다(`update-visitor-personal-information` — 이름 · 연락처 · 생년월일 · 성별 · 국적 · 모든 단계 · 지난 날 방문에서도) · 앱 JSON 칸 더함.",
+  "의존: A 의 migration(언어 표 · `customer.interpreter_language_code` · `visit.desired_procedure_note`) 뒤에 구현 · 시험.",
+  "동작 변화: 예약 단계 바닥 셀렉터 사라짐 · 외국인 「통역필요」 사라짐(기존 고객 = 국적만) · 문진 글자에 날짜 · 상세에 귀가희망시각 · 희망시술 줄 · 고객 정보를 상세에서 고침.",
+  "사람 확인 OQ: DAY-SPEC-007 OQ-D82(앞날 빈 바닥 — SPEC 미정) · D83(내국인 이름 = 고객 차트) · D79 · DAY-SPEC-003 OQ-A97. 실물로 닫을 것 = OQ-D85 ③."
+ ],
+ "execution": {
+  "code_surface": [
+   "backend/day/templates/partials/reservations_detail.html(:120-141 버튼 · 고객 줄 · :130 국적/통역 · :184 · :188 · :286-302 바닥 · 예약 정보 유입채널 아래) · reservations_display.html(:27-44 · :55-100) · policies/reservation_detail.py(:69 · :104-134 · :127 · :219 `dotted`)",
+   "backend/day/services/reservation_detail.py(detail_view · 고객 · 예약 정보 값) · services/questionnaire_reads.py(:74) · services/displays.py(:572-573) · routers/reservation_detail.py(:112 · 새 customer edit · 저장 경로)",
+   "backend/day/services/customer_profile.py(`save` 갈래 · 한도 :36-48 — 같은 갈래 재사용) · services/customer_personal.py(:42-85 `queue`) · policies/phone.py `normalize_phone`",
+   "backend/day/schemas/reservation_detail.py(:39-40 · :271-272 · :349-353 앱 JSON) · routers/api/reservations.py",
+   "backend/day/static/day.js(고객 정보 수정 그 자리 · `phoneFormat` :3240) · styles/app.css(28px 고객 줄)",
+   "app/lib/ui/reservation_detail.dart · display_flows.dart · core/reservation_copy.dart · model · app/test/ui/reservation_ui_test.dart · test/model/reservation_model_test.dart · tests/day/web/test_reservation_detail_*_screen.py · tests/architecture/test_screen_copy.py"
+  ],
+  "domain_candidates": [],
+  "dependencies": [
+   "A 의 migration 0045 · 모델 칸 뒤(실제 순서)",
+   "SPEC PR mediness#981 머지 뒤 baseline 재결속(사람)"
+  ],
+  "phases": [
+   "P1 D1 · D3 · D4 템플릿 · 글자",
+   "P2 D6 · D7 · OQ-D80 두 줄 · 앱 JSON",
+   "P3 D5 경로 · 그 자리 수정 · 고객 차트 편집 갈래 재사용 · 28px",
+   "P4 앱 화면",
+   "P5 바꾼 테스트만 · 로컬 KOS DEMO 실물(A5)"
+  ],
+  "verification": [
+   "uv run pytest -q 바꾼 파일의 테스트만(reservation_detail screen · customer_profile · questionnaire · displays · screen_copy)",
+   "flutter test 바꾼 앱 시험만",
+   "로컬 KOS DEMO 지점 실물 e2e 1회(A5)"
+  ],
+  "predeploy": [
+   "A migration 먼저 · 앱 = 서버 먼저 배포(새 JSON 칸 — null 허용)"
+  ],
+  "rollback": [
+   "Code PR revert — 이 Delivery 자체 migration 없음 · KOS 에 이미 쓴 고객 정보는 되돌리지 않음",
+   "앱이 새 JSON 칸을 읽으므로 서버 먼저 · 앱은 칸 없음 = null 로 읽음"
+  ],
+  "open_questions": [
+   "DAY-SPEC-007 OQ-D79 · D82 · D83 · DAY-SPEC-003 OQ-A97(기본값) · OQ-D85 ③(실물)"
+  ]
+ }
+}

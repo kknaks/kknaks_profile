@@ -1,0 +1,87 @@
+{
+ "idempotency_key": "day/day-reservations-fix3-b-board",
+ "title": "B. 예약 현황판 — 오늘 지난 시간 [+] · 지난 시간 면(past_spans) · 우클릭 동행 추가 같은 상자 · 동행 후보 국적 한글 (DAY-SPEC-006 개정 ㉑ · 007 고침 19 B2 · 보충 2 E1 · 003 ㉖)",
+ "product_id": "day",
+ "document_root": "products/day",
+ "contract_version": 3,
+ "risk_level": "L2",
+ "target_specs": [
+  "DAY-SPEC-006",
+  "DAY-SPEC-007",
+  "DAY-SPEC-003",
+  "DAY-SPEC-008"
+ ],
+ "spec_baseline_revision": "c5c2e4788fa67b652c0b033adc358b67f6cdad86",
+ "target_delta": [
+  "[B1 · 「조사 뒤 최종 판단」 ③] DAY-SPEC-006 개정 ㉑ U-3 · U-10 · Rule 18: 열 `gray_spans` = 닫힘만(운영 전 · 쉬는 시간 · 꺼진 요일 · 그룹 휴무 · 지난 날짜 = 운영 끝까지 그대로 — `policies/reservations.py:129-161` 에서 오늘 지난 시간 덧붙임 :157-160 빼냄) · 새 열 값 `past_spans`(오늘 운영 시작 ~ 지금 든 30분 칸 시작 — 개정 ⑰ `_slot_floor` 그대로 · 닫힘 뺀 칸 · 오늘 아니면 빈 목록) · 왼쪽 시간 칸 `axis.time_gray_spans` 그대로.",
+  "[B1 웹] 지난 시간 면 배경 = 시안 B1 `--ms-gray-200`(닫힘 `--ms-gray-100` 과 다름) · 지난 시간 면 위 = 빈 곳과 같음(호버 [+] · 툴팁 「{그룹} | {시작} ~ {끝}」 · 누름 → 그 시각으로 등록 창) · 닫힘 위 = 지금처럼 없음 · 지난 날짜 = 그대로(회색 · [+] 없음 · 쓰기 409 — D46) · 옮기기 놓을 자리 = 개정 ㉑ 전과 같음(지난 시간 면에 못 놓음 — OQ-R52) · `day.js:3835-3872`(`resSlotAt` 회색 판정) · `:4703-4708`([+]) · `:4446-4462`(누름).",
+  "[B1 앱 · 에이전시] 앱 태블릿 표 = `columns[].pastSpans` 를 `graySpans` 와 다른 배경(앱 DS 색 = OQ-A96) · [+] 없음 그대로 · 에이전시 시간 표 「닫힘」 = 지난 시각을 `agency_day.py:92` 가 따로 빼므로 동작 그대로 — 시험으로 막음.",
+  "[B2] DAY-SPEC-007 §3 고침 19 「B2」 · U-11: 우클릭 [동행 추가] = 하위 상자 없이 같은 메뉴 상자 안 내용이 「‹ 동행 추가」 머리 + 같은 시간 예약 체크 목록 + [취소] · [저장](후보 없음 = 「같은 시간 예약 없음」 · [취소]) · 머리 누름 = 세 줄 메뉴로 돌아감(OQ-D84 닫음 · 시안 `data-day-res-ctx-back`) · 후보 · 저장 경로 · 권한 · 알림 그대로(`GET /reservations/visits/{visit_id}/companions` · `PUT /reservations/companions/group`) · `day.js:4135-4215` · `templates/partials/reservations_dialogs.html:62-69` · `reservations_ctx_companions.html` · CSS `app.css:7733-7742`.",
+  "[E1 · DAY-SPEC-007 §3 「추가 수정 — 고침 19 보충 2」 E1] 동행 후보 국적 = 코드(`CN`) 대신 **한글 국적 이름**(지금 국적 이름표 `policies/reservation_detail.py:153` `NATION_NAMES` · `:178` `nation_name()` · 표 밖 코드 = 그대로) — 후보를 만드는 곳 `services/reservation_detail.py:297`(지금 날코드) 한 곳이라 우클릭 목록 · 예약 상세 「동행」 체크 목록이 같이 바뀜 · 자리 · 모양 그대로.",
+  "[BE ↔ 웹 · 앱 계약 — 이름 그대로 · DAY-SPEC-006 「API 계약」 개정 ㉑ 줄] 웹 보기 값 `columns[].past_spans[{start_min, end_min}]` · 앱 JSON `columns[].pastSpans[{startMin, endMin}]` · `gray_spans` / `graySpans` = 닫힘만 · `axis.time_gray_spans` / `timeGraySpans` 그대로 — 전체 · 조각 · `poll=1` · `GET /api/reservations` 같은 값.",
+  "[v3] 변화 없음(#345 그대로 · v2 뒤 계약 바뀜 없음)."
+ ],
+ "acceptance": [
+  "A1(서버): `gray_spans` 닫힘만 · `past_spans` = 오늘 지난 시간(지금 11:40 → 운영 시작 ~ 11:30) · 쉬는 시간 겹침 = 닫힘 · 지난 날짜 = 운영 끝까지 gray · 다른 날짜 past 빈 목록 · time_gray_spans 무변화 — 바꾼 rules · queries 시험만(pytest).",
+  "A2(웹): 지난 시간 면 배경 · [+] · 툴팁 · 누름 → 등록 창 시각 · 닫힘 위 [+] 없음 · 지난 날짜 [+] 없음 · 옮기기 놓기 지난 시간 면 막힘 — 화면 시험.",
+  "A3(앱 · 에이전시): 앱 모델 `pastSpans` 파싱 · 그리기 시험 · 에이전시 지난 시각 「닫힘」 그대로 시험.",
+  "A4(B2): 같은 상자 안 머리 · 목록 · [취소] · [저장] · 후보 없음 · 머리 누름 = 세 줄 메뉴 · 저장 뒤 닫고 표 다시 받기 — 화면 시험 · verify-day-web RV-06 갱신.",
+  "A6(E1): 우클릭 · 모달 동행 후보 외국인 국적 = 한글 이름(`CN` → 「중국」 · 표 밖 코드 = 코드) — 후보 조각 화면 시험.",
+  "A5(완료 조건 · 실물): 로컬 스택 + KOS DEMO 지점 실물 e2e 1회(데모 지점 키만 · 명동점 금지 · KOS 화면 · DB · outbox 행 증거) — 오늘 몇 시간 전 시각 [+] 예약 등록이 KOS 에 들어가는지(OQ-R50 — 거절이면 KOS 400 사유가 실패 토스트 · `last_error` 로 · 결과를 기록하고 범위는 사람이 다시 정함)."
+ ],
+ "non_goals": [
+  "D2(시술 목록 옆 [시술만 진행] 먼저) — 안 함(사용자 12-08 · 고침 10 ⑭ 그대로).",
+  "공개(open) KOS 경로 호출 · 새 KOS 경로 — 없음(DAY 는 내부 API 만).",
+  "화면 글자 짓기 — SPEC · 승인 시안(fix3-review)에 없는 글자는 비움(OQ-D17 방식).",
+  "전체 테스트 스위트 반복 — 바꾼 파일 · 그 테스트만(사용자 12-08).",
+  "dev → prod 배포 · migrate-prod · — 이 Delivery 밖(사람 gate · SPEC PR #981 은 main 머지 c5c2e478).",
+  "지난 날짜 예약 열기(OQ-R51 — 이번 범위 밖) · 옮기기 놓을 자리 넓히기(OQ-R52).",
+  "예약 등록 창 칸 — A 몫 · 예약 상세 — C 몫.",
+  "현황판 카드 「담당의」 글자(D3 범위 밖)."
+ ],
+ "review_surface": [
+  "동작 변화: 오늘 지난 시간 칸에서 예약을 새로 넣을 수 있다 · 지난 시간 배경이 닫힘 회색과 달라진다 · 우클릭 동행 추가가 옆 상자 대신 같은 상자 안.",
+  "KOS 가 몇 시간 전 시각 reserve 를 받는지 근거 = 「같은 날 5분 전」 200 2건뿐 — A5 실물이 완료 조건(OQ-R50).",
+  "알고 감: 지난 시간 면 끝 = 지금 규칙(지금 든 30분 칸 시작 · 12:10 → 12:00) · 시안 B1 캡처(12:30)와 다름(시안 기존 캡처도 같아 계약 변경 아님 — 검수 review-doc-1 §5).",
+  "기본값으로 구현하는 OQ: DAY-SPEC-006 OQ-R52 · DAY-SPEC-003 OQ-A96(앱 색)."
+ ],
+ "execution": {
+  "code_surface": [
+   "backend/day/policies/reservations.py(:129-161 `gray_spans` · :157-160 · :173-194 `time_gray_spans` · `_slot_floor`) · backend/day/services/reservations.py(:114 보기 값) · backend/day/schemas/reservations.py(:34 Column · :181-189)",
+   "backend/day/templates/partials/reservations_parts.html · backend/day/static/day.js(:3835-3872 · :4446-4462 · :4703-4708 · 옮기기 놓을 자리 판정) · styles/app.css(지난 시간 면 배경)",
+   "backend/day/policies/agency_day.py(:70-94 · :92) — 동작 그대로 · 시험만",
+   "app/lib/model/reservation.dart(:52-59) · app/lib/ui/reservation_table.dart(:397 · :432) · app 시험",
+   "backend/day/templates/partials/reservations_dialogs.html(:62-69) · reservations_ctx_companions.html · static/day.js(:4135-4215 · :4466-4470) · styles/app.css(:7733-7742)",
+   "tests/day/test_reservation_rules.py · test_reservation_queries.py · web/test_reservations_screen.py · test_agency_day_* · board/test_reservation_app_displays.py · .agents/skills/verify-day-web/features/reservations.md",
+   "backend/day/services/reservation_detail.py(:297 후보 `nationality` → `nation_name`) · tests/day/web/test_reservations_companion_screen.py"
+  ],
+  "domain_candidates": [],
+  "dependencies": [
+   "A · C 와 계약 겹침 없음(독립) · `day.js` 같은 파일 = rebase",
+   "SPEC PR mediness#981 머지 뒤 baseline 재결속(사람)"
+  ],
+  "phases": [
+   "P1 서버 gray / past 나눔 · 보기 값 · 앱 JSON",
+   "P2 웹 배경 · [+] · 누름 · 옮기기 판정 유지",
+   "P3 앱 pastSpans · 에이전시 시험",
+   "P4 B2 같은 상자 · 머리 = 메뉴로",
+   "P4b E1 후보 국적 한글",
+   "P5 바꾼 테스트만 · 로컬 KOS DEMO 실물(A5)"
+  ],
+  "verification": [
+   "uv run pytest -q 바꾼 파일의 테스트만(reservation_rules · queries · reservations_screen · agency_day)",
+   "flutter test 바꾼 앱 시험만",
+   "로컬 KOS DEMO 지점 실물 e2e 1회(A5)"
+  ],
+  "predeploy": [
+   "앱 = 서버 먼저 배포(새 `pastSpans` 칸 — 없으면 앱이 빈 목록으로 읽게)"
+  ],
+  "rollback": [
+   "Code PR revert — migration 없음 · `pastSpans` 는 더한 칸(하위 호환)"
+  ],
+  "open_questions": [
+   "DAY-SPEC-006 OQ-R50(실물) · R52 · DAY-SPEC-003 OQ-A96"
+  ]
+ },
+ "scope_delta": "2026-12-08 v3 — SPEC PR mediness#981 main 머지(c5c2e478) 뒤 재결속 · baseline = 머지된 main · 「[계약 원천 v2] 미머지 PR」 줄 뗌 · DAY-SPEC-000 우리 개정 ⑬ → ⑭(main #984 ⑬ 과 번호 겹침 · 내용 같음). v2 뒤 바뀐 계약(SPEC 에 반영됨 — 007 고침 19 보충 4 · spec-sync 2): 고침 5 [상담 대기] + 「오늘」 ✓ 시술권 작업(#342) · 고침 6 [예약 변경] 유입 경로 · 예약 메모(#340) · 고침 7 F1 ~ F10(F8 · F9 = #340 · 나머지 #342). 구현 = CENTURION_DAY#345(dev 머지 3be71269 · 본체 · 고침 1 ~ 5) · #346(dev 머지 c7fbba19 · 고침 6 · 7 · CI 고정본). 이 묶음: [v3] 변화 없음(#345 그대로 · v2 뒤 계약 바뀜 없음)."
+}

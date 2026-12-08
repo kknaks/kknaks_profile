@@ -1,0 +1,113 @@
+<title>예약 상세 고침 7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 위 = 이번 고침 표 · 아래 = 상태별 줄 견본(문진 · 여권) — 예약 상세 왼쪽 칸 줄 꼴을 흉내 */
+:root{
+  --bg:#f6f7f9; --panel:#fff; --fg:#1d2330; --muted:#8a93a3; --sub:#5d6778; --line:#e3e6ec;
+  --accent:#2f7cf6; --accent-soft:#e8f0fe; --ok:#0f8a5f; --warn:#c2410c; --warn-soft:#fff1e6;
+  --font:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151b;--panel:#1a1f27;--fg:#e6e9ef;--muted:#8891a0;--sub:#9aa3b2;--line:#2c333f;--accent:#6aa3ff;--accent-soft:#1d2a40;--ok:#4cc79a;--warn:#fb923c;--warn-soft:#3a2414;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151b;--panel:#1a1f27;--fg:#e6e9ef;--muted:#8891a0;--sub:#9aa3b2;--line:#2c333f;--accent:#6aa3ff;--accent-soft:#1d2a40;--ok:#4cc79a;--warn:#fb923c;--warn-soft:#3a2414;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:22px;margin:0}
+h2{font-size:18px;margin:0 0 10px}
+p.lead{margin:4px 0 0;color:var(--sub);max-width:70ch}
+.tbl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.id{font-weight:700;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;padding:1px 7px;border-radius:5px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.done{background:transparent;color:var(--ok);border:1px solid var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{font-size:14px;margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card h3 small{font-weight:400;color:var(--sub);font-size:12px}
+.row{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:10px;min-height:28px}
+.k{color:var(--sub);font-size:14px}
+.v{font-size:14px;min-width:0}
+.off{color:var(--muted)}
+.btn{font:inherit;font-size:12px;padding:3px 9px;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:6px;white-space:nowrap}
+.btn.gray{border-color:var(--line);color:var(--sub)}
+.badge{font-size:12px;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+.kos{font-size:12px;color:var(--muted);margin-left:6px}
+.kos.fail{color:var(--warn)}
+.note{font-size:12px;color:var(--sub);margin:0}
+.rec{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:4px 8px;margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--sub)}
+.flow b{color:var(--fg);font-weight:500}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>예약 상세 고침 7</h1>
+  <p class="lead">12-08 dev E2E 피드백으로 이번에 고치는 것과, 문진 · 여권 상태마다 예약 상세 줄이 어떻게 보이는지예요. 줄 견본은 실제 화면 부품이 아니라 배치와 글자를 보여 주는 그림이에요.</p>
+</header>
+
+<section>
+  <h2>이번 고침</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>어디</th><th>바꾸는 것</th><th>상태</th></tr></thead>
+    <tbody>
+      <tr><td class="id">F1</td><td>예약 상세 · 지정원장</td><td>상세에서는 보기만. 고치는 곳은 [예약 변경] 창 하나</td><td><span class="tag">진행 중</span></td></tr>
+      <tr><td class="id">F2</td><td>예약 상세 · 진행 줄</td><td>위쪽 회색 「대기 · 남은 시간」 상자를 없애고, 문진은 초진 문진 줄 · 여권은 신분확인 줄에 상태를 붙임 (아래 견본)</td><td><span class="tag">진행 중</span></td></tr>
+      <tr><td class="id">F3</td><td>고객 정보 수정</td><td>국가번호 · SNS 종류 · 성별 · 국적 셀렉트를 브라우저 기본 대신 등록 창과 같은 DS 콤보로</td><td><span class="tag">진행 중</span></td></tr>
+      <tr><td class="id">F4</td><td>고객 정보 수정</td><td>열 때 연락처도 국가별 규칙으로 묶어 보임 (01055113764 → 010-5511-3764 · 7개 나라 · 나머지 숫자 그대로)</td><td><span class="tag">진행 중</span></td></tr>
+      <tr><td class="id">F5</td><td>고객 정보 수정 · 보기</td><td>SNS 계정이 비었으면 종류는 「선택」, 보기 줄은 「미입력」</td><td><span class="tag">진행 중</span></td></tr>
+      <tr><td class="id">F6</td><td>생년월일</td><td>손 입력 대신 DS 달력 + 연도 이동 (머리 「YYYY년 MM월」 → 연도 → 월 → 일). 손 입력도 됨. 고객 정보 수정 · 등록 창 새 고객 둘 다</td><td><span class="tag">진행 중</span></td></tr>
+      <tr><td class="id">F7</td><td>[예약 변경] 창</td><td>유입 경로 · 예약 메모 고칠 수 있음 (KOS 실물 확인 5건 O)</td><td><span class="tag done">끝 · 배포 전</span></td></tr>
+      <tr><td class="id">F8</td><td>[예약 변경] 창</td><td>예약 시간이 「시간 선택」으로 비던 것 → 지금 예약 시각이 골라져 있게</td><td><span class="tag">진행 중</span></td></tr>
+      <tr><td class="id">F9</td><td>[예약 변경] 저장</td><td>담당자 = 저장한 로그인 계정으로 바뀜 (카드 끌어 옮기기도 같음 · KOS 담당자도)</td><td><span class="tag">진행 중</span></td></tr>
+      <tr><td class="id">F10</td><td>예약 상세 바닥</td><td>[상담사] · [관리실] 팝오버를 같은 꼴(폭 · 줄 · 선택 표시)로 · 관리실에도 고른 방 표시</td><td><span class="tag">진행 중</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>문진 — 초진 문진 줄</h2>
+  <p class="note">흐름: <span class="flow"><b>작성 필요</b>→ [문진 QR] 보냄 → <b>대기</b>(10분 안에 열어야 함) → 고객이 엶 → <b>입력 중</b>(60분 안에 제출) → <b>제출됨</b></span></p>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><h3>① 작성 필요 <small>문진 낸 적 없음</small></h3>
+      <div class="row"><span class="k">초진 문진</span><span class="v off">작성 필요</span><button class="btn">문진 QR</button></div></div>
+    <div class="card"><h3>② 6개월 경과 <small>마지막 제출이 6개월 지남 · 재진도</small></h3>
+      <div class="row"><span class="k">초진 문진</span><span class="v">6개월 경과</span><button class="btn">문진 QR</button></div></div>
+    <div class="card"><h3>③ 대기 <small>QR · 링크 · 태블릿으로 보냄 · 아직 안 엶</small></h3>
+      <div class="row"><span class="k">초진 문진</span><span class="v"><span class="badge">대기</span>남은 시간 08:36</span><button class="btn">문진 QR</button></div>
+      <div class="row"><span class="k"></span><span class="v off">태블릿 1에 표시 중</span><span></span></div>
+      <p class="note">태블릿으로 보냈을 때만 아래 줄이 붙어요. [문진 QR]을 다시 누르면 같은 링크를 다시 줘요.</p></div>
+    <div class="card"><h3>④ 입력 중 <small>고객이 열고 쓰는 중</small></h3>
+      <div class="row"><span class="k">초진 문진</span><span class="v">입력 중 · 2026.12.08 20:14</span><button class="btn">문진 QR</button></div></div>
+    <div class="card"><h3>⑤ 시간 지남 <small>10분 안에 안 열었거나 60분 안에 안 냄</small></h3>
+      <div class="row"><span class="k">초진 문진</span><span class="v off">작성 필요</span><button class="btn">문진 QR</button></div>
+      <p class="rec">추천: 요청이 죽었으니 ① 또는 ②로 돌아가요. 지금 진행 줄의 「시간이 지났어요」 글자는 없애요.</p></div>
+    <div class="card"><h3>⑥ 제출됨 · KOS 보냄 <small>QR 버튼 사라짐</small></h3>
+      <div class="row"><span class="k">초진 문진</span><span class="v">제출됨 · 2026.12.08 20:31<span class="kos">보냄</span></span><span></span></div></div>
+    <div class="card"><h3>⑦ 제출됨 · KOS 실패</h3>
+      <div class="row"><span class="k">초진 문진</span><span class="v">제출됨 · 2026.12.08 20:31<span class="kos fail">실패</span></span><button class="btn gray">다시 보내기</button></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>여권 — 신분확인 줄 <small style="font-weight:400;color:var(--sub);font-size:13px">외국인만 · 앱으로 스캔</small></h2>
+  <p class="note">흐름: <span class="flow"><b>미확인</b>→ [여권 스캔]으로 기기 고름 → <b>여는 중</b> → <b>스캔 중</b> → 확인되면 <b>O</b></span></p>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><h3>① 미확인</h3>
+      <div class="row"><span class="k">신분확인</span><span class="v off">미확인</span><button class="btn">여권 스캔</button></div></div>
+    <div class="card"><h3>② 여는 중 <small>기기에 보냄 · 아직 안 엶</small></h3>
+      <div class="row"><span class="k">신분확인</span><span class="v">태블릿 1에 보냈어요 · 여는 중…</span><button class="btn gray">취소</button></div></div>
+    <div class="card"><h3>③ 스캔 중 <small>기기에서 열고 촬영 대기</small></h3>
+      <div class="row"><span class="k">신분확인</span><span class="v">태블릿 1에서 스캔 중 · 촬영 대기 중…</span><button class="btn gray">취소</button></div></div>
+    <div class="card"><h3>④ 시간 지남</h3>
+      <div class="row"><span class="k">신분확인</span><span class="v off">미확인</span><button class="btn">여권 스캔</button></div>
+      <p class="rec">추천: ①로 돌아가요. 「시간이 지났어요」 글자는 없애요.</p></div>
+    <div class="card"><h3>⑤ 확인됨 <small>버튼 사라짐 · 고객 단위로 계속 O</small></h3>
+      <div class="row"><span class="k">신분확인</span><span class="v">O</span><span></span></div></div>
+  </div>
+  <p class="note" style="margin-top:10px">글자는 지금 진행 줄에 쓰는 글자를 그대로 옮겼어요. 새로 지은 글자는 없어요.</p>
+</section>
+</div>

@@ -1,0 +1,102 @@
+{
+ "delivery_issue": 342,
+ "contract_digest": "sha256:efd2839d45d363427c5c5a5be347fa173706bcfdbbf5489cf71b1ee7abcb2d6f",
+ "contract_version": 3,
+ "spec_baseline_revision": "c5c2e4788fa67b652c0b033adc358b67f6cdad86",
+ "code_pr": 346,
+ "code_pr_head_sha": "98c991666c95f1ea41fb65bb55f5fd4f95c9706a",
+ "code_merge_sha": "c7fbba1963ec2b1e065772c10c899808bc341362",
+ "acceptance": [
+  {
+   "id": "A1(D1 · D3 · D4)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_reservation_fix3_screen.py:418",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:277",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:285",
+    "(v3 F1) backend/tests/day/web/test_reservation_detail_screen.py:373"
+   ]
+  },
+  {
+   "id": "A2(D5 웹)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_reservation_fix3_screen.py:306",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:316",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:337",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:439",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:496",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:506",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:533",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:564",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:597",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:248",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:294",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:338",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:423",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:435",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:446",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:511",
+    "(v3 F3 · F4 · F6 · 수정 중 SSE) scripts/frontend/tests/res-fix3.test.mjs:37",
+    "scripts/frontend/tests/res-fix3.test.mjs:72",
+    "scripts/frontend/tests/res-fix3.test.mjs:104",
+    "(v3 F5) backend/tests/day/board/test_reservation_fix3_detail.py:434"
+   ]
+  },
+  {
+   "id": "A3(D6 · E2 ~ E5 · OQ-D80)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/board/test_reservation_fix3_detail.py:81",
+    "backend/tests/day/board/test_reservation_fix3_detail.py:145",
+    "backend/tests/day/board/test_reservation_fix3_detail.py:342",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:347",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:358",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:373",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:400",
+    "(v3 F2) backend/tests/day/board/test_reservation_fix3_detail.py:454",
+    "(v3 고침 5) backend/tests/day/board/test_reservation_fix3_care.py:162",
+    "backend/tests/day/board/test_reservation_fix3_care.py:186",
+    "backend/tests/day/board/test_reservation_fix3_care.py:197",
+    "backend/tests/day/board/test_reservation_fix3_care.py:240",
+    "backend/tests/day/board/test_reservation_fix3_care.py:268"
+   ]
+  },
+  {
+   "id": "A4(앱)",
+   "result": "pass",
+   "evidence": [
+    "app/test/model/reservation_model_test.dart:80",
+    "app/test/model/reservation_model_test.dart:137",
+    "app/test/ui/reservation_ui_test.dart:189",
+    "app/test/ui/reservation_ui_test.dart:221",
+    "app/test/ui/reservation_ui_test.dart:248",
+    "app/test/ui/reservation_ui_test.dart:398"
+   ]
+  },
+  {
+   "id": "A5(완료 조건 · 실물)",
+   "result": "undetermined",
+   "evidence": [
+    "KOS DEMO 실물 = pass: code-1-be-report.md 「실물」 C(OQ-D85 ③) — `update-visitor-personal-information` 한 행(profile + passport) 2xx · `get-visitor` 5칸 일치 · 원래 값 복구 / 「고침 3」 ④ `profile.snsInfo` 2xx · 일치 · 복구 / 「고침 5 실물」 [상담 대기] + 시술권 작업 순서 A · B 2xx · 중복 없음",
+    "미확인: 「통역」 · 귀가희망시각 · 희망시술 줄 표시를 KOS 와 맞춘 로컬 스택 확인 · 로컬 스택 e2e(KOS 화면 · DAY DB · outbox 행 증거)는 하지 않음 — QA 로컬 e2e 를 건너뛰고 dev 서버 사용자 E2E 로 감(코디 `_RESUME.md` 할 일 줄 · 사용자 E2E 피드백 = 고침 6 · 7)"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-007",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-003",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-000",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}

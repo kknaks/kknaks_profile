@@ -1,0 +1,5 @@
+- C(D3 · D4 · D6 · D7 · OQ-D80): model/reservation.dart · core/reservation_copy.dart · ui/format.dart · ui/display_flows.dart · ui/reservation_detail.dart · test(model · ui · fixtures) — 바꾼 시험 4파일 49 통과 · analyze 0
+- B(B1 pastSpans): model/reservation.dart · ui/reservation_table.dart · test/ui/reservation_table_test.dart — 위 49 에 포함
+- 고침 3(E2 · E3 · E4 · E5): model · copy · detail · display_flows · tests — 바꾼 시험 4파일 50 통과 · analyze 0 · ios build ✓
+- 고침 5: 해당 없음(앱에 [상담 대기] 누르는 곳 없음) · 바꾼 것 없음
+- 고침 7 F2: 초진 문진 줄 「대기 · 남은 시간」 · 신분확인 줄 보낸 상태 + [취소] · 진행 줄 없앰 · analyze 0 · 시험 37 통과 · check --static frontend CSS(fe 몫)에서 멈춤

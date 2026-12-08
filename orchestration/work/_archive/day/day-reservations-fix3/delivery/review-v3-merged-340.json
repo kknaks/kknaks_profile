@@ -1,0 +1,122 @@
+{
+ "delivery_issue": 340,
+ "contract_digest": "sha256:d4cdd8edc32c8cde5e887873e674f086c92dafdaa0baf9628ab1e2a03bbc663c",
+ "contract_version": 3,
+ "spec_baseline_revision": "c5c2e4788fa67b652c0b033adc358b67f6cdad86",
+ "code_pr": 346,
+ "code_pr_head_sha": "98c991666c95f1ea41fb65bb55f5fd4f95c9706a",
+ "code_merge_sha": "c7fbba1963ec2b1e065772c10c899808bc341362",
+ "acceptance": [
+  {
+   "id": "A1(R1 · R2)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_reservation_fix3_screen.py:98",
+    "backend/tests/architecture/test_agency_screen_copy.py:54",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:277"
+   ]
+  },
+  {
+   "id": "A2(R3 화면)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_reservation_fix3_screen.py:98",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:123",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:144",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:164",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:157",
+    "scripts/frontend/tests/res-fix3.test.mjs:7"
+   ]
+  },
+  {
+   "id": "A3(KOS W3)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/emr/test_reservation_writes_plan.py:213",
+    "backend/tests/day/emr/test_outbox_reservation_rules.py:103",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:86"
+   ]
+  },
+  {
+   "id": "A4(DAY 칸 붙임)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/board/test_reservation_fix3_flow.py:86",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:157",
+    "backend/tests/day/board/test_reservation_fix3_flow.py:175",
+    "backend/tests/day/board/test_reservation_fix3_detail.py:291"
+   ]
+  },
+  {
+   "id": "A5(migration)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/migrations/test_interpreter_language_migration.py:26",
+    "backend/tests/migrations/test_alembic.py:107",
+    "backend/tests/day/test_column_snapshot.py:219",
+    "backend/tests/day/emr/test_sync_fix3_columns.py:29"
+   ]
+  },
+  {
+   "id": "A6(008 복사)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/board/test_reservation_fix3_detail.py:247",
+    "backend/tests/day/board/test_reservation_fix3_detail.py:291"
+   ]
+  },
+  {
+   "id": "A8([예약 변경] 세 칸 · OQ-D79)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:77",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:108",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:123",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:147",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:176",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:196",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:220",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:247",
+    "backend/tests/day/emr/test_reservation_writes_plan.py:234",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:171",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:222",
+    "(v3 고침 6 · F8 · F9) backend/tests/day/board/test_reservation_fix3_schedule.py:307",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:333",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:352",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:367",
+    "backend/tests/day/board/test_reservation_fix3_schedule.py:385",
+    "backend/tests/day/emr/test_reservation_writes_plan.py:333",
+    "backend/tests/day/web/test_reservation_book_screen.py:101",
+    "backend/tests/day/web/test_reservation_fix3_screen.py:208"
+   ]
+  },
+  {
+   "id": "A7(완료 조건 · 실물)",
+   "result": "undetermined",
+   "evidence": [
+    "KOS DEMO 실물(DAY 코드 `KosWritePlanner.plan` · `write_open` · `KosAdapter.send` 그대로 · 데모 지점 · 시험 고객) = pass: code-1-be-report.md 「실물」 A — reserve + `desiredDischargeDateTimeUtc` 2xx · 다시 읽기 일치(OQ-D85 ①) · ② KOS 가 받고 저장(「200 주고 버림」 아님) / 「고침 3」 ① W4 + 귀가 바꿈 일치 · ② 키 없이 일정만 = 유지 · ③ `null` 은 KOS 가 버림 · `\"\"` = 비움 / 「고침 6」 메모 · 유입 · 키 없음 유지 · 빈 메모 비움 5건 / 「고침 7」 F9 담당 바꿈 · 유지 · 복구",
+    "미확인: 새 고객 + 통역 · 희망시술 붙음 실물 · 로컬 스택 e2e(KOS 화면 · DAY DB · outbox 행 증거)는 하지 않음 — QA 로컬 e2e 를 건너뛰고 dev 서버 사용자 E2E 로 감(코디 `_RESUME.md` 할 일 줄 · 사용자 E2E 피드백 = 고침 6 · 7)"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-007",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-000",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-008",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-003",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}
