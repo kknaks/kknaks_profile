@@ -1,0 +1,71 @@
+{
+ "delivery_issue": 291,
+ "contract_digest": "sha256:997a81dd990dcd0db842a17cb833b6df72464098f98b95782f196d7b53356f84",
+ "contract_version": 2,
+ "spec_baseline_revision": "ae8cec61b459692fc074100386cb33a45b0665d9",
+ "code_pr": 292,
+ "code_pr_head_sha": "52efe8e3a762d74aad4865c42ca163a73aa6c010",
+ "code_merge_sha": "d03baacb26b5ebd8755dd4c7a1f066859add0879",
+ "acceptance": [
+  {
+   "id": "A1",
+   "result": "pass",
+   "evidence": [
+    "app/test/ui/room_view_test.dart:87",
+    "app/test/ui/room_view_test.dart:113",
+    "app/test/ui/room_view_test.dart:174",
+    "app/test/ui/room_view_test.dart:235",
+    "app/test/ui/room_view_test.dart:297",
+    "app/test/ui/room_view_test.dart:345"
+   ]
+  },
+  {
+   "id": "A2",
+   "result": "pass",
+   "evidence": [
+    "app/test/ui/room_view_test.dart:106",
+    "app/test/ui/room_view_test.dart:223",
+    "app/test/ui/room_view_test.dart:369",
+    "flutter analyze 0 · flutter test 통과(기존 board_messages_contract_test 1건 실패는 base 부터 · 범위 밖 — fix-1-decisions.md) · build ios 통과(PR #292 「검증」)"
+   ]
+  },
+  {
+   "id": "A3",
+   "result": "pass",
+   "evidence": [
+    "app/test/ui/room_view_test.dart:154",
+    "app/test/ui/room_view_test.dart:282"
+   ]
+  },
+  {
+   "id": "A4",
+   "result": "undetermined",
+   "evidence": [
+    "iPad 시뮬레이터 스크린샷 — 안 함(사용자 2026-11-26 「아이패드는 나중에」 · mobile-impl-r1 · app-fix-1 · app-fix-4 보고 pending) · 대신 위젯 시험 app/test/ui/room_view_test.dart:377 · app/test/ui/room_view_test.dart:387 · app/test/ui/room_view_test.dart:414(아이패드 격자 · 한 줄 높이) · iPad 실물 대기(코디 ⓑ 2026-11-26)"
+   ]
+  },
+  {
+   "id": "A5",
+   "result": "pass",
+   "evidence": [
+    "app/test/ui/room_view_test.dart:387",
+    "app/test/ui/room_view_test.dart:414",
+    "app/test/ui/room_view_test.dart:369",
+    "app/test/ui/room_view_test.dart:135",
+    "app/test/ui/room_view_test.dart:311"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-003",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-002",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}

@@ -1,0 +1,81 @@
+{
+ "delivery_issue": 290,
+ "contract_digest": "sha256:3158b29b401d2aad52533531069a683251f7fbe96167bddb10c94bd5644b0ff2",
+ "contract_version": 2,
+ "spec_baseline_revision": "ae8cec61b459692fc074100386cb33a45b0665d9",
+ "code_pr": 292,
+ "code_pr_head_sha": "52efe8e3a762d74aad4865c42ca163a73aa6c010",
+ "code_merge_sha": "d03baacb26b5ebd8755dd4c7a1f066859add0879",
+ "acceptance": [
+  {
+   "id": "A1",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_board_room_view_page.py:157",
+    "backend/tests/day/web/test_board_room_view_page.py:173",
+    "backend/tests/day/web/test_board_room_view_page.py:185",
+    "backend/tests/day/web/test_board_room_view_page.py:198",
+    "backend/tests/day/web/test_board_room_view_page.py:251",
+    "backend/tests/day/web/test_board_room_view_page.py:268",
+    "backend/tests/day/web/test_board_room_view_page.py:343"
+   ]
+  },
+  {
+   "id": "A2",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_board_room_view_page.py:278",
+    "backend/tests/day/web/test_board_room_view_page.py:300",
+    "scripts/frontend/tests/board-room-view.test.mjs:148",
+    "scripts/frontend/tests/board-room-view.test.mjs:167",
+    "scripts/frontend/tests/board-room-view.test.mjs:179",
+    "scripts/frontend/tests/board-room-view.test.mjs:194",
+    "scripts/frontend/tests/board-room-view.test.mjs:207"
+   ]
+  },
+  {
+   "id": "A3",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_board_room_view_page.py:232",
+    "backend/tests/architecture/test_screen_copy.py:484",
+    "backend/tests/architecture/test_screen_copy.py:492"
+   ]
+  },
+  {
+   "id": "A4",
+   "result": "pass",
+   "evidence": [
+    "웹 로컬 화면: 사용자 E2E(로컬 11240 · 2026-11-26) — U1 스크린샷(① ② ③ 칸 · 높이) · 3차 #4 박선호 스크린샷(③ A-룸9 + 점유 띠 A-룸6) · e2e-1 「스크린샷용 상태」(① 35 · ② A-룸1 · A-룸3 · ③ A-룸8 · A-룸9 · ④ A-룸4 · A-룸6) · 코디 스크린샷 체크(_RESUME 「코디 화면」)는 [ ] → 사람 수용(사용자 E2E 스크린샷 · E2E 2차 E1 · PR #292 본문 · 코디 명시 2026-11-26 ⓑ)"
+   ]
+  },
+  {
+   "id": "A5",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_board_room_view_page.py:373",
+    "scripts/frontend/tests/board-room-view.test.mjs:272",
+    "scripts/frontend/tests/board-room-view.test.mjs:289",
+    "scripts/frontend/tests/board-room-view.test.mjs:306",
+    "scripts/frontend/tests/board-room-view.test.mjs:323"
+   ]
+  },
+  {
+   "id": "A6",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_board_room_view_page.py:323",
+    "backend/tests/day/web/test_board_room_view_page.py:373",
+    "backend/day/styles/app.css:497(gap: 12px · .day-board__grid--rooms)"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-002",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}

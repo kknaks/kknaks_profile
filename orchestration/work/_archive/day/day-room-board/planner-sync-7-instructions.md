@@ -1,0 +1,4 @@
+# planner sync-7 — 점유 · 자동 완료 · 방 넣기 규칙 개정 (PR #967)
+
+결정 정본 `/Users/kknaks/orca/workspaces/kknaks_profile/day-room-board/orchestration/work/day-room-board/room-rule-2-decision.md` 1 ~ 7 · 근거 `/Users/kknaks/orca/workspaces/kknaks_profile/day-room-board/orchestration/work/day-room-board/e2e-feedback.md` E2E 3차. SPEC-002 규칙 41 · 42 · 29(복귀) · 28(방 옮기기) · U-15 · U-17 ④ · X 표(X5 · X6 · X10 · X12 · X18 · X20 등 영향 행 고침 + 새 행: 점유 이동 직후 · KOS 에서 시술만 옮김 · 방 배정에 방 나중 입력) · KOS 쓰기 표 · SPEC-007 고침 5 ② · SPEC-003 U-23 ④(같은 기준) · 30-work Spec Coverage 한 줄. 옛 문장 취소선 · 근거 「사용자 2026-11-26 E2E」. backend 가 병렬로 코드 고침 — 결정 문서가 정본.
+lint 0 → 커밋 · push(머지 금지). 리포트 `/Users/kknaks/orca/workspaces/kknaks_profile/day-room-board/orchestration/work/day-room-board/planner-sync-7-report.md`. 완료 보고 두 채널(코디 term_968eb194-bdff-4189-b9a1-1b5c41fdabae).

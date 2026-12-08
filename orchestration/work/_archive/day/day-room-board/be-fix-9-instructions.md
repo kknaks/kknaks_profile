@@ -1,0 +1,2 @@
+# backend fix-9 — 코드 검수 r6 LOW P1 ~ P4
+검수 `/Users/kknaks/orca/workspaces/kknaks_profile/day-room-board/orchestration/work/day-room-board/review-code-r6-report.md` LOW P1 ~ P4 전부 「고칠 방향」대로(P2 도 이번에 정리 — 템플릿 세 번째 인자 · 속성 제거: 템플릿은 그 한 줄만). 검증: 고친 시험 · ruff · mypy · static. 리포트 `/Users/kknaks/orca/workspaces/kknaks_profile/day-room-board/orchestration/work/day-room-board/be-fix-9-report.md`. 완료 보고 두 채널(코디 term_968eb194-bdff-4189-b9a1-1b5c41fdabae).
