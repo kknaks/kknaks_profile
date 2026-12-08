@@ -1,7 +1,7 @@
 # 작업 요약 — day-db-lock-survey (day)
 
 기간: `2026-12-07` ~ `2026-12-08`
-결과: Code PR CENTURION_DAY#337 → **dev 스쿼시 머지 `d855df18` → dev 배포(12-08 · migration 0044)** · 이슈 #333 닫음(인프라 요청은 남김) · prod 는 다음 주 dev → stg → prod. 스펙 PR 없음(spec-000 데이터 모델 동기는 잔여).
+결과: Code PR CENTURION_DAY#337 → **dev 스쿼시 머지 `d855df18` → dev 배포(12-08 · migration 0044)** · 이슈 #333 닫음(인프라 요청은 남김) · prod 는 다음 주 dev → stg → prod. 스펙은 뒤따라 동기 — mediness#984 main `1635bf85`(§8 · 작업 day-db-lock-spec).
 
 ## 1. 무엇을 했나
 
@@ -51,31 +51,44 @@
 | 2026-12-07 | W-2 셈 + WARNING · W-3 수용(다음 회차가 바로잡음) | review-1 · 코디 판단 |
 | 2026-12-07 | fix 워커(로그 기반 원인 탐색 · 읽기 전용)를 day 설정에 추가 | 사용자 「fix 워커로 각종 로그 보고 원인 탐색」 |
 | 2026-12-07 | 14시 메모리 = 플랫폼 추정 · 인프라에 확인 · B2s 증설 요청 | 조사 · 사용자 「응」(#333 댓글) |
+| 2026-12-08 | 스펙은 뒤따라 동기 · 회고는 이 문서에 합침 | 사용자 「스펙만 맡기고 회고에 바로 넣고 프로필도」 |
 | 2026-12-08 | dev 리베이스 · migration 0044 · #337 dev 머지 · 배포 · #333 닫음 | 사용자 「dev 리베이스」 · 「머지 하고 배포」 · 「열린 이슈 닫고」 |
 
 ## 5. 날짜별 로그
 
 - `2026-12-07` Sentry 이벤트 · CLI · 12-04 타임아웃 = DB 서버 정지 · 14시 메모리 실측 · #333 조사(research-1) · 범위 결정 · backend 1차 · 검수 1 WARN · backend 2차 · 검수 2 PASS · PR #337 · fix 워커 설정 · #333 인프라 요청 댓글
-- `2026-12-08` dev 리베이스(be-3 · 0044) · #337 dev 머지 `d855df18` · dev 배포 · #333 닫음 · 마감
+- `2026-12-08` dev 리베이스(be-3 · 0044) · #337 dev 머지 `d855df18` · dev 배포 · #333 닫음 · 마감 · 스펙 동기(planner 2차 · 검수 2차 PASS · mediness#984)
 
 ## 6. 산출물
 
 - code PR: MediSolveAIDev/CENTURION_DAY#337 → dev `d855df18`(브랜치 커밋 `f4342f0e`)
 - 이슈: MediSolveAIDev/CENTURION_DAY#333(닫음 · 인프라 요청 댓글 2)
 - 설정: `orchestration/roles/day/fix/` · `orchestration/config/projects/day.json` `workers.fix` · `roles/day/researcher/rules.md`(손 SQL 규칙)
+- spec PR: MediSolveAIDev/mediness#984 → main `1635bf85`(DAY-SPEC-000 개정 ⑬ · 002 개정 ㊵ · system.md OQ 표시)
 - 리포트: `research-1-report.md`(Q1 ~ Q5 · 고친 뒤 비교 기준값 12-07 10:17 UTC) · `be-1 ~ 3-report.md` · `review-1-report.md`(WARN) · `review-2-report.md`(PASS)
 
 ## 7. 잔여
 
 - **dev 효과 확인**: `pg_stat_user_tables` n_tup_upd · autoanalyze 를 research-1 기준값(12-07 10:17 UTC)과 비교 — 배포 1시간쯤 뒤
 - prod 반영: 다음 주 dev → stg → prod(0044 포함 · migrate-prod 관문 조건 확인)
-- spec-000 데이터 모델에 `hospital.prescriptions_checked_at` · `prescriptions_read_ok` 뜻 동기(doc-first · planner)
+- 스펙 미결 OQ-00-5(DAY 표 동기화 상태 칸 ↔ 「동기화 칸은 external_ref 에만」) · OQ-00-8(`visit_payment_sync` 가 visit · customer 키를 넘기면 잠금 역순) · 고객 이력 화면 스펙 없음
 - 14시 메모리 급증: 인프라 회신(05 UTC 전후 Azure 활동 · B2s) 대기 · fix 워커로 다음 평일 14시 재관측
 - 남긴 후보: F4(`external_ref.synced_at` 엔터티별 · 구매 · 시술권 · 카드 매번 쓰기) · F6(병원 잠금 범위) · 화면 · ext 의 `lock_hospital` 12경로 외부 호출 미확인 · `visit_payment_sync` 잠금 순서 후보
 - 방문 300개 넘는 백필 묶음은 데드락 보호 없음(`visit_lock_skipped` 셈으로 지켜볼 것)
 
+## 8. 뒤따른 스펙 동기 (day-db-lock-spec · 2026-12-08)
+
+마감 뒤 「코드 · 이슈 · 스펙 다 정리됐나」 질문에 스펙이 빠진 것이 드러났다. 코드가 먼저 dev 에 갔고(doc-first 어김), 회고 §7 잔여로만 적고 마감했다.
+
+- **코드가 먼저 간 사실을 스펙으로 되돌려 적기** — 원천은 머지된 코드(`d855df18` · 그 전 `b45ff96a`)이고 새 정책은 만들지 않는다. 다르게 적고 싶은 것은 고치지 않고 OQ 로 연다.
+  - 무엇이 어려웠나: `b45ff96a`(다른 개발자 · 12-01)가 들인 `visit.prescriptions_observed_at` · `prescriptions_read_ok` 와 처방 「사라짐」 조건(read_ok = true 만)이 원래부터 스펙에 없었다. 브리프에 「같이 적는다」고 했지만 planner 1차가 사라짐 조건을 놓쳤다. 검수가 전수 grep 으로 잡았다(W4).
+  - 검수 WARN 7 은 전부 「문장이 코드보다 넓다」였다. 「값이 같으면 안 쓴다」를 모든 경로처럼 적음(비교 없는 두 곳이 있음 · W5) · 「방문 id 순」(실은 잠금 이름 해시 순 · W6) · 「잠금은 늘 이 순서」(`visit_payment_sync` 잠재 역순 · W7 → OQ-00-8). 코디 브리프의 「일정 매핑 실패」 표현이 틀려 그대로 옮겨진 것도 있었다(W2). **→ 동기 브리프의 코드 사실 문장도 코디가 코드에서 다시 확인하고 쓴다.**
+  - 근거: `orchestration/work/_archive/day/day-db-lock-spec/`(`spec-1 · 2-report.md` · `review-doc-1 · 2-report.md`) · mediness#984
+- 남은 것: OQ-00-5(DAY 표 동기화 상태 칸 ↔ §2 「동기화 칸은 external_ref 에만」) · OQ-00-8 · 고객 이력 화면 스펙 없음 · F4 · F6(OQ-00-6 · 7)
+
 <!-- work-links:start -->
 ## 작업 기록
 
+- [[orchestration/work/_archive/day/day-db-lock-spec/README|day-db-lock-spec]]
 - [[orchestration/work/_archive/day/day-db-lock-survey/README|day-db-lock-survey]]
 <!-- work-links:end -->
