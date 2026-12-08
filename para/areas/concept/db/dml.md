@@ -148,6 +148,17 @@ insert into test1 (title, regdt) values('bbbb', str_to_date('11/22/2022', '%m/%d
 - [[database-user]] — 이 문장들을 실행할 권한이 갈리는 자리
 - [[client-server-model]] — 행마다 왕복하는 것과 한 문장으로 보내는 것의 차이
 
+
+## upsert 는 값이 같으면 쓰지 않는다 — `ON CONFLICT … WHERE … IS DISTINCT FROM` (DAY 2026-12-07)
+
+10초 동기화가 `ON CONFLICT DO UPDATE` 로 같은 값을 매번 다시 써서 행 수백 개가 회차마다 갱신됐다(고객 유형 UPDATE 7만 회 · autoanalyze 거의 매분 · 행 잠금 시간도 늘어 경합을 키움). `DO UPDATE … WHERE (칸들) IS DISTINCT FROM excluded.(칸들)` 로 바뀐 행만 쓰게 했다(NULL 끼리도 「같음」으로 비교).
+
+- **함정 ①** `RETURNING` 으로 id 를 받던 곳은 건너뛴 행이 결과에서 빠진다 → 빠진 키만 다시 SELECT(충돌한 행은 이미 커밋된 행이라 보인다).
+- **함정 ②** 「쓴 시각」을 응답 도장으로 비교하는 칸은 건너뛰면 뒤 단계가 통째로 걸러진다 → 그 종류는 그대로 매번 쓴다.
+- **함정 ③** `updated_at` 의 뜻이 「마지막 동기화」에서 「마지막 변경」으로 바뀐다 → 읽는 곳을 전수 grep 하고 정한다.
+- 「확인한 시각」처럼 매 회차 바뀌는 값은 행마다 두지 말고 묶음 단위(병원 한 줄)로 올린다.
+
 ## 출처
 
 - [[2024-08-07-Day52]] — 「데이터의 등록, 변경, 삭제를 다루는 SQL문법」으로 DML 을 정의하고 `insert`(전체 컬럼 · 컬럼 지정 · 다중 values · `insert ... select`)·`update`·`delete` 를 각각 「조건을 입력하지 않으면 전체」라는 주의와 함께 적었다. 컬럼 지정 방식이 「순서와 상관없이 대입 가능」한 것과 `insert ... select` 가 이름이 아니라 타입으로 대응한다는 것이 이 자리에서 나왔다. 약어는 제목부터 본문까지 `DNL` 로 적혀 있고, `delete` 절의 「조건을 입력하지 않으면 전체 테이블을 삭제한다」는 실제로는 전체 **행** 삭제이며, 소제목 「데이터 값 변경하기」는 `update` 절에서 복사돼 왔다
+- [[2026-12-08-day-db-lock-survey]] §2 — 같은 값 upsert 안 쓰기 · 처방 확인 시각 병원 단위(`research-1-report.md` Q3 · `be-1-report.md` §0)
