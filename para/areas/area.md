@@ -662,6 +662,7 @@ para/areas/
 | 547 | `ai` | [[para/areas/concept/ai/cross-model-review\|cross-model-review]] | 쓰는 모델과 보는 모델을 나누고, 검수는 출처를 열어 줄 대조 · 이견은 원문 인용으로 가르며 검수 기준 밖(품질 · 중복 · 인쇄본)은 아무도 안 본다 |  |
 | 548 | `design` | [[para/areas/concept/design/surface-state-matrix\|surface-state-matrix]] | 한 대상이 여러 화면에 나오면 표면 × 상태 표 한 장에 실제 데이터로 나란히. 말 · 한 표면만으로 오가면 결정이 뒤집힌다 · 다른 점 = 표시 하나 |  |
 | 549 | `design` | [[para/areas/concept/design/zoomable-canvas-editor\|zoomable-canvas-editor]] | 크기가 데이터로 자라는 도면 편집은 화면 맞춤 대신 줌 · 팬 캔버스. 커서 기준 줌 · 빈 곳 끌기 팬 · 배율 단계 글자 · 읽기 판은 줌 없음 |  |
+| 550 | `back` | [[para/areas/concept/back/changed-fields-only-write\|changed-fields-only-write]] | 칸을 전부 보내는 수정 폼은 원값끼리 먼저 비교해 바뀐 칸만 쓴다. 안 바뀐 값은 정규화 · 검사 안 함 · select 는 지금 값 지킴 · 시험 입력은 화면 폼 그대로 |  |
 
 ---
 
