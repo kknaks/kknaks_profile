@@ -1,0 +1,91 @@
+{
+ "idempotency_key": "day/day-reservations-fix3-a-book",
+ "title": "A. 예약 등록 · 통역 데이터 — 시작 시각 목록 · 지정원장 · 귀가희망시각(KOS) · 희망시술 · 통역 언어 표 · 대행사 확정 복사 (DAY-SPEC-007 고침 19 R1 ~ R3 · T · 000 ⑬ · 008 ⑤)",
+ "product_id": "day",
+ "document_root": "products/day",
+ "contract_version": 1,
+ "risk_level": "L3",
+ "target_specs": [
+  "DAY-SPEC-007",
+  "DAY-SPEC-000",
+  "DAY-SPEC-008",
+  "DAY-SPEC-003"
+ ],
+ "spec_baseline_revision": "45a2e7e3924d303a43b71a52a5a2bdca8f473d2e",
+ "target_delta": [
+  "[계약 원천] mediness draft PR #981 브랜치 kknaksss/day-reservations-fix3-spec ccc55604e337ca2947fb8b4185504fb6000c2c02(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — DAY-SPEC-007 고침 19(+ 보충 · 고침 2) · 006 개정 ㉑ · 000 개정 ⑬ · 003 개정 ㉖ · 008 개정 ⑤ · 문서 검수 review-doc-1 · 2 반영 · 미머지(최초 Delivery = spec-baseline:pending · 구현 끝난 뒤 사람이 머지 · 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속). main(45a2e7e3) 판 DAY-SPEC-000 · 003 · 006 · 007 · 008 은 개정 전이라 이 계약의 근거가 아니다. 사용자 결정 2026-12-08: 큰 묶음 3개(A 예약 등록 · 통역 데이터 · B 현황판 · C 예약 상세) · 한 Issue 안에 BE · 웹 · 앱 · 테스트 = 건드린 부분만 · C 는 A migration 뒤 · B 독립 · 코드 기준 CENTURION_DAY origin/dev d855df18(alembic head 0044_prescriptions_checked).",
+  "[R1] DAY-SPEC-007 §3 고침 19 「R1 · B1」 · U-1: 예약 시간 콤보 옵션 글자 = 시작 `HH:MM` 만(`services/reservation_detail.py:324` `label` 구간 글자 없앰) · 간격 = 그룹 `interval_minutes` · 지난 시각 보임 = 지금 그대로 · 달력 지난 날 못 고름 그대로 · 상세 「예약 일시」 · 현황판 [+] 툴팁 글자는 그대로.",
+  "[R2] 「지정 의사」 → 「지정원장」(등록 창 칸 · 콤보 이름 `templates/partials/reservations_book.html:131` · `:133` · 머리 주석) · /agency 「지정 원장」 → 「지정원장」(`presentation/agency_text.py:100` — DAY-SPEC-008 개정 ⑤ ① · D3 /agency 몫) · 화면 글자 대조 시험 기대값.",
+  "[R3] DAY-SPEC-007 §3 고침 19 「R3」 · U-1 · RB-06 · RB-09: 등록 창 칸 순서 = 그룹 · 유입 · 지정원장 / 귀가희망시각 · 통역필요 / 희망시술(textarea · 안내 글자 없음) / 예약 메모(자리 글 「날짜 / 지점 / 특이사항」) · 귀가희망시각 목록 = 예약 시간 목록과 같은 옵션(고른 그룹 · 빈 값 「선택」) · 통역필요 목록 = 「통역 불필요」 + 언어 표 · 처음 값 = 고른 고객 지금 통역(새 고객 = 「통역 불필요」 · OQ-D77 기본값) · 바꾸기 모드 = 세 칸 보기만(OQ-D79).",
+  "[R3 KOS · 「조사 뒤 최종 판단」 ①] 귀가희망시각 = W3 `reserve` 최상위 `desiredDischargeDateTimeUtc`(예약일 + 고른 시각 · KST → UTC · 꼴 = HAR `예약등록.har` ISO · 「선택」 = 키 없음) · `emr/kos/writes.py:109` `BANNED_TOP` 에서 `reserve` 만 풂(`counselor` 와 같은 방식 · `update-reservation` 은 그대로 막음) · 확인 조건 + `reservation.desiredDischargeDateTimeUtc` = 보낸 값 · DAY 칸 = 지금 `visit.desired_discharge_at`(동기화 · 다시 읽기가 채움 — DAY 가 따로 쓰지 않음).",
+  "[R3 DAY 칸 · Rule 18] 희망시술 = 새 `visit.desired_procedure_note`(KOS 안 보냄 · 동기화 밖) — 예약 만들기 쓰기 기록(쓰기 큐 행 · event_log)에 담았다가 KOS 확인으로 `visit` 사본이 생기는 순간 붙임(`services/reservation_request_settle.py:66-80` `_link_visit` 꼴) · `failed` = 버림. 통역 = 새 `customer.interpreter_language_code` — 기존 고객 = [예약 등록] 요청이 서버 검사를 통과해 쓰기 큐에 넣는 같은 트랜잭션에서 저장(400 · 409 = 저장 안 함 · W3 failed 와 무관 — 고침 19 보충 W4) · 새 고객 = W2 확인으로 `customer` 사본이 생기는 순간 붙임 · 서버 검사 = 귀가희망시각 그룹 목록 안 · 통역 = 표 `code` · 밖이면 400.",
+  "[T1 · T2 · T5 · DAY-SPEC-000 개정 ⑬] migration 0045(head `0044_prescriptions_checked` 다음 · 이름 제안): 새 표 `interpreter_language`(공통 · `code` varchar(16) PK = 대행사 `interpreter_language` 와 같은 값 · `name` · `sort_order` · `created_at` · `updated_at`) + 시드 4행 `en` 영어 · `ja` 일본어 · `zh` 중국어 · `yue` 광둥어 · `customer.interpreter_language_code`(FK → code · NULL = 통역 불필요 · 기존 행 NULL — 추정 채움 안 함) · `visit.desired_procedure_note`(text · NULL) · KOS 동기화(`emr/sync_tables.py` 칸 목록 · 고객 · 방문 upsert)가 새 칸을 건드리지 않음 · `customer.language`(KOS 고객 언어)와 다른 칸.",
+  "[008 개정 ⑤ ② · Rule 15 · W3] 대행사 요청 확정([예약 생성] · [예약 수정] KOS 확인 — `_link_visit` 자리) 때 복사 = 요청 값이 있을 때만 덮음 — 희망 시술 글 → `visit.desired_procedure_note` · 통역 코드가 언어 표에 있으면 → `customer.interpreter_language_code` · null · 표 밖 코드(`zh-Hant` · `th` · `vi`) · 빈 글 = 건드리지 않음 · 메모 합치기(RQ28) · ext 계약(7코드) 그대로.",
+  "[BE ↔ 웹 · 앱 계약 — 이름 그대로 · C 가 읽음] 등록 창 form `discharge_at`(`HH:MM` · 빈 값 = 안 보냄) · `desired_procedure`(글) · `interpreter_language`(언어 표 `code` · 빈 값 = 통역 불필요) — DAY-SPEC-007 API 「예약 등록」 줄 · DB 칸 `interpreter_language` · `customer.interpreter_language_code` · `visit.desired_procedure_note` 는 C(상세 「국적/통역」 · 상세 두 줄 · 앱 JSON `customer.interpreterLanguage` · `reservation.desiredProcedureNote`)가 읽는다."
+ ],
+ "acceptance": [
+  "A1(R1 · R2): 예약 시간 옵션 글자 = `HH:MM` 만 · 「지정원장」(등록 창 · /agency) — 바꾼 화면 시험 · 글자 대조 시험만(pytest).",
+  "A2(R3 화면): 칸 순서 · 귀가희망시각 목록 = 고른 그룹 예약 시간 옵션 · 통역 목록 = 「통역 불필요」 + 표 4행 · 처음 값 · 메모 자리 글 · 바꾸기 모드 세 칸 보기만 · 목록 밖 값 400 — 화면 시험.",
+  "A3(KOS W3): 귀가희망시각 고름 → reserve 본문 최상위 `desiredDischargeDateTimeUtc`(UTC ISO) · 「선택」 = 키 없음 · `update-reservation` 은 여전히 막힘 · 확인 조건 일치 → `visit.desired_discharge_at` — writes · 큐 시험.",
+  "A4(DAY 칸 붙임): 희망시술 = 확인 순간 새 visit 에 붙음 · failed = 버림 · 기존 고객 통역 = 큐 넣는 트랜잭션에서 저장 · 400 · 409(`reservation_overlap` · `reservation_past_date`) = 저장 안 함 · W3 failed 여도 남음 · 새 고객 = W2 확인 때 붙음 · RB-11 [이 고객으로 예약] = 바로 — pytest.",
+  "A5(migration): 0045 upgrade · downgrade · 시드 4행 · 기존 고객 NULL · 동기화 회차가 새 칸을 지우지 않음 · alembic 시험 · 칸 스냅샷 시험 — pytest(infra 포함).",
+  "A6(008 복사): 확정 때 값 있을 때만 덮음 · null · 표 밖 코드 · 빈 글 = 그대로 · 메모 합치기 그대로 — pytest.",
+  "A7(완료 조건 · 실물): 로컬 스택 + KOS DEMO 지점 실물 e2e 1회(데모 지점 키만 · 명동점 금지 · KOS 화면 · DB · outbox 행 증거) — 귀가희망시각을 고른 예약 등록 → KOS 예약 상세 귀가희망시각 일치 · DAY 사본 일치(OQ-D85 ① 닫음 · `BANNED_TOP` 이유 확인 결과 기록 ②) · 새 고객 + 통역 · 희망시술 붙음 확인. 결과는 spec-sync 에서 SPEC 반영."
+ ],
+ "non_goals": [
+  "D2(시술 목록 옆 [시술만 진행] 먼저) — 안 함(사용자 12-08 · 고침 10 ⑭ 그대로).",
+  "공개(open) KOS 경로 호출 · 새 KOS 경로 — 없음(DAY 는 내부 API 만).",
+  "화면 글자 짓기 — SPEC · 승인 시안(fix3-review)에 없는 글자는 비움(OQ-D17 방식).",
+  "전체 테스트 스위트 반복 — 바꾼 파일 · 그 테스트만(사용자 12-08).",
+  "dev → prod 배포 · migrate-prod · SPEC PR #981 머지 — 이 Delivery 밖(사람 gate).",
+  "예약 상세 화면(국적/통역 줄 · 상세 두 줄 · [고객 정보 수정]) — C 몫.",
+  "현황판 지난 시간 [+] — B 몫.",
+  "[예약 변경] 창에서 세 칸 고치기(OQ-D79) · 언어 표 행 추가 화면(OQ-13-1) · 직원 `interpreting_languages` enum 옮기기(OQ-13-2)."
+ ],
+ "review_surface": [
+  "[계약 원천] mediness draft PR #981 브랜치 kknaksss/day-reservations-fix3-spec ccc55604e337ca2947fb8b4185504fb6000c2c02(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — DAY-SPEC-007 고침 19(+ 보충 · 고침 2) · 006 개정 ㉑ · 000 개정 ⑬ · 003 개정 ㉖ · 008 개정 ⑤ · 문서 검수 review-doc-1 · 2 반영 · 미머지(최초 Delivery = spec-baseline:pending · 구현 끝난 뒤 사람이 머지 · 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속). main(45a2e7e3) 판 DAY-SPEC-000 · 003 · 006 · 007 · 008 은 개정 전이라 이 계약의 근거가 아니다. 사용자 결정 2026-12-08: 큰 묶음 3개(A 예약 등록 · 통역 데이터 · B 현황판 · C 예약 상세) · 한 Issue 안에 BE · 웹 · 앱 · 테스트 = 건드린 부분만 · C 는 A migration 뒤 · B 독립 · 코드 기준 CENTURION_DAY origin/dev d855df18(alembic head 0044_prescriptions_checked).",
+  "위험 L3 근거: migration 0045(새 표 1 · 칸 2 · 시드) · KOS 외부 쓰기 본문에 새 칸(`desiredDischargeDateTimeUtc` — 막아 둔 이유 근거 없음 · HAR 200 1건) · 008 확정 복사가 고객 통역을 덮음(값 있을 때만).",
+  "동작 변화: 등록 창 칸 3개 · 메모 자리 글 · 예약 시간 글자 · 「지정원장」 · 대행사 확정 뒤 상세에 통역 · 희망시술이 보임(C 뒤).",
+  "기본값으로 구현하는 OQ — 사용자 확인 축: DAY-SPEC-007 OQ-D77(통역 처음 값) · D78(희망시술 한도 — ext 와 같은 500자 후보) · D79(바꾸기 모드 보기만) · D81(귀가희망시각 검사 없음). 실물로 닫을 것 = OQ-D85 ①."
+ ],
+ "execution": {
+  "code_surface": [
+   "backend/day/services/reservation_detail.py(:305-336 `_book_values` · :324 label · `book_view` :351-385 · `edit_view` :387-)",
+   "backend/day/templates/partials/reservations_book.html(:92-140 예약 정보 묶음 · :131 · :133 · :138 메모 자리 글) · backend/day/static/day.js(:4340-4365 `resBookSlots` — 귀가희망시각 목록도 같은 거름)",
+   "backend/day/services/reservation_book.py(:197-305 `book` · 큐 넣기 트랜잭션) · backend/day/emr/kos/writes.py(:109 `BANNED_TOP` · :143 reserve 갈래 · :356-383 reserve 본문)",
+   "backend/day/services/reservation_request_settle.py(:66-80 `_link_visit`) · backend/day/policies/reservation_request.py · services/reservation_request_actions.py(:375 메모 합치기 그대로)",
+   "backend/day/models/customer.py · models/visit.py · 새 models(interpreter_language) · backend/migrations/versions/2026xxxx_0045_* · emr/sync_tables.py · emr/sync_schedule_customers.py(#337 바뀜 — 새 칸 안 건드림 확인)",
+   "backend/day/presentation/agency_text.py(:100) · tests/architecture/test_screen_copy.py · test_agency_screen_copy.py · tests/day/web/test_reservation_book_screen.py · tests/migrations/test_alembic.py · tests/day/test_column_snapshot.py"
+  ],
+  "domain_candidates": [
+   "interpreter_language(공통 코드 표)",
+   "visit.desired_procedure_note(DAY 전용 예약 칸)"
+  ],
+  "dependencies": [
+   "C 가 이 migration 의 칸을 읽음 — C 는 A migration 뒤",
+   "SPEC PR mediness#981 머지 뒤 baseline 재결속(사람)"
+  ],
+  "phases": [
+   "P1 migration 0045 · 모델 · 시드 · 동기화가 새 칸 안 건드림",
+   "P2 R1 · R2 글자 · /agency",
+   "P3 R3 화면 · 서버 검사 · 기존 고객 통역 저장(트랜잭션) · 새 고객 · 희망시술 확인 순간 붙임",
+   "P4 W3 `desiredDischargeDateTimeUtc` · BANNED_TOP reserve 만 · 확인 조건",
+   "P5 008 확정 복사 · 바꾼 테스트만 · 로컬 KOS DEMO 실물(A7)"
+  ],
+  "verification": [
+   "uv run pytest -q 바꾼 파일의 테스트만(reservation_book · writes · settle · migrations · screen_copy)",
+   "ruff · 아키텍처 import 경계",
+   "로컬 KOS DEMO 지점 실물 e2e 1회(A7)"
+  ],
+  "predeploy": [
+   "migration 0045 dev 적용 확인 · 시드 4행"
+  ],
+  "rollback": [
+   "Code PR revert + migration 0045 downgrade(새 표 · 칸 drop — 그동안 넣은 통역 · 희망시술 값은 사라짐)",
+   "KOS 에 이미 보낸 귀가희망시각은 KOS 에 남음(되돌리지 않음)"
+  ],
+  "open_questions": [
+   "DAY-SPEC-007 OQ-D77 · D78 · D79 · D81(기본값대로) · OQ-D85 ①(실물)"
+  ]
+ }
+}

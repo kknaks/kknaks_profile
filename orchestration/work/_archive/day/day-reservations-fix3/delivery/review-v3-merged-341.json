@@ -1,0 +1,84 @@
+{
+ "delivery_issue": 341,
+ "contract_digest": "sha256:bd5ed458abcdeba236f194b083b1cc5ef9d88dc4d009a896259002a35ccceafb",
+ "contract_version": 3,
+ "spec_baseline_revision": "c5c2e4788fa67b652c0b033adc358b67f6cdad86",
+ "code_pr": 345,
+ "code_pr_head_sha": "93a3048a463a96fd27c20e6a90e1667fbca4332e",
+ "code_merge_sha": "3be71269bbadb534fbc9952426abc0bb7a975de6",
+ "acceptance": [
+  {
+   "id": "A1(서버)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_reservation_rules.py:179",
+    "backend/tests/day/test_reservation_rules.py:213",
+    "backend/tests/day/test_reservation_rules.py:336"
+   ]
+  },
+  {
+   "id": "A2(웹)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_reservation_fix3_screen.py:623",
+    "backend/day/static/day.js:2864(지난 시간 면 = 닫힘과 같은 자리 놓기 · [+] · 빈 칸 누름)",
+    "backend/day/static/day.js:3938(옮기기 놓을 자리 = 지난 시간 면 막음 · OQ-R52)",
+    "review-code-1-report.md:8(B = SPEC 과 같음 · 코드 검수)"
+   ]
+  },
+  {
+   "id": "A3(앱 · 에이전시)",
+   "result": "pass",
+   "evidence": [
+    "app/test/model/reservation_model_test.dart:53",
+    "app/test/ui/reservation_table_test.dart:268",
+    "backend/tests/day/test_reservation_rules.py:213"
+   ]
+  },
+  {
+   "id": "A4(B2)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_reservation_loop2_screen.py:35",
+    "backend/tests/day/web/test_reservation_loop2_screen.py:92",
+    "scripts/frontend/tests/res-companion.test.mjs:74",
+    ".agents/skills/verify-day-web/features/reservations.md RV-06 갱신(code-1-fe-report.md:59)"
+   ]
+  },
+  {
+   "id": "A6(E1)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/board/test_reservation_fix3_detail.py:390"
+   ]
+  },
+  {
+   "id": "A5(완료 조건 · 실물)",
+   "result": "undetermined",
+   "evidence": [
+    "KOS DEMO 실물 = pass: code-1-be-report.md 「실물」 B(OQ-R50) — 오늘 3시간 전 13:30 reserve 2xx · 다시 읽기 일치 · 즉시 취소 → **KOS 는 오늘 지난 시각 예약을 받는다**",
+    "미확인: 로컬 스택 e2e(KOS 화면 · DAY DB · outbox 행 증거)는 하지 않음 — QA 로컬 e2e 를 건너뛰고 dev 서버 사용자 E2E 로 감(코디 `_RESUME.md` 할 일 줄 · 사용자 E2E 피드백 = 고침 6 · 7)"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-006",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-007",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-003",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-008",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}

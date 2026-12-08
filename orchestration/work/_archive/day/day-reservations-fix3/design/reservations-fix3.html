@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예약 시안 fix3</title>
+<!-- 비교용 틀 — 이 페이지만 자체 CSS. 장면(캡처 · 장면 파일) 안은 기준판 부품만. -->
+<style>
+  :root { --bg: #f4f4f5; --card: #fff; --line: #e3e3e3; --text: #1f1f1f; --sub: #6e6e6e; --brand: #1d8cf8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.6 -apple-system, "Pretendard", "Apple SD Gothic Neo", sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--card); border-bottom: 1px solid var(--line); padding: 12px 24px 0; }
+  h1 { margin: 0 0 8px; font-size: 18px; }
+  .meta { margin: 0 0 10px; color: var(--sub); font-size: 12px; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav button { border: 0; background: none; padding: 8px 14px; font: inherit; color: var(--sub); border-bottom: 2px solid transparent; cursor: pointer; }
+  nav button[aria-selected="true"] { color: var(--brand); border-color: var(--brand); font-weight: 600; }
+  main { padding: 20px 24px 60px; }
+  section[hidden] { display: none; }
+  .scene { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+  .scene h2 { margin: 0 0 4px; font-size: 16px; }
+  .scene ul { margin: 0 0 12px; padding-left: 18px; color: var(--sub); font-size: 13px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .side h3 { margin: 0 0 6px; font-size: 13px; display: flex; gap: 8px; align-items: baseline; }
+  .side h3 a { font-weight: 400; font-size: 12px; color: var(--brand); }
+  .side img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 6px; }
+  .tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #eee; color: #555; }
+  .tag.new { background: #e6f2ff; color: var(--brand); }
+  @media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>예약 등록 · 예약 현황판 · 예약 상세 — 시안 1 (day-reservations-fix3)</h1>
+  <p class="meta">기준판 2026-12-03(dev d3a54894) 위에 고친 판 · 관리실 목록만 dev ec663a8b 꼴 · 값은 전부 가짜 · 장면 번호 = 발주서 §4 · 「장면 열기」 = 실제로 눌러 볼 수 있는 정적 파일</p>
+  <nav role="tablist">
+    <button role="tab" data-t="book" aria-selected="true">예약 등록</button>
+    <button role="tab" data-t="board" aria-selected="false">현황판</button>
+    <button role="tab" data-t="ctx" aria-selected="false">카드 메뉴</button>
+    <button role="tab" data-t="detail" aria-selected="false">예약 상세</button>
+    <button role="tab" data-t="progress" aria-selected="false">진행 줄</button>
+  </nav>
+</header>
+<main>
+  <section data-p="book">
+    <div class="scene" data-s="A1"><h2>A1 · 예약 등록</h2><ul>
+      <li>R1 예약 시간 = 「10:30」 — 구간 글자(「10:30 - 11:00」) 없앰</li>
+      <li>R2 「지정 의사」 → 「지정원장」</li>
+      <li>R3 칸 추가 · 순서 = 그룹 · 유입 · 지정원장 / 귀가희망시각 · 통역필요 / 희망시술(텍스트 에어리어) / 예약 메모</li><li>고침 2 — 귀가희망시각 목록 = 예약 시간 목록과 같은 규칙(고른 그룹의 운영 시간 · 간격) · 예약 메모 안내 글자 = 「날짜 / 지점 / 특이사항」</li></ul></div>
+    <div class="scene" data-s="A2"><h2>A2 · 예약 시간 목록 열림</h2><ul><li>30분 간격 · 시작 시각만</li></ul></div>
+    <div class="scene" data-s="A3"><h2>A3 · 통역필요 목록 열림</h2><ul><li>선택지 = 통역 불필요 · 영어 · 일본어 · 중국어 · 광둥어(목록 높이 = 기존 콤보 그대로 · 광둥어는 스크롤)</li><li>기존 = 통역 칸 없음(예약 메모 안내 글자에만 「통역」)</li></ul></div>
+  </section>
+  <section data-p="board" hidden>
+    <div class="scene" data-s="B1"><h2>B1 · 오늘 · 지금 12:10 · 지난 시간 칸에 마우스(중화권 11:00)</h2><ul>
+      <li>지난 시간(10:00 ~ 12:30) = 배경만 다름 + [+] 가능 · 기존은 회색 한 덩어리라 [+] 없음</li>
+      <li>쉬는 시간(13:00 ~ 14:00 · 가짜) · 리프팅 열 휴무(가짜) = 지금 회색 그대로</li></ul></div>
+  </section>
+  <section data-p="ctx" hidden>
+    <div class="scene" data-s="C1"><h2>C1 · 카드 우클릭 → [동행 추가] (같은 시간 예약 있음)</h2><ul><li>B2 옆에 따로 뜨던 상자 없앰 → 같은 메뉴 상자 안에 「‹ 동행 추가」 머리 + 같은 시간 예약 목록</li></ul></div>
+    <div class="scene" data-s="C2"><h2>C2 · 같은 시간 예약 없음</h2><ul><li>「같은 시간 예약 없음」 · [취소]만</li></ul></div>
+  </section>
+  <section data-p="detail" hidden>
+    <div class="scene" data-s="D1"><h2>D1 · 예약 · 초진(외국인 · 통역 영어)</h2><ul>
+      <li>D1 바닥 = [접수]만 · D3 「지정원장」 · D4 [여권 스캔] = 신분확인 줄 오른쪽 · [문진 QR] = 초진 문진 줄 오른쪽</li>
+      <li>D5 이름 줄 오른쪽 [고객 정보 수정] · D7 국적/통역 = 「대만 / 영어」(기존 = 외국인이면 「통역필요」)</li></ul></div>
+    <div class="scene" data-s="D2"><h2>D2 · 예약 · 초진 · 고객 정보 수정 중</h2><ul>
+      <li>기존 칸 = D1 바뀐 것(수정 전) · 바뀐 것 = [고객 정보 수정] 누른 뒤</li>
+      <li>성명(여권) · 연락처(국가번호 + 번호) · 생년월일/성별 · 국적/통역 = 그 자리 인풋 · 셀렉트 · 머리 자리 [취소] [저장]</li>
+      <li>고침 2 — 고객 칸 6줄 = 보기 · 수정 중 모두 28px 줄 · 인풋 · 셀렉트 = DS ms-input day-input--ss(28px)</li><li>모달 · 줄 · 예약메모 칸 크기 = 수정 전과 픽셀 같음(모달 972×755.73 · 줄 28 · 메모 391×80 — 리포트 표)</li></ul></div>
+    <div class="scene" data-s="D3"><h2>D3 · 예약 · 재진 · 문진 6개월 안 · 통역 없음</h2><ul><li>D6 초진 문진 = 「제출됨 · 2026.11.30 14:46」 · 문진 QR 없음 · D7 통역 비었으면 국적만(「대만」)</li></ul></div>
+    <div class="scene" data-s="D4"><h2>D4 · 예약 · 재진 · 6개월 경과</h2><ul><li>[문진 QR] = 초진 문진 줄 오른쪽</li></ul></div>
+    <div class="scene" data-s="D5"><h2>D5 · 접수(오늘) · [관리실 선택] 목록 열림</h2><ul>
+      <li>바닥 [상담사 선택] [관리실 선택] [상담 대기] 그대로 · 관리실 목록 = dev room_picker 꼴(구역 탭 · 「{사용}/{정원}」 · 사용 가능 / 사용 불가) · 고침 2 — dev day-pick CSS · 위로 열림(사용 불가 위 · 구역 탭 단추 쪽)</li>
+      <li>D3 · D4 · D5 · D7 적용</li></ul></div>
+    <div class="scene" data-s="D6"><h2>D6 · 귀가 완료(재진 · 내국인)</h2><ul><li>D3 · D5([고객 정보 수정]은 모든 상태) · D6(제출 날짜 + 시각) · D7(내국인 = 국적만 · 그대로)</li></ul></div>
+  </section>
+  <section data-p="progress" hidden>
+    <div class="scene" data-s="D7"><h2>D7 · 진행 줄 「입력 중」</h2><ul><li>「고객이 입력 중 · 2026.12.03 14:46」 날짜 + 시각(날짜 = 오늘 = 판 날짜)</li><li>함께 = D1 바닥 · D3 · D4 · D5</li></ul></div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll(".scene").forEach((el) => {
+    const s = el.dataset.s;
+    const side = (k, label) => `<div class="side"><h3><span class="tag${k === "after" ? " new" : ""}">${label}</span><a href="${s}-${k}.html" target="_blank">장면 열기</a><a href="shots/${s}-${k}.png" target="_blank">캡처</a></h3><img src="shots/${s}-${k}.png" alt="${s} ${label}" loading="lazy"></div>`;
+    el.insertAdjacentHTML("beforeend", `<div class="pair">${side("before", "기존")}${side("after", "바뀐 것")}</div>`);
+  });
+  const tabs = document.querySelectorAll("nav [data-t]");
+  tabs.forEach((b) => b.addEventListener("click", () => {
+    tabs.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    document.querySelectorAll("main > section").forEach((p) => { p.hidden = p.dataset.p !== b.dataset.t; });
+  }));
+</script>
+</body>
+</html>
