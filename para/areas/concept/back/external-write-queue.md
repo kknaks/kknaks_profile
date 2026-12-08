@@ -23,6 +23,9 @@ aliases:
   - 조작 안에 잇기
   - 보내기 직전 다시 읽기
   - 감수한 틈
+  - 동기화가 되돌림
+  - 재계산 재료까지 옮기기
+  - 섞인 저장
 up:
   - 2026-11-09-day-data-architecture
   - 2026-10-22-myeongdong-poc-v2
@@ -32,6 +35,7 @@ up:
   - 2026-11-28-day-reservations-fix
   - 2026-12-01-day-reservations-fix2
   - 2026-12-07-day-room-hold-stg
+  - 2026-12-08-day-room-settings
 tags:
   - 외부 연동
   - 신뢰성
@@ -180,6 +184,7 @@ DAY 방 배정(2026-11-26): ① 「점유」를 DAY 만의 해석(취소 아닌 
 - [[2026-11-28-day-reservations-fix]] §2 — KOS 문진 제출 500 인데 저장됨 · [다시 보내기] 이중 제출 위험 · `crm_error` 에 KOS 오류 이름(`e2e-1-report.md` 5 · `e2e-2-report.md` · OQ-D50)
 - [[2026-12-01-day-reservations-fix2]] §2 — 단계 넘김 먼저 넘김 · `pending_action` · 동시 op · 체인 op 미리 쌓기(피드백 8 · `be-probe-1-report.md` · `review-code-1-report.md` F2) · 유입 `category` 빈 값이 KOS 웹 목록을 깨뜨림(`be-kos-ui-crash-1-report.md` · CENTURION_DAY#310)
 - [[2026-12-02-day-write-transaction]] §2 — 2xx 뒤 바로 다시 읽기 · 재전송 없음 · `unknown` 마무리 · 다시 읽을 일정(`code-fix-8-be-report.md` · `qa-2-report.md`) · 원장 호출 밀려남 `call_overtaken`(`prod-call-1-report.md` · `code-fix-10-be-report.md`) · 쓰기 큐 하나(SPEC-000 §2.2)
+- [[2026-12-08-day-room-settings]] §2 — 관리실 바꾸기 1분 뒤 되돌림(동기화 `card_room_of` 재료 = 시술 줄) → 작업 전부 옮김 · 방 · 구역 쓰기 B2 · 섞인 저장 · create 2xx + reorder 실패 = confirmed(`qa-hb-1-report.md` §3-3 · `be-hb-2-report.md` · `review-doc-1-report.md` W3)
 
 ## 자동 쓰기는 「다음 동기화」가 아니라 그 사실을 아는 조작 안에 (DAY 2026-12-06)
 
@@ -189,3 +194,11 @@ DAY 방 배정(2026-11-26): ① 「점유」를 DAY 만의 해석(취소 아닌 
 - **틈은 0 이 아니라 실측 · 감수로 닫는다** — 순서 때문에 원천이 「완료」를 먼저 보여 0.5 ~ 2초 빈 방이 남았고, 원천에서 끝낸 경우는 감지 + 다음 회차 보내기로 13 ~ 21초. 원천을 같이 쓰지 않는 운영이라 감수하고 스펙에 숫자로 남겼다.
 - 출처: [[para/projects/company/day/log/2026-12-07-day-room-hold-stg|day-room-hold-stg 회고]] §2
 - [[2026-11-26-day-room-board]] §2 — 점유 = 열린 「방 배정」 · assignees → complete(KOS 400 실물) · op 출처 토큰 · 두 번째 401 상한(code r1 F1 · r2 F2 · e2e-1 B1)
+
+## 확인됐는데 1분 뒤 되돌아간다 — 동기화가 다시 계산하는 재료까지 옮긴다 (DAY 2026-12-08)
+
+- DAY 예약 상세 「관리실 바꾸기」는 KOS 「방 배정」 순번 하나만 옮겼다. 다시 읽어 확인(confirmed)까지 됐고 화면도 바로 바뀌었다. 그런데 1분 뒤 일정 동기화가 카드 방을 옛 방으로 되돌렸다. 동기화는 카드 방을 「방 배정」 줄에서 읽지 않는다. **방 붙은 시술 줄 중 가장 늦게 배정된 것**에서 다시 계산한다(`card_room_of`). 쓰기는 맞았지만 동기화가 쓰는 **재료**는 그대로였던 것이다.
+- 고친 길: 시술 현황 [이동]과 같은 쓰기로 맞췄다. 그 방문의 작업 전부(완료 포함 · 원천 취소 뺌)를 한 번에 옮기고, DAY 값은 공용 함수 하나(`apply_move`)로 확인 때 반영한다. 완료 줄을 남기면 열린 줄이 없는 방문에서 그 완료 줄이 다시 「가장 늦은 방」이 될 수 있다.
+- 일반화: **확인 = 「내가 쓴 칸이 원천에 보인다」로는 부족하다. 동기화가 그 값을 무엇으로 다시 만드는지 보고, 그 재료가 새 값을 가리키게 써야 한다.** 검사 방법은 「확인 직후 동기화 한 회차를 돌려도 유지되는가」다(순수 시험으로 `card_room_of` 를 옮긴 뒤 원천 모양에 돌려 봄).
+- 같은 작업의 다른 결정: 저장 한 건에 원천 칸(방 이름)과 내 칸(룸 타입 · 정원 · 도면 칸)이 섞이면, 내 칸은 큐 행의 기대값(`expect.day`)에 실어 두었다가 **원천 확인 때 한 번에** 쓴다. 원천이 실패하면 전체가 실패다. 원천에 경로가 없는 동작(방 삭제 · 구역 옮기기)은 막는다. 원천 create 2xx 뒤 순서 쓰기만 실패하면 `failed` 로 두지 않는다. 새 id 를 잇고 confirmed 로 두며, 순서는 원천 값을 따른다. 「failed → 다시 누름」이면 원천에 방이 둘 생기기 때문이다.
+- 출처: [[2026-12-08-day-room-settings]] §2(`qa-hb-1-report.md` §3-3 · `be-hb-2-report.md` · `survey-impl-report.md` §4 · `review-doc-1-report.md` W3)

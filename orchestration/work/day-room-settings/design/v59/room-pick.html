@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko" data-product="crm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방 고르기 팝오버</title>
+<link rel="stylesheet" href="assets/medikit.css">
+<link rel="stylesheet" href="assets/day.css">
+<style>
+/* 시안 배치만(design-59 B) — 부품 · 색 · 글자는 구현 day.css(CENTURION_DAY day-room-settings static) 그대로 */
+html, body { margin: 0; background: var(--ms-white); }
+.v59 { display: grid; grid-template-columns: repeat(3, minmax(300px, 1fr)); gap: 24px; padding: 16px; font-family: var(--ms-font, Pretendard, sans-serif); }
+.v59-sc { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.v59-sc > h3 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.v59-sc > p { margin: 0; color: var(--day-text-tertiary); font-size: 12px; line-height: 1.4; }
+.v59-stage { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 470px; padding: 16px; border-radius: 8px; background: var(--day-surface-board); }
+.v59-stage--up { justify-content: flex-end; } /* 위로 열림 = 아래 끝이 단추 바로 위(목록이 짧아도) */
+.v59-stage .day-pop { animation: none; }
+.v59-card { width: 240px; height: auto; min-height: 0; flex: none; } /* 트리거 = 방 카드 머리만 보임 */
+/* 줄 = 방 이름 · 「{사용 수}/{정원}」 · 「사용 가능」(brand) / 「사용 불가」(회색) — 두 곳 같은 줄(day-opt) */
+</style>
+</head>
+<body>
+<div class="v59" id="v59"></div>
+<script>
+(() => {
+  const Z4 = "4층", ZQ = "QA구역-1207";
+  // 구역 안 sort_order 순 · used/cap(정원 비면 1) — 가짜 데이터(방 이름 = 설정 시안 rooms-data.js)
+  const ROOMS = [
+    [Z4, "A-룸1", 1, 1], [Z4, "A-룸2", 0, 1], [Z4, "A-룸4", 1, 1], [Z4, "A-룸5", 0, 1], [Z4, "A-룸6", 0, 1],
+    [Z4, "A-트윈 1-1", 1, 2], [Z4, "A-회복실1", 0, 1], [Z4, "A-시술실1", 1, 1], [Z4, "A-시술실2", 1, 1], [Z4, "A-레이저실", 1, 1], [Z4, "B-트윈2-1", 2, 2],
+    [ZQ, "QA-룸1", 0, 1], [ZQ, "QA-룸2", 1, 1],
+  ].map(([zone, name, used, cap]) => ({ zone, name, used, cap }));
+  const free = (r) => r.used < r.cap;
+  // 정렬 = 사용 가능 먼저 → 사용 불가 · 각 묶음 안 sort_order 오름차순
+  const sorted = (rs) => rs.filter(free).concat(rs.filter((r) => !free(r)));
+  const row = (r) => `<label class="day-opt"><input type="radio" class="day-opt__radio" name="roomId"><span class="day-opt__text"><span class="day-opt__name">${r.name}</span></span><span class="day-opt__status">${r.used}/${r.cap}</span><span class="day-opt__status${free(r) ? " is-free" : ""}">${free(r) ? "사용 가능" : "사용 불가"}</span></label>`;
+  const zones = (rs) => [...new Set(rs.map((r) => r.zone))];
+  const seg = (zs, on) => zs.length < 2 ? "" : `<div class="day-pick-zones"><div class="day-seg" role="tablist" aria-label="구역">${zs.map((z) => `<button type="button" class="day-seg__item" role="tab" aria-selected="${z === on}">${z}</button>`).join("")}</div></div>`;
+  const foot = '<div class="day-call__foot day-roompick__foot"><button type="button" class="ms-btn ms-btn--outline ms-btn--s day-btn--full" disabled>점유 이동</button><button type="button" class="ms-btn ms-btn--primary ms-btn--s day-btn--full" disabled>이동</button></div>';
+  // up = 위로 열림: 위에서부터 사용 불가 → 사용 가능 → 구역 탭(단추 가까이) — 묶음 안 순서는 그대로 오름차순
+  function pop(rs, o = {}) {
+    const zs = zones(rs), on = o.zone || zs[0];
+    const list = sorted(rs.filter((r) => r.zone === on));
+    const items = o.up ? list.filter((r) => !free(r)).concat(list.filter(free)) : list;
+    const body = `<div class="day-call__list"><div class="day-pick-zone">${items.map(row).join("")}</div></div>`;
+    return `<div class="day-pop day-pop--static day-pick day-pick--single" role="dialog">` + (o.up ? body + seg(zs, on) : seg(zs, on) + body + (o.foot ? foot : "")) + "</div>";
+  }
+  const cardHead = (t) => `<div class="day-card day-card--room v59-card"><div class="day-card__head"><span class="day-card__title-wrap"><button type="button" class="day-card__title day-card__room" aria-expanded="true">${t}</button></span></div></div>`;
+  const pkBtn = (t) => `<div class="day-res-dt__pk"><button type="button" class="day-res-dt__pk-btn" aria-expanded="true"><span>${t}</span><i class="day-res-dt__pk-up" aria-hidden="true">▴</i></button></div>`;
+  const SC = [
+    ["① 아래로 열림 — 시술 현황 [이동]", "위에서부터 구역 탭 → 사용 가능 → 사용 불가 → [점유 이동] [이동] · 카드의 지금 방(A-룸3)은 빠짐", "", cardHead("A-룸3") + pop(ROOMS, { foot: true })],
+    ["② 위로 열림 — 예약 상세 관리실 선택", "단추가 아래 → 뒤집어서 위에서부터 사용 불가 → 사용 가능 → 구역 탭(단추 가까이) · 아래 끝 = 단추 바로 위", "up", pop(ROOMS, { up: true }) + pkBtn("관리실 선택")],
+    ["③ 위로 열림 · 방 1개", "목록이 짧아도 아래 끝이 단추에 붙음(위 끝 고정 아님) · 구역 1개라 탭 없음", "up", pop(ROOMS.filter((r) => r.name === "QA-룸1"), { up: true }) + pkBtn("관리실 선택")],
+    ["④ 구역 1개 — 탭 없음", "목록에 방이 있는 구역이 하나면 구역 탭 없음 · 정렬 규칙은 같음", "", cardHead("A-룸3") + pop(ROOMS.filter((r) => r.zone === Z4), { foot: true })],
+    ["⑤ 다 참 — 전부 사용 불가", "모든 방이 사용 불가 · 막지 않음(고를 수 있음) · 구역 탭은 그대로", "", cardHead("A-룸3") + pop(ROOMS.map((r) => ({ ...r, used: r.cap })), { foot: true })],
+    ["⑤′ 다 참 · 위로 열림", "같은 규칙 · 위로 열림은 사용 불가만 쌓이고 탭이 단추 쪽", "up", pop(ROOMS.map((r) => ({ ...r, used: r.cap })), { up: true }) + pkBtn("관리실 선택")],
+  ];
+  document.getElementById("v59").innerHTML = SC.map(([t, d, up, html]) => `<section class="v59-sc"><h3>${t}</h3><p>${d}</p><div class="v59-stage${up ? " v59-stage--up" : ""}">${html}</div></section>`).join("");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ko" data-product="crm" data-day-mounted=""><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="htmx-config" content="{&quot;allowEval&quot;:false,&quot;allowScriptTags&quot;:false,&quot;includeIndicatorStyles&quot;:false,&quot;historyCacheSize&quot;:0,&quot;refreshOnHistoryMiss&quot;:true,&quot;attributesToSettle&quot;:[&quot;class&quot;,&quot;width&quot;,&quot;height&quot;]}"><meta name="asset-version" content="12da9234da71">
+  <title>설정 · DAY</title>
+  <style>
+    /* 설정 「구역 · 방」 도면 시안 v4 — 레이아웃용 새 클래스만(색 · 그림자 · 반경은 기존 토큰) */
+    .rb-plan { display: grid; gap: 6px; padding: 10px; touch-action: none; user-select: none; }
+    .rb-slot { border: 1px dashed var(--ms-gray-400); border-radius: var(--day-radius-card); }
+    .rb-room { min-height: 0; cursor: grab; }
+    .rb-room .day-card__head .ms-btn { flex: none; }
+    .rb-handle { position: absolute; right: 3px; bottom: 3px; width: 10px; height: 10px; border-radius: 2px; background: var(--ms-primary); cursor: nwse-resize; }
+    .day-card.rb-lifted { opacity: var(--day-dim-room); }
+    .day-card.rb-drop { background: transparent; box-shadow: var(--day-ring-late); cursor: not-allowed; }
+    .day-card.rb-drop > * { visibility: hidden; }
+    /* ── CAD 캔버스(design-56) — 도면 상자 = 위 「비활성 방」 패널(고정) + 아래 캔버스(무한 배경 · 줌 · 팬 · 구역 패널) ── */
+    #rb-board { display: flex; flex-direction: column; overflow: hidden; }
+    .rb-inactive { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; margin: 10px 10px 0; padding: 8px 12px; border: 1px solid var(--ms-gray-300); border-radius: var(--day-radius-card); background: var(--ms-white); transition: border-color 150ms ease-out, box-shadow 150ms ease-out; }
+    .rb-inactive > .day-res-req__title { margin-right: 6px; }
+    .rb-inactive .ms-chip { cursor: grab; }
+    .rb-inactive.is-drop { border-color: var(--ms-primary); box-shadow: 0 0 0 3px var(--ms-primary-shadow); } /* 도면 방을 끌어 올 때 = 패널 테두리 강조 */
+    .rb-canvas { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; user-select: none; }
+    .rb-canvas.is-panning, .rb-canvas.is-space { cursor: grab; }
+    .rb-canvas.is-panning:active { cursor: grabbing; }
+    .rb-world { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+    .rb-zonep { position: relative; border: 1px solid var(--ms-gray-400); border-radius: var(--day-radius-card); background: var(--ms-white); }
+    .rb-zonep.is-bad { box-shadow: 0 0 0 1px var(--ms-red), 0 0 0 4px var(--ms-red-shadow); } /* 줄이려는 쪽에 방이 걸림 = 빨간 테 */
+    .rb-edge { position: absolute; z-index: 3; border: 1px solid var(--ms-gray-500); border-radius: 4px; background: var(--ms-white); }
+    .rb-edge[data-rb-edge="top"], .rb-edge[data-rb-edge="bottom"] { left: 50%; width: 48px; height: 10px; margin-left: -24px; cursor: ns-resize; }
+    .rb-edge[data-rb-edge="left"], .rb-edge[data-rb-edge="right"] { top: 50%; width: 10px; height: 48px; margin-top: -24px; cursor: ew-resize; }
+    .rb-edge[data-rb-edge="top"] { top: -6px; } .rb-edge[data-rb-edge="bottom"] { bottom: -6px; }
+    .rb-edge[data-rb-edge="left"] { left: -6px; } .rb-edge[data-rb-edge="right"] { right: -6px; }
+    .rb-edge:hover, .rb-edge.is-on { border-color: var(--ms-primary); background: var(--ms-primary); }
+    .rb-zoom { position: absolute; right: 12px; bottom: 12px; z-index: 4; display: flex; gap: 4px; } /* 구석 [−][+][맞춤] = 아이콘 단추 */
+    .rb-zoom .ms-btn { background: var(--ms-white); }
+    .rb-lod-name .rb-room__txt { display: none; } /* 배율 단계: 칸이 작으면 방 이름만 */
+    /* 끌기 고스트 — body 위에 떠 커서를 따라감(캔버스 잘림 밖 · 화면 어디서나) · 반투명 · 패널 위 = 칩 크기 */
+    .rb-ghost { position: fixed; z-index: 1000; pointer-events: none; opacity: 0.8; }
+    .rb-ghost > .day-card { height: 100%; box-shadow: var(--day-shadow-drag); }
+    .rb-ghost--chip { opacity: 0.9; }
+    .rb-ghost--chip > .ms-chip { box-shadow: var(--day-shadow-drag); }
+    /* 「비활성」 한 줄 + 스위치(rb-switch) — 기준판에 토글 부품이 없어 기존 토큰만으로 한 벌(코디 결정 A · 12-08): 켜짐 = primary · 꺼짐 = gray-300 · 손잡이 = white · 포커스 = 기준판 :focus-visible 값 */
+    .rb-form .ms-field.rb-switch-row { flex-direction: row; align-items: center; justify-content: space-between; min-height: var(--day-ctl-s); } /* 줄 높이 = 옆 칸 입력 상자 높이 · 제목 시작선 = 다른 항목 제목(.rb-form .ms-field > .ms-label) */
+    .rb-switch { position: relative; flex: none; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 9999px; background: var(--ms-gray-300); cursor: pointer; transition: background-color 150ms ease-out; }
+    .rb-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--ms-white); transition: transform 150ms ease-out; }
+    .rb-switch[aria-checked="true"] { background: var(--ms-primary); }
+    .rb-switch[aria-checked="true"]::after { transform: translateX(16px); }
+    .rb-switch:focus-visible { outline: 2px solid var(--ms-primary); outline-offset: 1px; }
+    .day-seg__item.rb-tab-drag { z-index: 2; border-radius: 6px; background: var(--ms-white); box-shadow: var(--day-shadow-drag); }
+    .day-seg__item[data-rb-zone-tab] { cursor: grab; touch-action: none; }
+    .day-res-notice__in > .day-seg { /* 구역 세그먼트 = 예약 현황 「공지」 자리(day-res-notice__in) 맨 위 — 영역 나눔은 기준판 그대로 */ --day-seg-w: 100%; } /* 구역 세그먼트 = 패널 폭에 맞춰 칸 나눔(기준판 day-seg · 변수만) */
+    .rb-tab-n { color: var(--day-text-brand); } /* 구역 탭 방 수 = 파란 글자 */
+    .rb-order-list { flex: 1; min-height: 0; overflow-y: auto; user-select: none; } /* 여백은 바깥 day-res-notice 값 */
+    .rb-set { display: flex; flex: 1; flex-direction: column; gap: 16px; min-height: 0; padding: 8px 16px 16px; overflow-y: auto; }
+    .rb-room__txt { display: flex; flex-direction: column; min-width: 0; padding: 4px 8px; color: var(--day-text-secondary); font-size: 12px; line-height: 1.35; }
+    .rb-room__txt > p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rb-room__txt > p.rb-room__type { color: var(--day-text-primary); font-weight: 500; } /* 타입 이름 줄만 굵게 */
+    .day-card.rb-faded { opacity: var(--day-dim-room); }
+    .rb-type-list { display: flex; flex-direction: column; }
+    .rb-set__foot { display: flex; justify-content: flex-end; gap: 6px; margin-top: auto; }
+    .day-combo__opt.rb-order { justify-content: flex-start; gap: 8px; min-height: 0; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+    .day-combo__opt.rb-order .day-ic { visibility: visible; }
+    .rb-order__no { flex: none; min-width: 20px; color: var(--day-text-tertiary); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+    .rb-order__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .day-combo__opt.rb-order.is-dragging { position: relative; z-index: 2; background: var(--ms-white); box-shadow: var(--day-shadow-drag); }
+    .rb-side-empty { padding: 8px 16px; }
+    /* ── 아래 상세(방 상세 · 타입 상세) = 그림 A: 카드 없음 · 회색 영역 위에 바로 · 견본 입력 / 콤보박스(kit) 폭 가득 한 줄에 하나 · 늘 입력 상태. 아래는 배치(레이아웃)만 ── */
+    .rb-det-host { display: flex; flex: 1 1 auto; margin-inline: -12px; /* 회색 칸 안쪽 여백 12 만큼 바깥으로 — 내민 테두리 · 포커스 링이 잘리지 않게(잘림 선 = 회색 칸 가장자리 1161) */ /* 구조 = 기준판 그대로(위 day-res-notice · 아래 회색 day-res-req · 반반 고정) — 회색 안 내용만 그림 A */ flex-direction: column; min-height: 0; overflow: hidden; }
+    .rb-form { display: flex; flex: 0 1 auto; flex-direction: column; gap: 8px; min-height: 0; margin: -2px 0 0; padding: 2px 28px; overflow-y: auto; } /* 들여쓰기(design-30): 섹션 제목(1173)보다 16 안쪽 = 회색 칸 안쪽 12 + 16 · 오른쪽도 같은 값 */ /* 항목 사이 12(견본 로그인 폼) · 포커스 링 2 자리 */
+    /* 컴팩트(design-27): 항목 사이 8 · 제목↔값 4 · 값 = 견본 day-input--s(33 · 안쪽 8 · 둥글기 6). 고르기 트리거도 같은 33 · 8 · 6(견본에 작은 콤보 없음 — 이 규칙 하나) */
+    .rb-form .ms-field { gap: 4px; }
+    .rb-form .ms-field > .ms-label { margin-left: -8px; } /* 항목 제목(소제목)만 왼쪽 8 — 계단 섹션 제목 1173 · 소제목 1181 · 상자 1189 */
+    .rb-val { display: flex; align-items: center; min-height: var(--day-ctl-s); color: var(--ms-gray-800); font-size: 14px; } /* 고칠 수 없는 값(구역 · 크기) = 글자만 · 항목 제목과 같은 x · 옆 칸 입력과 같은 높이 */
+    .rb-row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 12px; } /* 짧은 값 2열 */
+    .rb-form .day-combo__trigger { height: var(--day-ctl-s); padding-inline: 8px; border-radius: 6px; }
+    .rb-title-act { display: flex; gap: 4px; margin: -4px 0 -3px auto; } /* 섹션 제목 줄 오른쪽 작은 버튼(ms-btn--ss 28) · 제목 줄 높이 21 그대로(위아래 −) */
+    .rb-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; }
+    .rb-chip { display: inline-flex; align-items: center; height: var(--day-ctl-ss); padding: 0 8px; border: 1px solid transparent; border-radius: 4px; background: var(--day-res-c); background: color-mix(in srgb, var(--day-res-c) var(--day-badge-fill), transparent); color: var(--day-res-c); font: inherit; font-size: 12px; font-weight: 500; line-height: 1.3; white-space: nowrap; cursor: pointer; } /* 고름 = 상태 색(day-res-c--*) · 직무 = 진한 회색 */
+    .rb-chip--off { border-color: var(--ms-gray-300); background: none; color: var(--day-text-tertiary); } /* 안 고름 = 회색 테 */
+    .rb-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    /* 사이드바 글자 = 예약 현황 오른쪽 패널 세 단계: 제목 14/600(day-res-req__title · 탭 그대로) · 본문 값 14/500 · 보조 12/400 */
+    /* 배지 · 칩 · 태그 = 한 모양(기준판 day-res-in-card__st: 높이 20 · 안쪽 6 · 둥글기 6) — 글자만 보조 단계 12/500, 색만 다르다 */
+    .day-res-side .day-res-in-card__st { font-size: 12px; }
+    .day-res-side .rb-order__name { font-size: 14px; font-weight: 500; } /* 목록 글자 = 예약 현황 패널 단계(design-17) — 상세 입력 · 콤보는 견본 그대로 */
+    .day-res-side .rb-order__no { font-size: 12px; font-weight: 400; }
+    .rb-badge-job { --day-res-c: var(--ms-primary); } /* 고른 직무 = 견본 칩 버튼 「선택」(day-badge--primary · solid) 색 */
+    .rb-tab-hit { color: var(--day-text-brand); } /* 룸 타입 고름 → 구역 탭마다 그 타입 방 수 */
+    /* 시연 막대(시연용 · 제품 화면 아님) — 화면 맨 위 한 줄 · 셸을 그 높이만큼 내린다 · ?bare 면 숨김 */
+    .rb-demo { position: fixed; top: 0; right: 0; left: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 12px; border-bottom: 1px solid var(--ms-gray-300); background: var(--ms-white); }
+    .rb-demo[hidden] { display: none; }
+    .rb-demo .ms-chip { height: 28px; font-size: 12px; }
+    html.rb-demo-on .day-app { height: calc(100vh - var(--rb-demo-h, 0px)); margin-top: var(--rb-demo-h, 0px); }
+  </style>
+  <link rel="stylesheet" href="../../../../reference/2026-12-03-day-design/assets/medikit.css">
+  <link rel="stylesheet" href="../../../../reference/2026-12-03-day-design/assets/day.css">
+  <script defer="" src="../../../../reference/2026-12-03-day-design/assets/htmx.min.js"></script>
+  <script defer="" src="../../../../reference/2026-12-03-day-design/assets/htmx-ext-sse.js"></script>
+  <script defer="" src="../../../../reference/2026-12-03-day-design/assets/medikit.js"></script>
+  <script defer="" src="../../../../reference/2026-12-03-day-design/assets/day.js"></script>
+  <script defer="" src="../../../../reference/2026-12-03-day-design/assets/static-dialogs.js"></script>
+</head><body hx-headers="{&quot;X-CSRF-Token&quot;: &quot;static&quot;}" data-day-notify="/api/notifications">
+  <div id="ms-progress" class="ms-progress" aria-hidden="true"></div><div class="day-app">
+    <nav class="day-rail" aria-label="메뉴">
+      <a class="day-rail__item" href="../../../../reference/2026-12-03-day-design/pages/status/reservation-board/reservations.html" data-day-rail-menu="status"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V8.66667C10 8.48986 9.92976 8.32029 9.80474 8.19526C9.67971 8.07024 9.51014 8 9.33333 8H6.66667C6.48986 8 6.32029 8.07024 6.19526 8.19526C6.07024 8.32029 6 8.48986 6 8.66667V14M2 6.66667C1.99995 6.47271 2.04222 6.28108 2.12386 6.10514C2.20549 5.92921 2.32453 5.7732 2.47267 5.648L7.13933 1.648C7.37999 1.44461 7.6849 1.33301 8 1.33301C8.3151 1.33301 8.62001 1.44461 8.86067 1.648L13.5273 5.648C13.6755 5.7732 13.7945 5.92921 13.8761 6.10514C13.9578 6.28108 14 6.47271 14 6.66667V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V6.66667Z"></path></svg>현황</a>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.33333 1.33333V3.33333M10.6667 1.33333V3.33333M2 6H14M5.33333 8.66667H5.34M8 8.66667H8.00667M10.6667 8.66667H10.6733M5.33333 11.3333H5.34M8 11.3333H8.00667M10.6667 11.3333H10.6733M3.33333 2H12.6667C13.403 2 14 2.59695 14 3.33333V12.6667C14 13.403 13.403 14 12.6667 14H3.33333C2.59695 14 2 13.403 2 12.6667V3.33333C2 2.59695 2.59695 2 3.33333 2Z"></path></svg>예약</span>
+      <a class="day-rail__item" href="../../../../reference/2026-12-03-day-design/pages/customer/customers.html" data-day-rail-menu="customer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.66667C9.84095 8.66667 11.3333 7.17428 11.3333 5.33333C11.3333 3.49238 9.84095 2 8 2C6.15905 2 4.66667 3.49238 4.66667 5.33333C4.66667 7.17428 6.15905 8.66667 8 8.66667ZM8 8.66667C9.41449 8.66667 10.771 9.22857 11.7712 10.2288C12.7714 11.229 13.3333 12.5855 13.3333 14M8 8.66667C6.58551 8.66667 5.22896 9.22857 4.22876 10.2288C3.22857 11.229 2.66667 12.5855 2.66667 14"></path></svg>고객</a>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.3333 1.33333V4M14.6667 2.66667H12M7.34467 1.876C7.37323 1.72307 7.45438 1.58494 7.57407 1.48555C7.69375 1.38615 7.84442 1.33174 8 1.33174C8.15558 1.33174 8.30625 1.38615 8.42594 1.48555C8.54562 1.58494 8.62677 1.72307 8.65533 1.876L9.356 5.58133C9.40576 5.84477 9.53378 6.08708 9.72335 6.27665C9.91292 6.46622 10.1552 6.59424 10.4187 6.644L14.124 7.34467C14.2769 7.37323 14.4151 7.45438 14.5145 7.57407C14.6139 7.69375 14.6683 7.84442 14.6683 8C14.6683 8.15558 14.6139 8.30625 14.5145 8.42594C14.4151 8.54562 14.2769 8.62677 14.124 8.65533L10.4187 9.356C10.1552 9.40576 9.91292 9.53378 9.72335 9.72335C9.53378 9.91292 9.40576 10.1552 9.356 10.4187L8.65533 14.124C8.62677 14.2769 8.54562 14.4151 8.42594 14.5145C8.30625 14.6139 8.15558 14.6683 8 14.6683C7.84442 14.6683 7.69375 14.6139 7.57407 14.5145C7.45438 14.4151 7.37323 14.2769 7.34467 14.124L6.644 10.4187C6.59424 10.1552 6.46622 9.91292 6.27665 9.72335C6.08708 9.53378 5.84477 9.40576 5.58133 9.356L1.876 8.65533C1.72307 8.62677 1.58494 8.54562 1.48555 8.42594C1.38615 8.30625 1.33174 8.15558 1.33174 8C1.33174 7.84442 1.38615 7.69375 1.48555 7.57407C1.58494 7.45438 1.72307 7.37323 1.876 7.34467L5.58133 6.644C5.84477 6.59424 6.08708 6.46622 6.27665 6.27665C6.46622 6.08708 6.59424 5.84477 6.644 5.58133L7.34467 1.876ZM4 13.3333C4 14.0697 3.40305 14.6667 2.66667 14.6667C1.93029 14.6667 1.33333 14.0697 1.33333 13.3333C1.33333 12.597 1.93029 12 2.66667 12C3.40305 12 4 12.597 4 13.3333Z"></path></svg>시술</span>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.33333 8C1.33302 8.12751 1.36928 8.25244 1.43781 8.35997C1.50635 8.46749 1.60428 8.55311 1.72 8.60667L7.45333 11.2133C7.62613 11.2916 7.81364 11.3321 8.00333 11.3321C8.19302 11.3321 8.38053 11.2916 8.55333 11.2133L14.2733 8.61333C14.3913 8.56029 14.4914 8.47406 14.5612 8.36516C14.631 8.25625 14.6677 8.12937 14.6667 8M1.33333 11.3333C1.33302 11.4608 1.36928 11.5858 1.43781 11.6933C1.50635 11.8008 1.60428 11.8864 1.72 11.94L7.45333 14.5467C7.62613 14.6249 7.81364 14.6654 8.00333 14.6654C8.19302 14.6654 8.38053 14.6249 8.55333 14.5467L14.2733 11.9467C14.3913 11.8936 14.4914 11.8074 14.5612 11.6985C14.631 11.5896 14.6677 11.4627 14.6667 11.3333M8.55333 1.45333C8.37962 1.3741 8.19093 1.3331 8 1.3331C7.80907 1.3331 7.62037 1.3741 7.44667 1.45333L1.73333 4.05333C1.61503 4.1055 1.51445 4.19093 1.44384 4.29924C1.37323 4.40754 1.33564 4.53404 1.33564 4.66333C1.33564 4.79262 1.37323 4.91912 1.44384 5.02743C1.51445 5.13573 1.61503 5.22117 1.73333 5.27333L7.45333 7.88C7.62704 7.95923 7.81574 8.00024 8.00667 8.00024C8.19759 8.00024 8.38629 7.95923 8.56 7.88L14.28 5.28C14.3983 5.22784 14.4989 5.1424 14.5695 5.0341C14.6401 4.92579 14.6777 4.79929 14.6777 4.67C14.6777 4.54071 14.6401 4.41421 14.5695 4.3059C14.4989 4.1976 14.3983 4.11216 14.28 4.06L8.55333 1.45333Z"></path></svg>매출</span>
+      <a class="day-rail__item" href="../../../../reference/2026-12-03-day-design/pages/settings/settings-hospital.html" data-day-rail-menu="settings" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.33333 11.3333H3.33333M9.33333 11.3333C9.33333 12.4379 10.2288 13.3333 11.3333 13.3333C12.4379 13.3333 13.3333 12.4379 13.3333 11.3333C13.3333 10.2288 12.4379 9.33333 11.3333 9.33333C10.2288 9.33333 9.33333 10.2288 9.33333 11.3333ZM12.6667 4.66667H6.66667M6.66667 4.66667C6.66667 5.77124 5.77124 6.66667 4.66667 6.66667C3.5621 6.66667 2.66667 5.77124 2.66667 4.66667C2.66667 3.5621 3.5621 2.66667 4.66667 2.66667C5.77124 2.66667 6.66667 3.5621 6.66667 4.66667Z"></path></svg>설정</a>
+    </nav>
+    <div class="day-main" id="workspace" data-day-menu="settings">
+      <header class="day-header" data-day-asset-v="12da9234da71"><div class="day-hospital">KOS 데모 지점<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"></path></svg></div>
+        <nav class="day-tabs" aria-label="화면">
+          <a class="day-tab" href="../../../../reference/2026-12-03-day-design/pages/settings/settings-hospital.html">병원 정보</a>
+          <a class="day-tab" href="settings-rooms-v4.html" aria-current="page">시술실 관리</a>
+          <a class="day-tab" href="../../../../reference/2026-12-03-day-design/pages/settings/settings-groups.html">예약 그룹</a>
+          <a class="day-tab" href="../../../../reference/2026-12-03-day-design/pages/settings/settings-customer.html">고객 · 유입 분류</a>
+          <a class="day-tab" href="../../../../reference/2026-12-03-day-design/pages/settings/settings-agreements.html">동의서 양식</a>
+          <a class="day-tab" href="../../../../reference/2026-12-03-day-design/pages/settings/settings-ops.html">운영 기준값</a>
+        </nav>
+        <div class="day-header__tools">
+          <span class="day-header__who" data-day-header-staff="">황윤다<span class="day-opt__job">원장</span></span><form method="post" action="/logout" hx-post="/logout" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+            <input type="hidden" name="csrf_token" value="static">
+            <button type="submit" class="ms-btn ms-btn--gray ms-btn--ss ">로그아웃</button>
+          </form>
+        </div>
+      </header>
+      <main id="day-page" class="day-page" tabindex="-1">
+<div class="day-page-head">
+  <span>시술실 관리</span>
+  <span class="day-page-head__right"><button type="button" class="ms-btn ms-btn--gray ms-btn--ss" data-rb-act="zone-edit">구역 수정</button><button type="button" class="ms-btn ms-btn--gray ms-btn--ss" data-rb-act="zone-add">구역 추가</button></span>
+</div>
+<div class="day-content">
+  <main class="day-board" aria-label="도면" id="rb-board"></main>
+  <aside class="day-res-side" aria-label="구역 / 방">
+  <div class="day-res-side__tabs"><div class="day-tabs day-tabs--header" role="tablist" data-day-tabs="rb-side">
+  <button type="button" class="day-tab" role="tab" data-day-tab="rooms" id="rb-side-tab-rooms" aria-controls="rb-side-panel-rooms" aria-selected="true" tabindex="0">구역 / 방</button>
+  <button type="button" class="day-tab" role="tab" data-day-tab="room" id="rb-side-tab-room" aria-controls="rb-side-panel-room" aria-selected="false" tabindex="-1">룸 설정</button>
+</div></div><div class="day-tab-panel" role="tabpanel" data-day-tab-panel="rb-side:rooms" id="rb-side-panel-rooms" aria-labelledby="rb-side-tab-rooms">
+    <section class="day-res-notice" aria-label="방 목록"><div class="day-res-notice__in"><div class="day-seg" role="tablist" aria-label="구역" data-rb-tabs=""></div><div class="day-res-notice__head"><p class="day-res-notice__date" id="rb-room-title">4층 방 목록</p><button type="button" class="ms-btn ms-btn--gray ms-btn--ss" data-rb-act="room-add">방 추가</button></div><div class="rb-order-list" role="listbox" aria-label="방 순서" id="rb-order"></div></div></section>
+    <section class="day-res-req" aria-label="방 상세"><h3 class="day-res-req__title" id="rb-det-title">방 상세</h3><div class="day-res-req__list rb-det-host" id="rb-detail"></div></section>
+  </div><div class="day-tab-panel" role="tabpanel" data-day-tab-panel="rb-side:room" id="rb-side-panel-room" aria-labelledby="rb-side-tab-room" hidden="">
+    <section class="day-res-notice" aria-label="룸 타입 목록"><div class="day-res-notice__in"><div class="day-res-notice__head"><p class="day-res-notice__date">룸 타입</p><button type="button" class="ms-btn ms-btn--gray ms-btn--ss" data-rb-act="type-add">타입 추가</button></div><div class="rb-order-list" role="listbox" aria-label="룸 타입" id="rb-typelist"></div></div></section>
+    <section class="day-res-req" aria-label="타입 상세"><h3 class="day-res-req__title" id="rb-tdet-title">타입 상세</h3><div class="day-res-req__list rb-det-host" id="rb-tdetail"></div></section>
+  </div>
+  </aside>
+</div>
+<dialog id="st-z" class="ms-modal day-modal" aria-labelledby="st-z-title">
+  <div class="ms-modal__head"><h2 class="ms-modal__title" id="st-z-title">구역 추가</h2><button type="button" class="day-modal__close" data-close-dialog="" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button></div>
+  <div class="ms-modal__body"><div class="day-res-bk__row day-res-bk__row--2"><div class="day-res-bk__fld"><span class="day-res-bk__lb">이름<i class="day-res-bk__req">*</i></span><input type="text" class="day-res-bk__input" data-rb-z="name" aria-label="이름" autocomplete="off"></div></div><div class="day-res-bk__row day-res-bk__row--2"><div class="day-res-bk__fld"><span class="day-res-bk__lb">가로(칸)</span><input type="text" class="day-res-bk__input" data-rb-z="cols" aria-label="가로(칸)" autocomplete="off"></div><div class="day-res-bk__fld"><span class="day-res-bk__lb">세로(칸)</span><input type="text" class="day-res-bk__input" data-rb-z="rows" aria-label="세로(칸)" autocomplete="off"></div></div><div class="day-res-bk__row"><label class="day-selall"><input type="checkbox" class="ms-checkbox" data-rb-z="def">기본</label></div></div>
+  <div class="ms-modal__foot"><span class="grow" aria-hidden="true"></span><button type="button" class="ms-btn ms-btn--gray ms-btn--s" data-close-dialog="">취소</button><button type="button" class="ms-btn ms-btn--primary ms-btn--s" data-rb-act="zone-save">저장</button></div>
+</dialog>
+<dialog id="st-td" class="ms-modal day-modal" aria-labelledby="st-td-title">
+  <div class="ms-modal__head"><h2 class="ms-modal__title" id="st-td-title">타입 삭제</h2><button type="button" class="day-modal__close" data-close-dialog="" aria-label="닫기"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L12 12M12 12L6 18M12 12L6 6M12 12L18 18"></path></svg></button></div>
+  <div class="ms-modal__body"><p>「<span id="st-td-name"></span>」 타입을 지웁니다.</p></div>
+  <div class="ms-modal__foot"><span class="grow" aria-hidden="true"></span><button type="button" class="ms-btn ms-btn--gray ms-btn--s" data-close-dialog="">취소</button><button type="button" class="ms-btn ms-btn--danger ms-btn--s" data-rb-act="type-del-ok">삭제</button></div>
+</dialog>
+<dialog id="st-leave" class="ms-modal day-modal day-modal--confirm" role="alertdialog" aria-labelledby="st-leave-title">
+  <div class="day-confirm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" class="day-ic day-ic--red" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.21351 2.06689C7.71406 1.84402 8.28567 1.84402 8.78622 2.06689C9.1351 2.22222 9.38697 2.50695 9.60587 2.81677C9.82287 3.12392 10.0616 3.53748 10.3521 4.04064L13.7594 9.94217C14.0499 10.4453 14.2886 10.8589 14.4461 11.2004C14.605 11.5449 14.7256 11.9053 14.6857 12.2852C14.6284 12.8301 14.3426 13.3251 13.8994 13.6472C13.5904 13.8716 13.2179 13.9474 12.8401 13.9821C12.4656 14.0164 11.9881 14.0164 11.4071 14.0164H4.59264C4.01164 14.0164 3.53411 14.0164 3.15961 13.9821C2.78185 13.9474 2.40933 13.8716 2.10036 13.6472C1.65708 13.3251 1.37128 12.8301 1.31401 12.2852C1.27409 11.9053 1.39474 11.5449 1.5536 11.2004C1.7111 10.8589 1.94987 10.4453 2.24038 9.94216L5.64761 4.04064C5.9381 3.53748 6.17685 3.12392 6.39386 2.81677C6.61275 2.50695 6.86462 2.22222 7.21351 2.06689ZM7.99997 5.39974C8.33134 5.39974 8.59997 5.66837 8.59997 5.99974V8.66641C8.59997 8.99778 8.33134 9.26641 7.99997 9.26641C7.6686 9.26641 7.39997 8.99778 7.39997 8.66641V5.99974C7.39997 5.66837 7.6686 5.39974 7.99997 5.39974ZM8.66655 10.9997C8.66655 11.3679 8.36807 11.6664 7.99989 11.6664C7.6317 11.6664 7.33322 11.3679 7.33322 10.9997C7.33322 10.6315 7.6317 10.3331 7.99989 10.3331C8.36807 10.3331 8.66655 10.6315 8.66655 10.9997Z"></path></svg>
+    <h2 class="day-confirm__title" id="st-leave-title">저장하지 않은 내용을 버릴까요?</h2>
+    <div class="day-confirm__foot">
+      <button type="button" class="ms-btn day-btn--black ms-btn--s day-btn--full" data-close-dialog="">닫기</button>
+      <button type="button" class="ms-btn day-btn--solid-red ms-btn--s day-btn--full" data-rb-act="leave-ok">버리기</button>
+    </div>
+  </div>
+</dialog>
+<div class="rb-demo" id="rb-demo" aria-label="시연 장면"></div>
+</main>
+    </div>
+  </div><div id="modal-root"></div>
+  <div id="customer-chart-root"></div>
+  <div id="day-toasts" class="day-toasts" aria-live="polite" popover="manual"></div>
+
+<script src="rooms-data.js"></script>
+<script>
+/* 설정 「구역 · 방」 도면 시안 v4 — 정적 시연용(저장 없음). 장면 = 주소 #S1 … #S12 또는 시연 막대 · ?bare = 시연 막대 숨김 */
+(() => {
+  const GAP = 6, PAD = 10, DEF_COLS = 8, DEF_ROWS = 9, ROW_MIN = 56, ROW_MAX = 120;
+  let ROW_H = ROW_MAX;
+  const CELL_W = 120, CELL_H = 84, ZMIN = 0.25, ZMAX = 2, EDGE_MAX = 30, LOD_H = 56; // 캔버스 월드 칸 크기 · 배율 25 ~ 200% · 구역 상한 30 × 30 · 칸 높이(화면) 56 미만 = 이름만
+  // 룸 타입 = 따로 정의(room_type) · 방은 타입 하나만 고른다(room.room_type_id) — 규칙은 타입이 갖는다. DAY DB 만(KOS 없음)
+  const KINDS = ["직원", "고객", "혼합"]; // room_type.occupant_kind
+  const JOBS = ["상담실장", "경영지원", "코디", "상담총괄실장", "관리자", "원장", "대표원장", "CS팀(콜센터)", "간호"]; // 기준판 data/natural/job_role.json
+  const WAITS = ["예약", "접수", "상담 대기", "상담", "시술 대기", "시술", "귀가 대기", "귀가 완료"]; // enum flow_step 화면 이름
+  const ST = { "예약": "reserved-sq", "접수": "reception", "상담 대기": "consultation-waiting", "상담": "consultation", "시술 대기": "procedure-waiting", "시술": "procedure", "귀가 대기": "procedure-done", "귀가 완료": "completed" }; // 예약 현황 상태 색(day.css day-res-c--*)
+  const stCls = (v) => `day-res-c--${ST[v]}`;
+  const SCENES = [
+    ["S1", "S1 4층 배치"], ["S2", "S2 미사용 · 놓지 않은 방"], ["S3", "S3 구역 추가 직후"], ["S4", "S4 방 추가(사이드)"],
+    ["S5", "S5 방 고름 · 사이드 편집"], ["S6a", "S6 옮기기 중"], ["S6b", "S6 옮긴 뒤"], ["S6c", "S6 크기 바꾸기 중"], ["S6d", "S6 바꾼 뒤"], ["S7", "S7 겹침 막힘"],
+    ["S8a", "S8 순서 끄는 중"], ["S8b", "S8 순서 바꾼 뒤"], ["S9a", "S9 구역 탭 끄는 중"], ["S9b", "S9 탭 바꾼 뒤"], ["S10a", "S10 구역 크기 바꾸는 중"], ["S10b", "S10 크기 바꾼 뒤"], ["S10c", "S10 줄이려다 막힘"], ["S11a", "S11 타입 목록"], ["S11b", "S11 접수데스크(직원) 고름"], ["S11c", "S11 대기실 내원 상태 고치는 중"], ["S11d", "S11 타입 추가"], ["S11e1", "S11 삭제 막힘(쓰는 방)"], ["S11e2", "S11 안 쓰는 타입 삭제 확인"], ["S11f", "S11 다른 구역에도 쓰는 타입"], ["S11g", "S11 저장 안 하고 다른 타입 고름"], ["S12a", "S12 방 상세 · 값 글자"], ["S12b", "S12 값 눌러 고치는 중"], ["S12c", "S12 저장 안 하고 다른 방 고름"],
+  ];
+  const CHECK = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L4.5 8.5L2 6"></path></svg>';
+  const GRIP = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" class="day-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg>';
+
+  let S, seq;
+  function initial() { // 같은 데이터 파일(design/rooms-data.js · 원내 현황 시안도 읽음) — 고친 값은 파일에 안 씀(시안)
+    const D = JSON.parse(JSON.stringify(window.DAY_ROOM_DATA));
+    seq = 100; // 새 id 는 r101 · t101 · z101 … (데이터 id 와 안 겹침)
+    const zones = D.zones.map(({ default: def, ...z }) => ({ ...z, def }));
+    const rooms = D.rooms.map((r, i) => ({ id: "r" + (i + 1), ...r, set: {} }));
+    S = { det: null, tdet: null, editDraft: null, types: D.types, ptype: null, typeDraft: null, outside: null, zones, rooms, cur: "z4", sel: null, drag: null, lift: null, tabLift: null, editing: null, zoneEditing: null };
+  }
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const zoneOf = (id) => S.zones.find((z) => z.id === id);
+  const typeOf = (id) => id && S.types.find((q) => q.id === id);
+  const roomOf = (id) => S.rooms.find((r) => r.id === id);
+  const placed = (zid) => S.rooms.filter((r) => r.zone === zid && r.x != null);
+  // 구역 안 순서 — DB 정렬(sort_order → title)과 같은 순
+  const ordered = (zid) => S.rooms.filter((r) => r.zone === zid).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "ko"));
+  const unplaced = (zid) => ordered(zid).filter((r) => r.x == null);
+  const renumber = (list) => list.forEach((r, i) => { r.order = i + 1; }); // KOS reorder-rooms = 구역 하나 전부 1..N
+  const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  function fits(zid, box, ignore) {
+    const z = zoneOf(zid);
+    if (box.x < 1 || box.y < 1 || box.w < 1 || box.h < 1 || box.x + box.w - 1 > z.cols || box.y + box.h - 1 > z.rows) return false;
+    return !placed(zid).some((r) => r.id !== ignore && overlap(r, box));
+  }
+  const rowsOf = (zid) => zoneOf(zid).rows; // 구역 도면 = 가로 × 세로 고정 모눈
+  function firstFree(zid) {
+    const z = zoneOf(zid), rows = rowsOf(zid);
+    for (let y = 1; y <= rows; y++) for (let x = 1; x <= z.cols; x++) if (fits(zid, { x, y, w: 1, h: 1 })) return { x, y };
+    return null; // 빈 칸 없음
+  }
+  const at = (el, b) => { el.style.gridColumn = `${b.x} / span ${b.w}`; el.style.gridRow = `${b.y} / span ${b.h}`; };
+
+  function card(r, extra = "") {
+    const el = document.createElement("div");
+    el.className = `day-card day-card--inbox rb-room${extra}`;
+    el.dataset.rbRoom = r.id;
+    const sel = extra.includes("is-selected") && !extra.includes("is-dragging") && !extra.includes("is-late") && !extra.includes("rb-hl");
+    const ty = typeOf(r.type);
+    el.innerHTML = `<div class="day-card__head"><span class="day-card__title">${esc(r.name)}</span></div>${ty || r.cap ? `<div class="rb-room__txt">${ruleLines(ty, r).map((l, i) => `<p${ty && !i ? ' class="rb-room__type"' : ""}>${esc(l)}</p>`).join("")}</div>` : ""}${sel ? '<span class="rb-handle" data-rb-handle="" aria-hidden="true"></span>' : ""}`;
+    return el;
+  }
+
+  // 「구역 / 방」 탭 아래 「방 상세」(예약 현황 day-res-req 자리) — 값은 글자(day-res-dt__val), 누르면 그 자리에서 고치기
+  // 방 상세 — 값을 누르면 그 줄만 입력 / 고르기(여러 줄 동시에 열어 둠) · 저장 · 취소는 맨 아래 한 쌍(저장된 값과 다를 때만 보임)
+  // 고치는 값 = 이름 · 룸 타입 · 정원. 크기는 읽기 전용(도면 손잡이로만)
+  const FIELDS = ["name", "type", "cap"];
+  function draftOf(r) {
+    if (!S.editDraft || S.editDraft.id !== r.id) { S.editDraft = { id: r.id, name: r.name, type: r.type, cap: r.cap, off: r.x == null, errs: [] }; }
+    return S.editDraft;
+  }
+  const dirty = (r, E) => FIELDS.some((k) => String(E[k] ?? "") !== String(r[k] ?? "")) || !!E.off !== (r.x == null);
+  function renderFoot() {
+    const r = S.sel && roomOf(S.sel), foot = document.querySelector("#rb-det-title [data-rb-foot]");
+    if (!r || !foot) return;
+    const on = dirty(r, draftOf(r)) || !!r.fresh; // 항상 보임 · 고친 값이 있을 때만 누를 수 있음
+    for (const b of foot.querySelectorAll("[data-rb-act=edit-save]")) b.disabled = !on;
+  }
+  // 아래 상세 = 그림 A 컴팩트 — 고칠 수 있는 항목 = 늘 견본 입력 / 콤보 / 칩 · 고칠 수 없는 값 = 글자
+  const field = (label, inner, hint = "") => `<div class="ms-field"><span class="ms-label">${label}</span>${inner}${hint ? `<span class="ms-hint">${hint}</span>` : ""}</div>`;
+  const inputBox = (attrs, val, err) => `<span class="ms-input day-input--s${err ? " ms-input--error" : ""}"><input type="text" ${attrs} value="${esc(val ?? "")}" autocomplete="off"></span>`; // 견본 입력 s 33
+  const valText = (html) => `<span class="rb-val">${html}</span>`; // 고칠 수 없는 값 = 글자
+  const comboBox = (id, name, label, value, valueText, placeholder, opts) => `<div class="day-combo" data-day-combo=""><input type="hidden" name="${name}" value="${esc(value ?? "")}"><button type="button" class="day-combo__trigger" data-day-pop="${id}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" aria-label="${label}"><span class="day-combo__value${valueText ? "" : " is-placeholder"}" data-day-combo-value="" data-placeholder="${placeholder}">${valueText ? esc(valueText) : placeholder}</span>${CARET}</button><div id="${id}" class="day-pop day-combo__list" role="listbox" hidden="">${opts}</div></div>`; // 견본 「콤보박스 목록」
+  const opt = (attr, v, text, on) => `<button type="button" class="day-combo__opt" role="option" data-value="${esc(v)}" ${attr}="${esc(v)}" aria-selected="${on}"><span>${esc(text)}</span>${CHECK}</button>`;
+  const off = (t) => `<em class="day-res-dt__off">${t}</em>`;
+  function renderEdit() {
+    const box = $("#rb-detail"), r = S.sel && roomOf(S.sel);
+    $("#rb-det-title").innerHTML = `방 상세${r ? `<em class="day-acc__count">${esc(r.name || "이름 없음")}</em><span class="rb-title-act" data-rb-foot=""><button type="button" class="ms-btn ms-btn--primary ms-btn--ss" data-rb-act="edit-save">저장</button></span>` : ""}`; // 버튼 = 섹션 제목 줄 오른쪽 작게 · 취소 없음(저장 안 한 값은 확인 창이 지킴)
+    if (!r) { box.innerHTML = ""; return; }
+    const E = draftOf(r), bad = (k) => E.errs.includes(k), et = typeOf(E.type), capv = String(E.cap ?? "");
+    const name = inputBox('data-rb-e="name" aria-label="이름" placeholder="이름"', E.name, bad("name"));
+    const type = comboBox("rb-etype-list", "room_type", "룸 타입", E.type, et ? et.name : "", "선택 안 됨", opt("data-rb-etype", "", "선택 안 됨", !et) + S.types.map((q) => opt("data-rb-etype", q.id, q.name, q.id === E.type)).join(""));
+    const cap = comboBox("rb-cap-list", "capacity", "고객 정원", capv, capv ? `${capv}명` : "", "—", ["", ...Array.from({ length: 20 }, (_, i) => String(i + 1))].map((n) => opt("data-rb-cap", n, n ? `${n}명` : "—", n === capv)).join(""));
+    box.innerHTML = `<div class="rb-form">` +
+      `<div class="rb-row2">${field("이름", name)}${field("구역", valText(esc(zoneOf(r.zone).title)))}</div>` +
+      field("룸 타입", type, et ? esc(ruleText(et)) : "") +
+      `<div class="rb-row2">${field("고객 정원", cap)}${field("크기", valText(`${r.w} × ${r.h}`))}</div>` +
+      `<div class="ms-field rb-switch-row"><span class="ms-label" id="rb-off-label">비활성</span><button type="button" class="rb-switch" role="switch" aria-checked="${!!E.off}" aria-labelledby="rb-off-label" data-rb-e-off=""></button></div>` + `</div>`; // 「비활성」 = 한 줄(왼쪽 제목 · 오른쪽 스위치) · 켜고 [저장] = 비활성 패널로 · 스위치 = 기준판에 없어 기존 토큰으로 만든 rb-switch(코디 결정 A · 12-08)
+    renderFoot();
+  }
+  function readDraft() {}
+  function openEdit(id) { // 방 고름 → 「구역 / 방」 탭 아래 방 상세(새 방이면 이름 줄부터 열림)
+    const r = roomOf(id);
+    S.sel = id; S.editDraft = null;
+    sideTab("rooms"); S.ptype = null; S.typeDraft = null;
+    render(); revealSel();
+    if (r.fresh) startField("name"); // 새 방 = 도면 · 목록에 그린 뒤 이름 줄부터 열림
+  }
+  function startField(k) { // 새 방 = 이름 입력에 커서만
+    requestAnimationFrame(() => document.querySelector(`#rb-detail [data-rb-e="${k}"]`)?.focus());
+  }
+
+  function closeEdit() { // 취소 = 전부 되돌림
+    const r = roomOf(S.sel);
+    if (r && r.fresh) { S.rooms = S.rooms.filter((q) => q !== r); renumber(ordered(r.zone)); S.sel = null; } // 새 방을 취소 → 없던 일
+    S.editDraft = null;
+    render();
+  }
+  function saveEdit() { // 저장 = 고친 줄 전부 — 막히면 그 줄 빨간 테 · 하나도 저장 안 함
+    const r = roomOf(S.sel), E = draftOf(r);
+    const cap = String(E.cap ?? "").trim();
+    E.errs = [];
+    if (!String(E.name).trim()) E.errs.push("name");
+    if (E.errs.length) { renderEdit(); return; }
+    Object.assign(r, { name: String(E.name).trim(), type: E.type || null, cap }); delete r.fresh;
+    if (E.off && r.x != null) Object.assign(r, { x: null, y: null }); // 비활성 = 도면에서 뺌(패널로)
+    else if (!E.off && r.x == null) { const pos = firstFree(r.zone); if (pos) Object.assign(r, { x: pos.x, y: pos.y, w: 1, h: 1 }); } // 끄기 = 도면 빈 첫 칸(OQ 기본값)
+    S.editDraft = null;
+    render();
+  }
+  document.addEventListener("input", (e) => {
+    const k = e.target.closest?.("#rb-detail [data-rb-e]")?.dataset.rbE;
+    if (k && S.editDraft) { S.editDraft[k] = e.target.value; renderFoot(); }
+  });
+
+  const hit = (zid) => { // 룸 타입을 고르면 구역 탭마다 그 타입 방 수(0 이면 안 붙임)
+    return ""; // design-33 추가 2: 룸 타입은 병원 전체 — 구역 탭에 「· N」 안 붙임(룸 설정 탭엔 구역 세그먼트 없음)
+  };
+  function renderTabs() { // 구역 탭 = 사이드바 「구역 / 방」 맨 위(+ 「룸 설정」 맨 위에 같은 탭 줄 — 「· N」 보이고 도면 구역 바꾸기)
+    const html = [...S.zones].sort((a, b) => a.order - b.order)
+      .map((z) => `<button type="button" class="day-seg__item${S.tabLift === z.id ? " rb-tab-drag" : ""}" role="tab" data-rb-zone-tab="${z.id}" aria-selected="${z.id === S.cur}" tabindex="${z.id === S.cur ? 0 : -1}">${esc(z.title)} <span class="rb-tab-n">${S.rooms.filter((r) => r.zone === z.id).length}</span>${hit(z.id)}</button>`).join("");
+    for (const box of document.querySelectorAll("[data-rb-tabs]")) box.innerHTML = html;
+  }
+  /* ── 캔버스 보기(배율 · 위치) — 화면 상태(저장 안 함). 처음 · 구역 바꿈 = 맞춤 ── */
+  const ZOOM_IC = {
+    out: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M3.33333 8H12.6667"></path></svg>',
+    in: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M8 3.33333V12.6667M3.33333 8H12.6667"></path></svg>',
+    fit: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.33333V3.33333C2 2.59695 2.59695 2 3.33333 2H5.33333M10.6667 2H12.6667C13.403 2 14 2.59695 14 3.33333V5.33333M14 10.6667V12.6667C14 13.403 13.403 14 12.6667 14H10.6667M5.33333 14H3.33333C2.59695 14 2 13.403 2 12.6667V10.6667"></path></svg>',
+  };
+  const planW = (cols) => 2 * PAD + cols * CELL_W + (cols - 1) * GAP + 2; // + 테두리
+  const planH = (rows) => 2 * PAD + rows * CELL_H + (rows - 1) * GAP + 2;
+  const clampK = (k) => Math.max(ZMIN, Math.min(ZMAX, k));
+  function fitView() {
+    const cv = document.querySelector("[data-rb-canvas]"), z = zoneOf(S.cur);
+    if (!cv) return;
+    const W = planW(z.cols), H = planH(z.rows), k = clampK(Math.min((cv.clientWidth - 64) / W, (cv.clientHeight - 64) / H));
+    S.view = { zone: z.id, k, tx: (cv.clientWidth - W * k) / 2, ty: (cv.clientHeight - H * k) / 2 };
+    applyView();
+  }
+  function edgeShift() { // 왼쪽 · 위로 늘리는 중 = 월드를 그만큼 밀어 방이 화면에서 제자리
+    const e = S.edge;
+    if (!e || e.blocked) return { x: 0, y: 0 };
+    return { x: e.side === "left" ? -e.n * (CELL_W + GAP) : 0, y: e.side === "top" ? -e.n * (CELL_H + GAP) : 0 };
+  }
+  function applyView() {
+    const cv = document.querySelector("[data-rb-canvas]"), w = document.querySelector("[data-rb-world]");
+    if (!cv || !w || !S.view) return;
+    const v = S.view, sh = edgeShift();
+    w.style.transform = `translate(${v.tx + sh.x * v.k}px, ${v.ty + sh.y * v.k}px) scale(${v.k})`;
+    cv.classList.toggle("rb-lod-name", CELL_H * v.k < LOD_H); // 배율 단계 글자
+  }
+  function zoomAt(cx, cy, f) { // 커서 기준 줌
+    const cv = document.querySelector("[data-rb-canvas]"), v = S.view;
+    if (!cv || !v) return;
+    const r = cv.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, k2 = clampK(v.k * f);
+    v.tx = x - (x - v.tx) * (k2 / v.k); v.ty = y - (y - v.ty) * (k2 / v.k); v.k = k2;
+    applyView();
+  }
+  function zoomCenter(f) { const cv = document.querySelector("[data-rb-canvas]"); if (!cv) return; const r = cv.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, f); }
+  // 가장자리 끌기 미리보기 — 늘림 = 칸 수 바꿈(왼쪽 · 위는 방 좌표도 같이) · 줄임에 방 걸리면 그대로 두고 빨간 테
+  function edgeView(z) {
+    const e = S.edge, ps = placed(z.id);
+    if (!e || e.blocked || !e.n) return { cols: z.cols, rows: z.rows, rooms: ps, dx: 0, dy: 0 };
+    const horiz = e.side === "left" || e.side === "right";
+    const dx = e.side === "left" ? e.n : 0, dy = e.side === "top" ? e.n : 0;
+    return { cols: z.cols + (horiz ? e.n : 0), rows: z.rows + (horiz ? 0 : e.n), rooms: ps.map((r) => ({ ...r, x: r.x + dx, y: r.y + dy })), dx, dy };
+  }
+  function renderBoard() {
+    const board = $("#rb-board"), z = zoneOf(S.cur);
+    board.textContent = "";
+    // 비활성 방 패널 — 캔버스 밖 위 고정 · 늘 보임(0 개여도) · 칩 = 끌어 도면에 놓으면 활성
+    const loose = unplaced(z.id), d = S.drag;
+    const pan = document.createElement("div");
+    pan.className = `rb-inactive${d && d.toPanel ? " is-drop" : ""}`;
+    pan.dataset.rbInactive = "";
+    pan.innerHTML = `<h3 class="day-res-req__title">비활성 방<b>${loose.length}</b></h3>` +
+      loose.map((r) => `<button type="button" class="ms-chip${d && d.id === r.id ? " is-active" : ""}${S.sel === r.id ? " is-active" : ""}" data-rb-chip="${r.id}">${esc(r.name)}</button>`).join("");
+    board.append(pan);
+    // 캔버스 — 무한 배경 위 구역 패널(모눈 + 테두리 + 가장자리 손잡이 넷) · 구석 [−][+][맞춤]
+    const cv = document.createElement("div");
+    cv.className = "rb-canvas"; cv.dataset.rbCanvas = "";
+    const world = document.createElement("div");
+    world.className = "rb-world"; world.dataset.rbWorld = "";
+    const V = edgeView(z), e = S.edge;
+    const zp = document.createElement("div");
+    zp.className = `rb-zonep${e && e.blocked ? " is-bad" : ""}`;
+    zp.innerHTML = ["top", "right", "bottom", "left"].map((k) => `<span class="rb-edge${e && e.side === k ? " is-on" : ""}" data-rb-edge="${k}" aria-hidden="true"></span>`).join("");
+    const plan = document.createElement("div");
+    plan.className = "rb-plan";
+    plan.dataset.rbPlan = z.id;
+    plan.style.gridTemplateColumns = `repeat(${V.cols}, ${CELL_W}px)`;
+    plan.style.gridTemplateRows = `repeat(${V.rows}, ${CELL_H}px)`;
+    ROW_H = CELL_H;
+    for (let y = 1; y <= V.rows; y++) for (let x = 1; x <= V.cols; x++) {
+      if (V.rooms.some((r) => overlap(r, { x, y, w: 1, h: 1 }))) continue;
+      const s = document.createElement("div");
+      s.className = "rb-slot";
+      at(s, { x, y, w: 1, h: 1 });
+      plan.append(s);
+    }
+    for (const r of V.rooms) {
+      let cls = "";
+      if (d && d.id === r.id) cls = " rb-lifted";
+      else if (e && e.blocked && e.bad && e.bad.includes(r.id)) cls = " is-selected is-late";
+      else if (S.outside && S.outside.includes(r.id)) cls = " is-selected is-late";
+      else if (S.ptype) cls = r.type === S.ptype ? " is-selected rb-hl" : " rb-faded"; // 룸 설정에서 고른 타입 = 그 타입 방 표시
+      else if (S.sel === r.id) cls = " is-selected";
+      const el = card(roomOf(r.id), cls);
+      at(el, r);
+      plan.append(el);
+    }
+    if (d && d.zone === z.id && d.x) {
+      const el = card(roomOf(d.id), d.blocked ? " is-selected is-late is-dragging rb-drop" : " is-selected is-dragging");
+      at(el, d);
+      plan.append(el);
+    }
+    zp.append(plan); world.append(zp); cv.append(world);
+    const zc = document.createElement("div");
+    zc.className = "rb-zoom";
+    zc.innerHTML = `<button type="button" class="ms-btn ms-btn--gray ms-btn--ss day-btn--icon" data-rb-zoom="out" aria-label="축소">${ZOOM_IC.out}</button><button type="button" class="ms-btn ms-btn--gray ms-btn--ss day-btn--icon" data-rb-zoom="in" aria-label="확대">${ZOOM_IC.in}</button><button type="button" class="ms-btn ms-btn--gray ms-btn--ss day-btn--icon" data-rb-zoom="fit" aria-label="맞춤">${ZOOM_IC.fit}</button>`;
+    cv.append(zc);
+    board.append(cv);
+    if (!S.view || S.view.zone !== z.id) fitView(); else applyView();
+  }
+  function renderSide() {
+    const list = $("#rb-order"), rows = ordered(S.cur);
+    if (!rows.length) { list.innerHTML = '<p class="day-empty-value rb-side-empty">—</p>'; return; }
+    list.innerHTML = rows.map((r, i) => `<div class="day-combo__opt rb-order${S.lift === r.id ? " is-dragging" : ""}" role="option" aria-selected="${S.sel === r.id || S.lift === r.id}" data-rb-order="${r.id}"><button type="button" class="day-icon-btn day-grip" data-rb-grip="" aria-label="${esc(r.name)} 순서 바꾸기">${GRIP}</button><span class="rb-order__no">${i + 1}</span><span class="rb-order__name">${esc(r.name)}</span></div>`).join("");
+  }
+  const CARET = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"></path></svg>';
+  const CHIP = (k, v, on) => `<button type="button" class="ms-chip" data-rb-set-chip="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`;
+  // 타입 규칙 한 줄 요약 — 방 편집 칸에 읽기 전용으로
+  const keyVals = (q) => (q.kind === "직원" ? q.jobs : q.kind === "고객" ? q.waits : []); // 종류별 핵심 값
+  function ruleText(q) { return [q.kind, ...keyVals(q)].join(" · "); } // 방 상세 요약 — 직원 · 코디 / 고객 · 접수 · 귀가 대기 / 혼합
+  function ruleLines(q, r) { // 칸 평문 — 타입 이름 + 둘째 줄(직원 = 직무 · 고객 = 상태 · 혼합 = 방 정원)
+    const L = [], cap = r && r.cap !== "" && r.cap != null ? `정원 ${r.cap}명` : "";
+    if (q) { L.push(q.name); const v = keyVals(q); if (q.kind === "혼합") { if (cap) L.push(cap); } else if (v.length) L.push(v.join(" · ")); }
+    else if (cap) L.push(cap); // 타입 없는 방은 정원만
+    return L;
+  }
+  // 「룸 설정」 탭 = 「구역 / 방」 탭과 같은 2단 — 위 룸 타입 목록(day-res-notice) · 아래 회색 「타입 상세」(day-res-req)
+  // 방 수는 병원 전체(모든 구역 합) — 룸 타입은 구역에 속하지 않는다
+  const TFIELDS = ["name", "kind", "jobs", "waits"];
+  const useCount = (id) => S.rooms.filter((r) => r.type === id).length;
+  function tDraftOf(q) {
+    if (!S.typeDraft || S.typeDraft.id !== q.id) { S.typeDraft = { id: q.id, name: q.name, kind: q.kind, jobs: [...q.jobs], waits: [...q.waits], errs: [] }; }
+    return S.typeDraft;
+  }
+  const same = (a, b) => (Array.isArray(a) ? JSON.stringify([...a].sort()) === JSON.stringify([...b].sort()) : String(a ?? "") === String(b ?? ""));
+  const tDirty = (q, D) => TFIELDS.some((k) => !same(D[k], q[k]));
+  function renderTypeFoot() {
+    const q = typeOf(S.ptype), foot = document.querySelector("#rb-tdet-title [data-rb-tfoot]");
+    if (!q || !foot) return;
+    const on = tDirty(q, tDraftOf(q)) || !!q.fresh;
+    for (const b of foot.querySelectorAll("[data-rb-act=type-save]")) b.disabled = !on;
+  }
+  function renderRoomSet() {
+    $("#rb-typelist").innerHTML = S.types.map((q) => `<div class="day-combo__opt rb-order" role="option" data-rb-ptype="${q.id}" aria-selected="${S.ptype === q.id}"><span class="rb-order__name">${q.name ? esc(q.name) : '<em class="day-res-dt__off">이름 없음</em>'}</span><span class="rb-order__no">${esc(q.kind)}</span><span class="rb-order__no">방 ${useCount(q.id)}</span></div>`).join("");
+    const box = $("#rb-tdetail"), q = typeOf(S.ptype);
+    const usedN = q ? useCount(q.id) : 0;
+    $("#rb-tdet-title").innerHTML = `타입 상세${q ? `<em class="day-acc__count">${esc(q.name || "이름 없음")}</em><span class="rb-title-act" data-rb-tfoot="">${q.fresh ? "" : `<button type="button" class="ms-btn ms-btn--danger ms-btn--ss" data-rb-act="type-del"${usedN ? " disabled" : ""}>삭제</button>`}<button type="button" class="ms-btn ms-btn--primary ms-btn--ss" data-rb-act="type-save">저장</button></span>` : ""}`; // 삭제 · 저장 = 제목 줄 오른쪽 작게 · 취소 없음 · 삭제 막힘 안내는 본문 그대로
+    if (!q) { box.innerHTML = ""; return; }
+    const D = tDraftOf(q), bad = (k) => D.errs.includes(k), used = useCount(q.id);
+    const bcls = (k, v) => (k === "waits" ? stCls(v) : "rb-badge-job"); // 칩 = 지금 그대로(고름 = 상태 색 · 직무 = 진한 회색 · 안 고름 = 회색 테)
+    const chips = (k, all) => `<div class="rb-chips">${all.map((v) => { const on = D[k].includes(v); return `<button type="button" class="rb-chip ${on ? bcls(k, v) : "rb-chip--off"}" data-rb-set-chip="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(v)}</button>`; }).join("")}</div>`;
+    const name = inputBox('data-rb-t="name" aria-label="이름" placeholder="이름"', D.name, bad("name"));
+    const kind = comboBox("rb-kind-list", "occupant_kind", "종류", D.kind, D.kind, "선택", KINDS.map((a) => `<button type="button" class="day-combo__opt" role="option" data-value="${a}" data-rb-tpick="kind" data-v="${a}" aria-selected="${a === D.kind}"><span>${a}</span>${CHECK}</button>`).join(""));
+    box.innerHTML = `<div class="rb-form">` +
+      `<div class="rb-row2">${field("이름", name)}${field("종류", kind)}</div>` +
+      (D.kind === "직원" ? field("배치 직원", chips("jobs", JOBS)) : "") +
+      (D.kind === "고객" ? field("내원 상태", chips("waits", WAITS)) : "") +
+      (used && !q.fresh ? `<span class="ms-hint">방 ${used}개가 쓰는 중 — 삭제할 수 없음</span>` : "") + `</div>`;
+    renderTypeFoot();
+  }
+  function pickType(id) { // 룸 타입 줄 고르기 — 타입 상세 · 도면에서 그 타입 방 강조
+    S.ptype = id; S.typeDraft = null; S.sel = null; S.editDraft = null;
+    render();
+  }
+  function startTField(k) { // 새 타입 = 이름 입력에 커서만
+    if (k === "name") requestAnimationFrame(() => document.querySelector('#rb-tdetail [data-rb-t="name"]')?.focus());
+  }
+
+  function addType() { // 목록 끝에 새 줄(이름 빈칸) · 이름 줄 커서 · 저장 활성 · 취소 = 없던 일
+    const q = { id: "t" + ++seq, name: "", kind: "혼합", jobs: [], waits: [], fresh: true }; // 새 타입 기본 = 혼합
+    S.types.push(q); pickType(q.id); startTField("name");
+  }
+  function cancelType() {
+    const q = typeOf(S.ptype);
+    if (q && q.fresh) { S.types = S.types.filter((x) => x !== q); S.ptype = null; }
+    S.typeDraft = null; render();
+  }
+  function saveType() {
+    const q = typeOf(S.ptype), D = tDraftOf(q);
+    D.errs = [];
+    if (!D.name.trim()) { D.errs.push("name"); renderRoomSet(); return; }
+    Object.assign(q, { name: D.name.trim(), kind: D.kind, jobs: D.kind === "직원" ? [...D.jobs] : [], waits: D.kind === "고객" ? [...D.waits] : [] }); delete q.fresh; // 종류에 안 맞는 줄 값은 버린다
+    S.typeDraft = null; render();
+  }
+  function askDelType() { // 안 쓰는 타입만 — 확인 창 뒤 지움
+    const q = typeOf(S.ptype);
+    if (!q || useCount(q.id)) return;
+    $("#st-td-name").textContent = q.name;
+    $("#st-td").showModal();
+  }
+  function delType() { S.types = S.types.filter((x) => x.id !== S.ptype); S.ptype = null; S.typeDraft = null; $("#st-td").close(); render(); }
+  document.addEventListener("click", (e) => {
+    const row = e.target.closest("[data-rb-ptype]");
+    if (row) { const id = row.dataset.rbPtype; if (S.ptype !== id) guard(() => pickType(id)); return; }
+    const tp = e.target.closest("[data-rb-tpick]");
+    if (tp) { // 종류를 바꾸면 배치 직원 / 내원 상태 줄이 나타나고 사라진다
+      const k = tp.dataset.rbTpick; S.typeDraft[k] = tp.dataset.v;
+      setTimeout(renderRoomSet, 0); return;
+    }
+    const c = e.target.closest("[data-rb-set-chip]");
+    if (c) { const k = c.dataset.rbSetChip, v = c.dataset.v, L = S.typeDraft[k]; const i = L.indexOf(v); i < 0 ? L.push(v) : L.splice(i, 1); renderRoomSet(); return; } // 다시 그림 = 고른 칩 색 · ✓
+    const et = e.target.closest("[data-rb-etype]");
+    if (et) { S.editDraft.type = et.dataset.rbEtype || null; setTimeout(renderEdit, 0); return; }
+    const cp = e.target.closest("[data-rb-cap]");
+    if (cp) { S.editDraft.cap = cp.dataset.rbCap; setTimeout(renderEdit, 0); return; }
+  });
+  document.addEventListener("input", (e) => { const k = e.target.dataset?.rbT; if (k && S.typeDraft) { S.typeDraft[k] = e.target.value; renderTypeFoot(); } });
+  document.getElementById("st-leave").addEventListener("close", () => { pending = null; });
+  function render() { renderTabs(); renderBoard(); renderSide(); renderEdit(); renderRoomSet(); $("#rb-room-title").textContent = `${zoneOf(S.cur).title} 방 목록`; } // 제목 = {구역명} 방 목록
+  function sideTab(k) {
+    for (const b of document.querySelectorAll('[data-day-tabs="rb-side"] [data-day-tab]')) { const on = b.dataset.dayTab === k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; }
+    for (const p of document.querySelectorAll('[data-day-tab-panel^="rb-side:"]')) p.hidden = p.dataset.dayTabPanel !== `rb-side:${k}`;
+  }
+  // 기준판 정적 화면은 <html data-day-mounted> 로 떠서 day.js 가 붙지 않는다 — 사이드 탭 · 콤보는 여기서 같은 모양으로 움직인다
+  let openPop = null;
+  const closePop = () => { if (openPop) { openPop.pop.hidden = true; openPop.btn.setAttribute("aria-expanded", "false"); openPop = null; } };
+  document.addEventListener("click", (e) => {
+    const tab = e.target.closest('[data-day-tabs="rb-side"] [data-day-tab]');
+    if (tab) { sideTab(tab.dataset.dayTab); if (tab.dataset.dayTab !== "room" && S.ptype) { S.ptype = null; S.typeDraft = null; render(); } return; }
+    const opt = e.target.closest("[data-day-combo] [role=option]");
+    if (opt) {
+      const combo = opt.closest("[data-day-combo]");
+      for (const o of combo.querySelectorAll("[role=option]")) o.setAttribute("aria-selected", String(o === opt));
+      combo.querySelector("[data-day-combo-value]").textContent = opt.textContent.trim();
+      closePop(); return;
+    }
+    const btn = e.target.closest(".day-combo__trigger[data-day-pop]");
+    if (btn) {
+      const was = openPop && openPop.btn === btn; closePop();
+      if (was) return;
+      const pop = document.getElementById(btn.dataset.dayPop), r = btn.getBoundingClientRect();
+      // 견본 day.js placePop 그대로: 폭 = 트리거 · 왼쪽 = 트리거 왼쪽 · 아래 6 → 모자라면 위 → 둘 다 모자라면 넓은 쪽
+      Object.assign(pop.style, { left: `${Math.max(12, r.left)}px`, width: `${r.width}px` });
+      pop.hidden = false; btn.setAttribute("aria-expanded", "true"); openPop = { pop, btn };
+      const h = pop.offsetHeight, below = r.bottom + 6, above = r.top - 6 - h;
+      const fitsBelow = below + h <= innerHeight - 12, fitsAbove = above >= 12;
+      pop.style.top = `${fitsBelow || (!fitsAbove && innerHeight - r.bottom >= r.top) ? Math.max(12, Math.min(below, innerHeight - h - 12)) : Math.max(12, above)}px`;
+      return;
+    }
+    if (!e.target.closest(".day-pop")) closePop();
+  });
+  function revealSel() {
+    if (!S.sel) return;
+    requestAnimationFrame(() => document.querySelector(`[data-rb-order="${S.sel}"]`)?.scrollIntoView({ block: "nearest" }));
+  }
+  function select(id) { S.sel = id; render(); revealSel(); }
+
+  /* ── 저장 안 한 값이 있는데 다른 방 · 다른 타입을 고르면 확인 창(기준판 day-modal--confirm) ── */
+  const roomDirty = () => { const r = S.sel && roomOf(S.sel); return !!(r && (r.fresh || (S.editDraft && S.editDraft.id === r.id && dirty(r, S.editDraft)))); };
+  const typeDirty = () => { const q = typeOf(S.ptype); return !!(q && (q.fresh || (S.typeDraft && S.typeDraft.id === q.id && tDirty(q, S.typeDraft)))); };
+  let pending = null;
+  function guard(fn) { if (roomDirty() || typeDirty()) { pending = fn; $("#st-leave").showModal(); return; } fn(); }
+  function discard() { // 버리기 = 새로 만든 방 · 타입은 없던 일, 고친 값은 되돌림
+    const r = S.sel && roomOf(S.sel), q = typeOf(S.ptype);
+    if (r && r.fresh) { S.rooms = S.rooms.filter((x) => x !== r); renumber(ordered(r.zone)); S.sel = null; }
+    if (q && q.fresh) { S.types = S.types.filter((x) => x !== q); S.ptype = null; }
+    S.editDraft = null; S.typeDraft = null;
+  }
+  function leaveOk() { const f = pending; pending = null; $("#st-leave").close(); discard(); f ? f() : render(); }
+  const pickRoom = (id) => { if (id === S.sel) { if (!roomDirty()) openEdit(id); return; } guard(() => openEdit(id)); };
+
+  /* ── 도면 끌기: 옮기기(move) · 놓지 않은 방 놓기(place) · 크기(resize) ── */
+  function cellAt(px, py) { // 화면 좌표 → 칸(캔버스 배율 반영)
+    const plan = document.querySelector("[data-rb-plan]");
+    if (!plan) return null;
+    const b = plan.getBoundingClientRect(), k = b.width / plan.offsetWidth;
+    if (px < b.left || px > b.right || py < b.top || py > b.bottom + (CELL_H * k) / 2) return null;
+    const z = zoneOf(plan.dataset.rbPlan);
+    const x = Math.min(z.cols, Math.max(1, Math.floor((px - b.left - (PAD - GAP / 2) * k) / ((CELL_W + GAP) * k)) + 1));
+    const y = Math.min(z.rows, Math.max(1, Math.floor((py - b.top - (PAD - GAP / 2) * k) / ((CELL_H + GAP) * k)) + 1));
+    return { zone: z.id, x, y };
+  }
+  function ghostAt(e) { // 끄는 방 고스트 — 칸 모양(지금 배율 크기) · 패널 위면 칩
+    const r = roomOf(P.id), chip = overInactive(e.clientX, e.clientY), k = S.view ? S.view.k : 1;
+    let g = document.getElementById("rb-ghost");
+    if (!g) { g = document.createElement("div"); g.id = "rb-ghost"; document.body.append(g); }
+    if (chip) {
+      g.className = "rb-ghost rb-ghost--chip"; g.style.width = ""; g.style.height = "";
+      g.innerHTML = `<span class="ms-chip is-active">${esc(r.name)}</span>`;
+      g.style.left = `${e.clientX - 12}px`; g.style.top = `${e.clientY - 14}px`;
+    } else {
+      const w = (r.w * CELL_W + (r.w - 1) * GAP) * k, h = (r.h * CELL_H + (r.h - 1) * GAP) * k;
+      g.className = "rb-ghost"; g.style.width = `${w}px`; g.style.height = `${h}px`;
+      g.innerHTML = card(r).outerHTML;
+      g.style.left = `${e.clientX - (P.gx ?? 0.5) * w}px`; g.style.top = `${e.clientY - (P.gy ?? 0.3) * h}px`;
+    }
+  }
+  const dropGhost = () => document.getElementById("rb-ghost")?.remove();
+  const overInactive = (px, py) => { const el = document.querySelector("[data-rb-inactive]"); if (!el) return false; const b = el.getBoundingClientRect(); return px >= b.left && px <= b.right && py >= b.top && py <= b.bottom; };
+  let SPACE = false;
+  let P = null;
+  document.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.target.closest("button.ms-btn, dialog, .rb-demo, #rb-detail")) return;
+    const edge = e.target.closest("[data-rb-edge]");
+    if (edge) { P = { mode: "edge", side: edge.dataset.rbEdge, sx: e.clientX, sy: e.clientY }; return; }
+    const inCanvas = e.target.closest("[data-rb-canvas]");
+    if (inCanvas && (SPACE || !e.target.closest("[data-rb-room]"))) { // 빈 곳(배경 · 빈 칸) 끌기 · 스페이스 + 끌기 = 팬
+      P = { mode: "pan", sx: e.clientX, sy: e.clientY, tx: S.view.tx, ty: S.view.ty, slot: !!e.target.closest("[data-rb-plan]") };
+      inCanvas.classList.add("is-panning"); return;
+    }
+    const tab = e.target.closest("[data-rb-zone-tab]");
+    if (tab) { P = { mode: "tab", id: tab.dataset.rbZoneTab, box: tab.parentElement, sx: e.clientX, sy: e.clientY }; return; }
+    const grip = e.target.closest("[data-rb-grip]");
+    const row = e.target.closest("[data-rb-order]");
+    const h = e.target.closest("[data-rb-handle]");
+    const room = e.target.closest("[data-rb-room]");
+    const chip = e.target.closest("[data-rb-chip]");
+    if (grip && row) P = { mode: "order", id: row.dataset.rbOrder, sx: e.clientX, sy: e.clientY };
+    else if (row) P = { mode: "pick", id: row.dataset.rbOrder, sx: e.clientX, sy: e.clientY };
+    else if (h && room) P = { mode: "resize", id: room.dataset.rbRoom, sx: e.clientX, sy: e.clientY };
+    else if (room) {
+      const r = roomOf(room.dataset.rbRoom), c = cellAt(e.clientX, e.clientY);
+      const rb = room.getBoundingClientRect();
+      P = { mode: "move", id: r.id, sx: e.clientX, sy: e.clientY, ox: c ? c.x - r.x : 0, oy: c ? c.y - r.y : 0, gx: (e.clientX - rb.left) / rb.width, gy: (e.clientY - rb.top) / rb.height };
+    } else if (chip) P = { mode: "place", id: chip.dataset.rbChip, sx: e.clientX, sy: e.clientY, ox: 0, oy: 0 };
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!P || P.mode === "pick") return;
+    if (!P.live && Math.hypot(e.clientX - P.sx, e.clientY - P.sy) < 5) return;
+    P.live = true;
+    if (P.mode === "pan") { S.view.tx = P.tx + e.clientX - P.sx; S.view.ty = P.ty + e.clientY - P.sy; applyView(); return; }
+    if (P.mode === "edge") { // 가장자리 끌기 = 한 칸씩 · 왼쪽 · 위는 방 좌표 같이 · 줄일 때 방 걸리면 막힘 · 상한 30
+      const z = zoneOf(S.cur), k = S.view.k, horiz = P.side === "left" || P.side === "right";
+      const delta = P.side === "right" ? e.clientX - P.sx : P.side === "left" ? P.sx - e.clientX : P.side === "bottom" ? e.clientY - P.sy : P.sy - e.clientY;
+      const base = horiz ? z.cols : z.rows;
+      let n = Math.round(delta / ((horiz ? CELL_W : CELL_H) + GAP) / k);
+      n = Math.max(1, Math.min(EDGE_MAX, base + n)) - base;
+      const ps = placed(z.id);
+      const bad = n >= 0 ? [] : ps.filter((r) => P.side === "right" ? r.x + r.w - 1 > z.cols + n : P.side === "left" ? r.x + n < 1 : P.side === "bottom" ? r.y + r.h - 1 > z.rows + n : r.y + n < 1).map((r) => r.id);
+      S.edge = { side: P.side, n, blocked: bad.length > 0, bad };
+      renderBoard(); return;
+    }
+    if (P.mode === "tab") { // 구역 탭 끌기 — 포인터 가로 위치로 자리 찾기(KOS reorder-zones = 구역 전부 1..N)
+      const zs = [...S.zones].sort((a, b) => a.order - b.order), me = zoneOf(P.id);
+      const others = [...P.box.querySelectorAll("[data-rb-zone-tab]")].filter((el) => el.dataset.rbZoneTab !== P.id); // 끈 탭 줄 안에서만
+      let idx = others.findIndex((el) => { const b = el.getBoundingClientRect(); return e.clientX < b.left + b.width / 2; });
+      if (idx < 0) idx = others.length;
+      const rest = zs.filter((z) => z !== me); rest.splice(idx, 0, me);
+      rest.forEach((z, i) => { z.order = i + 1; });
+      S.tabLift = me.id; renderTabs();
+      return;
+    }
+    if (P.mode === "order") { // 목록 끌기 — 포인터 높이로 자리 찾기
+      const list = ordered(S.cur), me = roomOf(P.id);
+      const others = [...document.querySelectorAll("[data-rb-order]")].filter((el) => el.dataset.rbOrder !== P.id);
+      let idx = others.findIndex((el) => { const b = el.getBoundingClientRect(); return e.clientY < b.top + b.height / 2; });
+      if (idx < 0) idx = others.length;
+      const rest = list.filter((r) => r !== me);
+      rest.splice(idx, 0, me);
+      renumber(rest);
+      S.lift = me.id; S.sel = me.id;
+      renderSide();
+      return;
+    }
+    const r = roomOf(P.id);
+    if (P.mode === "move" || P.mode === "place") ghostAt(e); // 끄는 동안 늘 커서에 고스트
+    if (P.mode === "move" && overInactive(e.clientX, e.clientY)) { S.drag = { id: r.id, mode: "move", zone: r.zone, x: 0, toPanel: true }; renderBoard(); return; } // 도면 방 → 비활성 패널
+    const c = cellAt(e.clientX, e.clientY);
+    let d;
+    if (P.mode === "resize") {
+      const z = zoneOf(r.zone);
+      d = c ? { zone: r.zone, x: r.x, y: r.y, w: Math.max(1, Math.min(z.cols - r.x + 1, c.x - r.x + 1)), h: Math.max(1, Math.min(z.rows - r.y + 1, c.y - r.y + 1)) }
+        : { zone: r.zone, x: r.x, y: r.y, w: r.w, h: r.h };
+    } else {
+      d = c ? { zone: c.zone, x: Math.max(1, c.x - P.ox), y: Math.max(1, c.y - P.oy), w: r.w, h: r.h } : { zone: r.zone, x: 0 };
+      if (d.x && d.x + d.w - 1 > zoneOf(d.zone).cols) d.x = zoneOf(d.zone).cols - d.w + 1;
+      if (d.x && d.y + d.h - 1 > zoneOf(d.zone).rows) d.y = zoneOf(d.zone).rows - d.h + 1;
+    }
+    d.id = r.id; d.mode = P.mode;
+    d.blocked = !!d.x && !fits(d.zone, d, r.id);
+    S.drag = d;
+    renderBoard();
+  });
+  document.addEventListener("pointerup", () => {
+    if (!P) return;
+    const p = P; P = null;
+    dropGhost();
+    document.querySelector("[data-rb-canvas]")?.classList.remove("is-panning");
+    if (p.mode === "pan") { if (!p.live && p.slot && S.sel) guard(() => { S.sel = null; S.editDraft = null; render(); }); return; } // 빈 칸 누르기(끌기 없이) = 고름 풀기
+    if (p.mode === "edge") { // 놓는 순간 저장(막히면 그대로)
+      const ed = S.edge; S.edge = null;
+      if (ed && !ed.blocked && ed.n) {
+        const z = zoneOf(S.cur), horiz = ed.side === "left" || ed.side === "right";
+        if (horiz) z.cols += ed.n; else z.rows += ed.n;
+        if (ed.side === "left") { for (const r of placed(z.id)) r.x += ed.n; S.view.tx -= ed.n * (CELL_W + GAP) * S.view.k; }
+        if (ed.side === "top") { for (const r of placed(z.id)) r.y += ed.n; S.view.ty -= ed.n * (CELL_H + GAP) * S.view.k; }
+      }
+      render(); return;
+    }
+    if (p.mode === "tab") { S.tabLift = null; if (!p.live && p.id !== S.cur) { guard(() => { S.cur = p.id; S.sel = null; S.editDraft = null; S.drag = null; render(); }); } render(); return; }
+    if (p.mode === "order") { S.lift = null; if (p.id === S.sel) select(p.id); else guard(() => select(p.id)); render(); return; }
+    if (p.mode === "pick") { pickRoom(p.id); return; }
+    if (!p.live) { if (p.mode === "move" || p.mode === "place") pickRoom(p.id); return; } // 칩 누르기 = 그 방 상세
+    const d = S.drag; S.drag = null;
+    if (d && d.toPanel) { Object.assign(roomOf(d.id), { x: null, y: null }); S.sel = d.id; render(); revealSel(); return; } // 패널에 놓기 = 비활성
+    if (d && d.x && !d.blocked) {
+      Object.assign(roomOf(d.id), { zone: d.zone, x: d.x, y: d.y, w: d.w, h: d.h });
+      S.sel = d.id;
+    }
+    render(); revealSel();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && ((S.editDraft && S.sel && dirty(roomOf(S.sel), S.editDraft)))) { closeEdit(); return; }
+    if (e.key === "Enter" && e.target.closest?.("#rb-detail")) { saveEdit(); return; }
+    if (e.key === "Escape" && (S.sel || S.drag)) { S.sel = null; S.drag = null; S.lift = null; P = null; dropGhost(); render(); }
+  });
+  window.addEventListener("resize", () => renderBoard());
+  document.addEventListener("click", (e) => { // 「비활성」 스위치 — 누르면 켜고 끔(저장 전 초안 · [저장] 켜짐)
+    const sw = e.target.closest("#rb-detail [data-rb-e-off]");
+    if (!sw || !S.editDraft) return;
+    S.editDraft.off = !S.editDraft.off; sw.setAttribute("aria-checked", String(S.editDraft.off)); renderFoot();
+  });
+  document.addEventListener("wheel", (e) => { // 휠 · 트랙패드 핀치(ctrl + 휠) = 커서 기준 줌
+    if (!e.target.closest?.("[data-rb-canvas]") || !S.view) return;
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)));
+  }, { passive: false });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rb-zoom]");
+    if (!b) return;
+    if (b.dataset.rbZoom === "fit") fitView(); else zoomCenter(b.dataset.rbZoom === "in" ? 1.25 : 0.8);
+  });
+  document.addEventListener("keydown", (e) => { if (e.code === "Space" && !e.target.closest?.("input, textarea, [contenteditable]")) { SPACE = true; document.querySelector("[data-rb-canvas]")?.classList.add("is-space"); if (e.target === document.body) e.preventDefault(); } });
+  document.addEventListener("keyup", (e) => { if (e.code === "Space") { SPACE = false; document.querySelector("[data-rb-canvas]")?.classList.remove("is-space"); } });
+  document.getElementById("st-z").addEventListener("close", (e) => { if (S.outside && !e.target.open) { S.outside = null; renderBoard(); } });
+
+  /* ── 모달 ── */
+  function openZone(id) {
+    const z = id ? zoneOf(id) : null;
+    S.zoneEditing = id || null;
+    $("#st-z-title").textContent = z ? "구역 수정" : "구역 추가";
+    const f = (k) => $(`#st-z [data-rb-z="${k}"]`);
+    f("name").value = z ? z.title : ""; f("cols").value = z ? z.cols : DEF_COLS; f("rows").value = z ? z.rows : DEF_ROWS; f("def").checked = z ? z.def : false;
+    f("cols").classList.remove("ms-input--error"); f("rows").classList.remove("ms-input--error");
+    S.outside = null; renderBoard();
+    $("#st-z").showModal();
+  }
+  function saveZone() {
+    const f = (k) => $(`#st-z [data-rb-z="${k}"]`);
+    const name = f("name").value.trim();
+    if (!name) { f("name").focus(); return; }
+    const cols = Math.max(1, parseInt(f("cols").value, 10) || DEF_COLS), rows = Math.max(1, parseInt(f("rows").value, 10) || DEF_ROWS);
+    let z = S.zoneEditing && zoneOf(S.zoneEditing);
+    // 줄이려는데 그 밖에 방이 있으면 막는다 — 걸린 칸 입력 빨강 + 밖으로 나가는 방 빨간 테(모달 뒤 도면)
+    const out = z ? placed(z.id).filter((r) => r.x + r.w - 1 > cols || r.y + r.h - 1 > rows) : [];
+    if (out.length) {
+      f("cols").classList.toggle("ms-input--error", out.some((r) => r.x + r.w - 1 > cols));
+      f("rows").classList.toggle("ms-input--error", out.some((r) => r.y + r.h - 1 > rows));
+      S.outside = out.map((r) => r.id); renderBoard(); return;
+    }
+    S.outside = null;
+    if (!z) { z = { id: "z" + ++seq, order: Math.max(0, ...S.zones.map((q) => q.order)) + 1 }; S.zones.push(z); } // 새 구역 = 탭 끝
+    Object.assign(z, { title: name, cols, rows, def: f("def").checked });
+    if (z.def) S.zones.forEach((q) => { if (q !== z) q.def = false; });
+    S.cur = z.id; S.sel = null;
+    $("#st-z").close();
+    render();
+  }
+  function addRoom(zid) {
+    const pos = firstFree(zid);
+    if (!pos) return null; // 빈 칸 없으면 안 들어간다 — 구역 크기부터 늘린다
+    const r = { id: "r" + ++seq, name: "", order: 1e6, zone: zid, x: pos.x, y: pos.y, w: 1, h: 1, fresh: true, type: null, cap: "" };
+    S.rooms.push(r); renumber(ordered(zid));
+    openEdit(r.id);
+    return r;
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rb-act]");
+    if (!b) return;
+    switch (b.dataset.rbAct) {
+      case "zone-add": openZone(null); break;
+      case "zone-edit": openZone(S.cur); break;
+      case "zone-save": saveZone(); break;
+      case "room-add": guard(() => { S.editDraft = null; addRoom(S.cur); }); break;
+      case "leave-ok": leaveOk(); break;
+      case "type-save": saveType(); break;
+      case "type-add": guard(addType); break;
+      case "type-cancel": cancelType(); break;
+      case "type-del": askDelType(); break;
+      case "type-del-ok": delType(); break;
+      case "edit-save": saveEdit(); break;
+      case "edit-cancel": closeEdit(); break;
+    }
+  });
+
+  /* ── 장면 ── */
+  const byName = (n) => S.rooms.find((r) => r.name === n);
+  const RUN = {
+    S1() {},
+    S2() { S.cur = "zu"; },
+    S3() { const z = { id: "z" + ++seq, title: "5층", order: 3, def: false, cols: DEF_COLS, rows: DEF_ROWS }; S.zones.push(z); S.cur = z.id; },
+    S4() {},
+    S5() {},
+    S6a() { const r = byName("A-룸4"); S.sel = r.id; S.drag = { id: r.id, mode: "move", zone: "z4", x: 4, y: 5, w: 1, h: 1, blocked: false }; },
+    S6b() { const r = byName("A-룸4"); Object.assign(r, { x: 4, y: 5 }); S.sel = r.id; },
+    S6c() { const r = byName("A-룸4"); Object.assign(r, { x: 4, y: 5 }); S.sel = r.id; S.drag = { id: r.id, mode: "resize", zone: "z4", x: 4, y: 5, w: 2, h: 1, blocked: false }; },
+    S6d() { const r = byName("A-룸4"); Object.assign(r, { x: 4, y: 5, w: 2 }); S.sel = r.id; },
+    S7() { const r = byName("A-룸4"); S.sel = r.id; S.drag = { id: r.id, mode: "move", zone: "z4", x: 3, y: 6, w: 1, h: 1, blocked: true }; },
+    S8a() { const list = ordered("z4"), r = byName("B-룸11"); const rest = list.filter((q) => q !== r); rest.splice(0, 0, r); renumber(rest); S.lift = r.id; S.sel = r.id; },
+    S9a() { const zu = zoneOf("zu"), z4 = zoneOf("z4"); zu.order = 1; z4.order = 2; S.tabLift = "zu"; },
+    S9b() { const zu = zoneOf("zu"), z4 = zoneOf("z4"); zu.order = 1; z4.order = 2; },
+    S11a() {}, S11b() {}, S11c() {}, S11d() {}, S11e1() {}, S11e2() {}, S11g() {},
+    S11f() { for (const n of ["시술실1", "시술실2"]) byName(n).type = "t6"; }, // 미사용 구역 방 둘도 시술실 타입
+    S12a() {}, S12b() {}, S12c() {},
+    S10a() {}, S10b() { zoneOf("z4").rows = 10; }, S10c() {},
+    S8b() { const list = ordered("z4"), r = byName("B-룸11"); const rest = list.filter((q) => q !== r); rest.splice(0, 0, r); renumber(rest); S.sel = r.id; },
+    // design-56 CAD 캔버스
+    S13() {}, // 맞춤(처음)
+    S13b() {}, // 줌인 — 아래 scene() 에서 A-룸1 근처로 확대
+    S14() { S.edge = { side: "right", n: 2, blocked: false, bad: [] }; }, // 오른쪽 가장자리 끄는 중 = 2칸 늘림 미리보기
+    S14b() { const bad = placed("z4").filter((r) => r.x === 1).map((r) => r.id); S.edge = { side: "left", n: -1, blocked: true, bad }; }, // 왼쪽 줄이려다 방 걸림 = 빨간 테
+    S15() { for (const n of ["B-룸16", "A-회복실3"]) Object.assign(byName(n), { x: null, y: null }); const r = byName("A-룸4"); S.sel = r.id; S.drag = { id: r.id, mode: "move", zone: "z4", x: 0, toPanel: true }; }, // 비활성 방 둘 + A-룸4 를 패널로 끄는 중
+    S15b() {}, // 방 상세 「비활성」 켬(저장 전)
+  };
+  function scene(key) {
+    if (!RUN[key]) key = "S1";
+    for (const d of document.querySelectorAll("dialog[open]")) d.close();
+    initial();
+    S.view = null; S.edge = null;
+    RUN[key]();
+    sideTab(key.startsWith("S11") ? "room" : "rooms");
+    S.ptype = null; S.typeDraft = null;
+    render();
+    if (key === "S4") addRoom("z4");
+    if (key === "S10a" || key === "S10c") { openZone("z4"); $('#st-z [data-rb-z="rows"]').value = key === "S10a" ? 10 : 7; if (key === "S10c") saveZone(); }
+    if (key === "S5") openEdit(byName("A-레이저실").id);
+    if (key === "S13b") { const el = document.querySelector(`[data-rb-room="${byName("A-룸1").id}"]`), b = el.getBoundingClientRect(); zoomAt(b.left + b.width / 2, b.top + b.height / 2, 1.9 / S.view.k); }
+    if (key === "S15b") { openEdit(byName("A-룸1").id); S.editDraft.off = true; renderEdit(); }
+    if (key === "S11b") pickType("t1");
+    if (key === "S11c") { pickType("t4"); S.typeDraft.waits.push("상담 대기"); renderRoomSet(); }
+    if (key === "S11d") { addType(); S.typeDraft.kind = "직원"; renderRoomSet(); } // 새 타입 혼합 → 직원으로 바꿈 = 배치 직원 줄 나타남
+    if (key === "S11e1") pickType("t5");
+    if (key === "S11e2") { pickType("t2"); askDelType(); }
+    if (key === "S11f") pickType("t6");
+    if (key === "S11g") { pickType("t1"); S.typeDraft.jobs.push("원장"); renderRoomSet(); guard(() => pickType("t4")); }
+    if (key === "S12c") { openEdit(byName("A-룸1").id); S.editDraft.name = "A-룸1 창가"; renderEdit(); guard(() => openEdit(byName("A-룸2").id)); }
+    if (key === "S12a") openEdit(byName("A-룸1").id);
+    if (key === "S12b") { // 두 줄 고친 상태 — 이름 · 정원 · 맨 아래 취소 · 저장
+      openEdit(byName("A-룸1").id);
+      Object.assign(S.editDraft, { name: "A-룸1 창가", cap: "2" }); renderEdit();
+    }
+    if (key === "S8a" || key === "S8b") requestAnimationFrame(() => { $("#rb-order").scrollTop = 0; });
+    else revealSel();
+    for (const c of document.querySelectorAll("#rb-demo .ms-chip")) c.setAttribute("aria-pressed", String(c.dataset.rbScene === key));
+    document.documentElement.dataset.rbScene = key;
+  }
+  const demo = $("#rb-demo");
+  demo.innerHTML = SCENES.map(([k, t]) => `<button type="button" class="ms-chip" data-rb-scene="${k}" aria-pressed="false">${t}</button>`).join("");
+  demo.hidden = true; // 시연 막대는 화면에서 뺌(사용자 12-07) — 장면은 주소 #S1 … 로만 연다
+  const fitDemo = () => { // 막대 높이만큼 셸을 내린다(줄바꿈되면 높이도 따라감)
+    if (demo.hidden) return;
+    document.documentElement.classList.add("rb-demo-on");
+    document.documentElement.style.setProperty("--rb-demo-h", `${demo.offsetHeight}px`);
+  };
+  fitDemo();
+  window.addEventListener("resize", () => { fitDemo(); renderBoard(); });
+  demo.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-rb-scene]");
+    if (c) { history.replaceState(null, "", "#" + c.dataset.rbScene); scene(c.dataset.rbScene); }
+  });
+  window.addEventListener("hashchange", () => scene(location.hash.slice(1)));
+  scene(location.hash.slice(1));
+})();
+</script>
+</body></html>

@@ -1,0 +1,131 @@
+{
+ "idempotency_key": "day/day-room-settings",
+ "title": "설정 「시술실 관리」 + 원내 현황 — 구역 · 방 도면 · 룸 타입 · KOS 방 · 구역 쓰기 · 배정 목록 거름 · 원내 현황 평면도 · 자리 비움 · 방 고르기 팝오버 (DAY-SPEC-010 · 011 · 000 ⑨ ⑩ · 002 ㊲ ㊳ · 006 ⑲ · 007 고침 13 14 · 008 ④)",
+ "product_id": "day",
+ "document_root": "products/day",
+ "contract_version": 6,
+ "risk_level": "L3",
+ "target_specs": [
+  "DAY-SPEC-010",
+  "DAY-SPEC-011",
+  "DAY-SPEC-000",
+  "DAY-SPEC-002",
+  "DAY-SPEC-006",
+  "DAY-SPEC-007",
+  "DAY-SPEC-008"
+ ],
+ "spec_baseline_revision": "b87a2e6a23c3214e1411ea36134823c153ab657d",
+ "target_delta": [
+  "[계약 원천] mediness PR #980 브랜치 kknaksss/day-room-settings-spec 39ac38eaff085bb30bcfd3b3ccbb76ddd8da87af(+ 이번 Delivery 커밋) — DAY-SPEC-010 · 011 첫 판 · DAY-SPEC-000 개정 ⑨ · ⑩ · 002 개정 ㊲ · ㊳ · 006 개정 ⑲ · 007 고침 13 · 14 · 008 개정 ④ · 003 U-21 메모 · SPEC 검수(010 2회 · 011 1회 WARN 반영 · 010 개정 ② 비활성 방 · ③ 가장자리 끌기 · ④ 캔버스 + 줌 · 팬(③ 보충 화면에 맞춤 취소) · 000 ⑫ · 011 고침 3(배포 메모) · 002 ㊳ 보충 · 보충 3 · 007 고침 15 · 17 · 008 ④ 보충 2 — 개정 ① 도면에서 숨기기(board_hidden · 0043)는 취소) · 미머지(코드 끝날 때까지 머지 안 함). baseline = origin/main b87a2e6a23c3214e1411ea36134823c153ab657d(spec-baseline:pending — main 에 DAY-SPEC-010 · 011 없음 · 000 · 002 · 006 · 007 · 008 개정 전). #980 머지 뒤 같은 idempotency key · 다음 contract version · 새 main SHA 로 재결속.",
+  "WP-0 데이터(DAY-SPEC-000 §3 06 개정 ⑨): migration 0041 — 새 표 `room_type`(병원 단위 · `name` · `occupant_kind` enum staff · customer · mixed · `customer_scope` flow_step[] · `sort_order` · 소프트 딜리트) · `room_type_job_role`(room_type_id, job_role_id 복합 PK) · `room` += `room_type_id` · `capacity` · `grid_x` · `grid_y` · `grid_w` · `grid_h` · `zone` += `grid_cols` · `grid_rows` — 새 칸은 전부 NULL 허용 또는 server default(동기화 INSERT 가 모름 · `sync_contracts` 에 넣지 않음).",
+  "WP-1 KOS 쓰기(DAY-SPEC-010 §3 Z1 ~ Z3 · R1 ~ R3 · DAY-SPEC-000 §2.2.4 · §2.2.6 · §2.2.8): 쓰기 큐 종류 6(구역 추가 · 이름 · 순서 · 방 추가 · 이름 · 순서) · 업체 인터페이스 · KOS 발송(create 는 응답 dict 반환 · R1 · Z1 = 한 행에 create → reorder · reorder 실패면 예외 없이 응답 + `reorderFailed: true` · update-room 은 보내기 직전 get-rooms 로 읽은 roomCategoryIds 그대로 · reorder 목록 = 보내기 직전 KOS 읽기 전부) · 확인 함수(`Refs.link` 로 새 KOS id 잇기 · 행 + 같은 저장의 DAY 칸 · `reorderFailed` 면 순서 안 봄) · 순서 키 `zone:{zone_id}` · `zones:{hospital_id}` · 기준 정보 회차 `confirmed_since` 가드(구역 · 방 행 쓰기만 버림 · 예약 그룹 정원의 구역 연결은 그대로).",
+  "WP-2 설정 화면(DAY-SPEC-010 §2 · 장면 S1 ~ S12c · §3 DAY 전용 쓰기 D1 ~ D4 · 서버 검사): 헤더 탭 「시술실 관리」(기존 「직원 계정」 · 「직무 권한」 옆) · 도면(구역 탭 · 모눈 · 방 칸 평문 · 놓지 않은 방 칩 · 끌기 · 크기 · 겹침 막힘) · 사이드바 「구역 / 방」(방 목록 순서 끌기 · 방 상세) · 「룸 설정」(타입 목록 · 상세 · 혼합 = 배치 직원 + 내원 상태 두 줄 · 삭제 막힘) · 구역 추가 / 수정 창(「기본」 고칠 수 없음 · 줄이기 막힘) · 저장 안 한 값 확인 창 · 결과 = 기존 설정 결과 모달 본문 글자(제목 OQ-RS-18 기본 「시술실 관리」) · 반영 대기 중 같은 구역 DAY 전용 쓰기 409 `conflict`.",
+  "WP-3 배정 목록 거름(DAY-SPEC-010 §3 「배정 목록 거름」 · 002 개정 ㊲ · 007 고침 13 · 008 개정 ④): 접수 관리실 목록 · 방 옮기기 목록 · 「방별 순」 칸 · ext `GET /api/ext/rooms` = 혼합 룸 타입 방 + 타입 없는 방(NULL · 지운 타입) · 방 옮기기 목록 밖 방 = 400 `invalid_request`.",
+  "WP-4 데이터(DAY-SPEC-000 §3 04 개정 ⑩): migration 0042 — 새 표 `staff_away`(hospital_id · staff_id · started_at · ended_at NULL · started_by_staff_id · ended_by_staff_id · 공통 시각) · 직원마다 열린 행 하나 부분 유일 인덱스 · 동기화 밖. 근무표(출근) 표 없음(전원 출근 가정).",
+  "WP-5 원내 현황 서버(DAY-SPEC-011 §2 · §3 · §4): 쿼리(load_world · 설정 도면 · 원내 현황 금액 재사용 · `load_staff` 에 job_role_id · 직무 이름 · `flow_step_at` · 시술 줄 스냅샷 · 회차 · 시작 event_log) · 정책(방 칸 앉히기 N3 · N4 · N5 · 붙은 직원 N1 · N2(태그 nurse · skincare 시작자만) · 직원 상태 · 한 사람 한 곳) · presentation · 자리 비움 away / back(DAY 전용 · 지난 열린 행 먼저 닫기 · 상담 중 · 시술 중 400) · `board_events.board_changed`(자리 비움 · 설정 「시술실 관리」 저장) · 경로 `/hospital-board`(+ rooms · stream · staff away / back) · 메뉴 HREFS · 권한 `board`.",
+  "WP-6 원내 현황 화면(DAY-SPEC-011 장면 S1 ~ S6): 헤더 탭 「원내 현황」 · 구역 탭 · 도면(방 칸 종류별 · 고객 블록 · 트윈 좌우 · 점선 자리 · 「빈 관리실」 · 「점유 중」 · 칸 폭 128 · 도면만 가로 스크롤) · 사이드 「직원」(직무 묶음 · 상태 · [자리 비움] / [복귀]) · 「고객」 · 「상세」(섹션 넷 · 조회만 · [닫기]) · SSE 다시 받기.",
+  "WP-7 고객 탭 교체(DAY-SPEC-006 개정 ⑲ U-8): 예약 현황 오른쪽 「원내 현황」 탭 = 원내 현황 고객 탭과 같은 매크로 · 칩 건수 · 영문 성명 · n분 · 방 · 국적 모든 단계 · 상담 「실장 · 원장」 · 금액 3줄 상담 대기부터(0 원) · 「수납 완료」 배지 뺌 · 정렬 그대로 · RV-03 헤더 탭 링크 · 앱 JSON 칸 추가(앱 안 그림).",
+  "WP-8 방 고르기 팝오버 공통(DAY-SPEC-011 「방 고르기 팝오버」 · 007 고침 14 · 002 개정 ㊳): 예약 상세 「관리실 선택」 · 시술 현황 「이동」 · 「점유 이동」 = 구역 탭(2개 이상) · 처음 탭 = 방문 구역 · 구역 안 sort_order 순 · 「{사용 수}/{정원}」(정원 = capacity · 비면 1) · 「사용 가능」 / 「사용 불가」 · 막지 않음 · 관리실 대상 = 모든 구역 · 서버 목록 칸 추가(구역 · 사용 수 · 정원 · 앱은 글자 그대로).",
+  "WP-9 비활성 방 · 가장자리 끌기 · 캔버스 줌 · 팬(DAY-SPEC-010 개정 ② · ③ · ④ · 000 ⑫ · 011 고침 3 · 002 ㊳ 보충 3 · 007 고침 17 · 008 ④ 보충 2): ① 비활성 = 도면에 안 놓인 방(`grid_x` NULL · 새 칸 · migration 없음) · 공용 판정 `assignable_room` = 혼합 / 타입 없음 ∧ 도면에 놓임 → 관리실 · 이동 · 점유 이동 · 방별 순 · ext /rooms · 원내 현황 도면 · 팝오버에서 빠짐 · 앉은 방문 = 고객 탭에만 ② 설정 「도면에 놓지 않은 방」 → 「비활성 방」 패널(늘 보임 · 개수 · 도면 ↔ 패널 끌기 = 비활성 / 활성 · D1) · 방 상세 「비활성」 토글(「고객 정원 · 크기」 아래 · [저장] · 끄면 첫 빈 칸 — OQ-RS-22) ③ 구역 가장자리 끌기(S10d — 네 변 · 한 칸씩 · 왼쪽 · 위 = 놓인 방 좌표 같이 이동 · 걸치면 막힘 · 놓는 순간 저장 D2 · 한 transaction) ④ 설정 도면 = 캔버스 + 줌 · 팬(S10e · 개정 ④ — 무한 배경 위 구역 패널 · 줌 = 휠 · ctrl/⌘ + 휠 · 핀치 · 구석 [−] [+] [맞춤] · 팬 = 빈 캔버스 끌기 · 스페이스 + 끌기 · 줌아웃 = 네 가장자리 손잡이로 칸 수 · 줌인 = 방 끌기 · 크기 · 칸 글자 배율별 단계 · 처음 = [맞춤] · 배율 · 위치 저장 안 함 · 「비활성 방」 패널 · 사이드 = 캔버스 밖 고정 · 배율 25 ~ 200% — OQ-RS-26 · 27 · 구역 상한 30 × 30 — OQ-RS-25) · 원내 현황 도면 규칙은 그대로. KOS 쓰기 없음.",
+  "WP-10 관리실 바꾸기 = 이동(DAY-SPEC-007 고침 15 · 002 ㊳ 보충): 예약 상세 관리실 바꾸기(상담 대기 · W11)가 「방 배정」만이 아니라 그 방문의 열린 줄 전부(「방 배정」 + 시술 줄 · KOS 취소 뺌)를 새 방으로 — 시술 현황 규칙 28 ② 「이동」과 같은 쓰기(「방 배정」 없으면 먼저 만들기 · 상담 대기 = 바로 KOS 그대로) · 동기화 카드 방 규칙이 옛 방으로 되돌리지 않음."
+ ],
+ "acceptance": [
+  "A1(WP-0): migration 0041 upgrade · downgrade · 기존 dev 데이터 위에서 KOS 기준 정보 회차가 새 칸 NULL 로 방 · 구역 INSERT · upsert 해도 깨지지 않고 새 칸을 지우지 않음 — pytest(infra 포함).",
+  "A2(WP-1): R1 · Z1 create → reorder 한 행 · 새 KOS id `confirm.sent` · 확인 함수가 `Refs.link`(회차가 먼저 이었으면 같은 DAY id) 후 행 + DAY 칸 · reorder 실패 = 응답 + reorderFailed → `confirmed`(순서 = KOS 값) · create 4xx = failed · 5xx · 시간 초과 = unknown · R2 roomCategoryIds 그대로 · 섞인 저장 = KOS 실패면 DAY 칸도 반영 안 함 · 같은 순서 키 반영 대기 중 409 conflict · `confirmed_since` 가드가 구역 · 방 행만 버리고 예약 그룹 정원 무변화 — pytest.",
+  "A3(WP-2): 장면 S1 ~ S12c 동작 · 서버 검사(빈 이름 · 겹침 · 경계 · 줄이기 · 쓰는 타입 삭제 · 정원 1 ~ 20 · 직무 · 내원 상태) 400 · 방 삭제 · 방 구역 옮기기 · 구역 기본 바꾸기 · 구역 삭제 경로 없음 · 결과 모달 글자 · DAY 전용 쓰기 바로 confirmed · 반영 대기 중 같은 구역 D1 ~ D3 409 — pytest · 화면 문구 아키텍처 시험 · 프런트 테스트.",
+  "A4(WP-3): 네 목록이 혼합 + 타입 없음(지운 타입 포함)만 · 직원 · 고객 타입 방 빠짐 · 타입 매기기 전(배포 직후) 네 목록 무변화 · 방 옮기기 목록 밖 400 — pytest.",
+  "A5: 회귀 — 기존 판 · 예약 상세 · 동기화 · 쓰기 큐 · 설정(직원 계정 · 직무 권한) 테스트 전부 통과 · ruff · 아키텍처 import 경계.",
+  "A6(완료 조건 · 실물): 로컬 스택 + KOS 데모 지점 실물 e2e — 방 추가(새 방 = 구역 맨 끝 · KOS 화면 확인) · 방 이름 · 방 순서 끌기 · 구역 추가 · 구역 이름 · 구역 순서 · 도면 놓기 · 크기 · 룸 타입 만들기 · 고르기 · 삭제 막힘 · 막힌 동작(방 삭제 · 구역 옮기기 · 기본 바꾸기 입구 없음) · 네 배정 목록 거름 — 각 1회(KOS 화면 · DB · outbox 행 증거). 이것으로 DAY-SPEC-010 OQ-RS-1(KOS 방 편집 권한 직무) · OQ-RS-2(update-room roomCategoryIds) · OQ-RS-3(reorder 일부 전송 — 늘 전부 보냄 확인) · OQ-RS-5(create 2xx · reorder 실패 · create 5xx)를 닫는다(결과는 spec-sync 에서 SPEC 반영).",
+  "A7(WP-4): migration 0042 upgrade · downgrade · 유일 인덱스(직원마다 열린 행 하나) — pytest(infra).",
+  "A8(WP-5): 방 칸 앉히기(혼합 = room_id + ROOM_TAKEN_STEPS · 고객 방 = customer_scope · 겹치면 구역 → 방 순서 첫 방 · 놓이지 않은 방 = 도면 밖) · 붙은 직원 표(상담 대기 · 상담 진행 + consultation.doctor_id · 시술 대기 없음 · 시술 진행 원장 + 태그 nurse · skincare 시작자만) · 직원 상태(상담 중 · 시술 중 · 호출 중 · 자리 비움 · 근무 중) · 한 사람 한 곳 · 자리 비움(상담 중 · 시술 중 400 · 어제 열린 행 먼저 닫음 · 동시 누름 한 행 · 그날만) · board_changed 신호 · 쿼리 수 고정 — pytest.",
+  "A9(WP-6): 장면 S1 ~ S6 화면 · 상세 탭 열고 닫기 · 화면 문구 시험 · 프런트 테스트.",
+  "A10(WP-7): 예약 현황 원내 현황 탭 = 원내 현황 고객 탭(같은 값 · 칩 건수 · 새 칸 · 금액 상담 대기부터 · 수납 완료 배지 없음 · 정렬 무변화) · 앱 JSON 새 칸 · 기존 예약 현황 시험 회귀 — pytest.",
+  "A11(WP-8): 관리실 · 이동 · 점유 이동 팝오버 — 구역 탭 조건 · 처음 탭 · 구역 안 순서 · n/m · 사용 가능 / 불가 · 사용 불가도 고름 · 관리실 400 범위(모든 구역 혼합 · 타입 없음) · 점유 이동 · 이동 판정 무변화 — pytest · 프런트 테스트.",
+  "A12(완료 조건 · 실물): 로컬 스택 + KOS 데모 지점 실물 e2e(목데이터 — 원내 고객 · 상담 · 시술 진행 · 점유 상태를 만들어) — 원내 현황 도면 · 붙은 직원 · 직원 탭 상태 · 자리 비움 / 복귀 · 고객 탭 = 예약 현황 탭 · 상세 탭 · 방 고르기 팝오버 셋 각 1회(화면 · DB · event_log 증거).",
+  "A13(WP-9): 비활성 방(도면에 안 놓임)이 배정 목록 다섯 곳 · 원내 현황 도면 · 팝오버에서 빠짐 · 패널 ↔ 도면 끌기 · 「비활성」 토글 저장 · 끄면 첫 빈 칸 · 가장자리 끌기 네 변(왼쪽 · 위 좌표 이동 · 걸치면 막힘 · 상한 30) · 캔버스 줌 · 팬(휠 · 핀치 · [−] [+] [맞춤] · 빈 캔버스 끌기 · 처음 맞춤 · 줌아웃 가장자리 끌기 · 줌인 방 편집 · 배율별 칸 글자 · 패널 · 사이드 고정) · migration 없음 · KOS 쓰기 0 — pytest · 프런트 · 로컬 실물(배포 직후 모든 방 비활성 → 배치하면 목록 생김 확인 포함).",
+  "A14(WP-10): 상담 대기 관리실 바꾸기 → KOS `change-tasks-room` 이 열린 줄 전부(sequences = 「방 배정」 + 시술 줄) · 확인 뒤 다음 동기화 회차에도 `visit.room_id` = 새 방 유지(qa-hb-1 §3-3 재현 안 됨) — pytest + KOS 데모 실물 1회."
+ ],
+ "non_goals": [
+  "방 삭제 · 방의 구역 옮기기 · 구역 「기본」 바꾸기 · 구역 삭제 — KOS 경로 없음 · 막음.",
+  "KOS 방 분류(roomCategoryIds) 고르기 · 불러오기 화면.",
+  "직원 앱 변경(서버 목록 그대로 씀 · 앱 코드 변경 없음).",
+  "판 정렬 단위 바꾸기(OQ-RS-15) · 기준판 설정 다른 탭.",
+  "dev → prod 배포 · migrate-prod — 이 Delivery 밖(사람 gate).",
+  "근무표(출근) 표 · 스케줄 화면 — 전원 출근 가정(DAY-SPEC-011).",
+  "자리 비움의 다른 화면 영향(상담사 고르기 · 원장 호출 목록) · 「휴게 2시간」.",
+  "직원 앱 원내 현황 · 앱 방 옮기기 새 꼴(앱은 이번 판 옛 글자 — DAY-SPEC-011 OQ-HB-14).",
+  "KOS 수납 · 구매 동기화 신호(N13 — 지금처럼)."
+ ],
+ "review_surface": [
+  "[계약 원천] mediness PR #980 브랜치 kknaksss/day-room-settings-spec 39ac38eaff085bb30bcfd3b3ccbb76ddd8da87af(+ 이번 Delivery 커밋) — DAY-SPEC-010 · 011 첫 판 · DAY-SPEC-000 개정 ⑨ · ⑩ · 002 개정 ㊲ · ㊳ · 006 개정 ⑲ · 007 고침 13 · 14 · 008 개정 ④ · 003 U-21 메모 · SPEC 검수(010 2회 · 011 1회 WARN 반영 · 010 개정 ② 비활성 방 · ③ 가장자리 끌기 · ④ 캔버스 + 줌 · 팬(③ 보충 화면에 맞춤 취소) · 000 ⑫ · 011 고침 3(배포 메모) · 002 ㊳ 보충 · 보충 3 · 007 고침 15 · 17 · 008 ④ 보충 2 — 개정 ① 도면에서 숨기기(board_hidden · 0043)는 취소) · 미머지(코드 끝날 때까지 머지 안 함). baseline = origin/main b87a2e6a23c3214e1411ea36134823c153ab657d(spec-baseline:pending — main 에 DAY-SPEC-010 · 011 없음 · 000 · 002 · 006 · 007 · 008 개정 전). #980 머지 뒤 같은 idempotency key · 다음 contract version · 새 main SHA 로 재결속.",
+  "위험 L3 근거: migration 0041(새 표 둘 · 칸 8) · KOS 외부 쓰기 새 종류 6(데모 지점 · 운영 병원 KOS 방 · 구역을 실제로 만들고 고침 · DAY 에 삭제 경로 없음) · ext `/rooms` 응답 범위 변화(연동처 알림 코디 몫).",
+  "동작 변화: 방에 직원 · 고객 타입을 붙이는 순간 그 방이 접수 관리실 · 방 옮기기 · 방별 순 · ext 방 목록에서 빠진다 · 배포 직후(타입 없음)는 무변화.",
+  "기본값으로 구현하는 OQ — 사용자 확인 축: DAY-SPEC-010 OQ-RS-6(새 타입 기본 = 혼합) · OQ-RS-8(혼합 표시) · OQ-RS-10(연결 없는 병원 = DAY 만 confirmed) · 그 밖 OQ-RS-4 · 7 · 9 · 11 ~ 16 · 18. 실물로 닫을 것 = OQ-RS-1 · 2 · 3 · 5(A6).",
+  "원내 현황 동작 변화: 예약 현황 오른쪽 「원내 현황」 탭 모양이 바뀜(칩 건수 · 새 칸 · 금액 상담 대기부터 · 수납 완료 배지 없음) · 예약 상세 관리실 · 시술 현황 이동 목록이 구역 탭 · n/m · 사용 가능 / 불가로 바뀌고 관리실 대상이 모든 구역으로 넓어짐 · 전원 출근 가정이라 휴무자도 「근무 중」.",
+  "원내 현황 기본값 OQ(사용자 확인 축): DAY-SPEC-011 OQ-HB-1 ~ 14(HB-7 · 8 · 12 닫음) — 자리 비움 권한 = board view(HB-1) · 사용 불가 방 막지 않음(HB-10) · 앱 이번 판 옛 글자(HB-14).",
+  "v4 동작 변화: **배포 직후 모든 방이 비활성**(기존 방은 도면 자리 없음) → 관리실 목록 · 방 옮기기 · 방별 순 · ext /rooms · 원내 현황 도면이 빈다 — prod 배포 = 명동점 마감 뒤 · 배포 직후 사용자가 방 28개 배치(결정). KOS 웹에서 새로 만든 방도 도면에 놓기 전엔 DAY 배정 대상 아님. 예약 상세 관리실 바꾸기가 시술 줄 방까지 옮김(WP-10)."
+ ],
+ "execution": {
+  "code_surface": [
+   "backend/migrations/versions/2026MMDD_0041_room_type.py(새) · backend/day/models/room.py · models/__init__.py · identifiers.py · enums/room.py",
+   "backend/day/emr/write_kinds.py · emr/base.py · emr/factory.py · emr/kos/rooms_management.py(새 · 예시) · emr/kos/__init__.py(KIND_SENDERS)",
+   "backend/day/services/room_settings.py(새 · 예시) · services/write_kinds.py(CHECKS) · services/emr_sync.py:256-266(confirmed_since)",
+   "backend/day/routers/room_settings.py(새) · main.py(등록) · menu.py:68-75 · queries · presentation · dtos · policies room_settings(새) · templates/room_settings*.html · static/day.js · styles/app.css",
+   "backend/day/queries/reservation_treatments.py:89-146 · queries/board.py:262-268 · presentation/board.py:76-86 · presentation/board_room_view.py:86-132 · services/ext_catalog.py:168-176 · services/board_rooms.py(목록 밖 400)",
+   "backend/tests/day/(settings · emr · board · reservation · ext) · tests/architecture · scripts/frontend/tests",
+   "backend/migrations/versions/2026MMDD_0042_staff_away.py(새) · models(staff_away)",
+   "backend/day/routers/hospital_board.py(새) · services/hospital_board.py · staff_away 쓰기 · queries/hospital_board.py · policies/hospital_board.py · presentation/hospital_board.py · dtos/hospital_board.py(새) · queries/board.py load_staff · dtos/board.py · menu.py HREFS · main.py",
+   "templates/hospital_board*.html(새) · partials/reservations_parts.html(inhouse 매크로) · policies · presentation · dtos reservation_inhouse · schemas/reservations.py · static/day.js · styles/app.css",
+   "presentation/board.py rooms_view · queries/reservation_treatments.py rooms() · 예약 상세 관리실 템플릿 · 시술 현황 방 옮기기 템플릿 · services/room_settings*.py(board_changed)",
+   "backend/day/services/reservation_care_writes.py(관리실 바꾸기 W11 — 열린 줄 전부) · emr/kos/writes.py(확인 조건)",
+   "backend/day/policies(assignable_room = 혼합 / 타입 없음 ∧ grid_x 있음) · room_settings(비활성 패널 · 토글 · 가장자리 끌기 · 좌표 이동 · 상한 검사) · static/day.js(캔버스 줌 · 팬 · 구역 패널 가장자리 손잡이 · 패널 끌기 · 배율별 칸 글자) · styles/app.css"
+  ],
+  "domain_candidates": [
+   "RoomType 집합(병원 단위) · room_type_job_role",
+   "zone · room DAY 칸(동기화 밖)"
+  ],
+  "dependencies": [
+   "SPEC PR mediness#980 머지 뒤 baseline 재결속(사람)",
+   "WP-0 → WP-1 → WP-2 · WP-3(WP-3 은 WP-0 뒤 병렬 가능)",
+   "WP-4 → WP-5 → WP-6 · WP-7(고객 탭 매크로 공유) · WP-8 은 WP-0 뒤 독립"
+  ],
+  "phases": [
+   "P0 WP-0 migration 0041 · 모델 · 동기화 INSERT 회귀",
+   "P1 WP-1 KOS 쓰기 종류 6 · 발송 · 확인 함수 · 순서 키 · confirmed_since 가드",
+   "P2 WP-2 설정 화면(라우터 · 템플릿 · day.js 도면 끌기 · 서버 검사 · 결과 모달)",
+   "P3 WP-3 배정 목록 거름 4곳 · 방 옮기기 목록 밖 400",
+   "P4 pytest · ruff · 아키텍처 · 프런트 테스트 · 로컬 스택 + KOS 데모 지점 실물 e2e(A6)",
+   "P5 WP-4 migration 0042 staff_away",
+   "P6 WP-5 원내 현황 서버(쿼리 · 정책 · 자리 비움 · 신호)",
+   "P7 WP-6 원내 현황 화면 · WP-7 예약 현황 고객 탭 교체",
+   "P8 WP-8 방 고르기 팝오버 공통",
+   "P9 회귀 · 로컬 + KOS 데모 실물 e2e(A12 · 목데이터)",
+   "P10 WP-9 비활성 방 · 가장자리 끌기 · 캔버스 줌 · 팬(migration 없음)",
+   "P11 WP-10 관리실 바꾸기 = 이동 · 실물 확인(A14)"
+  ],
+  "verification": [
+   "uv run pytest -q backend/tests/day(infra 포함 migration 시험)",
+   "ruff · 아키텍처 import 경계 · 화면 문구 시험 · scripts/frontend/tests",
+   "로컬 스택 + KOS 데모 지점 실물 e2e — A6 목록 각 1회(KOS 화면 · DB · outbox 행 증거) · OQ-RS-1 · 2 · 3 · 5 닫음",
+   "원내 현황 · 예약 현황 · 팝오버 pytest · 쿼리 수 고정 · 화면 문구 · 프런트 테스트",
+   "로컬 + KOS 데모 지점 실물 e2e(A12 · 목데이터)",
+   "WP-9 · WP-10 pytest · 로컬 + KOS 데모 실물(A13 · A14)"
+  ],
+  "predeploy": [
+   "prod 배포 전 데모 지점 A6 통과 · 운영 병원에서 타입 매기기는 사람이 화면으로(배포 직후 목록 무변화 확인)"
+  ],
+  "rollback": [
+   "Code PR revert + migration 0041 downgrade(새 표 · 칸 제거 — 동기화 계약 무변화)",
+   "KOS 에 이미 만든 방 · 구역은 되돌리지 않음(KOS 웹에서만 지움 — DAY 삭제 경로 없음)",
+   "migration 0042 downgrade(staff_away 제거) · Code PR revert",
+   "관리실 바꾸기 = 이전 쓰기(「방 배정」만)로 revert — KOS 에 이미 옮긴 줄은 그대로",
+   "WP-9 는 migration 없음 — Code PR revert"
+  ],
+  "open_questions": [
+   "DAY-SPEC-010 OQ-RS-1 ~ RS-18(RS-17 결번) — 기본값대로 구현 · RS-1 · 2 · 3 · 5 는 A6 실물로 닫음",
+   "DAY-SPEC-011 OQ-HB-1 ~ 14 — 기본값대로(HB-7 · 8 · 12 닫음)",
+   "DAY-SPEC-010 OQ-RS-22 ~ 27(비활성 끄기 자리 · 앉은 방문 · 손잡이 · 구역 상한 · 줌 단추 · 배율 범위 — 기본값)"
+  ]
+ },
+ "scope_delta": "v6 — v5 WP-9 제목 글자만 바로잡음(「화면에 맞춤」 → 「캔버스 줌 · 팬」 · 본문 · Acceptance 는 v5 그대로). v5 = 사용자 정정(최우선 2026-12-08): 설정 도면 = 캔버스 + 줌 · 팬(DAY-SPEC-010 개정 ④) · 화면에 맞춤 취소."
+}
