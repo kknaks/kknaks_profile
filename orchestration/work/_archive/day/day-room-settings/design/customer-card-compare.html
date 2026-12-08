@@ -1,0 +1,1626 @@
+<title>원내 고객 카드 비교</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 기준판 reference/2026-12-03-day-design/assets medikit.css · day.css 에서 쓰는 규칙만(토큰 html[data-product="crm"] → :root) */
+:root {
+  --ms-primary: #1d8bff;
+  --ms-primary-100: #eff7ff;
+  --ms-primary-300: #dbecff;
+  --ms-primary-500: #99cbff;
+  --ms-primary-shadow: rgba(29, 139, 255, 0.3);
+  --ms-red-300: #ffe1e1;
+  --ms-red-shadow: rgba(255, 78, 81, 0.2);
+  --ms-yellow-300: #ffe4c0;
+  --ms-yellow-500: #fdc16f;
+  --ms-hover-dark-rgb: 34 41 67;
+  --day-secondary: #000a14;
+  --day-text-primary: #000;
+  --day-text-secondary: var(--ms-gray-800);
+  --day-text-tertiary: var(--ms-gray-700);
+  --day-text-disabled: var(--ms-gray-600);
+  --day-text-brand: var(--ms-primary);
+  --day-surface-head: #f7f7f8;
+  --day-surface-board: #e3e3e5;
+  --day-st-reception: var(--ms-primary);
+  --day-st-reception-100: var(--ms-primary-100);
+  --day-st-reception-300: var(--ms-primary-300);
+  --day-st-reception-500: var(--ms-primary-500);
+  --day-st-consult-wait: #6c34cb;
+  --day-st-consult-wait-100: #f5f1fb;
+  --day-st-consult-wait-300: #e7dff7;
+  --day-st-consult-wait-500: #bda4e8;
+  --day-st-consult: #de4694;
+  --day-st-consult-100: #fdf2f8;
+  --day-st-consult-300: #fae1ee;
+  --day-st-consult-500: #f0accf;
+  --day-st-proc-wait: #4dbec1;
+  --day-st-proc-wait-100: #f3fafb;
+  --day-st-proc-wait-300: #e3f5f5;
+  --day-st-proc-wait-500: #afe2e3;
+  --day-st-proc: #f6ae53;
+  --day-st-proc-100: #fef9f3;
+  --day-st-proc-300: #fef2e3;
+  --day-st-proc-500: #fbdbb2;
+  --day-st-going-wait: #6ac13b;
+  --day-st-going-wait-100: #f5fbf1;
+  --day-st-going-wait-300: #e7f5e0;
+  --day-st-going-wait-500: #bce3a7;
+  --day-st-gone: #8c8c8c;
+  --day-st-gone-100: #f7f7f7;
+  --day-st-gone-300: #ededed;
+  --day-st-gone-500: #cbcbcb;
+  --day-avatar-0-bg: var(--ms-primary-100);
+  --day-avatar-0-fg: var(--ms-primary);
+  --day-avatar-0-line: #e3f0ff;
+  --day-avatar-1-bg: var(--ms-purple-100);
+  --day-avatar-1-fg: var(--ms-purple);
+  --day-avatar-1-line: #eedcff;
+  --day-avatar-2-bg: #eef8e7;
+  --day-avatar-2-fg: #5aa832;
+  --day-avatar-2-line: #dcf0cd;
+  --day-badge-fill: 8%;
+  --day-badge-line-opacity: 0.43;
+  --day-badge-gray-fill: rgba(112, 115, 124, 0.08);
+  --day-shadow-card: 0 2px 4px rgba(0, 0, 0, 0.06);
+  --day-shadow-room: 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --day-shadow-hover: 0 3px 6px rgba(0, 0, 0, 0.07);
+  --day-shadow-drag: 0 6px 16px rgba(0, 0, 0, 0.12);
+  --day-shadow-main: -2px 0 12px -4px rgba(0, 0, 0, 0.03);
+  --day-shadow-float: 0 2px 6px rgba(0, 0, 0, 0.08), 0 10px 28px rgba(0, 0, 0, 0.14);
+  --day-shadow-pop: 0 0 4px 0 var(--ms-gray-500);
+  --day-shadow-toast: 0 1px 6px var(--ms-primary-shadow);
+  --day-shadow-toast-error: 0 1px 6px var(--ms-red-shadow);
+  --day-shadow-seg: drop-shadow(0 0 2px rgba(0, 0, 0, 0.1));
+  --day-tip-bg: rgb(var(--ms-hover-dark-rgb) / 0.7);
+  --day-fade: rgba(255, 255, 255, 0);
+  --day-dim-card: 0.88;
+  --day-dim-room: 0.7;
+  --day-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --day-app-min-w: 1280px;
+  --day-app-min-h: 720px;
+  --day-rail-w: 46px;
+  --day-rail-item: 38px;
+  --day-header-h: 44px;
+  --day-page-head-h: 32px;
+  --day-inbox-w: 280px;
+  --day-room-min-w: 256px;
+  --day-room-min-h: 320px;
+  --day-room-chrome: 117px;
+  --day-room-h: max(
+    var(--day-room-min-h),
+    calc((100dvh - var(--day-room-chrome)) / 2)
+  );
+  --day-ctl-ss: 28px;
+  --day-ctl-s: 33px;
+  --day-ctl-xs: 24px;
+  --day-ctl-badge: 23px;
+  --day-seg-w: 164px;
+  --day-search-w: 200px;
+  --day-search-s-w: 220px;
+  --day-font-badge: 11px;
+  --day-font-toast: 13px;
+  --day-radius-card: 6px;
+  --day-radius-modal: 14px;
+  --day-radius-pop: 8px;
+  --day-radius-menu: 12px;
+  --day-pop-w: 240px;
+  --day-pop-max-h: 380px;
+  --day-menu-w: 200px;
+  --day-menu-row: 36px;
+  --day-combo-max-h: 220px;
+  --day-chart-w: 410px;
+  --day-chart-table-w: 880px;
+  --day-chart-col-name: 200px;
+  --day-chart-col-staff: 180px;
+  --day-chart-field-h: 36px;
+  --day-chart-line-h: 22px;
+  --day-chart-row-h: calc(var(--day-chart-field-h) + var(--day-chart-line-h));
+  --day-chart-max-h: 640px;
+  --day-call-w: 640px;
+  --day-confirm-min-w: 280px;
+  --day-call-list-h: 320px;
+  --day-memo-max-h: 80px;
+  --day-empty-min-h: 380px;
+  --day-empty-line-gap: 4px;
+  --day-textarea-min-h: 90px;
+  --day-textarea-max-h: 150px;
+  --day-actionbar-room: 56px;
+  --day-scrollbar: 5px;
+  --day-motion-flip: 220ms;
+  --day-motion-settle: 200ms;
+  --day-motion-guard: 450ms;
+  --day-login-w: 400px;
+  --day-legal-w: 720px;
+  --day-scrollbar-thumb: rgba(0, 0, 0, 0.1);
+  --day-scrollbar-thumb-hover: rgba(0, 0, 0, 0.2);
+  --day-res-slot: 70px;
+  --day-res-card-w: 140px;
+  --day-res-band-pad: 3px;
+  --day-res-band-line: var(
+    --ms-primary
+  );
+  --day-res-band-w: 2px;
+  --day-res-drag-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.2);
+  --day-res-card-gap: 4px;
+  --day-res-col-pad: 10px;
+  --day-res-col-pad-r: 70px;
+  --day-res-dp-on: var(
+    --day-st-going-wait
+  );
+  --day-res-dp-off: var(--ms-red);
+  --day-res-col-min: 128px;
+  --day-res-card-h: 66px;
+  --day-res-card-top: 2px;
+  --day-res-time-w: 52px;
+  --day-res-head-h: 50px;
+  --day-res-side-w: 280px;
+  --day-res-dt-left-w: 420px;
+  --day-res-dt-right-w: 552px;
+  --day-res-dt-pv-w: 270px;
+  --day-res-dt-pv-min: 56px;
+  --day-res-dt-head-h: 47px;
+  --day-res-dt-warn-line: #ffc4c5;
+  --day-res-bk-w: 540px;
+  --day-res-dup-w: 480px;
+  --day-res-moving-ring: 0 0 0 3px rgba(29, 139, 255, 0.16);
+  --day-res-glow: rgba(
+    29,
+    139,
+    255,
+    0.3
+  );
+  --day-res-band-b-off: 9px;
+  --day-res-filter-w: 180px;
+  --day-res-scroll-btn: 36px;
+  --day-res-scroll-top: 62px;
+  --day-res-dim: 0.25;
+  --day-res-gone-dim: 0.5;
+  --day-res-soft-fill: rgba(0, 0, 0, 0.04);
+  --day-res-brand-fill: rgba(29, 139, 255, 0.08);
+  --day-res-due-line: var(--ms-red);
+  @supports (color: color-mix(in lab, red, red)) {
+    --day-res-due-line: color-mix(
+    in srgb,
+    var(--ms-red) 43%,
+    transparent
+  );
+  }
+  --day-res-card-shadow: 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --day-res-card-shadow-hover: 0 4px 12px -2px rgba(0, 0, 0, 0.12);
+  --day-res-btn-shadow: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+  --day-res-cal-cell: 30px;
+  --day-res-cats-w: 250px;
+  --day-res-cats-arrow: 24px;
+  --day-res-cats-fade-l: 32px;
+  --day-res-cats-fade-r: 48px;
+  --day-res-chip-line: rgba(112, 115, 124, 0.16);
+  --day-res-chip-text: rgba(55, 56, 60, 0.61);
+  --day-res-chip-hover: rgba(23, 23, 25, 0.04);
+  --day-res-chip-on-text: #f7f7f8;
+  --day-res-in-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+:root {
+  --ms-primary: #20c8d6; --ms-primary-100: #e8f8fa; --ms-primary-300: #c8f0f4; --ms-primary-500: #88e8f0;
+  --ms-primary-600: #1aa8b4; --ms-primary-700: #148a94;
+  --ms-red: #ff4e51; --ms-red-100: #ffefef; --ms-red-500: #ffc4c5;
+  --ms-yellow: #fd9400; --ms-yellow-100: #fff7ec;
+  --ms-purple: #ac47ff; --ms-purple-100: #f8f0ff;
+  --ms-white: #fff; --ms-black: #000; --ms-overlay: rgba(0, 0, 0, .6);
+  --ms-gray-100: #fbfbfb; --ms-gray-200: #f3f3f3; --ms-gray-300: #e3e3e3; --ms-gray-400: #d6d6d6;
+  --ms-gray-500: #cfcfcf; --ms-gray-600: #9f9f9f; --ms-gray-700: #6e6e6e; --ms-gray-800: #3e3e3e;
+  --ms-text: var(--ms-gray-800);
+  --ms-text-secondary: var(--ms-gray-700);
+  --ms-font: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.ms-t-heading-md { font-size: 16px; font-weight: 500; line-height: 1.5; }
+.ms-t-heading-sm { font-size: 14px; font-weight: 500; line-height: 1.5; }
+.ms-t-body { font-size: 14px; font-weight: 500; line-height: 1.6; color: var(--ms-black); }
+.ms-t-caption { font-size: 12px; font-weight: 400; line-height: 1.3; color: var(--ms-gray-700); }
+.ms-muted { color: var(--ms-gray-600); }
+.ms-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 40px; padding: 0 12px; border: 1px solid transparent; border-radius: 10px; background: none; font-size: 14px; font-weight: 500; line-height: 1.5; text-decoration: none; transition: background-color .15s, color .15s; }
+.ms-btn--primary { background: var(--ms-primary); color: #fff; }
+.ms-btn--primary:hover { background: var(--ms-primary-500); }
+.ms-btn--gray { background: #fff; border-color: var(--ms-gray-300); color: var(--ms-gray-600); }
+.ms-btn--gray:hover { background: var(--ms-gray-100); }
+.ms-btn--ss { height: 28px; padding: 0 8px; font-size: 12px; border-radius: 4px; }
+.ms-btn:disabled { cursor: not-allowed; background: var(--ms-gray-300); border-color: transparent; color: #fff; }
+.ms-btn:focus-visible { outline: 2px solid var(--ms-primary); outline-offset: 2px; }
+.ms-checkbox { border-radius: 4px; }
+.ms-checkbox:checked { border-color: transparent; background-color: var(--ms-primary); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M4 10L8 14L16 6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.ms-row { display: flex; align-items: center; gap: 8px; }
+.day-btn--black {
+  border-color: var(--ms-gray-500);
+  background: var(--ms-white);
+  color: var(--day-text-primary);
+}
+.day-btn--black:hover:not(:disabled) {
+  background: var(--ms-gray-100);
+}
+.day-btn--xs {
+  height: var(--day-ctl-xs);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.ms-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.ms-btn {
+  transition: background-color 180ms ease-out,
+    color 180ms ease-out,
+    border-color 180ms ease-out,
+    transform 120ms ease-out;
+}
+.ms-checkbox:indeterminate {
+  border-color: transparent;
+  background-color: var(--ms-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='white' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 16px;
+}
+.ms-checkbox:hover:not(:disabled):not(:checked):not(:indeterminate) {
+  border-color: var(--ms-gray-500);
+}
+.ms-checkbox:disabled {
+  border-color: var(--ms-gray-300);
+}
+.day-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.day-tab {
+  position: relative;
+  flex: none;
+  padding: 0 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ms-gray-600);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+.day-tab:hover {
+  color: var(--day-text-secondary);
+}
+.day-tab[aria-current="page"],
+.day-tab[aria-selected="true"] {
+  color: var(--day-text-brand);
+}
+.day-tab[aria-current="page"]::after,
+.day-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--day-text-brand);
+}
+.day-tab:disabled,
+.day-tab[aria-disabled="true"] {
+  cursor: default;
+  color: var(--ms-gray-600);
+}
+.day-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--day-radius-card);
+  background: var(--ms-white);
+  text-align: left;
+  transition: transform 160ms var(--day-ease-out),
+    box-shadow 160ms var(--day-ease-out),
+    opacity 200ms ease-out,
+    border-color 150ms ease-out;
+}
+.day-card--inbox {
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--ms-gray-300);
+  box-shadow: var(--day-shadow-card);
+  --day-ring: 0 0 0 3px var(--ms-primary-shadow);
+  --day-ring-late: 0 0 0 3px var(--ms-red-shadow);
+}
+.day-card.is-selected {
+  box-shadow: var(--day-ring), var(--day-shadow-card);
+}
+.day-card--inbox.is-selected {
+  border-color: var(--ms-primary);
+}
+.day-card__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 24px;
+  padding: 4px 8px;
+  background: var(--day-surface-head);
+}
+.day-card__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--day-text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.day-card__room {
+  margin: 0 -4px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.day-card__room:hover,
+.day-card__room:focus-visible,
+.day-card__room[aria-expanded="true"] {
+  background: var(--ms-gray-100);
+  outline: 0;
+}
+.day-card__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  transition: padding-bottom 220ms var(--day-ease-out);
+}
+.day-badge {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  column-gap: 0.3em;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-size: var(--day-font-badge);
+  font-weight: 500;
+  line-height: 1.273;
+  letter-spacing: 0.34px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.day-badge--l {
+  padding: 4px 6px 3px;
+  font-size: 12px;
+}
+.day-badge--primary {
+  color: var(--ms-primary);
+}
+.day-badge--red {
+  color: var(--ms-red);
+}
+.day-badge--gray {
+  color: var(--day-text-tertiary);
+}
+.day-badge--proc {
+  color: var(--day-st-proc);
+}
+.day-badge--gone {
+  color: var(--day-st-gone);
+}
+.day-badge--solid {
+  background: currentColor;
+  @supports (color: color-mix(in lab, red, red)) {
+    background: color-mix(
+    in srgb,
+    currentColor var(--day-badge-fill),
+    transparent
+  );
+  }
+}
+.day-badge--solid.day-badge--gray {
+  background: var(--day-badge-gray-fill);
+}
+.day-badge--outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  opacity: var(--day-badge-line-opacity);
+}
+button.day-badge {
+  cursor: pointer;
+  transition: transform 120ms ease-out,
+    background-color 150ms ease-out;
+}
+button.day-badge:active {
+  transform: scale(0.97);
+}
+button.day-badge--outline:hover {
+  background: currentColor;
+  @supports (color: color-mix(in lab, red, red)) {
+    background: color-mix(
+    in srgb,
+    currentColor var(--day-badge-fill),
+    transparent
+  );
+  }
+}
+.day-memo {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 8px;
+}
+.day-memo__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.day-memo__title {
+  flex: none;
+  color: var(--day-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.day-memo__box {
+  min-width: 0;
+  max-height: var(--day-memo-max-h);
+  overflow: hidden;
+  padding: 0 0 0 6px;
+  border-left: 2px solid var(--ms-gray-500);
+  color: var(--day-text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: pre-line;
+  word-break: keep-all;
+  transition: max-height 260ms var(--day-ease-out);
+}
+.day-memo__more {
+  flex: none;
+  margin-left: auto;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--day-text-brand);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.day-memo__more:hover,
+.day-memo__more:focus-visible {
+  background: var(--ms-primary-100);
+  outline: 0;
+}
+.day-proc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--ms-gray-200);
+}
+.day-proc-list--done {
+  gap: 0;
+  padding-top: 4px;
+}
+.day-proc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--ms-white);
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.day-proc__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.day-proc__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-bottom: -2px;
+  color: var(--day-text-primary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.day-proc__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.day-proc__meta {
+  display: flex;
+  gap: 2px;
+  color: var(--day-text-tertiary);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.day-proc__ok {
+  color: var(--day-text-brand);
+}
+.day-proc__call {
+  color: var(--day-text-brand);
+}
+.day-proc--done {
+  padding: 2px 8px;
+}
+.day-proc--done .day-proc__name {
+  flex: 1;
+  margin: 0;
+  color: var(--day-text-tertiary);
+  line-height: 1.6;
+}
+.day-time {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  color: var(--day-text-tertiary);
+  font-size: 12px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.day-elapsed {
+  font-variant-numeric: tabular-nums;
+}
+.day-res-c--reception {
+  --day-res-c: var(--day-st-reception);
+}
+.day-res-c--consultation-waiting {
+  --day-res-c: var(--day-st-consult-wait);
+}
+.day-res-c--consultation {
+  --day-res-c: var(--day-st-consult);
+}
+.day-res-c--procedure-waiting {
+  --day-res-c: var(--day-st-proc-wait);
+}
+.day-res-c--procedure {
+  --day-res-c: var(--day-st-proc);
+}
+.day-res-c--procedure-done {
+  --day-res-c: var(--day-st-going-wait);
+}
+.day-res-side__tabs {
+  flex: none;
+  padding: 8px 16px;
+}
+.day-res-req {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px 12px 16px;
+  border-top: 1px solid var(--ms-gray-200);
+  background: var(--ms-gray-100);
+}
+.day-res-req__title {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin: 0;
+  color: var(--day-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.day-res-req__title b {
+  font-weight: 600;
+  color: var(--day-text-brand);
+}
+.day-res-cats {
+  flex: none;
+  padding: 8px;
+}
+.day-res-cats__box {
+  position: relative;
+  width: var(--day-res-cats-w);
+}
+.day-res-cats__in {
+  --day-res-fl: 0px;
+  --day-res-fr: 0px;
+  display: flex;
+  gap: 4px;
+  width: var(--day-res-cats-w);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--day-res-fl),
+    #000 calc(100% - var(--day-res-fr)),
+    transparent
+  );
+}
+.day-res-cats__arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--day-res-cats-arrow);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ms-white);
+  color: var(--ms-gray-700);
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.day-res-cats__arrow:hover {
+  background: var(--ms-gray-100);
+}
+.day-res-cats__arrow--prev {
+  left: 0;
+  box-shadow: 6px 0 6px -2px var(--ms-white);
+}
+.day-res-cats__arrow--next {
+  right: 0;
+  box-shadow: -6px 0 6px -2px var(--ms-white);
+}
+.day-res-cats__arrow[hidden] {
+  display: none;
+}
+.day-res-chip {
+  flex: none;
+  padding: 4px 7px;
+  border: 1px solid var(--day-res-chip-line);
+  border-radius: 6px;
+  background: none;
+  color: var(--day-res-chip-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.334;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.day-res-chip:hover {
+  background: var(--day-res-chip-hover);
+}
+.day-res-chip.is-on {
+  border-color: #000;
+  background: #000;
+  color: var(--day-res-chip-on-text);
+}
+.day-res-in__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.day-res-in-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--ms-gray-300);
+  border-radius: 6px;
+  background: var(--ms-white);
+  box-shadow: var(--day-res-in-shadow);
+  transition: border-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+.day-res-in-card:hover {
+  border-color: var(--ms-gray-500);
+}
+.day-res-in-card[hidden] {
+  display: none;
+}
+.day-res-in-card__t {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.day-res-in-card__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--day-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.day-res-in-card__st {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--day-res-c);
+  @supports (color: color-mix(in lab, red, red)) {
+    background: color-mix(
+    in srgb,
+    var(--day-res-c) var(--day-badge-fill),
+    transparent
+  );
+  }
+  color: var(--day-res-c);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.day-res-in-card__l {
+  overflow: hidden;
+  color: var(--day-text-primary);
+  font-size: 12px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.day-res-in-card__kvs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 4px;
+  border-top: 1px solid var(--ms-gray-200);
+}
+.day-res-in-card__kv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.day-res-in-card__kv > span {
+  flex: 1;
+  min-width: 0;
+  color: var(--day-text-tertiary);
+}
+.day-res-in-card__kv > b {
+  color: var(--day-text-primary);
+  font-weight: 400;
+}
+.day-res-in-card__kv > b.is-due {
+  color: var(--ms-red);
+}
+.day-res-dt__ptbl {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-top: 1px solid var(--ms-gray-300);
+  color: var(--day-text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.day-res-dt__ptbl-today {
+  width: 56px;
+}
+.day-res-dt__ptbl-st {
+  width: 90px;
+}
+.day-res-dt__ptbl th {
+  height: 34px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--ms-gray-200);
+  background: var(--day-surface-head);
+  color: var(--day-text-primary);
+  font-weight: 400;
+  text-align: left;
+}
+.day-res-dt__ptbl td {
+  height: 34px;
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.day-res-dt__ptbl th:not(:first-child),
+.day-res-dt__ptbl td:not(:first-child) {
+  text-align: center;
+}
+.day-res-dt__ptbl tbody {
+  border-bottom: 1px solid var(--ms-gray-200);
+}
+.day-res-dt__ptbl tbody:hover {
+  background: var(--day-surface-head);
+}
+.day-res-dt__ptbl tr.is-sub td:first-child {
+  padding-left: 20px;
+  color: var(--day-text-tertiary);
+}
+.day-res-dt__ptbl tr.is-empty td {
+  height: 70px;
+  color: var(--day-text-tertiary);
+  text-align: center;
+}
+.day-res-dt__ptbl tbody:has(tr.is-empty):hover {
+  background: none;
+}
+.day-res-dt__pn {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.day-res-dt__pn > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.day-res-dt__pn > em {
+  flex: none;
+  color: var(--day-text-primary);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.day-res-dt__pn > em > b {
+  font-weight: inherit;
+}
+.day-res-dt__pn > em > b.is-today {
+  color: var(--ms-primary);
+}
+.day-res-dt__tick {
+  display: inline-flex;
+  color: var(--ms-primary);
+}
+.day-res-dt__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(112, 115, 124, 0.08);
+  color: var(--day-text-tertiary);
+  font-size: 10px;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.day-res-dt__tag.is-on {
+  background: var(--ms-primary);
+  @supports (color: color-mix(in lab, red, red)) {
+    background: color-mix(in srgb, var(--ms-primary) 8%, transparent);
+  }
+  color: var(--ms-primary);
+}
+.day-res-req__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  margin-top: 8px;
+  overflow-y: auto;
+}
+/* 비교 판 배치(레이아웃)만 — 색 · 글자 · 부품은 위 기준판 규칙 */
+:root { --ms-font: Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+html, body { margin: 0; background: var(--ms-white); color: var(--day-text-primary); font-family: var(--ms-font); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.cc-page { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; }
+.cc-page h1 { margin: 0 0 8px; font-size: 18px; font-weight: 600; line-height: 1.5; }
+.cc-tabs { margin-bottom: 16px; border-bottom: 1px solid var(--ms-gray-200); }
+.cc-scroll { overflow-x: auto; border: 1px solid var(--ms-gray-300); border-radius: 8px; }
+.cc-grid { display: grid; grid-template-columns: 200px repeat(3, minmax(280px, 1fr)); min-width: 1040px; }
+.cc-grid > div { padding: 12px; border-bottom: 1px solid var(--ms-gray-200); }
+.cc-grid > div:not(.cc-h) { border-left: 1px solid var(--ms-gray-200); }
+.cc-grid > .cc-h, .cc-grid > .cc-ch { background: var(--ms-gray-100); }
+.cc-ch { font-size: 14px; font-weight: 600; }
+.cc-h { display: flex; flex-direction: column; gap: 4px; }
+.cc-h b, .cc-rh b { font-size: 14px; font-weight: 600; }
+.cc-h code, .cc-rh code { color: var(--day-text-secondary); font-family: inherit; font-size: 12px; line-height: 1.4; }
+.cc-diff { color: var(--day-text-tertiary); font-size: 12px; line-height: 1.4; }
+.cc-chips { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.cc-w { gap: 4px; } /* ② 와이어 카드 = day-res-in-card 껍데기 · 줄은 와이어 ms-row wrap */
+.cc-w .ms-row { flex-wrap: wrap; gap: 4px 8px; }
+.cc-w .ms-t-heading-md { font-weight: 600; }
+.cc-min { color: var(--day-text-tertiary); font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; align-self: center; }
+/* 방 상세 판 = 지금 시안 S3(오른쪽 사이드 아래 회색 칸 day-res-req · 폭 = 사이드 280) */
+.cc-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 16px; }
+.cc-room { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cc-rh { display: flex; flex-direction: column; gap: 2px; }
+.cc-panel { max-width: 280px; border: 1px solid var(--ms-gray-300); border-radius: 8px; overflow: hidden; }
+.cc-panel .day-res-req { border-top: 0; }
+.cc-shut { display: flex; align-items: center; justify-content: center; max-width: 280px; min-height: 80px; border: 1px dashed var(--ms-gray-400); border-radius: 8px; color: var(--day-text-tertiary); font-size: 12px; }
+.hb-det-title { align-items: center; }
+.hb-det-title > span:first-child { flex: 1; min-width: 0; }
+.hb-det-sub { margin: 4px 0 0; color: var(--day-text-primary); font-size: 14px; font-weight: 500; line-height: 1.6; }
+.hb-srow { flex-direction: row; align-items: center; gap: 8px; }
+.hb-srow p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; }
+.hb-srow__name { color: var(--day-text-primary); font-size: 14px; font-weight: 500; line-height: 1.6; }
+.hb-proc { display: flex; gap: 6px; margin: -4px 0 0; padding: 0 8px; color: var(--day-text-primary); font-size: 12px; line-height: 1.3; }
+.hb-slot { padding: 6px 8px; border: 1px dashed var(--ms-gray-400); border-radius: 6px; color: var(--day-text-secondary); font-size: 12px; line-height: 1.3; }
+@media (max-width: 600px) { .cc-grid { grid-template-columns: 132px repeat(3, 280px); min-width: 972px; } .cc-page { padding-inline: 12px; } }
+.cc-diff, .cc-h code, .cc-rh code { overflow-wrap: anywhere; word-break: normal; }
+
+.cc-sub { margin-left: 4px; color: var(--day-text-tertiary); font-size: 12px; font-weight: 400; } /* ③ 성명 = 이름 옆 흐린 글자(지금 시안 .hb-sub 와 같은 값) */
+
+/* ── 방 칸 판(#cells) = hospital-board-v2 S1 칸 규칙 그대로(.cc-cell 안) ── */
+.cc-cell .hb-room { min-height: 0; }
+.cc-cell .hb-room .day-card__head { min-height: 31px; padding: 5px 10px; gap: 6px; } /* 방 칸 머리 = 시술 현황 방 카드(day-card--room) 머리 값 */
+.cc-cell .hb-room .day-card__room:disabled { color: var(--day-text-tertiary); cursor: default; background: none; } /* 빈 관리실 · 점유 칸만 = 이름 비활성 */
+.cc-cell .hb-room__body { display: flex; flex-direction: column; } /* 칸보다 내용이 길면 = 기준판 day-card__scroll 칸 안 스크롤(5px 스크롤바 · design-35) */
+.cc-cell .hb-cust { display: flex; flex: none; flex-direction: column; gap: 2px; padding: 6px 10px; }
+.cc-cell .hb-cust + .hb-cust, .cc-cell .hb-cust + .hb-slot, .cc-cell .hb-slot + .hb-cust { border-top: 1px solid var(--ms-gray-200); }
+.cc-cell .hb-cust p, .cc-cell .hb-srow p { display: flex; align-items: center; gap: 4px; min-width: 0; margin: 0; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.cc-cell .hb-cust__n { overflow: hidden; color: var(--day-text-tertiary); }
+.cc-cell .hb-cust__n > b { color: var(--day-text-primary); font-weight: 500; }
+.cc-cell .hb-cust__n > span, .cc-cell .hb-cust__w > span { overflow: hidden; text-overflow: ellipsis; }
+.cc-cell .hb-cust__w { color: var(--day-text-secondary); }
+.cc-cell .hb-cust__k { overflow: hidden; color: var(--day-text-primary); font-weight: 500; text-overflow: ellipsis; }
+.cc-cell .hb-min { flex: none; color: var(--day-text-tertiary); font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.cc-cell .hb-slot { flex: none; margin: 6px 10px; padding: 6px 8px; border: 1px dashed var(--ms-gray-400); border-radius: 6px; color: var(--day-text-secondary); font-size: 12px; line-height: 1.3; min-height: 30px; } /* 빈 침대 · 점유 칸 = 와이어 점선 칸 */
+.cc-cell .hb-names { padding: 6px 10px; } /* 직원 방 = 오늘 출근자 이름 */
+.cc-cell .hb-names > p { margin: 0; color: var(--day-text-primary); font-size: 12px; line-height: 1.6; }
+.cc-cell .hb-cust--line { padding: 3px 10px; } /* 고객 타입 방(접수대기) = 고객 한 줄씩 · 좁으면 배지가 다음 줄로 */
+.cc-cell .hb-cust--line > p { flex-wrap: wrap; row-gap: 2px; }
+.cc-cells { display: flex; flex-wrap: wrap; gap: 24px 20px; }
+.cc-cellbox { display: flex; flex-direction: column; gap: 8px; width: 260px; }
+.cc-pair { display: flex; align-items: center; gap: 8px; }
+.cc-arrow { color: var(--day-text-tertiary); font-size: 14px; }
+.cc-cell { display: flex; flex: none; box-sizing: content-box; width: 132px; height: 180px; padding: 6px; border-radius: 8px; background: var(--day-surface-board); } /* 도면 1칸 = 1440 화면 칸 크기(약 131 × 180) · 둘레 = 도면 바탕(칸 사이 6) */
+.cc-cell > .day-card { flex: 1; min-width: 0; }
+.cc-cell ::-webkit-scrollbar { width: var(--day-scrollbar); height: var(--day-scrollbar); } /* 기준판 스크롤바(day.css) */
+.cc-cell ::-webkit-scrollbar-track { background: transparent; }
+.cc-cell ::-webkit-scrollbar-thumb { background-color: var(--day-scrollbar-thumb); border: 1px solid transparent; border-radius: 3px; background-clip: content-box; }
+.cc-cellbox:has(.cc-pair) { width: 340px; } /* 칸 둘(→) 장 = 상자 폭 넓힘 */
+
+/* ── 방 칸 표(design-43): 열 = 상태 머리 | ① 기획안 | ② 변경안 ── */
+.cc-grid--cells { grid-template-columns: 220px minmax(460px, 1.4fr) minmax(330px, 1fr); min-width: 1010px; }
+@media (max-width: 600px) { .cc-grid--cells { grid-template-columns: 132px 460px 330px; min-width: 922px; } }
+/* ① 기획안 방 칸 = 와이어 v4 값(관리실 상자 반경 12 · 안쪽 12 · 회색 100 바탕 · 칸 너비 = 와이어 2열 한 칸 ≈ 200 · 트윈 2칸) */
+.cc-wroom { display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; width: 200px; min-height: 150px; padding: 12px; border: 1px solid var(--ms-gray-300); border-radius: 12px; background: var(--ms-gray-100); }
+.cc-wroom--twin { width: 412px; }
+.cc-wtwin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cc-wname { padding: 0; border: 0; background: none; color: var(--day-text-primary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.cc-wname:disabled { color: var(--ms-gray-600); cursor: default; }
+.cc-wslot { display: flex; flex-wrap: wrap; gap: 4px; min-height: 96px; padding: 8px 12px; border: 1px dashed var(--ms-gray-400); border-radius: 8px; }
+.cc-wdesk { display: flex; flex-direction: column; gap: 8px; width: 240px; }
+.cc-w-staff { font-weight: 400; }
+.cc-none { display: inline-flex; align-items: center; justify-content: center; width: 200px; min-height: 80px; border: 1px dashed var(--ms-gray-400); border-radius: 8px; color: var(--day-text-tertiary); font-size: 12px; }
+
+/* ── 방 상세 표(design-43 추가): 열 = 상태 머리 | ① 기획안(와이어 S3 · 폭 340) | ② 변경안(사이드 280) ── */
+.cc-grid--rooms { grid-template-columns: 220px minmax(370px, 1fr) minmax(310px, 1fr); min-width: 900px; }
+@media (max-width: 600px) { .cc-grid--rooms { grid-template-columns: 132px 370px 310px; min-width: 812px; } }
+.cc-wpanel { display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; width: 340px; padding: 16px; border: 1px solid var(--ms-gray-300); border-radius: 12px; background: var(--ms-white); } /* 와이어 S3 사이드 카드 */
+.cc-wpanel > .ms-row { flex-wrap: wrap; }
+.cc-wsec { display: flex; flex-direction: column; gap: 8px; }
+.cc-wsrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--ms-gray-200); border-radius: 8px; } /* 와이어 srow */
+.cc-wproc { padding: 0 12px; }
+
+/* ── 제안 열(design-44) — 표 열 하나씩 늘림 · 화면 넓이 다 씀 ── */
+.cc-page { max-width: none; }
+.cc-grid { grid-template-columns: 200px repeat(4, minmax(280px, 1fr)); min-width: 1320px; }
+.cc-grid--cells { grid-template-columns: 220px minmax(460px, 1.4fr) minmax(330px, 1fr) minmax(330px, 1fr); min-width: 1340px; }
+.cc-grid--rooms { grid-template-columns: 220px minmax(370px, 1fr) minmax(310px, 1fr) minmax(310px, 1fr); min-width: 1210px; }
+@media (max-width: 600px) { .cc-grid { grid-template-columns: 132px repeat(4, 280px); min-width: 1252px; } .cc-grid--cells { grid-template-columns: 132px 460px 330px 330px; min-width: 1252px; } .cc-grid--rooms { grid-template-columns: 132px 370px 310px 310px; min-width: 1122px; } }
+.cc-cell .day-card__head > .day-res-in-card__st { flex: none; } /* 제안: 머리 줄 배지 = 이름이 줄고 배지는 안 줄어듦 */
+.cc-cell .hb-names--job > p { display: flex; align-items: center; gap: 6px; } /* 제안 3: 직무 배지 + 이름 */
+.cc-cell .hb-names--job > p + p { margin-top: 4px; }
+/* design-45: 고객 카드 판 = 3열(④ 없앰) */
+.cc-grid:not(.cc-grid--cells):not(.cc-grid--rooms):not(.cc-grid--staff):not(.cc-grid--three) { grid-template-columns: 200px repeat(4, minmax(280px, 1fr)); min-width: 1320px; } /* design-58: ④ 머리 변경안 열 */
+@media (max-width: 600px) { .cc-grid:not(.cc-grid--cells):not(.cc-grid--rooms):not(.cc-grid--staff):not(.cc-grid--three) { grid-template-columns: 132px repeat(4, 280px); min-width: 1252px; } }
+/* design-46 고객 블록 규칙 — 상태 큰 배지 = 기준판 day-badge--l + 상태 색(day-res-c--*) · 직원 줄 = 직무 배지 + 이름 */
+.cc-cell .cc-stl { color: var(--day-res-c); }
+.cc-cell .cc-rule { gap: 3px; }
+.cc-cell .cc-rule .cc-srow { gap: 6px; }
+.cc-cell .cc-sname { overflow: hidden; color: var(--day-text-primary); text-overflow: ellipsis; }
+.cc-cell .cc-rule .cc-srow { flex-wrap: wrap; row-gap: 2px; } .cc-cell .cc-rule .cc-sname { flex: 0 1 auto; min-width: 0; } /* 직원 줄이 넘치면 「호출 중 n분」이 다음 줄로 · 이름은 안 사라짐 */
+.cc-cell .cc-rule .cc-sname { flex: none; } /* 이름은 줄어 사라지지 않음 — 칸이 좁으면 뒤 배지가 다음 줄로 */
+/* 트윈 가로 2칸(design-47) = 1칸 132 × 2 + 칸 사이 6 */
+.cc-cell.cc-cell--w2 { width: 270px; }
+.cc-cell .hb-room__body--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+.cc-cell .hb-room__body--2 > .hb-cust + .hb-cust, .cc-cell .hb-room__body--2 > .hb-cust + .hb-slot { border-top: 0; border-left: 1px solid var(--ms-gray-200); }
+.cc-cell .hb-room__body--2 > .hb-slot { margin: 6px 10px; }
+.cc-owner { margin: 0; color: var(--day-text-primary); font-size: 12px; line-height: 1.6; } /* 담당자 줄(이력) */
+.cc-owner b { font-weight: 500; }
+/* design-48 방 상세 내용 — 로그 줄 · 고객 사이 줄(배치만) */
+.cc-log { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; line-height: 1.6; }
+.cc-log__n { color: var(--day-text-primary); }
+.cc-log { flex-wrap: wrap; row-gap: 2px; }
+.cc-log__w { flex: none; min-width: 52px; color: var(--day-text-secondary); } /* 무엇(상담 · 원장 상담 · 시술) */
+.cc-log__p { display: inline-flex; align-items: center; gap: 4px; }
+.cc-log__dot { color: var(--day-text-tertiary); }
+.cc-log-h { margin-top: 2px; font-size: 12px; color: var(--day-text-secondary); }
+.cc-sep { width: 100%; margin: 4px 0; border: 0; border-top: 1px dashed var(--ms-gray-300); }
+.cc-panel--now .day-memo, .cc-panel--now .day-proc-list { background: var(--ms-white); border-radius: 6px; }
+.cc-panel--tab { background: var(--ms-white); }
+
+/* ── 직원 탭 판(#staff · design-57) — 열 = 상태 머리 | ① 지금 구현(hb-fix-1 전) | ② 확정안. 줄 값 = 구현 app.css .day-hb-srow · __loc · __st 그대로 ── */
+.cc-grid.cc-grid--staff { grid-template-columns: 220px minmax(330px, 1fr) minmax(330px, 1fr); min-width: 880px; }
+.cc-side { box-sizing: border-box; width: 320px; padding: 12px; border: 1px solid var(--ms-gray-300); border-radius: 8px; background: var(--ms-white); }
+.cc-side .day-res-in { display: flex; flex-direction: column; gap: 16px; }
+.cc-grp { display: flex; flex: none; flex-direction: column; gap: 8px; }
+.cc-srow.day-res-in-card { flex-direction: row; align-items: center; gap: 8px; }
+.cc-srow__c { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.cc-srow p { display: flex; align-items: center; gap: 4px; min-width: 0; margin: 0; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.cc-srow p:first-child { flex-wrap: wrap; row-gap: 2px; }
+.cc-srow__name { color: var(--day-text-primary); font-size: 14px; font-weight: 500; line-height: 1.6; }
+.cc-srow__loc { overflow: hidden; color: var(--day-text-tertiary); font-size: 12px; text-overflow: ellipsis; }
+.cc-srow p.cc-srow__st { flex-wrap: wrap; row-gap: 2px; min-height: 20px; }
+.cc-srow .ms-btn { flex: none; }
+.cc-spair { display: inline-flex; flex: none; align-items: center; gap: 4px; }
+.cc-one { width: 320px; }
+
+/* ── 카드 3벌 비교(#three · design-58b) — 열 = 방 상세 고객 카드 | 방 칸 고객 블록 | 고객 탭 카드 ── */
+.cc-grid.cc-grid--three { grid-template-columns: 200px repeat(3, minmax(320px, 1fr)); min-width: 1160px; }
+.cc-3box { width: 280px; }
+.cc-3box > .day-res-req { padding: 8px; border: 1px solid var(--ms-gray-300); border-radius: 8px; }
+.cc-3box > .day-res-req > .day-res-req__list { margin-top: 0; }
+.cc-3none { color: var(--day-text-tertiary); font-size: 12px; }
+
+</style>
+<div class="cc-page">
+  <h1>원내 현황 확정안 — 상태별</h1>
+  <div class="day-tabs cc-tabs" role="tablist"><button type="button" class="day-tab" role="tab" data-cc-tab="room-pick">방 고르기 팝오버</button><button type="button" class="day-tab" role="tab" data-cc-tab="three">카드 3벌</button><button type="button" class="day-tab" role="tab" data-cc-tab="cards">고객 카드</button><button type="button" class="day-tab" role="tab" data-cc-tab="cells">방 칸</button><button type="button" class="day-tab" role="tab" data-cc-tab="rooms">방 상세</button><button type="button" class="day-tab" role="tab" data-cc-tab="staff">직원 탭</button></div>
+  <section id="cc-room-pick" hidden><p class="cc-diff" style="margin:0 0 8px">세 곳 같은 부품(예약 상세 관리실 선택 · 시술 현황 [이동] · 점유 이동) · 정렬 = 사용 가능 먼저 → 사용 불가(각 묶음 안 구역 sort_order) · 줄 = 방 이름 · 사용 수/정원 · 사용 가능(파랑) / 사용 불가(회색) — 두 곳 같은 줄(day-opt) · 부품 · 색 = 구현 day.css 그대로</p><iframe src="v59/room-pick.html" title="방 고르기 팝오버 장면" style="display:block;width:100%;height:1240px;border:1px solid var(--ms-gray-300);border-radius:8px"></iframe></section>
+  <section id="cc-three" hidden><div class="cc-scroll"><div class="cc-grid cc-grid--three" id="cc-three-grid"></div></div></section>
+  <section id="cc-cards"><div class="cc-scroll"><div class="cc-grid" id="cc-grid"></div></div></section>
+  <section id="cc-cells" hidden><div class="cc-scroll"><div class="cc-grid cc-grid--cells" id="cc-cell-grid"></div></div></section>
+  <section id="cc-rooms" hidden><div class="cc-scroll"><div class="cc-grid cc-grid--rooms" id="cc-room-grid"></div></div></section>
+  <section id="cc-staff" hidden><div class="cc-scroll"><div class="cc-grid cc-grid--staff" id="cc-staff-grid"></div></div></section>
+</div>
+<script>/* design/hb-journey.js 그대로 */
+/* 원내 현황 공용 부품(design-55 — 시안 원본 hospital-board-v2 와 비교 파일 제안 열이 같은 코드):
+ *   block(c) = 도면 방 칸 고객 블록 · card(c, attrs) = 고객 탭 / 예약 현황 원내 현황 카드 · panel(...) = 관리실 상세
+ * 관리실 상세 = 고객 여정 기록표(조회 전용 · design-49)
+ * hospital-board-v2.html S3 와 customer-card-compare.html #rooms ③ 제안이 같이 쓴다(비교 파일은 생성 때 이 파일을 그대로 넣음).
+ * 원내 현황 전용 조회 부품 한 벌(hb-j 접두) — 기준판 토큰 · 글자 크기 · 배지(day-badge)만 쓴다. 누를 것 없음(닫기 제외).
+ * 고객마다 섹션 넷 = 고객 · 상담 · 시술 · 직원(제목 = 카드 밖 · design-50). 시각 로그 없음 — 시간은 지금 상태 옆 n분 · 호출 n분만(design-51). 강조 = 이름 · 시술 이름 · 지금 상태만. */
+(() => {
+  const CSS = `
+.hb-j { display: contents; } /* 섹션 제목 · 카드 = 바깥 목록(day-res-req__list · 간격 8)의 줄로 바로 — ② 와 같은 간격(design-50) */
+.hb-j__sep { margin: 4px 0 0; border-top: 1px dashed var(--ms-gray-300); } /* 트윈 = 고객 사이 점선 */
+/* 카드 = 고객 탭 ③ 카드(day-res-in-card) 그대로 — 아래는 그 카드의 지금 시안 덧붙임 값 복사(hospital-board-v2 .hb-sub · .hb-min)와 줄 꼴 보정만(design-51 · ref-room-detail-card.png) */
+.hb-j__sec.day-res-in-card:hover { border-color: var(--ms-gray-300); } /* 조회 전용 = 호버 테두리 끔 */
+.hb-j__sub { margin-left: 4px; color: var(--day-text-tertiary); font-size: 12px; font-weight: 400; }
+.hb-j__min { flex: none; align-self: center; color: var(--day-text-tertiary); font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.hb-j__kv0 { display: flex; flex-direction: column; gap: 2px; } /* 카드 맨 위 라벨-값 줄 묶음(구분선 없음) */
+.hb-j__kvs { padding-top: 4px; border-top: 1px solid var(--ms-gray-200); } /* 구분선 아래 = day-res-in-card__kvs 값 그대로 */
+.hb-j__memo { margin: 0; color: var(--day-text-secondary); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* 시술 줄(design-52) = 카드 안 라벨-값 꼴 · 줄 사이 얇은 구분선 · 왼쪽 이름 말줄임 */
+.hb-j__proc { display: flex; flex-direction: column; gap: 2px; }
+.hb-j__proc + .hb-j__proc { padding-top: 4px; border-top: 1px solid var(--ms-gray-200); }
+.day-res-in-card__kv > span.hb-j__pn { display: flex; align-items: baseline; gap: 6px; min-width: 0; color: var(--day-text-primary); }
+.hb-j__pn > b { min-width: 0; overflow: hidden; font-weight: 500; text-overflow: ellipsis; }
+.hb-j__pn > em { flex: none; color: var(--day-text-tertiary); font-style: normal; font-variant-numeric: tabular-nums; }
+.hb-j__doc { display: flex; align-items: center; gap: 4px; color: var(--day-text-tertiary); font-size: 12px; line-height: 1.3; } /* 그 아래 회색 [원장] 이름 */
+.day-res-in-card__kv > span.hb-j__left { display: flex; align-items: center; gap: 4px; color: var(--day-text-primary); } /* 직원 줄 왼쪽 = [직무] 이름 */
+.day-res-in-card__kv > span.hb-j__right { display: flex; flex: none; align-items: center; gap: 4px; color: var(--day-text-primary); } /* 오른쪽 = 값 자리(기준판 kv > span flex:1 을 끔) */
+.hb-j__none { color: var(--day-text-tertiary); font-size: 12px; }
+/* 도면 방 칸 고객 블록(block · design-46 규칙) — 바깥 .hb-cust · .hb-cust__n · .hb-min 줄 꼴은 화면 쪽 칸 규칙 */
+.hb-cust.hb-rule { gap: 3px; }
+.hb-rule .hb-rule__st { color: var(--day-res-c); }
+.hb-cust.hb-rule p.hb-rule__row { flex-wrap: wrap; gap: 2px 6px; }
+.hb-rule .hb-rule__n { flex: none; color: var(--day-text-primary); }
+/* 고객 머리 한 벌(design-59) — 방 칸 블록 머리와 같은 줄 · 같은 글자 크기(방 칸 .hb-cust p · __n · .hb-min 값 그대로)를 칸 밖(고객 탭 카드 · 방 상세 고객 카드)에서도 */
+.hb-j__full { margin-top: -4px; overflow: hidden; color: var(--day-text-tertiary); font-size: 12px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; } /* 카드 2줄 영문 성명(design-60) */
+.hb-head { display: flex; flex: none; flex-direction: column; gap: 3px; }
+.hb-head p { display: flex; align-items: center; gap: 4px; min-width: 0; margin: 0; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.hb-head .hb-cust__n { overflow: hidden; color: var(--day-text-tertiary); }
+.hb-head .hb-cust__n > b { color: var(--day-text-primary); font-weight: 500; }
+.hb-head .hb-cust__n > span { overflow: hidden; text-overflow: ellipsis; }
+.hb-head .hb-min { flex: none; color: var(--day-text-tertiary); font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+`;
+  if (!document.getElementById("hb-journey-css")) { const st = document.createElement("style"); st.id = "hb-journey-css"; st.textContent = CSS; document.head.appendChild(st); }
+
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const won = (n) => `${Number(n || 0).toLocaleString("ko-KR")} 원`;
+  const ST = { reception: ["접수", "reception"], consultation_waiting: ["상담 대기", "consultation-waiting"], consultation: ["상담 진행", "consultation"], procedure_waiting: ["시술 대기", "procedure-waiting"], procedure: ["시술 진행", "procedure"], procedure_done: ["귀가 대기", "procedure-done"] };
+  // 시술 줄 상태 = 시술 현황 줄 글자(ui.html proc_row) · 배지 색 = 기준판 배지 색
+  const PST = { wait: ["준비중", "day-badge--gray"], called: ["호출", "day-badge--primary"], accepted: ["준비중", "day-badge--gray"], progress: ["진행", "day-badge--proc"], done: ["완료", "day-badge--gone"] }; // 상태 넷만(design-51) — 수락 완료(아직 시작 전) = 준비중
+  const job = (j) => `<span class="day-badge day-badge--solid day-badge--gray">${esc(j)}</span>`;
+  const kv = (l, v, cls = "") => `<span class="day-res-in-card__kv${cls ? " " + cls : ""}">${l}${v}</span>`;
+  // 섹션 제목 = 카드 밖 위 — ② 변경안 제목 부품 그대로(hb-det-sub) · 카드 = day-res-in-card(design-50 · 51)
+  const sec = (title, inner) => `<p class="hb-det-sub">${title}</p><div class="day-res-in-card hb-j__sec">${inner || '<span class="hb-j__none">—</span>'}</div>`;
+  const callBadge = (m) => `<span class="day-badge day-badge--solid day-badge--primary">호출 ${m}분</span>`;
+  const staffTxt = (c) => [c.counselor && `${c.counselor} 실장`, ...c.doctors.map((d) => `${d} 원장`)].filter(Boolean).join(" · ");
+
+  /* 직원이 지금 이 방(이 고객)에서 하는 일(design-53) — 「근무 중」 없음. 하는 일 없으면 null(배지 없이 [직무] 이름만)
+     원장 = 진행 중 시술 담당이면 시술 중 n분 · 상담 진행이면 상담 중 n분 / 실장 = 상담 진행이면 상담 중 n분
+     간호 · 관리 등 = 시술 대기 = 준비 중 · 시술 진행 = 시술 중 n분 · n = 지금 상태 지난 분 */
+  function activity(c, p) {
+    const procs = (c.journey && c.journey.procs) || [];
+    if (p.job === "원장") return procs.some((x) => x.st === "progress" && x.doc === p.name) ? `시술 중 ${c.min}분` : c.step === "consultation" ? `상담 중 ${c.min}분` : null;
+    if (p.job === "실장") return c.step === "consultation" ? `상담 중 ${c.min}분` : null;
+    return c.step === "procedure" ? `시술 중 ${c.min}분` : null; // 시술 대기 = 붙은 사람 없음(design-55)
+  }
+  /* 지금 방에 붙은 사람(design-55 · 사용자 확정) — 방 칸 · 방 상세 직원 공용
+     상담 대기 = [실장] 배정 상담사 · 상담 진행 = [실장] + 원장 상담이면 [원장] · 시술 대기 = 없음(호출 원장 · 준비 간호 안 보임)
+     시술 진행 = 붙은 사람([원장] 시술 원장 · [간호]/[피부관리] 시작한 사람 · 둘 다면 둘 다 = present) · 귀가 대기 · 접수 = 없음 */
+  function attached(c) {
+    if (c.step === "consultation_waiting") return c.counselor ? [{ job: "실장", name: c.counselor }] : [];
+    if (c.step === "consultation") return [c.counselor && { job: "실장", name: c.counselor }, ...c.doctors.map((d) => ({ job: "원장", name: d }))].filter(Boolean);
+    if (c.step === "procedure") return c.present || [];
+    return [];
+  }
+  const actBadge = (c, p) => { const a = activity(c, p); return a ? `<span class="day-badge day-badge--solid day-badge--gray">${a}</span>` : ""; };
+  function journey(c, room, o) {
+    const J = c.journey || {};
+    // 고객 = 고객 탭 ③ 카드 그대로(머리 줄 이름 + 성명 · 수납 필요 · 상태 · n분 / 방 / 국적 / 구분선 · 상담 · 총 합계 · 수납 필요 · 수납 완료)
+    const badge = c.due > 0 ? '<span class="day-badge day-badge--red day-badge--outline">수납 필요</span>' : "";
+    const cust = `<span class="day-res-in-card__t"><b class="day-res-in-card__name">${esc(c.kname)}<span class="hb-j__sub">${esc(c.full)}</span></b>${badge}<span class="day-res-in-card__st day-res-c--${ST[c.step][1]}">${ST[c.step][0]}</span><span class="hb-j__min">${c.min}분</span></span>` +
+      `<span class="day-res-in-card__l">${esc([room, c.nat].filter(Boolean).join(" / "))}</span>` +
+      (c.step === "reception" ? "" : `<span class="day-res-in-card__kvs">${kv("<span>상담</span>", `<b>${esc(staffTxt(c) || "미정")}</b>`)}${kv("<span>총 합계</span>", `<b>${won(c.amount)}</b>`)}${kv("<span>수납 필요</span>", `<b${c.due > 0 ? ' class="is-due"' : ""}>${won(c.due)}</b>`)}${kv("<span>수납 완료</span>", `<b>${won((c.amount || 0) - (c.due || 0))}</b>`)}</span>`);
+    // 상담 = 실장 · 원장(상담했으면) 라벨-값 줄 / 구분선 아래 오더 메모 글
+    const t = J.t || {};
+    const top = (c.counselor ? kv("<span>실장</span>", `<b>${esc(c.counselor)}</b>`) : "") + (t.dc ? c.doctors.map((d) => kv("<span>원장</span>", `<b>${esc(d)}</b>`)).join("") : "");
+    const con = (top ? `<span class="hb-j__kv0">${top}</span>` : "") + (J.memo ? `<span class="${top ? "day-res-in-card__kvs hb-j__kvs" : ""}"><p class="hb-j__memo">${esc(J.memo)}</p></span>` : "");
+    // 시술 = 상담 · 직원과 같은 카드 꼴(design-52 · 표 버림) — 오늘 받는 시술만(예약 상세 「오늘 ✓」 줄 · x.today !== false). 남은 시술 먼저 · 완료 아래
+    //   줄 = 왼쪽 상품명 – 진료항목(볼드 · 말줄임) + 회차 n/m회(회색) · 오른쪽 상태 배지(예약 상세 상태 글자 시술 전 / 시술 중 / 시술 종료) · 그 아래 회색 [원장] 이름 · 줄 사이 얇은 구분선
+    const today = (J.procs || []).filter((x) => x.today !== false);
+    const ps = today.filter((x) => x.st !== "done").concat(today.filter((x) => x.st === "done"));
+    const TAG = (x) => x.st === "progress" ? ["시술 중", true] : x.st === "done" ? ["시술 종료", false] : ["시술 전", true];
+    const pname = (x) => x.med && x.med !== x.n ? `${x.n} – ${x.med}` : x.n;
+    const pr = ps.map((x) => { const [tg, on] = TAG(x);
+      return `<div class="hb-j__proc"><span class="day-res-in-card__kv"><span class="hb-j__pn" title="${esc(pname(x))}"><b>${esc(pname(x))}</b>${x.rt ? `<em>${x.rc}/${x.rt}회</em>` : ""}</span><span class="hb-j__right"><em class="day-res-dt__tag${on ? " is-on" : ""}">${tg}</em></span></span>` +
+        (x.doc ? `<span class="hb-j__doc">${job("원장")}${esc(x.doc)}</span>` : "") + "</div>"; }).join("");
+    // 직원 = 줄마다 왼쪽 [직무] 이름 · 오른쪽 상태 배지(호출 원장 = 호출 n분)
+    const left = (j, n) => `<span class="hb-j__left">${job(j)}${esc(n)}</span>`;
+    const rows = attached(c).map((p) => kv(left(p.job, p.name), `<span class="hb-j__right">${actBadge(c, p)}</span>`)); // 붙은 사람 + 하는 일(design-55 · 호출 · 준비 중 없음)
+    const stf = rows.length ? `<span class="hb-j__kv0">${rows.join("")}</span>` : "";
+    return `<div class="hb-j"><p class="hb-det-sub">고객</p>${headCard(c, room, ' data-hb-cust-head=""')}${sec("상담", con)}${sec("시술", pr)}${sec("직원", stf)}</div>`;
+  }
+
+  /* 도면 방 칸 고객 블록(사용자 확정 12-08 · hb-fix-1 ⑥ · 구현 hospital_board_plan.html 과 같은 순서):
+     이름 볼드 | 국적 회색 / 영문 성명 / [수납 필요](있을 때 · 고객 탭 카드와 같은 판정 payment_due) / 상태 큰 배지 + n분 / 지금 방에 붙은 사람 [직무] 이름(한 줄 한 명 · 호출 표시 없음) */
+  /* 고객 머리 한 벌(design-59 · 사용자): 방 칸 블록 · 고객 탭 카드 · 방 상세 고객 카드 세 곳이 같은 줄 */
+  const headLines = (c) => `<p class="hb-cust__n"><b>${esc(c.kname)}</b><span>${esc(c.nat)}</span></p><p class="hb-cust__n"><span>${esc(c.full)}</span></p>` +
+      (c.due > 0 ? '<p><span class="day-badge day-badge--red day-badge--outline">수납 필요</span></p>' : "") +
+      `<p><span class="day-badge day-badge--l day-badge--solid hb-rule__st day-res-c--${ST[c.step][1]}">${ST[c.step][0]}</span><span class="hb-min">${c.min}분</span></p>`;
+  /* 카드 = 고객 머리 + 방 줄(접수 = 예약 시각 / 방) + 구분선 + 상담 · 총 합계 · 수납 필요 · 수납 완료(접수 없음) — 고객 탭 · 예약 현황 원내 현황 · 방 상세 고객 카드 공용 */
+  function headCard(c, room = c.room, attrs = "") {
+    const l = [c.step === "reception" ? c.reserved : null, room].filter(Boolean).join(" / ");
+    // design-60 정정(사용자 확정): 배지 자리는 원래대로(1줄 오른쪽 [수납 필요] [상태] n분) · 이름 줄만 방 칸과 같게 = 이름(볼드) | 국적(회색) / 2줄 영문 성명(회색) / 3줄 방(국적 빠짐)
+    const pay = c.due > 0 ? '<span class="day-badge day-badge--red day-badge--outline">수납 필요</span>' : "";
+    return `<div class="day-res-in-card"${attrs}><span class="day-res-in-card__t"><b class="day-res-in-card__name">${esc(c.kname)}<span class="hb-j__sub">${esc(c.nat)}</span></b>${pay}<span class="day-res-in-card__st day-res-c--${ST[c.step][1]}">${ST[c.step][0]}</span><span class="hb-j__min">${c.min}분</span></span>` +
+      `<span class="hb-j__full">${esc(c.full)}</span>` + (l ? `<span class="day-res-in-card__l">${esc(l)}</span>` : "") +
+      (c.step === "reception" ? "" : `<span class="day-res-in-card__kvs">${kv("<span>상담</span>", `<b>${esc(staffTxt(c) || "미정")}</b>`)}${kv("<span>총 합계</span>", `<b>${won(c.amount)}</b>`)}${kv("<span>수납 필요</span>", `<b${c.due > 0 ? ' class="is-due"' : ""}>${won(c.due)}</b>`)}${kv("<span>수납 완료</span>", `<b>${won((c.amount || 0) - (c.due || 0))}</b>`)}</span>`) + "</div>";
+  }
+  function block(c) {
+    return `<div class="hb-cust hb-rule">${headLines(c)}` +
+      attached(c).map((x) => `<p class="hb-rule__row">${job(x.job)}<span class="hb-rule__n">${esc(x.name)}</span></p>`).join("") + "</div>";
+  }
+  /* 고객 탭 · 예약 현황 원내 현황 카드(기존 inhouse_card + 덧붙인 칸 · design-36 ~ 41): 이름 + 성명 · 수납 필요(수납 완료 배지 없음) · 상태 · n분 / (접수면 예약 시각 /) 방 / 국적 / 상담 · 총 합계 · 수납 필요 · 수납 완료(상담 단계부터 늘) */
+  function card(c, attrs = "") {
+    const badge = c.due > 0 ? '<span class="day-badge day-badge--red day-badge--outline">수납 필요</span>' : "";
+    const l = [c.step === "reception" ? c.reserved : null, c.room, c.nat].filter(Boolean).join(" / ");
+    return `<div class="day-res-in-card"${attrs}><span class="day-res-in-card__t"><b class="day-res-in-card__name">${esc(c.kname)}<span class="hb-j__sub">${esc(c.full)}</span></b>${badge}<span class="day-res-in-card__st day-res-c--${ST[c.step][1]}">${ST[c.step][0]}</span><span class="hb-j__min">${c.min}분</span></span>` +
+      `<span class="day-res-in-card__l">${esc(l)}</span>` +
+      (c.step === "reception" ? "" : `<span class="day-res-in-card__kvs">${kv("<span>상담</span>", `<b>${esc(staffTxt(c) || "미정")}</b>`)}${kv("<span>총 합계</span>", `<b>${won(c.amount)}</b>`)}${kv("<span>수납 필요</span>", `<b${c.due > 0 ? ' class="is-due"' : ""}>${won(c.due)}</b>`)}${kv("<span>수납 완료</span>", `<b>${won((c.amount || 0) - (c.due || 0))}</b>`)}</span>`) + "</div>";
+  }
+  /* 관리실 상세 패널 */
+  function panel(room, cs, o = {}) {
+    cs = [...cs].sort((a, b) => b.min - a.min);
+    const used = o.used ?? (cs.length && cs.every((c) => c.step === "procedure_done") ? "" : '<span class="day-badge day-badge--primary day-badge--solid">사용 중</span>');
+    return `<section class="day-res-req" aria-label="관리실 상세"><h3 class="day-res-req__title hb-det-title"><span>${esc(room)}</span>${used}<button type="button" class="ms-btn ms-btn--gray ms-btn--ss" ${o.closeAttr || ""}>닫기</button></h3>` +
+      `<div class="day-res-req__list">${cs.map((c) => journey(c, room, o)).join('<div class="hb-j__sep"></div>')}${o.hold ? `<div class="hb-slot" style="margin: 0">점유 중 · ${esc(o.hold)}</div>` : ""}</div></section>`;
+  }
+  window.HB_JOURNEY = { panel, journey, activity, actBadge, attached, block, card, headCard, headLines };
+})();
+</script>
+<script>(() => {
+  const B = {"jobs": ["원장", "총괄실장", "상담실장", "코디", "간호", "피부관리"], "customers": [{"kname": "다나카 유이", "journey": {"t": {"in": "14:10"}}, "present": [{"job": "실장", "name": "김다은"}], "full": "TANAKA YUI", "nat": "일본", "step": "consultation_waiting", "min": 6, "room": "A-룸1", "counselor": "김다은", "doctors": [], "amount": 0, "due": 0}, {"kname": "왕 리나", "journey": {"t": {"in": "14:00", "cs": "14:18", "dc": "14:25"}, "memo": "[상담내용]\nN) 이마 · 미간 주름. 첫 방문.\nH) 보톡스 상담 · 원장 상담 요청.\n[특이사항] x"}, "present": [{"job": "실장", "name": "김지안"}, {"job": "원장", "name": "김하준"}], "full": "WANG LINA", "nat": "중국", "step": "consultation", "min": 12, "room": "A-룸2", "counselor": "김지안", "doctors": ["김하준"], "amount": 0, "due": 0}, {"kname": "응우옌 티 마이", "journey": {"t": {"in": "13:40", "cs": "13:50", "ce": "14:20"}, "memo": "[상담내용]\nN) 볼 꺼짐 · 팔자.\nH) 쥬베룩 + 셀레스텔라 1cc 결정.\n----------------------------------\n0. 사진 촬영.\n1. 시술 전 주의사항.\n[임플란트 여부] x", "procs": [{"n": "쥬베룩 볼륨 8cc", "st": "called", "doc": "김하준", "opt": "쥬베룩 볼륨 1병(8CC) 3회", "med": "쥬베룩 볼륨", "rc": 2, "rt": 3}, {"n": "얼굴필러 셀레스텔라 1cc", "st": "wait", "doc": "김하준", "opt": "[FACE] 셀레스텔라 1CC", "med": "얼굴필러 셀레스텔라", "rc": 1, "rt": 1}]}, "call": {"doctor": "김하준", "min": 2}, "present": [{"job": "간호", "name": "김은솔"}], "full": "NGUYEN THI MAI", "nat": "베트남", "step": "procedure_waiting", "min": 9, "room": "A-룸3", "counselor": "김서윤", "doctors": [], "amount": 1320000, "due": 1320000}, {"kname": "존슨 에밀리", "journey": {"t": {"in": "14:05", "cs": "14:24"}}, "present": [{"job": "실장", "name": "김서윤"}], "full": "JOHNSON EMILY", "nat": "미국", "step": "consultation", "min": 6, "room": "A-룸4", "counselor": "김서윤", "doctors": [], "call": {"doctor": "강태윤", "min": 3}, "amount": 0, "due": 0}, {"kname": "스즈키 미오", "journey": {"t": {"in": "13:10", "cs": "13:20", "dc": "13:45", "ce": "13:55"}, "memo": "[상담내용]\nN) 턱선 처짐.\nH) 울쎄라 300샷 + 쥬베룩.\n----------------------------------\n0. 사진 촬영.\n1. 마취 크림 후 시작.\n[특이사항] x", "procs": [{"n": "울쎄라피 프라임 300shot", "st": "progress", "doc": "강태윤", "s": "14:06", "opt": "울쎄라300샷+써마지300샷", "med": "울쎄라피 프라임", "rc": 1, "rt": 1}, {"n": "쥬베룩 볼륨 8cc", "st": "accepted", "doc": "강태윤", "at": "14:05", "opt": "쥬베룩 볼륨 1병(8CC) 3회", "med": "쥬베룩 볼륨", "rc": 2, "rt": 3}]}, "present": [{"job": "원장", "name": "강태윤"}, {"job": "간호", "name": "김윤슬"}], "full": "SUZUKI MIO", "nat": "일본", "step": "procedure", "min": 24, "room": "B-트윈2-1", "counselor": "김지안", "doctors": ["강태윤"], "procs": [{"name": "울쎄라 300샷", "start": "14:06"}], "amount": 2420000, "due": 0}, {"kname": "야마모토 나나", "journey": {"t": {"in": "13:30", "cs": "13:40", "ce": "14:26"}, "memo": "[상담내용]\nH) 아쿠아필.\n[특이사항] x", "procs": [{"n": "아쿠아필 (30분)", "st": "wait", "doc": "강태윤", "opt": "아쿠아필 5회", "med": "아쿠아필", "rc": 2, "rt": 5}]}, "present": [{"job": "간호", "name": "김새봄"}], "full": "YAMAMOTO NANA", "nat": "일본", "step": "procedure_waiting", "min": 4, "room": "B-트윈2-1", "counselor": "김지안", "doctors": [], "amount": 880000, "due": 880000}, {"kname": "야마모토 사키", "journey": {"t": {"in": "13:00", "cs": "13:10", "ce": "13:40"}, "memo": "[상담내용]\nH) 아쿠아필.\n[특이사항] x", "procs": [{"n": "아쿠아필 (30분)", "st": "progress", "doc": "김하준", "s": "14:19", "opt": "아쿠아필 5회", "med": "아쿠아필", "rc": 2, "rt": 5}]}, "present": [{"job": "피부관리", "name": "김한별"}], "full": "YAMAMOTO SAKI", "nat": "일본", "step": "procedure", "min": 11, "room": "A-시술실1", "counselor": "김다은", "doctors": [], "procs": [{"name": "아쿠아필", "start": "14:19"}], "amount": 440000, "due": 0}, {"kname": "첸 위팅", "journey": {"t": {"in": "12:50", "cs": "13:00", "ce": "13:30"}, "memo": "[상담내용]\nH) 피코토닝 10회 중 3회차.\n[특이사항] x", "procs": [{"n": "피코토닝 (얼굴 전체)", "st": "progress", "doc": "강태윤", "s": "14:12", "opt": "피코토닝 10회", "med": "피코토닝", "rc": 3, "rt": 10}]}, "present": [{"job": "간호", "name": "김초롱"}], "full": "CHEN YUTING", "nat": "대만", "step": "procedure", "min": 18, "room": "A-레이저실", "counselor": "김다은", "doctors": [], "procs": [{"name": "피코토닝", "start": "14:12"}], "amount": 550000, "due": 0}, {"kname": "리 메이", "journey": {"t": {"in": "13:20", "cs": "13:30", "ce": "14:23"}, "memo": "[상담내용]\nH) 피코토닝 · 바디보톡스.\n[특이사항] 마취 크림 30분", "procs": [{"n": "피코토닝 (얼굴 전체)", "st": "wait", "doc": "강태윤", "opt": "피코토닝 10회", "med": "피코토닝", "rc": 3, "rt": 10}, {"n": "바디보톡스 하이톡스 100unit", "st": "accepted", "doc": "강태윤", "at": "14:20", "opt": "승모근보톡스100", "med": "바디보톡스 하이톡스", "rc": 1, "rt": 1}]}, "present": [{"job": "피부관리", "name": "김봄이"}], "full": "LI MEI", "nat": "중국", "step": "procedure_waiting", "min": 7, "room": "A-트윈 1-1", "counselor": "김다은", "doctors": [], "amount": 1100000, "due": 600000}, {"kname": "탄 웨이", "journey": {"t": {"in": "12:30", "cs": "12:40", "ce": "13:10"}, "memo": "[상담내용]\nH) LDM 물방울 리프팅 · 아쿠아필.\n[특이사항] x", "procs": [{"n": "아쿠아필 (30분)", "st": "done", "doc": "김하준", "s": "13:20", "e": "13:32", "opt": "아쿠아필 5회", "med": "아쿠아필", "rc": 2, "rt": 5}, {"n": "LDM 물방울 리프팅 (20분)", "st": "progress", "doc": "김하준", "s": "14:22", "opt": null, "med": "LDM 물방울 리프팅", "rc": null, "rt": null}]}, "present": [{"job": "피부관리", "name": "김아라"}], "full": "TAN WEI", "nat": "싱가포르", "step": "procedure", "min": 8, "room": "A-시술실2", "counselor": "김지안", "doctors": [], "procs": [{"name": "LDM 물방울 리프팅", "start": "14:22"}], "amount": 330000, "due": 0}, {"kname": "사토 리코", "journey": {"t": {"in": "14:28"}}, "present": [], "reserved": "2026.12.07 (월) 14:30", "full": "SATO RIKO", "nat": "일본", "step": "reception", "min": 2, "room": "접수대기", "counselor": null, "doctors": []}, {"kname": "장 샤오", "journey": {"t": {"in": "14:25"}}, "present": [], "reserved": "2026.12.07 (월) 14:00", "full": "ZHANG XIAO", "nat": "중국", "step": "reception", "min": 5, "room": "접수대기", "counselor": null, "doctors": []}, {"kname": "팜 투", "journey": {"t": {"in": "14:29"}}, "present": [], "reserved": "2026.12.07 (월) 14:30", "full": "PHAM THU", "nat": "베트남", "step": "reception", "min": 1, "room": "접수대기", "counselor": null, "doctors": []}, {"kname": "이토 아야", "journey": {"t": {"in": "12:00", "cs": "12:10", "dc": "12:30", "ce": "12:40"}, "memo": "[상담내용]\nH) 울쎄라 300샷 · 셀레스텔라 1cc.\nOUT TIME : 진정팩 후 귀가\n[특이사항] x", "procs": [{"n": "울쎄라피 프라임 300shot", "st": "done", "doc": "강태윤", "s": "12:50", "e": "13:15", "opt": "울쎄라300샷+써마지300샷", "med": "울쎄라피 프라임", "rc": 1, "rt": 1}, {"n": "얼굴필러 셀레스텔라 1cc", "st": "done", "doc": "강태윤", "s": "13:20", "e": "13:30", "opt": "[FACE] 셀레스텔라 1CC", "med": "얼굴필러 셀레스텔라", "rc": 1, "rt": 1}]}, "present": [], "full": "ITO AYA", "nat": "일본", "step": "procedure_done", "min": 10, "room": "접수대기", "counselor": "김다은", "doctors": ["강태윤"], "amount": 1650000, "due": 350000}, {"kname": "황 지아", "journey": {"t": {"in": "12:20", "cs": "12:30", "ce": "12:50"}, "procs": [{"n": "아쿠아필 (30분)", "st": "done", "doc": "김하준", "s": "13:00", "e": "13:20", "opt": "아쿠아필 5회", "med": "아쿠아필", "rc": 2, "rt": 5}]}, "present": [], "full": "HUANG JIA", "nat": "대만", "step": "procedure_done", "min": 3, "room": "접수대기", "counselor": "김지안", "doctors": [], "amount": 770000, "due": 0}, {"kname": "모리 하루카", "journey": {"t": {"in": "14:15"}}, "present": [{"job": "실장", "name": "김서윤"}], "full": "MORI HARUKA", "nat": "일본", "step": "consultation_waiting", "min": 15, "room": null, "counselor": "김서윤", "doctors": [], "amount": 0, "due": 0}, {"kname": "린 슈", "journey": {"t": {"in": "14:12", "cs": "14:26"}}, "present": [], "full": "LIN SHU", "nat": "대만", "step": "consultation", "min": 4, "room": null, "counselor": null, "doctors": [], "amount": 0, "due": 0}], "staff": [{"name": "김하준", "job": "원장"}, {"name": "강태윤", "job": "원장"}, {"name": "강총괄", "job": "총괄실장"}, {"name": "김다은", "job": "상담실장"}, {"name": "김지안", "job": "상담실장"}, {"name": "김서윤", "job": "상담실장"}, {"name": "김보람", "job": "코디"}, {"name": "김하린", "job": "코디"}, {"name": "김예린", "job": "코디", "away": 25}, {"name": "김윤슬", "job": "간호"}, {"name": "김은솔", "job": "간호"}, {"name": "김초롱", "job": "간호"}, {"name": "김새봄", "job": "간호"}, {"name": "김봄이", "job": "피부관리"}, {"name": "김한별", "job": "피부관리"}, {"name": "김아라", "job": "피부관리"}], "staffState": {"김하준": [{"st": "호출 중", "min": 2, "room": "A-룸3"}, {"st": "상담 중", "min": 12, "room": "A-룸2"}], "강태윤": [{"st": "시술 중", "min": 24, "room": "B-트윈2-1"}, {"st": "호출 중", "min": 3, "room": "A-룸4"}], "김지안": [{"st": "상담 중", "min": 12, "room": "A-룸2"}], "김서윤": [{"st": "상담 중", "min": 6, "room": "A-룸4"}]}};
+  const C = Object.fromEntries(B.customers.map((c) => [c.kname, c]));
+  const ST = { reception: ["접수", "reception", "--day-st-reception"], consultation_waiting: ["상담 대기", "consultation-waiting", "--day-st-consult-wait"], consultation: ["상담 진행", "consultation", "--day-st-consult"], procedure_waiting: ["시술 대기", "procedure-waiting", "--day-st-proc-wait"], procedure: ["시술 진행", "procedure", "--day-st-proc"], procedure_done: ["귀가 대기", "procedure-done", "--day-st-going-wait"] };
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const won = (n) => `${Number(n || 0).toLocaleString("ko-KR")} 원`;
+  const badge = (c) => c.due > 0 ? '<span class="day-badge day-badge--red day-badge--outline">수납 필요</span>' : c.amount > 0 ? '<span class="day-badge day-badge--primary day-badge--solid">수납 완료</span>' : "";
+  const stTxt = (c) => `<span class="day-res-in-card__st day-res-c--${ST[c.step][1]}">${ST[c.step][0]}</span>`;
+  const staff = (c) => [c.counselor && `${c.counselor} 실장`, ...c.doctors.map((d) => `${d} 원장`)].filter(Boolean).join(" · ");
+  const kvs = (c, counsel) => `<span class="day-res-in-card__kvs"><span class="day-res-in-card__kv"><span>상담</span><b>${esc(counsel || "미정")}</b></span>` + (c.amount || c.always ? `<span class="day-res-in-card__kv"><span>총 합계</span><b>${won(c.amount)}</b></span><span class="day-res-in-card__kv"><span>수납 필요</span><b${c.due > 0 ? ' class="is-due"' : ""}>${won(c.due)}</b></span><span class="day-res-in-card__kv"><span>수납 완료</span><b>${won(c.amount - c.due)}</b></span>` : "") + "</span>";
+
+  // ① 예약 현황 기존 = inhouse_card(reservations_parts.html) 그대로 · 금액 줄 · 수납 완료 = AMOUNT_STAGES(시술 대기 · 시술 · 귀가 대기)만, 수납 필요 = 단계 무관(policies/reservation_inhouse.py)
+  const AMOUNT_STAGES = ["procedure_waiting", "procedure", "procedure_done"];
+  function cardOld(c) {
+    const o = AMOUNT_STAGES.includes(c.step) ? c : { ...c, amount: 0 };
+    const b = c.due > 0 ? badge(c) : badge(o);
+    return `<div class="day-res-in-card"><span class="day-res-in-card__t"><b class="day-res-in-card__name">${esc(c.kname)}</b>${b}${stTxt(c)}</span>` +
+      (c.step === "reception" ? `<span class="day-res-in-card__l">${esc([c.reserved, c.nat].filter(Boolean).join(" / "))}</span>` : kvs(o, c.counselor && `${c.counselor} 실장`)) + "</div>";
+  }
+  // ② 기획(와이어 v4 고객 탭 · survey §1-5) — 3단 · 글자 그대로 · 껍데기는 우리 카드
+  const wPlace = (c) => c.room === "접수대기" ? "데스크" : (c.room || "");
+  function cardWire(c) {
+    return `<div class="day-res-in-card cc-w"><span class="ms-row"><strong class="ms-t-heading-md">${esc(c.kname)}</strong><span class="ms-t-body">${esc(c.full)}</span><span class="ms-t-caption">${esc(c.nat)}</span><span class="cc-min">${c.min}분</span></span>` +
+      `<div class="ms-row"><span class="day-badge day-badge--solid" style="color: var(${ST[c.step][2]})">${ST[c.step][0]}</span>${wPlace(c) ? `<span class="ms-t-body">${esc(wPlace(c))}</span>` : ""}${staff(c) ? `<span class="ms-t-body">${esc(staff(c))}</span>` : ""}</div>` +
+      (c.step === "reception" ? "" : `<div class="ms-row"><span class="ms-t-body">${won(c.amount)}</span><span class="ms-t-body">${won(c.due)}</span></div>`) + "</div>";
+  }
+  // ③ 지금 시안(hospital-board-v2 S2) = ① + n분 · 관리실 · 성명 · 원장 − 수납 완료 배지(12-07 사용자 코멘트 · 수납 필요만)
+  const badgeNow = (c) => c.due > 0 ? badge(c) : "";
+  function cardNow(c) { return window.HB_JOURNEY.card(c); } // ③ 고객 카드 = 공용 부품(v2 고객 탭 · 예약 현황 원내 현황과 같은 코드 · design-55)
+
+  function diff(c) { // 다른 칸 한 줄 — ① 기준
+    const rec = c.step === "reception";
+    const two = ["성명", rec ? null : "국적", "n분", wPlace(c) ? (wPlace(c) === "데스크" ? "데스크" : "관리실") : null, c.doctors.length ? "원장" : null].filter(Boolean);
+    const one = [rec ? "예약 시각" : null, badge(c) ? "수납 배지" : null, rec ? null : "칸 이름", c.amount && AMOUNT_STAGES.includes(c.step) ? "수납 완료" : null].filter(Boolean);
+    const doneOld = !(c.due > 0) && c.amount > 0 && AMOUNT_STAGES.includes(c.step); // ① 에만 「수납 완료」 배지
+    const hid = !rec && !(c.amount && AMOUNT_STAGES.includes(c.step)) ? " / ③ 만: 총 합계 · 수납 필요 · 수납 완료(없으면 0 원)" : "";
+    return `② 만: ${two.join(" · ")}${one.length ? ` / ① 만: ${one.join(" · ")}` : ""} / ③ = ① + ${two.filter((x) => x !== "데스크").concat(c.room === "접수대기" ? ["관리실"] : []).join(" · ")}${doneOld ? " − 수납 완료 배지" : ""}${hid}`;
+  }
+  const ROWS = [
+    ["접수", "flow_step = 접수", "사토 리코"], ["상담 대기", "flow_step = 상담 대기", "다나카 유이"], ["상담 진행(실장만)", "flow_step = 상담 진행 ∧ 원장 상담 수락 없음", "존슨 에밀리"], ["상담 진행 + 수납 추가", "flow_step = 상담 진행 ∧ 금액 > 0", { ...C["존슨 에밀리"], amount: 990000, due: 990000 }], ["상담 진행(실장 + 원장 — 원장 상담 중)", "flow_step = 상담 진행 ∧ 원장 호출 수락 → 그 방에서 원장 상담", "왕 리나"],
+    ["시술 대기", "flow_step = 시술 대기", "리 메이"], ["시술 진행", "flow_step = 시술 진행", "스즈키 미오"], ["귀가 대기", "flow_step = 귀가 대기", "이토 아야"],
+    ["수납 필요", "수납 필요 금액 > 0", "응우옌 티 마이"], ["수납 완료", "금액 > 0 ∧ 수납 필요 금액 = 0", "탄 웨이"], ["금액 없음", "금액 = 0", "모리 하루카"],
+  ];
+
+  /* ════ 제안 열 — 줄마다 제안 칸만 바꾼다. 키 = 줄 이름(표의 상태 이름 그대로) · 값 = { diff 「② 와 다른 점」 한 줄, draw 그림 }. 키가 없는 줄 = 왼쪽 열(변경안 · 지금 시안) 복사 ════ */
+  // #cards ③ 제안 = 지금 시안 카드(cardNow) 그대로가 제안안. 줄을 바꿀 땐 CARD_PROPOSAL["상태 이름"] = (c) => 카드 HTML(없는 줄 = cardNow)
+  const CARD_PROPOSAL = {};
+  // #rooms ③ 제안 — 아직 없음(전부 ② 복사). 줄을 바꿀 땐 ROOM_PROPOSAL["상태 이름"] = { diff, draw: () => 상세 HTML }
+  let ROOM_PROPOSAL = {}; // 채움 = 방 상세 표 바로 앞(panel · sRow 정의 뒤)
+  // #cells ③ 제안 — 첫 제안(사용자 12-07): 1인 방은 상태 배지를 방 이름 줄 오른쪽 끝으로 · 고객 줄엔 n분만 · 트윈 · 고객 방 · 직원 방 · 빈 방 · 점유는 ② 그대로
+  const HEAD = "고객 블록 = 이름(볼드) | 국적(회색) / 영문 성명 / [수납 필요](있을 때) / [상태 크게] n분 / [직무] 직원 = 지금 방에 있는 사람(한 줄 한 명 · 상담 대기 = 배정 실장 · 상담 진행 = 실장(+원장) · 시술 대기 = 없음 · 시술 진행 = 원장 또는 시작한 간호/피부관리 · 귀가 대기 = 없음) · 호출 배지 없음 · 방 칸 어디를 눌러도 상세";
+  const NAME2 = "트윈 = 가로 2칸 × 세로 1칸 · 고객 블록 둘 좌우(빈 자리 = 오른쪽 점선 칸) · 블록 = 이름 볼드 + 국적 / 영문 성명 / 상태 큰 배지 + n분 / 지금 방에 붙은 사람 [직무] 이름";
+  const JOB3 = "직원 방 줄 = [직무] 이름(KOS 직무 이름 · 회색 day-badge) — 직원 방 전부 같은 모양 · 호출 받은 원장도 남음(아직 방에 없음)";
+  const P1 = { rule: true }; // design-46 고객 블록 공통 규칙(머리 줄 상태 배지 = 뺌 · 상태는 블록 안 큰 배지)
+  let CELL_PROPOSAL = {};
+  // 호출 중 = 이름 바로 옆 파란(primary) 배지 하나 「호출 중 · n분」(design-47 · 기준판 day-badge primary solid)
+  const callBadge = (m) => `<span class="day-badge day-badge--solid day-badge--primary">호출 ${m}분</span>`;
+  const chipsOld = () => `<div class="day-res-cats"><div class="day-res-cats__box"><div class="day-res-cats__in">${["전체", "접수", "상담", "시술", "귀가 대기"].map((t, i) => `<button type="button" class="day-res-chip${i ? "" : " is-on"}" aria-pressed="${!i}">${t}</button>`).join("")}</div></div></div>`;
+  const CATS = [["전체", null], ["접수", ["reception"]], ["상담", ["consultation_waiting", "consultation"]], ["시술", ["procedure_waiting", "procedure"]], ["귀가 대기", ["procedure_done"]]];
+  const ARROW = (d) => `<button type="button" class="day-res-cats__arrow day-res-cats__arrow--${d < 0 ? "prev" : "next"}" data-day-res-cats="${d}" aria-label="${d < 0 ? "앞" : "뒤"} 칩 보기" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? "M10 12L6 8L10 4" : "M6 12L10 8L6 4"}"></path></svg></button>`;
+  const chipsNow = () => `<div class="day-res-cats"><div class="day-res-cats__box">${ARROW(-1)}<div class="day-res-cats__in" data-day-res-cats-in="">${CATS.map(([t, st], i) => `<button type="button" class="day-res-chip${i ? "" : " is-on"}" aria-pressed="${!i}">${t} · ${st ? B.customers.filter((c) => st.includes(c.step)).length : B.customers.length}</button>`).join("")}</div>${ARROW(1)}</div></div>`;
+  const groupsWire = () => { const n = (s) => B.customers.filter((c) => s.includes(c.step)).length; return `<div class="cc-chips">${[["귀가 대기", ["procedure_done"]], ["시술", ["procedure_waiting", "procedure"]], ["상담", ["consultation_waiting", "consultation"]], ["접수", ["reception"]]].map(([t, s]) => `<span class="ms-row" style="gap:4px"><span class="ms-t-heading-sm" style="font-weight:600">${t}</span><span class="ms-t-body ms-muted">${n(s)}</span></span>`).join("")}</div>`; };
+  document.getElementById("cc-grid").innerHTML =
+    `<div class="cc-h cc-ch"></div><div class="cc-ch">① 예약 현황 기존</div><div class="cc-ch">② 기획(와이어 v4)</div><div class="cc-ch">③ 확정안(= 지금 구현 · 고객 탭 = 예약 현황 원내 현황 = 방 상세 고객 카드)</div><div class="cc-ch">④ 이름 줄 통일(이름 | 국적 / 영문 성명 / 방 · 배지 자리 그대로)</div>` +
+    `<div class="cc-h"><b>칩 필터 · 묶음 머리</b><span class="cc-diff">① 칩 / ② 묶음 머리 + 수 / ③ = ① 칩 + 건수(「접수 · 3」)</span></div><div>${chipsOld()}</div><div>${groupsWire()}</div><div>${(CARD_PROPOSAL["칩 필터 · 묶음 머리"] || chipsNow)()}</div><div>${chipsNow()}</div>` +
+    ROWS.map(([t, cond, k]) => { const c = typeof k === "string" ? C[k] : k; return `<div class="cc-h"><b>${t}</b><code>${esc(cond)}</code><span class="cc-diff">${esc(diff(c))}</span></div><div>${cardOld(c)}</div><div>${cardWire(c)}</div><div>${CARD_PROPOSAL[t] ? CARD_PROPOSAL[t](c) : cardNow(c)}</div><div>${window.HB_JOURNEY.headCard(c)}</div>`; }).join("");
+
+  /* ── 방 상세 = 지금 시안 S3(아래 회색 칸 · 고객 카드 = ③ · 시술 줄 · 이 방 직원) ── */
+  const sRow = (name, ss) => `<div class="day-res-in-card hb-srow"><p><b class="hb-srow__name">${esc(name)}</b>${ss.map(([st, m]) => `<span class="day-badge day-badge--solid day-badge--gray">${st}</span><span class="cc-min">${m}분</span>`).join("")}</p></div>`;
+  const proc = (c) => (c.procs || []).map((x) => `<p class="hb-proc"><span>${esc(x.name)}</span><span class="cc-min">${esc(x.start)}</span></p>`).join("");
+  function panel(room, cs, staffRows, opt = {}) {
+    const used = opt.used ?? "사용 중";
+    return `<div class="cc-panel"><section class="day-res-req" aria-label="관리실 상세"><h3 class="day-res-req__title hb-det-title"><span>${esc(room)}</span>${used ? `<span class="day-badge day-badge--primary day-badge--solid">${used}</span>` : ""}<button type="button" class="ms-btn ms-btn--gray ms-btn--ss">닫기</button></h3>` +
+      `<div class="day-res-req__list"><p class="hb-det-sub">고객</p>${cs.map((c) => cardNow({ ...c, room }) + (c.step === "procedure" ? proc(c) : "")).join("")}${opt.hold ? `<div class="hb-slot">점유 중 · ${esc(opt.hold)}</div>` : ""}<p class="hb-det-sub">직원</p>${staffRows.join("")}</div></section></div>`;
+  }
+
+  /* ── 방 칸 = hospital-board-v2 S1 도면 칸(day-card day-card--inbox) 그대로 · 1칸 크기 ── */
+  const lineSt = (c) => `<span class="day-res-in-card__st day-res-c--${ST[c.step][1]}">${ST[c.step][0]}</span>`;
+  function cellMixed(name, cs, o = {}) {
+    cs = [...cs].sort((a, b) => b.min - a.min);
+    const empty = !cs.length && !o.hold, cap = o.cap || 1;
+    const head1 = o.headBadge && cap === 1 && cs.length === 1; // 제안: 1인 방 = 상태 배지를 이름 줄 오른쪽 끝(빈 관리실 글자 자리)으로 · 고객 줄엔 n분만
+    const job = (j, n, extra = "", one = false) => `<p class="cc-srow${one ? " cc-srow--one" : ""}"><span class="day-badge day-badge--solid day-badge--gray">${j}</span><span class="cc-sname">${esc(n)}</span>${extra}</p>`;
+    // 고객 블록 공통 규칙(사용자 확정 · design-46): 한국어 이름 볼드 + 국적 회색 / 영문 성명 / 상태 배지 큰 크기(day-badge--l) + n분 / 직무 배지 + 직원 이름(한 줄에 한 명 · 호출 중 원장 = 「호출 중」 + n분)
+    const ruleBlock = (c) => window.HB_JOURNEY.block(c); // ③ 방 칸 고객 블록 = 공용 부품(hb-journey.js · v2 도면과 같은 코드 · design-55)
+    const blocks = o.rule ? cs.map(ruleBlock).concat(o.hold ? [`<div class="hb-slot">점유 중 · ${esc(o.hold)}</div>`] : []) : cs.map((c) => `<div class="hb-cust">${o.nameBelow ? `<p class="hb-cust__n"><b>${esc(c.kname)}</b></p><p class="hb-cust__n"><span>${esc(c.full)} ${esc(c.nat)}</span></p>` : `<p class="hb-cust__n"><b>${esc(c.kname)}</b><span>${esc(c.full)} ${esc(c.nat)}</span></p>`}<p>${head1 ? "" : lineSt(c)}<span class="hb-min">${c.min}분</span></p>${staff(c) ? `<p class="hb-cust__w" title="${esc(staff(c))}"><span>${esc(staff(c))}</span></p>` : ""}${c.call ? `<p class="hb-cust__w"><span>${esc(c.call.doctor)}</span><span class="day-badge day-badge--solid day-badge--gray">호출 중</span><span class="hb-min">${c.call.min}분</span></p>` : ""}</div>`)
+      .concat(o.hold ? [`<div class="hb-slot">점유 중 · ${esc(o.hold)}</div>`] : []);
+    if (blocks.length && cap > 1) while (blocks.length < cap) blocks.push('<div class="hb-slot"></div>');
+    return `<div class="cc-cell${o.w2 ? " cc-cell--w2" : ""}"><div class="day-card day-card--inbox hb-room"><div class="day-card__head"><button type="button" class="day-card__title day-card__room"${cs.length ? "" : " disabled"}>${esc(name)}</button>${empty ? '<span class="hb-min">빈 관리실</span>' : ""}${head1 ? lineSt(cs[0]) : ""}</div><div class="day-card__scroll hb-room__body${o.w2 ? " hb-room__body--2" : ""}">${blocks.join("")}</div></div></div>`; // o.w2 = 트윈 가로 2칸(design-47) · 블록 좌우 · 빈 자리 = 오른쪽 점선 칸
+  }
+  const cellStaff = (name, names, o = {}) => `<div class="cc-cell"><div class="day-card day-card--inbox hb-room"><div class="day-card__head"><span class="day-card__title">${esc(name)}</span></div><div class="day-card__scroll hb-room__body"><div class="hb-names${o.job ? " hb-names--job" : ""}">${names.map((n) => `<p>${o.job ? `<span class="day-badge day-badge--solid day-badge--gray">${esc(o.job)}</span>` : ""}${esc(n)}</p>`).join("")}</div></div></div></div>`; // o.job = 제안 3: 이름 왼쪽 직무 배지(KOS 직무 이름)
+  const cellCust = (name, cs, o = {}) => `<div class="cc-cell"><div class="day-card day-card--inbox hb-room"><div class="day-card__head"><span class="day-card__title">${esc(name)}</span></div><div class="day-card__scroll hb-room__body">${[...cs].sort((a, b) => b.min - a.min).map((c) => `<div class="hb-cust hb-cust--line"><p><b class="hb-cust__k">${esc(c.kname)}</b>${o.pay && c.due > 0 ? '<span class="day-badge day-badge--red day-badge--outline">수납 필요</span>' : ""}${lineSt(c)}<span class="hb-min">${c.min}분</span></p></div>`).join("")}</div></div></div>`;
+  const DESK = B.customers.filter((c) => c.room === "접수대기");
+  /* ── ① 기획안 = 와이어 v4 방 칸(survey §1-2 · §1-3) — 관리실 상자(이름 줄 + 카드 3단) · 트윈 = 가로 2칸 · 데스크 = 도면 밖 묶음. 부품 = 우리 카드(day-res-in-card) · 배지(day-badge) ── */
+  const wCard = (c, o = {}) => `<div class="day-res-in-card cc-w"><span class="ms-row"><strong class="ms-t-heading-md">${esc(c.kname)}</strong><span class="ms-t-body">${esc(c.full)}</span><span class="ms-t-caption">${esc(c.nat)}</span></span>` +
+    `<div class="ms-row"><span class="day-badge day-badge--solid" style="color: var(${ST[c.step][2]})">${ST[c.step][0]}</span><span class="ms-t-body">${c.min}분</span></div>` +
+    (!o.noStaff && staff(c) ? `<div class="ms-t-body cc-w-staff">${esc(staff(c))}</div>` : "") + "</div>";
+  const wSlot = (txt) => `<div class="cc-wslot">${txt ? `<span class="ms-t-body">${esc(txt)}</span><span class="ms-t-caption">(문구 미정)</span>` : ""}</div>`;
+  function wRoom(name, inner, o = {}) {
+    return `<div class="cc-wroom${o.twin ? " cc-wroom--twin" : ""}"><div class="ms-row"><button type="button" class="cc-wname"${o.disabled ? " disabled" : ""}>${esc(name)}</button>${o.note ? `<span class="ms-t-body ms-muted">${esc(o.note)}</span>` : ""}</div>${o.twin ? `<div class="cc-wtwin">${inner}</div>` : inner}</div>`;
+  }
+  const wDesk = (cs) => `<div class="cc-wdesk"><div class="ms-row" style="justify-content: space-between"><span class="ms-t-heading-sm" style="font-weight:600">데스크</span><span class="ms-t-body">${cs.length}</span></div>${[...cs].sort((a, b) => b.min - a.min).map((c) => wCard(c, { noStaff: true })).join("")}</div>`;
+  const NONE = '<div class="cc-none">기획 없음</div>';
+  const WIRE3 = "기획 = 관리실 상자 · 카드 3단(이름 3종 크게 / 상태 · n분 / 실장 · 원장) · 변경안 = 도면 1칸 안 3줄 · 성명 · 국적 · 실장 줄 말줄임";
+
+  /* ── 방 칸 표 — 줄 하나 = { t 상태, cond 조건, diff 다른 칸, plan ① 기획안, now ② 변경안 }. 변경안을 바꿀 땐 그 줄의 now 만 고친다 ── */
+  const CELL_ROWS = [
+    /* ── 줄: 빈 관리실 ── */
+    { t: "빈 관리실", cond: "룸 타입 혼합 ∧ 고객 0 ∧ 점유 0 → 이름 비활성", diff: "같음(이름 비활성 + 빈 관리실)",
+      plan: () => wRoom("A-룸6", "", { disabled: true, note: "빈 관리실" }),
+      now: () => cellMixed("A-룸6", []) },
+    /* ── 줄: 접수(방 있음) ── */
+    { t: "접수(방 있음)", cond: "flow_step = 접수 ∧ visit.room_id = 이 방", diff: "기획 = 접수 고객은 데스크(방 칸에 안 나옴) · 방 있는 접수는 기획에 없음",
+      plan: () => NONE,
+      now: () => cellMixed("A-룸1", [{ ...C["사토 리코"], counselor: null }]) },
+    /* ── 줄: 상담 대기 ── */
+    { t: "상담 대기", cond: "flow_step = 상담 대기 ∧ visit.room_id = 이 방 · 실장 = 배정 상담사", diff: WIRE3,
+      plan: () => wRoom("A-룸1", wCard(C["다나카 유이"])),
+      now: () => cellMixed("A-룸1", [C["다나카 유이"]]) },
+    /* ── 줄: 상담 진행(실장만) ── */
+    { t: "상담 진행(실장만)", cond: "flow_step = 상담 진행 ∧ 원장 상담 수락 없음", diff: WIRE3,
+      plan: () => wRoom("A-룸4", wCard({ ...C["존슨 에밀리"], call: null })),
+      now: () => cellMixed("A-룸4", [{ ...C["존슨 에밀리"], call: null }]) },
+    /* ── 줄: 상담 진행(실장 + 원장) ── */
+    { t: "상담 진행(실장 + 원장)", cond: "flow_step = 상담 진행 ∧ 원장 호출 수락 → 그 방에서 원장 상담", diff: WIRE3,
+      plan: () => wRoom("A-룸2", wCard(C["왕 리나"])),
+      now: () => cellMixed("A-룸2", [C["왕 리나"]]) },
+    /* ── 줄: 시술 대기 ── */
+    { t: "시술 대기", cond: "flow_step = 시술 대기 ∧ visit.room_id = 이 방", diff: WIRE3 + " · 기획 시술 대기 견본은 실장 줄 없음",
+      plan: () => wRoom("A-룸3", wCard(C["응우옌 티 마이"], { noStaff: true })),
+      now: () => cellMixed("A-룸3", [C["응우옌 티 마이"]]) },
+    /* ── 줄: 원장 호출 중 ── */
+    { t: "원장 호출 중", cond: "doctor_call 지정 원장 ∧ 미수락 · 이 방 고객", diff: "기획 v4 방 칸엔 호출 없음(v1 만 「원장 호출 중 {n}분」) · 변경안 = 「{이름} [호출 중] n분」 줄",
+      plan: () => NONE,
+      now: () => cellMixed("A-룸4", [C["존슨 에밀리"]]) },
+    /* ── 줄: 시술 진행 ── */
+    { t: "시술 진행", cond: "flow_step = 시술 진행 · 원장 = 진행 중 시술 줄 담당", diff: WIRE3 + " · 견본용 원장 = 김하준",
+      plan: () => wRoom("A-시술실2", wCard({ ...C["탄 웨이"], doctors: ["김하준"], present: [{ job: "원장", name: "김하준" }, { job: "피부관리", name: "김아라" }] })),
+      now: () => cellMixed("A-시술실2", [{ ...C["탄 웨이"], doctors: ["김하준"], present: [{ job: "원장", name: "김하준" }, { job: "피부관리", name: "김아라" }] }]) },
+    /* ── 줄: 트윈 2자리(하나 빔) ── */
+    { t: "트윈 2자리(하나 빔)", cond: "room.capacity = 2 ∧ 고객 1 → 빈 침대 = 빈 점선 칸", diff: "기획 = 가로 2칸 · 카드 옆 빈 점선 칸 / 변경안 = 1칸 안 세로",
+      plan: () => wRoom("A-트윈 1-1", wCard(C["리 메이"]) + wSlot(""), { twin: true }),
+      now: () => cellMixed("A-트윈 1-1", [C["리 메이"]], { cap: 2 }) },
+    /* ── 줄: 트윈 2자리(둘 다) ── */
+    { t: "트윈 2자리(둘 다)", cond: "room.capacity = 2 ∧ 고객 2 · 진행 시간 긴 순", diff: "기획 = 가로 2칸 · 카드 둘 나란히 / 변경안 = 1칸 안 세로 둘",
+      plan: () => wRoom("B-트윈2-1", wCard(C["스즈키 미오"]) + wCard(C["야마모토 나나"]), { twin: true }),
+      now: () => cellMixed("B-트윈2-1", [C["스즈키 미오"], C["야마모토 나나"]], { cap: 2 }) },
+    /* ── 줄: 점유 중 ── */
+    { t: "점유 중", cond: "점유 유지 — 시술 현황 「점유 이동」으로 다른 방에 간 고객의 원래 방 · 점유 칸만이면 이름 비활성", diff: "같음(점선 칸 「점유 중 · {이름}」 · 기획 문구 미정)",
+      plan: () => wRoom("A-룸5", wSlot("점유 중 · 탄 웨이"), { disabled: true }),
+      now: () => cellMixed("A-룸5", [], { hold: "탄 웨이" }) },
+    /* ── 줄: 귀가 대기만 남음(→ 빠짐) ── */
+    { t: "귀가 대기만 남음(→ 빠짐)", cond: "flow_step = 귀가 대기 → 원래 방에서 빠지고 고객 타입 방(내원 상태 ∋ 귀가 대기)으로", diff: "기획 = 귀가 전까지 방에 남고 이름 옆 「귀가 대기」 · 결정 ⑤ = 방에서 빠져 접수대기로",
+      plan: () => wRoom("A-회복실1", wCard(C["이토 아야"]), { note: "귀가 대기" }),
+      now: () => `<div class="cc-pair">${cellMixed("A-회복실1", [])}<span class="cc-arrow">→</span>${cellCust("접수대기", [C["이토 아야"]])}</div>` },
+    /* ── 줄: 직원 방(의국 · 출근자) ── */
+    { t: "직원 방(의국 · 출근자)", cond: "룸 타입 직원(배치 직무 원장) · 오늘 출근 ∧ 자리 비움 아님 ∧ 다른 방 응대 중 아님", diff: "기획 = 직원 칸 없음(결정 ① 로 더함)",
+      plan: () => NONE,
+      now: () => cellStaff("의국", ["김하준", "강태윤"]) },
+    /* ── 줄: 직원 방(비었을 때) ── */
+    { t: "직원 방(비었을 때)", cond: "출근 원장 모두 자리 비움이거나 다른 방에서 상담 · 시술 · 호출 중", diff: "기획 = 직원 칸 없음 · 빈 칸 글자 없음",
+      plan: () => NONE,
+      now: () => cellStaff("의국", []) },
+    /* ── 줄: 직원 방(상담데스크) ── */
+    { t: "직원 방(상담데스크)", cond: "룸 타입 직원(배치 직무 상담실장) · 자리 비움 아님 ∧ 다른 방에서 상담 · 시술 중 아님", diff: "기획 = 직원 칸 없음",
+      plan: () => NONE,
+      now: () => cellStaff("상담데스크", ["김다은"]) },
+    /* ── 줄: 직원 방(코디데스크) ── */
+    { t: "직원 방(코디데스크)", cond: "룸 타입 직원(배치 직무 코디) · 자리 비움(김예린) 빠짐", diff: "기획 = 직원 칸 없음",
+      plan: () => NONE,
+      now: () => cellStaff("코디데스크", ["김보람", "김하린"]) },
+    /* ── 줄: 고객 방(접수대기 · 여럿 · 스크롤) ── */
+    { t: "고객 방(접수대기 · 여럿 · 스크롤)", cond: "룸 타입 고객(내원 상태 접수 · 귀가 대기) · 정원 20 · 칸보다 많으면 칸 안 스크롤", diff: "기획 = 도면 밖 「데스크 {n}」 묶음 · 고객마다 카드 / 변경안 = 도면 안 1칸 · 고객 한 줄씩",
+      plan: () => wDesk(DESK),
+      now: () => cellCust("접수대기", DESK) },
+  ];
+
+  CELL_PROPOSAL = {
+    /* ── 제안: 접수(방 있음) ── */
+    "접수(방 있음)": { diff: HEAD, draw: () => cellMixed("A-룸1", [{ ...C["사토 리코"], counselor: null }], P1) },
+    /* ── 제안: 상담 대기 ── */
+    "상담 대기": { diff: HEAD, draw: () => cellMixed("A-룸1", [C["다나카 유이"]], P1) },
+    /* ── 제안: 상담 진행(실장만) ── */
+    "상담 진행(실장만)": { diff: HEAD, draw: () => cellMixed("A-룸4", [{ ...C["존슨 에밀리"], call: null }], P1) },
+    /* ── 제안: 상담 진행(실장 + 원장) ── */
+    "상담 진행(실장 + 원장)": { diff: HEAD, draw: () => cellMixed("A-룸2", [C["왕 리나"]], P1) },
+    /* ── 제안: 시술 대기 ── */
+    "시술 대기": { diff: HEAD, draw: () => cellMixed("A-룸3", [C["응우옌 티 마이"]], P1) },
+    /* ── 제안: 원장 호출 중 ── */
+    "원장 호출 중": { diff: HEAD + " · 호출 받은 원장은 아직 방에 없음 → 방 칸에 안 나옴(의국에 남음)", draw: () => cellMixed("A-룸4", [C["존슨 에밀리"]], P1) },
+    /* ── 제안: 시술 진행 ── */
+    "시술 진행": { diff: HEAD + " · 견본 = 원장 없이 피부관리가 시작(김아라)", draw: () => cellMixed("A-시술실2", [C["탄 웨이"]], P1) },
+    /* ── 제안: 트윈 2자리(하나 빔) — 제안 2 만 ── */
+    "트윈 2자리(하나 빔)": { diff: NAME2, draw: () => cellMixed("A-트윈 1-1", [C["리 메이"]], { cap: 2, rule: true, w2: true }) },
+    /* ── 제안: 트윈 2자리(둘 다) — 제안 2 만 ── */
+    "트윈 2자리(둘 다)": { diff: NAME2, draw: () => cellMixed("B-트윈2-1", [C["스즈키 미오"], C["야마모토 나나"]], { cap: 2, rule: true, w2: true }) },
+    /* ── 제안: 직원 방(의국 · 출근자) — 제안 3 ── */
+    "직원 방(의국 · 출근자)": { diff: JOB3, draw: () => cellStaff("의국", ["김하준", "강태윤"], { job: "원장" }) },
+    /* ── 제안: 직원 방(비었을 때) — 제안 3(이름이 없어 배지도 없음 · 모양 규칙만 같음) ── */
+    /* ── 확정안: 고객 방 줄 = 「수납 필요」 배지(구현 hospital_board_plan.html — 고객 탭 카드와 같은 판정 payment_due) ── */
+    "귀가 대기만 남음(→ 빠짐)": { diff: "= ② + 접수대기 줄 「수납 필요」(있을 때)", draw: () => `<div class="cc-pair">${cellMixed("A-회복실1", [])}<span class="cc-arrow">→</span>${cellCust("접수대기", [C["이토 아야"]], { pay: true })}</div>` },
+    "고객 방(접수대기 · 여럿 · 스크롤)": { diff: "= ② + 줄마다 「수납 필요」(있을 때 · 이름 뒤 · 고객 탭 카드와 같은 판정)", draw: () => cellCust("접수대기", DESK, { pay: true }) },
+    "직원 방(상담데스크)": { diff: JOB3, draw: () => cellStaff("상담데스크", ["김다은"], { job: "상담실장" }) },
+    "직원 방(코디데스크)": { diff: JOB3, draw: () => cellStaff("코디데스크", ["김보람", "김하린"], { job: "코디" }) },
+    "직원 방(비었을 때)": { diff: JOB3 + " · 비었을 때는 글자 · 배지 없음(그림 = ②)", draw: () => cellStaff("의국", [], { job: "원장" }) },
+  };
+  document.getElementById("cc-cell-grid").innerHTML =
+    `<div class="cc-h cc-ch"></div><div class="cc-ch">① 기획안</div><div class="cc-ch">② 변경안(앞 판 · 구현 전)</div><div class="cc-ch">③ 확정안(12-08)</div>` +
+    CELL_ROWS.map((r) => { const pr = CELL_PROPOSAL[r.t]; return `<div class="cc-h"><b>${r.t}</b><code>${esc(r.cond)}</code><span class="cc-diff">${esc(r.diff + " / ③ 제안: " + (pr ? pr.diff : "= ②"))}</span></div><div>${r.plan()}</div><div>${r.now()}</div><div>${(pr ? pr.draw : r.now)()}</div>`; }).join("");
+
+  /* ── 방 상세 표 — ① 기획안 = 와이어 v4 관리실 상세 S3(survey §1-6): 머리 [닫기] {이름} [사용 중] · 고객(카드 3단 + 시술 줄) · 직원(이름 + 상태 배지 + n분) ── */
+  const wStaff = (rows) => rows.map(([n, ss]) => `<div class="cc-wsrow"><strong class="ms-t-body">${esc(n)}</strong>${ss.map(([st, m]) => `<span class="day-badge day-badge--solid day-badge--gray">${st}</span><span class="ms-t-body" style="font-weight:400">${m}분</span>`).join("")}</div>`).join("");
+  const wProc = (c) => c.step === "procedure" ? (c.procs || []).map((x) => `<div class="ms-row cc-wproc"><span class="ms-t-body" style="font-weight:400">${esc(x.name)}</span><span class="ms-t-caption">${esc(x.start)}</span></div>`).join("") : "";
+  function wPanel(name, cs, staffRows, o = {}) {
+    const used = o.used ?? '<span class="day-badge day-badge--primary day-badge--solid">사용 중</span>';
+    return `<div class="cc-wpanel"><div class="ms-row"><button type="button" class="ms-btn ms-btn--gray ms-btn--ss">닫기</button><span class="ms-t-heading-sm" style="font-weight:600">${esc(name)}</span>${used}</div>` +
+      `<div class="cc-wsec"><span class="ms-t-heading-sm" style="font-weight:600">고객</span>${[...cs].sort((a, b) => b.min - a.min).map((c) => wCard(c) + wProc(c)).join("")}</div>` +
+      `<div class="cc-wsec"><span class="ms-t-heading-sm" style="font-weight:600">직원</span>${wStaff(staffRows)}</div></div>`;
+  }
+  const BASE = "고객 카드 = ③ 합친 카드(기획 = 3단 · 금액 없음) · [닫기] 오른쪽(기획 = 이름 앞)";
+  const SHUT = '<div class="cc-shut">열리지 않음</div>';
+  // 직원 줄 데이터 — 같은 줄 ① · ② 가 같이 쓴다
+  const S_KS = [["김서윤", [["상담 중", 6]]]], S_JH = [["김지안", [["상담 중", 12]]], ["김하준", [["상담 중", 12]]]];
+  const S_CALL = [["김서윤", [["상담 중", 6]]], ["강태윤", [["호출 중", 3]]]], S_PROC = [["김하준", [["시술 중", 8]]]], S_TWIN = [["강태윤", [["시술 중", 24]]]];
+  const now = (name, cs, st, o) => panel(name, cs, st.map(([n, ss]) => sRow(n, ss)), o);
+  const JOHNSON = { ...C["존슨 에밀리"], call: null }, WANG_PAY = { ...C["왕 리나"], amount: 1210000, due: 1210000 }, TAN_DR = { ...C["탄 웨이"], doctors: ["김하준"], present: [{ job: "원장", name: "김하준" }, { job: "피부관리", name: "김아라" }] };
+
+  /* ── 방 상세 표 — 줄 하나 = { t, cond, diff, plan ① 기획안, now ② 변경안 }. 변경안을 바꿀 땐 그 줄의 now 만 고친다 ── */
+  const ROOM_ROWS = [
+    /* ── 줄: 상담 대기 ── */
+    { t: "상담 대기", cond: "flow_step = 상담 대기 ∧ visit.room_id = 이 방 · 직원 없음(실장 배정만)", diff: BASE,
+      plan: () => wPanel("A-룸1", [C["다나카 유이"]], []),
+      now: () => now("A-룸1", [C["다나카 유이"]], []) },
+    /* ── 줄: 상담 진행(실장만) ── */
+    { t: "상담 진행(실장만)", cond: "flow_step = 상담 진행 ∧ 원장 상담 수락 없음 · 직원 = 이 방에서 상담 중인 실장", diff: BASE,
+      plan: () => wPanel("A-룸4", [JOHNSON], S_KS),
+      now: () => now("A-룸4", [JOHNSON], S_KS) },
+    /* ── 줄: 상담 진행(실장 + 원장 — 원장 상담 중) ── */
+    { t: "상담 진행(실장 + 원장 — 원장 상담 중)", cond: "flow_step = 상담 진행 ∧ 원장 호출 수락 · 직원 = 상담 중 실장 + 그 방에서 상담 중인 원장", diff: BASE,
+      plan: () => wPanel("A-룸2", [C["왕 리나"]], S_JH),
+      now: () => now("A-룸2", [C["왕 리나"]], S_JH) },
+    /* ── 줄: 상담 진행 + 수납 추가 ── */
+    { t: "상담 진행 + 수납 추가", cond: "flow_step = 상담 진행 ∧ 금액 > 0 · 직원 = 상담 중 실장 + 그 방에서 상담 중인 원장", diff: BASE + " · 변경안 = 금액 3줄 + 수납 필요 배지(기획 상세 카드엔 금액 없음)",
+      plan: () => wPanel("A-룸2", [WANG_PAY], S_JH),
+      now: () => now("A-룸2", [WANG_PAY], S_JH) },
+    /* ── 줄: 시술 대기 ── */
+    { t: "시술 대기", cond: "flow_step = 시술 대기 · 원장 호출 전", diff: BASE,
+      plan: () => wPanel("A-룸3", [C["응우옌 티 마이"]], []),
+      now: () => now("A-룸3", [C["응우옌 티 마이"]], []) },
+    /* ── 줄: 원장 호출 중 ── */
+    { t: "원장 호출 중", cond: "doctor_call 지정 원장 ∧ 미수락 · 이 방 고객", diff: BASE,
+      plan: () => wPanel("A-룸4", [C["존슨 에밀리"]], S_CALL),
+      now: () => now("A-룸4", [C["존슨 에밀리"]], S_CALL) },
+    /* ── 줄: 시술 진행 ── */
+    { t: "시술 진행", cond: "flow_step = 시술 진행 · 진행 중 시술 줄(이름 · 시작 시각) · 담당 원장 시술 중", diff: BASE + " · 견본용 원장 = 김하준",
+      plan: () => wPanel("A-시술실2", [TAN_DR], S_PROC),
+      now: () => now("A-시술실2", [TAN_DR], S_PROC) },
+    /* ── 줄: 트윈 2명(상태 다름) ── */
+    { t: "트윈 2명(상태 다름)", cond: "room.capacity = 2 ∧ 고객 2 · 진행 시간 긴 순", diff: BASE,
+      plan: () => wPanel("B-트윈2-1", [C["스즈키 미오"], C["야마모토 나나"]], S_TWIN),
+      now: () => now("B-트윈2-1", [C["스즈키 미오"], C["야마모토 나나"]], S_TWIN) },
+    /* ── 줄: 점유 중 ── */
+    { t: "점유 중", cond: "점유 유지 — 다른 방으로 옮긴 고객의 원래 침대(이 방엔 고객 1 + 점유 칸)", diff: BASE + " · 변경안 = 점유 칸(기획 상세엔 없음 · 도면엔 있음)",
+      plan: () => wPanel("A-트윈 1-1", [C["리 메이"]], []),
+      now: () => now("A-트윈 1-1", [C["리 메이"]], [], { hold: "탄 웨이" }) },
+    /* ── 줄: 귀가 대기만 남음 ── */
+    { t: "귀가 대기만 남음", cond: "고객 모두 flow_step = 귀가 대기(결정 ⑤ = 귀가 대기는 방에서 빠짐)", diff: BASE + " · 변경안 = 머리 배지 비움(기획 = 사용 중 · 귀가 대기 · 문구 미정)",
+      plan: () => wPanel("A-회복실1", [C["이토 아야"]], [], { used: '<span class="day-badge day-badge--primary day-badge--solid">사용 중 · 귀가 대기</span><span class="ms-t-caption">(문구 미정)</span>' }),
+      now: () => now("A-회복실1", [C["이토 아야"]], [], { used: "" }) },
+    /* ── 줄: 빈 관리실 ── */
+    { t: "빈 관리실", cond: "고객 0 ∧ 점유 0 → 이름 비활성", diff: "같음(열리지 않음)",
+      plan: () => SHUT,
+      now: () => SHUT },
+  ];
+  /* ── #rooms ③ 제안(design-48): 직원 = 지금 그 방에 있는 사람(직무 배지) · 호출 원장 = 파란 「호출 n분」 · 그 아래 「담당자」 = 담당 실장 · 담당 원장(이력) ── */
+  const nowRows = (cs) => cs.flatMap((c) => (c.present || []).map((x) => `<div class="day-res-in-card hb-srow"><p><b class="hb-srow__name">${esc(x.name)}</b><span class="day-badge day-badge--solid day-badge--gray">${esc(x.job)}</span></p></div>`)
+    .concat(c.call ? [`<div class="day-res-in-card hb-srow"><p><b class="hb-srow__name">${esc(c.call.doctor)}</b><span class="day-badge day-badge--solid day-badge--gray">원장</span>${callBadge(c.call.min)}</p></div>`] : []));
+
+  const NOWDIFF = "고객마다 카드 → 오더 메모 → 시술 목록(시술 현황 부품) → 담당자 로그(사람만: 상담 [실장] · 원장 상담 [원장] · 시술 [원장] 나열) · 시술 줄마다 담당 원장 · 직원 = 지금 그 방에 있는 사람(직무 배지) · 호출 원장 = 파란 「호출 n분」";
+  /* ── #rooms ③ 제안(design-49) = 고객 여정 기록표(조회 전용) — 공용 부품 design/hb-journey.js(HB_JOURNEY.panel · v2 S3 와 같은 것). 고객마다 고객 · 상담 · 시술 · 직원 ── */
+  const JDIFF = "사이드 셋째 탭 「상세」(방 누르면 생김 · 사이드 전체 높이 · 직원 / 고객 탭이나 닫기면 사라짐) · 고객 여정 기록표(조회 전용 · 원내 현황 전용 hb-j 부품) — 고객마다 섹션 고객 · 상담 · 시술 · 직원 · 줄 앞 시각 HH:MM · 강조 = 이름 · 시술 이름 · 지금 상태 · 담당자 섹션 없음";
+  const SIDE_TABS = '<div class="day-res-side__tabs"><div class="day-tabs day-tabs--header" role="tablist"><button type="button" class="day-tab" role="tab" aria-selected="false">직원</button><button type="button" class="day-tab" role="tab" aria-selected="false">고객</button><button type="button" class="day-tab" role="tab" aria-selected="true">상세</button></div></div>'; // 방 상세 = 사이드 셋째 탭 「상세」(design-55)
+  const jp = (name, cs, o = {}) => `<div class="cc-panel cc-panel--tab">${SIDE_TABS}${window.HB_JOURNEY.panel(name, cs, { staffState: B.staffState, ...o })}</div>`;
+  ROOM_PROPOSAL = {
+    /* ── 제안: 상담 대기 ── */
+    "상담 대기": { diff: JDIFF, draw: () => jp("A-룸1", [C["다나카 유이"]]) },
+    /* ── 제안: 상담 진행(실장만) ── */
+    "상담 진행(실장만)": { diff: JDIFF, draw: () => jp("A-룸4", [JOHNSON]) },
+    /* ── 제안: 상담 진행(실장 + 원장 — 원장 상담 중) ── */
+    "상담 진행(실장 + 원장 — 원장 상담 중)": { diff: JDIFF, draw: () => jp("A-룸2", [C["왕 리나"]]) },
+    /* ── 제안: 상담 진행 + 수납 추가 ── */
+    "상담 진행 + 수납 추가": { diff: JDIFF, draw: () => jp("A-룸2", [WANG_PAY]) },
+    /* ── 제안: 시술 대기 ── */
+    "시술 대기": { diff: JDIFF, draw: () => jp("A-룸3", [C["응우옌 티 마이"]]) },
+    /* ── 제안: 원장 호출 중 ── */
+    "원장 호출 중": { diff: JDIFF, draw: () => jp("A-룸4", [C["존슨 에밀리"]]) },
+    /* ── 제안: 시술 진행 ── */
+    "시술 진행": { diff: JDIFF + " · 견본 = 원장 없이 피부관리가 시작(김아라)", draw: () => jp("A-시술실2", [C["탄 웨이"]]) },
+    /* ── 제안: 트윈 2명(상태 다름) ── */
+    "트윈 2명(상태 다름)": { diff: JDIFF, draw: () => jp("B-트윈2-1", [C["스즈키 미오"], C["야마모토 나나"]]) },
+    /* ── 제안: 점유 중 ── */
+    "점유 중": { diff: JDIFF + " · 점유 칸", draw: () => jp("A-트윈 1-1", [C["리 메이"]], { hold: "탄 웨이" }) },
+    /* ── 제안: 귀가 대기만 남음 ── */
+    "귀가 대기만 남음": { diff: JDIFF + " · 귀가 대기 = 지금 있는 직원 없음 · 머리 배지 비움", draw: () => jp("A-회복실1", [C["이토 아야"]], { used: "" }) },
+  };
+
+  document.getElementById("cc-room-grid").innerHTML =
+    `<div class="cc-h cc-ch"></div><div class="cc-ch">① 기획안</div><div class="cc-ch">② 변경안</div><div class="cc-ch">③ 제안</div>` +
+    ROOM_ROWS.map((r) => { const pr = ROOM_PROPOSAL[r.t]; return `<div class="cc-h"><b>${r.t}</b><code>${esc(r.cond)}</code><span class="cc-diff">${esc(r.diff + " / ③ 제안: " + (pr ? pr.diff : "= ②"))}</span></div><div>${r.plan()}</div><div>${r.now()}</div><div>${(pr ? pr.draw : r.now)()}</div>`; }).join("");
+
+
+  /* ════ 직원 탭(#staff · design-57) — 데이터 원천 = 구현 정책(hospital_board.py)과 같은 규칙 ════
+     상태 = 상담 중(상담 진행 고객의 실장 · 원장 상담 원장) · 시술 중(시술 진행 고객에 붙은 사람) · 호출 중(지정 호출 · 미수락 · 전체 호출 = 안 붙음) · 자리 비움
+     위치(StaffRowData.location) = 자리 비움 → 없음 · 응대 중(상담 · 시술) → 그 방 · 아니면 그 직무가 배치된 직원 방 · 없으면 없음(간호 · 피부관리 · 총괄실장)
+     ① 지금 구현(hb-fix-1 전) = 1줄 이름 + 배지(없으면 「근무 중」) · 2줄 응대 방(room_title · 응대 중일 때만) */
+  const JOB_ROOM = { 원장: "의국", 상담실장: "상담데스크", 코디: "코디데스크" }; // rooms-data.js 직원 타입 배치 직무
+  function sState(p) {
+    if (p.away != null) return { badges: [["자리 비움", p.away]], loc: null, busyRoom: null, away: true };
+    const busy = [];
+    B.customers.forEach((c) => {
+      if (c.step === "consultation" && (c.counselor === p.name || c.doctors.includes(p.name))) busy.push(["상담 중", c.min, c.room]);
+      if (c.step === "procedure" && (c.present || []).some((x) => x.name === p.name)) busy.push(["시술 중", c.min, c.room]);
+    });
+    const b = busy[0] || null, call = B.customers.find((c) => c.call && c.call.doctor === p.name);
+    const badges = (b ? [[b[0], b[1]]] : []).concat(call ? [["호출 중", call.call.min]] : []);
+    return { badges, loc: b ? b[2] : JOB_ROOM[p.job] || null, busyRoom: b ? b[2] : null, away: false, busy: !!b };
+  }
+  const gBadge = (t) => `<span class="day-badge day-badge--solid day-badge--gray">${esc(t)}</span>`;
+  const pairs = (bs) => bs.map(([t, m]) => `<span class="cc-spair">${gBadge(t)}<span class="cc-min">${m}분</span></span>`).join("");
+  const sBtn = (st) => st.away ? '<button type="button" class="ms-btn ms-btn--outline ms-btn--ss">복귀</button>' : `<button type="button" class="ms-btn ms-btn--gray ms-btn--ss"${st.busy ? " disabled" : ""}>자리 비움</button>`;
+  // ① 지금 구현(hb-fix-1 전 · HEAD hospital_board_side.html)
+  const sRowOld = (p, st) => `<div class="day-res-in-card cc-srow"><div class="cc-srow__c"><p><b class="cc-srow__name">${esc(p.name)}</b>${st.badges.length ? pairs(st.badges) : gBadge("근무 중")}</p>${st.busyRoom ? `<p class="day-res-in-card__l">${esc(st.busyRoom)}</p>` : ""}</div>${sBtn(st)}</div>`;
+  // ② 확정안 = 늘 2줄 — 1줄 이름 · 위치 / 2줄 [상태] n분(여럿이면 나란히 · 없으면 빈 줄 · 높이 그대로) · 「근무 중」 없음
+  const sRowNew = (p, st) => `<div class="day-res-in-card cc-srow"><div class="cc-srow__c"><p><b class="cc-srow__name">${esc(p.name)}</b>${st.loc ? `<span class="cc-srow__loc">· ${esc(st.loc)}</span>` : ""}</p><p class="cc-srow__st">${pairs(st.badges)}</p></div>${sBtn(st)}</div>`;
+  const SIDE2 = (on) => `<div class="day-res-side__tabs"><div class="day-tabs day-tabs--header" role="tablist">${["직원", "고객"].map((t) => `<button type="button" class="day-tab" role="tab" aria-selected="${t === on}">${t}</button>`).join("")}</div></div>`;
+  const staffTab = (row) => `<div class="cc-side">${SIDE2("직원")}<div class="day-res-in">${B.jobs.map((j) => { const ps = B.staff.filter((p) => p.job === j); return ps.length ? `<div class="cc-grp"><h3 class="day-res-req__title">${esc(j)}<b>${ps.length}</b></h3>${ps.map((p) => row(p, sState(p))).join("")}</div>` : ""; }).join("")}</div></div>`;
+  const P = Object.fromEntries(B.staff.map((p) => [p.name, p]));
+  const CALL_ONLY = { name: "강태윤", job: "원장" }; // 견본: 시술 끝난 뒤 호출만 받은 원장(존슨 에밀리 · A-룸4 지정 호출 3분)
+  const one = (p, st, row) => `<div class="cc-one">${row(p, st)}</div>`;
+  const STAFF_ROWS = [
+    ["위치만 — 의국(원장)", "원장 · 응대 없음 · 호출 없음 → 직원 방 「의국」", { name: "김하준", job: "원장" }, { badges: [], loc: "의국", busyRoom: null, away: false, busy: false }],
+    ["위치만 — 상담데스크", "상담실장 · 응대 없음 → 「상담데스크」(상담 대기 배정만이면 응대 아님)", P["김다은"], null],
+    ["위치만 — 코디데스크", "코디 → 「코디데스크」", P["김보람"], null],
+    ["위치 없음 — 간호", "배치된 직원 방 없음 · 응대 없음 → 1줄 이름만 · 2줄 빈 줄", P["김은솔"], null],
+    ["위치 없음 — 피부관리", "배치된 직원 방 없음 · 응대 없음", P["김봄이"], null],
+    ["상담 중", "상담 진행 고객의 실장 → 위치 = 그 방", P["김서윤"], null],
+    ["시술 중(원장)", "시술 진행 · 시술 원장 → 위치 = 그 방", { name: "강태윤", job: "원장" }, { badges: [["시술 중", 24]], loc: "B-트윈2-1", busyRoom: "B-트윈2-1", away: false, busy: true }],
+    ["시술 중(간호 · 피부관리)", "시술 진행 · 시작한 간호/피부관리 → 위치 = 그 방", P["김아라"], null],
+    ["호출(지정)", "지정 호출 · 미수락 · 원장은 아직 방에 없음 → 위치 = 직원 방 「의국」 · 전체 호출은 안 붙음", CALL_ONLY, { badges: [["호출 중", 3]], loc: "의국", busyRoom: null, away: false, busy: false }],
+    ["자리 비움", "자리 비움 → 위치 없음 · [복귀]", P["김예린"], null],
+    ["상담 중 + 호출(배지 둘)", "원장 상담 중에 다른 방 지정 호출 → 위치 = 응대 방 · 배지 둘 나란히", P["김하준"], null],
+  ];
+  document.getElementById("cc-staff-grid").innerHTML =
+    `<div class="cc-h cc-ch"></div><div class="cc-ch">① 지금 구현(hb-fix-1 전)</div><div class="cc-ch">② 확정안(12-08 · 늘 2줄)</div>` +
+    `<div class="cc-h"><b>직원 탭 전체</b><code>사이드 「직원」 탭 · KOS 직무 묶음 · 지금 ≈ 14:30 가짜 데이터</code><span class="cc-diff">② = 1줄 이름 · 위치 / 2줄 [상태] n분 · 「근무 중」 없음 · [자리 비움] · [복귀] 오른쪽 그대로</span></div><div>${staffTab(sRowOld)}</div><div>${staffTab(sRowNew)}</div>` +
+    STAFF_ROWS.map(([t, cond, p, fix]) => { const st = fix || sState(p); return `<div class="cc-h"><b>${esc(t)}</b><code>${esc(cond)}</code></div><div>${one(p, st, sRowOld)}</div><div>${one(p, st, sRowNew)}</div>`; }).join("");
+
+
+  /* ════ 카드 3벌 비교(#three · design-58b) — 지금 확정된 꼴(v22) 그대로 나란히 · 같은 고객 한 줄 ════
+     ① 방 상세 고객 카드 = headCard 에 방 줄 없음(상세 제목에 방) · ② 방 칸 = HB_JOURNEY.block(cellMixed rule) · ③ 고객 탭 = headCard(방 줄 · 접수 = 예약 시각 / 접수대기) */
+  const NOPLAN = '<span class="cc-3none">도면에 안 나옴</span>';
+  const three1 = (c) => `<div class="cc-3box"><section class="day-res-req"><div class="day-res-req__list">${window.HB_JOURNEY.headCard({ ...c, reserved: null }, null)}</div></section></div>`;
+  const three3 = (c) => `<div class="cc-3box">${window.HB_JOURNEY.headCard(c)}</div>`;
+  const THREE = [
+    ["접수", C["사토 리코"], null],
+    ["상담 대기", C["다나카 유이"], "A-룸1"],
+    ["상담 진행(실장)", JOHNSON, "A-룸4"],
+    ["상담 진행(실장 + 원장)", C["왕 리나"], "A-룸2"],
+    ["상담 진행 + 수납 필요", { ...JOHNSON, amount: 990000, due: 990000 }, "A-룸4"],
+    ["시술 대기 + 수납 필요", C["응우옌 티 마이"], "A-룸3"],
+    ["시술 진행(원장)", C["스즈키 미오"], "B-트윈2-1"],
+    ["시술 진행(간호 · 피부관리)", C["탄 웨이"], "A-시술실2"],
+    ["귀가 대기", C["이토 아야"], null],
+  ];
+  document.getElementById("cc-three-grid").innerHTML =
+    `<div class="cc-h cc-ch"></div><div class="cc-ch">방 상세 고객 카드(사이드 「상세」 탭)</div><div class="cc-ch">방 칸 고객 블록(도면)</div><div class="cc-ch">고객 탭 · 예약 현황 원내 현황 카드</div>` +
+    THREE.map(([t, c, room]) => `<div class="cc-h"><b>${esc(t)}</b></div><div>${three1(c)}</div><div>${room ? cellMixed(room, [c], P1) : NOPLAN}</div><div>${three3(c)}</div>`).join("");
+
+  /* ── 칩 줄 넘침 = 기준판 day.js resSyncCats 와 같은 규칙(끝 흐림 · 꺾쇠) · 꺾쇠 = 2/3 씩 ── */
+  const sync = (row) => {
+    const box = row.closest(".day-res-cats__box"), atStart = row.scrollLeft <= 1, atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+    row.style.setProperty("--day-res-fl", atStart ? "0px" : "var(--day-res-cats-fade-l)");
+    row.style.setProperty("--day-res-fr", atEnd ? "0px" : "var(--day-res-cats-fade-r)");
+    box.querySelector('[data-day-res-cats="-1"]').hidden = atStart; box.querySelector('[data-day-res-cats="1"]').hidden = atEnd;
+  };
+  const syncAll = () => document.querySelectorAll("[data-day-res-cats-in]").forEach(sync);
+  document.addEventListener("scroll", (e) => { if (e.target.matches?.("[data-day-res-cats-in]")) sync(e.target); }, true);
+  document.addEventListener("click", (e) => { const a = e.target.closest("[data-day-res-cats]"); if (!a) return; const row = a.parentElement.querySelector("[data-day-res-cats-in]"); row.scrollBy({ left: Number(a.dataset.dayResCats) * row.clientWidth * 2 / 3, behavior: "smooth" }); });
+  window.addEventListener("resize", syncAll);
+  /* ── 판 탭 #cards · #rooms ── */
+  function go() {
+    const k = ["#rooms", "#cells", "#staff", "#three", "#room-pick"].includes(location.hash) ? location.hash.slice(1) : "cards";
+    document.querySelectorAll("[data-cc-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.ccTab === k)));
+    document.getElementById("cc-cards").hidden = k !== "cards"; document.getElementById("cc-rooms").hidden = k !== "rooms"; document.getElementById("cc-cells").hidden = k !== "cells"; document.getElementById("cc-staff").hidden = k !== "staff"; document.getElementById("cc-three").hidden = k !== "three"; document.getElementById("cc-room-pick").hidden = k !== "room-pick";
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-cc-tab]"); if (b) { history.replaceState(null, "", "#" + b.dataset.ccTab); go(); } });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-cc-memo]"); if (!b) return; const m = b.closest(".day-memo"), open = !m.classList.contains("is-open"); m.classList.toggle("is-open", open); b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "접기" : "펼치기"; });
+  window.addEventListener("hashchange", go); go(); syncAll();
+})();
+</script>

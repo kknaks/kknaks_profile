@@ -27,6 +27,8 @@
 | [[orchestration/work/_archive/day/day-reservations-fix2/README\|day-reservations-fix2]] | 아카이브 | [[para/projects/company/day/log/2026-12-01-day-reservations-fix2\|회고]] |
 | [[orchestration/work/_archive/day/day-room-board/README\|day-room-board]] | 아카이브 | [[para/projects/company/day/log/2026-11-26-day-room-board\|회고]] |
 | [[orchestration/work/_archive/day/day-room-hold-stg/README\|day-room-hold-stg]] | 아카이브 | [[para/projects/company/day/log/2026-12-07-day-room-hold-stg\|회고]] |
+| [[orchestration/work/_archive/day/day-room-settings/README\|day-room-settings]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-room-settings\|회고]] |
+| [[orchestration/work/_archive/day/day-staff-schedule/README\|day-staff-schedule]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-staff-schedule\|회고]] |
 | [[orchestration/work/_archive/day/day-write-transaction/README\|day-write-transaction]] | 아카이브 | [[para/projects/company/day/log/2026-12-02-day-write-transaction\|회고]] |
 | [[orchestration/work/_archive/day/fix/README\|fix]] | 아카이브 | [[para/projects/company/day/log/2026-11-11-fix\|회고]] |
 | [[orchestration/work/_archive/day/fix-feedback/README\|fix-feedback]] | 아카이브 | [[para/projects/company/day/log/2026-11-17-fix-feedback\|회고]] |

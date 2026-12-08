@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko" data-product="crm" data-day-mounted=""><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="htmx-config" content="{&quot;allowEval&quot;:false,&quot;allowScriptTags&quot;:false,&quot;includeIndicatorStyles&quot;:false,&quot;historyCacheSize&quot;:0,&quot;refreshOnHistoryMiss&quot;:true,&quot;attributesToSettle&quot;:[&quot;class&quot;,&quot;width&quot;,&quot;height&quot;]}"><meta name="asset-version" content="12da9234da71">
+  <title>원내 현황 · DAY</title>
+  <link rel="stylesheet" href="../../../../reference/2026-12-03-day-design/assets/medikit.css">
+  <link rel="stylesheet" href="../../../../reference/2026-12-03-day-design/assets/day.css">
+  <script defer="" src="../../../../reference/2026-12-03-day-design/assets/htmx.min.js"></script>
+  <script defer="" src="../../../../reference/2026-12-03-day-design/assets/htmx-ext-sse.js"></script>
+  <script defer="" src="../../../../reference/2026-12-03-day-design/assets/medikit.js"></script>
+  <script defer="" src="../../../../reference/2026-12-03-day-design/assets/day.js"></script>
+  <script defer="" src="../../../../reference/2026-12-03-day-design/assets/static-dialogs.js"></script>
+  <style>
+    /* 원내 현황 시안(design-34) — 배치(레이아웃)용 새 클래스만 · 색 · 글자 크기 · 반경은 기존 토큰 · 부품(day-card · day-res-in-card · day-res-c--* · day-badge · ms-btn)은 기준판 그대로 */
+    .hb-plan { display: grid; gap: 6px; padding: 10px; box-sizing: border-box; } /* 최소 폭 = 열 수 × 132 + 칸 사이(스크립트) — 빈 열까지 도면 상자 가로 스크롤에 잡힘(design-47) */
+    .hb-room { min-height: 0; }
+    .hb-room .day-card__head { min-height: 31px; padding: 5px 10px; gap: 6px; } /* 방 칸 머리 = 시술 현황 방 카드(day-card--room) 머리 값 */
+    .hb-room .day-card__room:disabled { color: var(--day-text-tertiary); cursor: default; background: none; } /* 빈 관리실 · 점유 칸만 = 이름 비활성 */
+    .hb-room__body { display: flex; flex-direction: column; } /* 칸보다 내용이 길면 = 기준판 day-card__scroll 칸 안 스크롤(5px 스크롤바 · design-35) */
+    .hb-cust { display: flex; flex: none; flex-direction: column; gap: 2px; padding: 6px 10px; }
+    .hb-cust + .hb-cust, .hb-cust + .hb-slot, .hb-slot + .hb-cust { border-top: 1px solid var(--ms-gray-200); }
+    .hb-cust p, .hb-srow p { display: flex; align-items: center; gap: 4px; min-width: 0; margin: 0; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+    .hb-cust__n { overflow: hidden; color: var(--day-text-tertiary); }
+    .hb-cust__n > b { color: var(--day-text-primary); font-weight: 500; }
+    .hb-cust__n > span, .hb-cust__w > span { overflow: hidden; text-overflow: ellipsis; }
+    .hb-cust__w { color: var(--day-text-secondary); }
+    .hb-cust__k { overflow: hidden; color: var(--day-text-primary); font-weight: 500; text-overflow: ellipsis; }
+    .hb-min { flex: none; color: var(--day-text-tertiary); font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .hb-slot { flex: none; margin: 6px 10px; padding: 6px 8px; border: 1px dashed var(--ms-gray-400); border-radius: 6px; color: var(--day-text-secondary); font-size: 12px; line-height: 1.3; min-height: 30px; } /* 빈 침대 · 점유 칸 = 와이어 점선 칸 */
+    .hb-room__body--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; } /* 트윈 가로 2칸 = 고객 블록 좌우 · 빈 자리 = 오른쪽 점선 칸(design-47) */
+    .hb-room__body--2 > .hb-cust + .hb-cust, .hb-room__body--2 > .hb-cust + .hb-slot { border-top: 0; border-left: 1px solid var(--ms-gray-200); }
+    .hb-cust p.hb-jobrow { flex-wrap: wrap; row-gap: 2px; } /* 직원 줄 = [직무 배지] 이름 · 뒤 배지는 좁으면 다음 줄 */
+    .hb-jobrow__n { flex: none; color: var(--day-text-primary); }
+    .hb-names { padding: 6px 10px; } /* 직원 방 = 오늘 출근자 이름 */
+    .hb-names > p { margin: 0; color: var(--day-text-primary); font-size: 12px; line-height: 1.6; }
+    .hb-cust--line { padding: 3px 10px; } /* 고객 타입 방(접수대기) = 고객 한 줄씩 · 좁으면 배지가 다음 줄로 */
+    .hb-cust--line > p { flex-wrap: wrap; row-gap: 2px; }
+    .hb-srow p:first-child { flex-wrap: wrap; row-gap: 2px; } /* 직원 줄 상태 둘(시술 중 + 호출 중)이면 줄바꿈 */
+    .hb-grp { display: flex; flex: none; flex-direction: column; gap: 8px; }
+    .hb-srow { flex-direction: row; align-items: center; gap: 8px; } /* 직원 줄 = day-res-in-card 껍데기 · 가로 배치만 */
+    .hb-srow__c { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+    .hb-srow__name { color: var(--day-text-primary); font-size: 14px; font-weight: 500; line-height: 1.6; }
+    .hb-srow .ms-btn { flex: none; }
+    .hb-sub { margin-left: 4px; color: var(--day-text-tertiary); font-size: 12px; font-weight: 400; }
+    .hb-row { display: flex; align-items: center; gap: 6px; }
+    .hb-row > span:last-child:not(.day-res-in-card__st) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .hb-proc { display: flex; gap: 6px; margin: -4px 0 0; padding: 0 8px; color: var(--day-text-primary); font-size: 12px; line-height: 1.3; }
+    .hb-det-title { align-items: center; }
+    .hb-det-title > span:first-child { flex: 1; min-width: 0; }
+    .hb-pair { display: inline-flex; flex: none; align-items: center; gap: 4px; } /* 상태 배지 + n분 = 한 덩어리로 줄바꿈 */
+    .day-res-in-card__t > .hb-min { align-self: center; }
+    .hb-det-sub { margin: 4px 0 0; color: var(--day-text-primary); font-size: 14px; font-weight: 500; line-height: 1.6; }
+  </style>
+</head><body hx-headers="{&quot;X-CSRF-Token&quot;: &quot;static&quot;}" data-day-notify="/api/notifications">
+  <div id="ms-progress" class="ms-progress" aria-hidden="true"></div><div class="day-app">
+    <nav class="day-rail" aria-label="메뉴">
+      <a class="day-rail__item" href="../../../../reference/2026-12-03-day-design/pages/status/reservation-board/reservations.html" data-day-rail-menu="status" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V8.66667C10 8.48986 9.92976 8.32029 9.80474 8.19526C9.67971 8.07024 9.51014 8 9.33333 8H6.66667C6.48986 8 6.32029 8.07024 6.19526 8.19526C6.07024 8.32029 6 8.48986 6 8.66667V14M2 6.66667C1.99995 6.47271 2.04222 6.28108 2.12386 6.10514C2.20549 5.92921 2.32453 5.7732 2.47267 5.648L7.13933 1.648C7.37999 1.44461 7.6849 1.33301 8 1.33301C8.3151 1.33301 8.62001 1.44461 8.86067 1.648L13.5273 5.648C13.6755 5.7732 13.7945 5.92921 13.8761 6.10514C13.9578 6.28108 14 6.47271 14 6.66667V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V6.66667Z"></path></svg>현황</a>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.33333 1.33333V3.33333M10.6667 1.33333V3.33333M2 6H14M5.33333 8.66667H5.34M8 8.66667H8.00667M10.6667 8.66667H10.6733M5.33333 11.3333H5.34M8 11.3333H8.00667M10.6667 11.3333H10.6733M3.33333 2H12.6667C13.403 2 14 2.59695 14 3.33333V12.6667C14 13.403 13.403 14 12.6667 14H3.33333C2.59695 14 2 13.403 2 12.6667V3.33333C2 2.59695 2.59695 2 3.33333 2Z"></path></svg>예약</span>
+      <a class="day-rail__item" href="../../../../reference/2026-12-03-day-design/pages/customer/customers.html" data-day-rail-menu="customer" hx-boost="true" hx-target="#workspace" hx-select="#workspace" hx-swap="outerHTML" hx-sync="#workspace:replace"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8.66667C9.84095 8.66667 11.3333 7.17428 11.3333 5.33333C11.3333 3.49238 9.84095 2 8 2C6.15905 2 4.66667 3.49238 4.66667 5.33333C4.66667 7.17428 6.15905 8.66667 8 8.66667ZM8 8.66667C9.41449 8.66667 10.771 9.22857 11.7712 10.2288C12.7714 11.229 13.3333 12.5855 13.3333 14M8 8.66667C6.58551 8.66667 5.22896 9.22857 4.22876 10.2288C3.22857 11.229 2.66667 12.5855 2.66667 14"></path></svg>고객</a>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.3333 1.33333V4M14.6667 2.66667H12M7.34467 1.876C7.37323 1.72307 7.45438 1.58494 7.57407 1.48555C7.69375 1.38615 7.84442 1.33174 8 1.33174C8.15558 1.33174 8.30625 1.38615 8.42594 1.48555C8.54562 1.58494 8.62677 1.72307 8.65533 1.876L9.356 5.58133C9.40576 5.84477 9.53378 6.08708 9.72335 6.27665C9.91292 6.46622 10.1552 6.59424 10.4187 6.644L14.124 7.34467C14.2769 7.37323 14.4151 7.45438 14.5145 7.57407C14.6139 7.69375 14.6683 7.84442 14.6683 8C14.6683 8.15558 14.6139 8.30625 14.5145 8.42594C14.4151 8.54562 14.2769 8.62677 14.124 8.65533L10.4187 9.356C10.1552 9.40576 9.91292 9.53378 9.72335 9.72335C9.53378 9.91292 9.40576 10.1552 9.356 10.4187L8.65533 14.124C8.62677 14.2769 8.54562 14.4151 8.42594 14.5145C8.30625 14.6139 8.15558 14.6683 8 14.6683C7.84442 14.6683 7.69375 14.6139 7.57407 14.5145C7.45438 14.4151 7.37323 14.2769 7.34467 14.124L6.644 10.4187C6.59424 10.1552 6.46622 9.91292 6.27665 9.72335C6.08708 9.53378 5.84477 9.40576 5.58133 9.356L1.876 8.65533C1.72307 8.62677 1.58494 8.54562 1.48555 8.42594C1.38615 8.30625 1.33174 8.15558 1.33174 8C1.33174 7.84442 1.38615 7.69375 1.48555 7.57407C1.58494 7.45438 1.72307 7.37323 1.876 7.34467L5.58133 6.644C5.84477 6.59424 6.08708 6.46622 6.27665 6.27665C6.46622 6.08708 6.59424 5.84477 6.644 5.58133L7.34467 1.876ZM4 13.3333C4 14.0697 3.40305 14.6667 2.66667 14.6667C1.93029 14.6667 1.33333 14.0697 1.33333 13.3333C1.33333 12.597 1.93029 12 2.66667 12C3.40305 12 4 12.597 4 13.3333Z"></path></svg>시술</span>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.33333 8C1.33302 8.12751 1.36928 8.25244 1.43781 8.35997C1.50635 8.46749 1.60428 8.55311 1.72 8.60667L7.45333 11.2133C7.62613 11.2916 7.81364 11.3321 8.00333 11.3321C8.19302 11.3321 8.38053 11.2916 8.55333 11.2133L14.2733 8.61333C14.3913 8.56029 14.4914 8.47406 14.5612 8.36516C14.631 8.25625 14.6677 8.12937 14.6667 8M1.33333 11.3333C1.33302 11.4608 1.36928 11.5858 1.43781 11.6933C1.50635 11.8008 1.60428 11.8864 1.72 11.94L7.45333 14.5467C7.62613 14.6249 7.81364 14.6654 8.00333 14.6654C8.19302 14.6654 8.38053 14.6249 8.55333 14.5467L14.2733 11.9467C14.3913 11.8936 14.4914 11.8074 14.5612 11.6985C14.631 11.5896 14.6677 11.4627 14.6667 11.3333M8.55333 1.45333C8.37962 1.3741 8.19093 1.3331 8 1.3331C7.80907 1.3331 7.62037 1.3741 7.44667 1.45333L1.73333 4.05333C1.61503 4.1055 1.51445 4.19093 1.44384 4.29924C1.37323 4.40754 1.33564 4.53404 1.33564 4.66333C1.33564 4.79262 1.37323 4.91912 1.44384 5.02743C1.51445 5.13573 1.61503 5.22117 1.73333 5.27333L7.45333 7.88C7.62704 7.95923 7.81574 8.00024 8.00667 8.00024C8.19759 8.00024 8.38629 7.95923 8.56 7.88L14.28 5.28C14.3983 5.22784 14.4989 5.1424 14.5695 5.0341C14.6401 4.92579 14.6777 4.79929 14.6777 4.67C14.6777 4.54071 14.6401 4.41421 14.5695 4.3059C14.4989 4.1976 14.3983 4.11216 14.28 4.06L8.55333 1.45333Z"></path></svg>매출</span>
+      <span class="day-rail__item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.33333 11.3333H3.33333M9.33333 11.3333C9.33333 12.4379 10.2288 13.3333 11.3333 13.3333C12.4379 13.3333 13.3333 12.4379 13.3333 11.3333C13.3333 10.2288 12.4379 9.33333 11.3333 9.33333C10.2288 9.33333 9.33333 10.2288 9.33333 11.3333ZM12.6667 4.66667H6.66667M6.66667 4.66667C6.66667 5.77124 5.77124 6.66667 4.66667 6.66667C3.5621 6.66667 2.66667 5.77124 2.66667 4.66667C2.66667 3.5621 3.5621 2.66667 4.66667 2.66667C5.77124 2.66667 6.66667 3.5621 6.66667 4.66667Z"></path></svg>설정</span>
+    </nav>
+    <div class="day-main" id="workspace" data-day-menu="status">
+      <header class="day-header" data-day-asset-v="12da9234da71"><div class="day-hospital">KOS 데모 지점<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5"></path></svg></div>
+        <nav class="day-tabs" aria-label="화면">
+          <a class="day-tab" href="../../../../reference/2026-12-03-day-design/pages/status/reservation-board/reservations.html">예약 현황</a>
+          <a class="day-tab" href="hospital-board-v2.html" aria-current="page">원내 현황</a>
+          <a class="day-tab" href="../../../../reference/2026-12-03-day-design/pages/status/procedure-board/board.html">시술 현황</a>
+        </nav>
+        <div class="day-header__tools">
+          <span class="day-header__who" data-day-header-staff="">황윤다<span class="day-opt__job">원장</span></span><form method="post" action="/logout" hx-post="/logout" hx-swap="none" hx-sync="this:drop" hx-disabled-elt="find button" data-day-write="">
+            <input type="hidden" name="csrf_token" value="static">
+            <button type="submit" class="ms-btn ms-btn--gray ms-btn--ss ">로그아웃</button>
+          </form>
+        </div>
+      </header>
+      <main id="day-page" class="day-page" tabindex="-1">
+<div class="day-page-head">
+  <span>원내 현황</span><span class="day-divider-v" aria-hidden="true"></span>
+  <div class="day-tabs day-tabs--header" role="tablist" aria-label="구역" id="hb-tabs"></div>
+</div>
+<div class="day-content">
+  <main class="day-board" aria-label="도면" id="hb-board"></main>
+  <aside class="day-res-side" aria-label="원내 현황 사이드" id="hb-side"></aside>
+</div>
+      </main>
+    </div>
+  </div><div id="modal-root"></div>
+  <div id="day-toasts" class="day-toasts" aria-live="polite" popover="manual"></div>
+
+<script src="rooms-data.js"></script>
+<script src="board-data.js"></script>
+<script src="hb-journey.js"></script>
+<script>
+/* 원내 현황 시안(design-34) — 도면 = design/rooms-data.js(설정 시안과 같은 파일) · 사람 = design/board-data.js(가짜).
+   장면 = 주소 #S1 ~ #S5 · #S2b(시연 막대 없음). 직원 · 고객 탭 · 관리실 이름 · [닫기] · [자리 비움] · [복귀] · 구역 탭은 눌러도 바뀜 */
+(() => {
+  const ROW_H = 180, ROW_EMPTY = 16, COL_MIN = 128; // 칸 폭 하한 128(design-55 보정 — 1440 화면 8열에 가로 스크롤 없음 · 넓어지면 도면 상자만 가로 스크롤) — 화면보다 넓어지면 도면 상자(day-board overflow:auto)만 가로 스크롤 · 글자 크기 고정 // 방 있는 줄 = 트윈(2자리) 카드가 잘리지 않는 높이 · 방 없는 줄 = 복도 폭만
+  const R = window.DAY_ROOM_DATA, B = window.DAY_BOARD_DATA;
+  const ZONES = [...R.zones].sort((a, b) => a.order - b.order);
+  const TYPE = Object.fromEntries(R.types.map((t) => [t.id, t]));
+  const ROOMS = R.rooms.filter((r) => r.x != null);
+  const ST = { reception: ["접수", "reception"], consultation_waiting: ["상담 대기", "consultation-waiting"], consultation: ["상담 진행", "consultation"], procedure_waiting: ["시술 대기", "procedure-waiting"], procedure: ["시술 진행", "procedure"], procedure_done: ["귀가 대기", "procedure-done"] }; // 와이어 배지 글자 · 색 = 예약 현황 상태 색(day-res-c--*)
+  const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const won = (n) => `${Number(n).toLocaleString("ko-KR")}원`;
+  const $ = (q) => document.querySelector(q);
+  const PAGE0 = $("#day-page").innerHTML, NAV0 = $(".day-header .day-tabs").innerHTML;
+  let S;
+
+  /* ── 값 ── */
+  const custs = () => S.empty ? [] : B.customers;
+  const holds = () => S.empty ? [] : B.holds;
+  const states = (name) => S.empty ? [] : (B.staffState[name] || []);
+  const away = (p) => (p.name in S.away ? S.away[p.name] : null); // 자리 비움 분(0 = 방금 누름) · null = 아님
+  const byMin = (a, b) => b.min - a.min;
+  const staffLine = (c) => [c.counselor && `${c.counselor} 실장`, ...c.doctors.map((d) => `${d} 원장`)].filter(Boolean).join(" · ");
+  const st = (c) => `<span class="day-res-in-card__st day-res-c--${ST[c.step][1]}">${ST[c.step][0]}</span>`;
+  // 방 칸 직원 줄 = 지금 그 방에 있는 사람만(design-48 · 사용자 확정) — 담당(실장 · 원장 이력)은 고객 탭 · 상세 카드 「상담」 줄
+  // 직원 줄 = 한 줄에 한 명 · [직무 배지] 이름 — 직무 배지는 어디서나 그대로(design-49 정정) · 호출 배지 등 뒤에 붙는 것은 좁으면 다음 줄
+  const jobRow = (j, n, extra = "") => `<p class="hb-cust__w hb-jobrow"><span class="day-badge day-badge--solid day-badge--gray">${esc(j)}</span><span class="hb-jobrow__n">${esc(n)}</span>${extra}</p>`;
+  // 호출 = 이름 옆 파란 배지 하나 「호출 n분」(design-48)
+  const callBadge = (m) => `<span class="day-badge day-badge--solid day-badge--primary">호출 ${m}분</span>`;
+  const onDuty = (jobs) => B.staff.filter((p) => jobs.includes(p.job) && away(p) == null && !states(p.name).length); // 직원 방 = 그 직무 오늘 출근자 − 자리 비움 − 다른 방에서 상담 중 · 시술 중 · 호출 중(한 사람은 한 곳 · design-35)
+
+  /* ── 도면 ── */
+  function roomBody(r, t) {
+    if (t && t.kind === "직원") return `<div class="hb-names">${onDuty(t.jobs).map((p) => `<p>${esc(p.name)}</p>`).join("")}</div>`;
+    const cs = custs().filter((c) => c.room === r.name).sort(byMin);
+    if (t && t.kind === "고객") return cs.map((c) => `<div class="hb-cust hb-cust--line"><p><b class="hb-cust__k">${esc(c.kname)}</b>${st(c)}<span class="hb-min">${c.min}분</span></p></div>`).join("");
+    const hs = holds().filter((h) => h.room === r.name);
+    const cap = Math.max(1, Number(r.cap) || 1);
+    const blocks = cs.map((c) => window.HB_JOURNEY.block(c)) // 방 칸 고객 블록 = 공용 부품(hb-journey.js · 비교 파일 #cells ③ 과 같은 코드 · design-55)
+      .concat(hs.map((h) => `<div class="hb-slot">점유 중 · ${esc(h.kname)}</div>`));
+    if (blocks.length && cap > 1) while (blocks.length < cap) blocks.push('<div class="hb-slot"></div>'); // 2자리 = 빈 침대는 빈 점선 칸
+    return blocks.join("");
+  }
+  function renderBoard() {
+    $("#hb-tabs").innerHTML = ZONES.map((z) => `<button type="button" class="day-tab" role="tab" data-hb-zone="${z.id}" aria-selected="${z.id === S.zone}" tabindex="${z.id === S.zone ? 0 : -1}">${esc(z.title)}</button>`).join("");
+    const z0 = ZONES.find((q) => q.id === S.zone), z = S.wideCols ? { ...z0, cols: S.wideCols } : z0, rooms = ROOMS.filter((r) => r.zone === S.zone);
+    const board = $("#hb-board");
+    if (!rooms.length) { board.innerHTML = ""; return; } // 놓인 방 없는 구역 = 빈 도면(글자 없음)
+    const used = new Set(rooms.flatMap((r) => Array.from({ length: r.h }, (_, i) => r.y + i)));
+    const rowsCss = Array.from({ length: z.rows }, (_, i) => used.has(i + 1) ? `${ROW_H}px` : `${ROW_EMPTY}px`).join(" ");
+    board.innerHTML = `<div class="hb-plan" style="min-width: ${z.cols * COL_MIN + (z.cols - 1) * 6 + 20}px; grid-template-columns: repeat(${z.cols}, minmax(${COL_MIN}px, 1fr)); grid-template-rows: ${rowsCss};">` + rooms.map((r) => {
+      const t = TYPE[r.type], mixed = !t || t.kind === "혼합";
+      const has = custs().some((c) => c.room === r.name);
+      const emptyRoom = mixed && !has && !holds().some((h) => h.room === r.name);
+      const name = mixed ? `<button type="button" class="day-card__title day-card__room" data-hb-room="${esc(r.name)}"${has ? "" : " disabled"}>${esc(r.name)}</button>${emptyRoom ? '<span class="hb-min">빈 관리실</span>' : ""}` : `<span class="day-card__title">${esc(r.name)}</span>`;
+      return `<div class="day-card day-card--inbox hb-room${S.open === r.name ? " is-selected" : ""}" style="grid-column: ${r.x} / span ${r.w}; grid-row: ${r.y} / span ${r.h};"><div class="day-card__head">${name}</div><div class="day-card__scroll hb-room__body${r.w >= 2 && Number(r.cap) > 1 ? " hb-room__body--2" : ""}">${roomBody(r, t)}</div></div>`;
+    }).join("") + "</div>";
+  }
+
+  /* ── 오른쪽 사이드 ── */
+  function staffRow(p, withBtn = true) {
+    const a = away(p), ss = a != null ? [{ st: "자리 비움", min: a }] : states(p.name);
+    const busy = ss.some((x) => x.st === "상담 중" || x.st === "시술 중");
+    const badges = ss.length ? ss.map((x) => `<span class="hb-pair"><span class="day-badge day-badge--solid day-badge--gray">${x.st}</span><span class="hb-min">${x.min}분</span></span>`).join("") : '<span class="day-badge day-badge--solid day-badge--gray">근무 중</span>';
+    const where = a == null && busy ? ss.find((x) => x.st === "상담 중" || x.st === "시술 중").room : "";
+    const btn = !withBtn ? "" : a != null ? `<button type="button" class="ms-btn ms-btn--outline ms-btn--ss" data-hb-back="${esc(p.name)}">복귀</button>` : `<button type="button" class="ms-btn ms-btn--gray ms-btn--ss" data-hb-away="${esc(p.name)}"${busy ? " disabled" : ""}>자리 비움</button>`;
+    return `<div class="day-res-in-card hb-srow"><div class="hb-srow__c"><p><b class="hb-srow__name">${esc(p.name)}</b>${badges}</p>${where ? `<p class="day-res-in-card__l">${esc(where)}</p>` : ""}</div>${btn}</div>`;
+  }
+  /* 고객 카드 = 기존 예약 현황 원내 현황 카드(inhouse_card) 그대로 — 더한 칸만: n분(상태 옆) · 관리실 · 성명(아래 줄) · 원장(상담 줄 실장 옆) · design-36 */
+  const CAT = { reception: "reception", consultation_waiting: "consult", consultation: "consult", procedure_waiting: "procedure", procedure: "procedure", procedure_done: "going_wait" };
+  const wonSp = (n) => `${Number(n).toLocaleString("ko-KR")} 원`; // 기존 카드 금액 꼴
+  function custCard(c, list = null) { // 고객 카드 = 공용 부품(hb-journey.js card · 비교 파일 #cards ③ 과 같은 코드 · design-55) · 칩 거름 data 속성만 여기서
+    const attrs = list ? ` data-day-res-in-card="${esc(c.kname)}" data-day-res-in-cat="${CAT[c.step]}" data-day-res-in-order-all="${list.all}" data-day-res-in-order-cat="${list.cat}"${list.hidden ? " hidden" : ""}` : "";
+    return window.HB_JOURNEY.card(c, attrs);
+  }
+
+  const CHIPS = [["all", "전체"], ["reception", "접수"], ["consult", "상담"], ["procedure", "시술"], ["going_wait", "귀가 대기"]]; // 기존 칩 그대로
+  const ARROW = (d) => `<button type="button" class="day-res-cats__arrow day-res-cats__arrow--${d < 0 ? "prev" : "next"}" data-day-res-cats="${d}" aria-label="${d < 0 ? "앞" : "뒤"} 칩 보기" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? "M10 12L6 8L10 4" : "M6 12L10 8L6 4"}"></path></svg></button>`;
+  const grp = (title, n, body) => `<div class="hb-grp"><h3 class="day-res-req__title">${esc(title)}<b>${n}</b></h3>${body}</div>`;
+  function staffList() { return B.jobs.map((j) => { const ps = B.staff.filter((p) => p.job === j); return grp(j, ps.length, ps.map((p) => staffRow(p)).join("")); }).join(""); }
+  function custList() { // = 기존 inhouse_panel(칩 줄 + 카드 목록 + 빈 글자) · 순서 = 진행 시간 긴 순
+    const cs = [...custs()].sort(byMin), cat = S.cat || "all";
+    const nth = {}; const cards = cs.map((c, i) => { const k = CAT[c.step]; nth[k] = (nth[k] ?? -1) + 1; return custCard(c, { all: i, cat: nth[k], hidden: cat !== "all" && k !== cat }); });
+    const shown = cs.some((c) => cat === "all" || CAT[c.step] === cat);
+    return `<div class="day-res-cats"><div class="day-res-cats__box">${ARROW(-1)}<div class="day-res-cats__in" role="group" aria-label="보기" data-day-res-cats-in="">` +
+      CHIPS.map(([k, t]) => `<button type="button" class="day-res-chip${k === cat ? " is-on" : ""}" data-day-res-in-chip="${k}" aria-pressed="${k === cat}">${t} · ${k === "all" ? cs.length : cs.filter((c) => CAT[c.step] === k).length}</button>`).join("") + `</div>${ARROW(1)}</div></div>` +
+      `<div class="day-res-in" data-day-res-in=""><div class="day-res-in__list" data-day-res-in-list="">${cards.join("")}</div><p class="day-res-in__empty" data-day-res-in-empty=""${shown ? " hidden" : ""}>해당하는 고객이 없어요</p></div>`;
+  }
+  function roomDetail(name) { // S3 — 관리실 상세 = 고객 여정 기록표(조회 전용 · design-49 · design/hb-journey.js 공용 부품)
+    const cs = custs().filter((c) => c.room === name);
+    const hold = holds().find((h) => h.room === name);
+    return window.HB_JOURNEY.panel(name, cs, { staffState: S.empty ? {} : B.staffState, hold: hold && hold.kname, closeAttr: 'data-hb-close=""' });
+  }
+
+  function renderSide() {
+    const tab = (k, t) => `<button type="button" class="day-tab" role="tab" data-hb-tab="${k}" aria-selected="${S.tab === k}" tabindex="${S.tab === k ? 0 : -1}">${t}</button>`;
+    // 방 상세 = 셋째 탭 「상세」(design-55 · 사용자 확정) — 방을 누르면 생기고 선택 · 사이드 전체 높이 · 직원 / 고객 탭이나 [닫기]면 사라짐. 탭 부품 = 기준판 day-tabs 그대로
+    const cur = S.open ? "detail" : S.tab;
+    const tabK = (k, t) => `<button type="button" class="day-tab" role="tab" data-hb-tab="${k}" aria-selected="${cur === k}" tabindex="${cur === k ? 0 : -1}">${t}</button>`;
+    $("#hb-side").innerHTML = `<div class="day-res-side__tabs"><div class="day-tabs day-tabs--header" role="tablist">${tabK("staff", "직원")}${tabK("cust", "고객")}${S.open ? tabK("detail", "상세") : ""}</div></div>` +
+      `<div class="day-tab-panel" role="tabpanel">${cur === "detail" ? roomDetail(S.open) : cur === "staff" ? `<div class="day-res-in">${staffList()}</div>` : custList()}</div>`;
+  }
+
+  /* ── S2b 예약 현황 셸 — 기준판 reservations-here 그대로 + 오른쪽 「원내 현황」 탭 안만 고객 탭으로 ── */
+  function renderRes() {
+    $("#day-page").innerHTML = B.RES_PAGE;
+    const nav = $(".day-header .day-tabs");
+    nav.querySelectorAll(".day-tab").forEach((a) => a.toggleAttribute("aria-current", false));
+    nav.querySelector(".day-tab").setAttribute("aria-current", "page");
+    $("#res-side-panel-here").innerHTML = custList();
+  }
+
+  // 칩 줄 넘침 = 기준판 day.js resSyncCats 와 같은 규칙(끝 흐림 · 더 볼 쪽 꺾쇠 · 꺾쇠 = 2/3 씩). 정적 시안에선 day.js 가 이 줄을 안 맞춰서 여기서 맞춘다
+  const syncRow = (row) => {
+    const box = row.closest(".day-res-cats__box"); if (!box) return;
+    const atStart = row.scrollLeft <= 1, atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+    row.style.setProperty("--day-res-fl", atStart ? "0px" : "var(--day-res-cats-fade-l)");
+    row.style.setProperty("--day-res-fr", atEnd ? "0px" : "var(--day-res-cats-fade-r)");
+    const prev = box.querySelector('[data-day-res-cats="-1"]'), next = box.querySelector('[data-day-res-cats="1"]');
+    if (prev) prev.hidden = atStart; if (next) next.hidden = atEnd;
+  };
+  const syncCats = () => document.querySelectorAll("[data-day-res-cats-in]").forEach(syncRow);
+  document.addEventListener("scroll", (e) => { if (e.target.matches?.("[data-day-res-cats-in]")) syncRow(e.target); }, true);
+  document.addEventListener("click", (e) => { const a = e.target.closest("[data-day-res-cats]"); if (!a) return; const row = a.parentElement.querySelector("[data-day-res-cats-in]"); if (row) row.scrollBy({ left: Number(a.dataset.dayResCats) * row.clientWidth * 2 / 3, behavior: "smooth" }); });
+  window.addEventListener("resize", syncCats);
+  function render() {
+    if (S.res) renderRes(); else { renderBoard(); renderSide(); }
+    syncCats();
+  }
+  const SCENES = {
+    S1: {}, S2: { tab: "cust" }, S2b: { res: true }, S3: { open: "B-트윈2-1" }, S3b: { tab: "staff" }, // S3 = 상세 탭 열림 · S3b = [닫기] 뒤(탭 둘 · 앞 탭으로)
+    S4: { away: { "김다은": 1 } }, S5: { empty: true, tab: "cust" }, S6: { wideCols: 14 }, // S6 = 확인용: 구역 열 14개(가짜) → 도면 가로 스크롤
+  };
+  function scene(key) {
+    const sc = SCENES[key] || SCENES.S1;
+    S = { zone: "z4", tab: "staff", open: null, empty: false, res: false, ...sc, away: { ...Object.fromEntries(B.staff.filter((p) => p.away).map((p) => [p.name, p.away])), ...(sc.away || {}) } };
+    $("#day-page").innerHTML = PAGE0; $(".day-header .day-tabs").innerHTML = NAV0;
+    document.documentElement.dataset.hbScene = SCENES[key] ? key : "S1";
+    render();
+  }
+  document.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-day-res-in-chip]"); if (chip && S) { S.cat = chip.dataset.dayResInChip; if (!S.res) render(); return; } // 칩 = 기준판 day.js 도 같이 거름(같은 data 속성)
+    const t = e.target.closest("[data-hb-zone],[data-hb-tab],[data-hb-room],[data-hb-close],[data-hb-away],[data-hb-back]");
+    if (!t || !S || S.res) return;
+    const d = t.dataset;
+    if (d.hbZone) S.zone = d.hbZone;
+    else if (d.hbTab) { if (d.hbTab !== "detail") { S.tab = d.hbTab; S.open = null; } } // 직원 · 고객 탭 = 상세 탭 사라짐
+    else if (d.hbRoom) S.open = d.hbRoom;
+    else if ("hbClose" in d) S.open = null;
+    else if (d.hbAway) S.away[d.hbAway] = 0;
+    else if (d.hbBack) delete S.away[d.hbBack];
+    render();
+  });
+  window.addEventListener("hashchange", () => scene(location.hash.slice(1)));
+  scene(location.hash.slice(1));
+})();
+</script>
+</body></html>

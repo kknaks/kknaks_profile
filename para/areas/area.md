@@ -446,7 +446,7 @@ para/areas/
 | 333 | `db` | [[para/areas/concept/db/database-user\|database-user]] | 접속 자격과 접속 후 권한을 따로 정하는 계정 체계 |  |
 | 334 | `db` | [[para/areas/concept/db/db-normalization\|db-normalization]] | 중복을 없애려고 테이블을 논리 단위로 쪼개고 외래키로 잇는 설계 원칙 |  |
 | 335 | `db` | [[para/areas/concept/db/ddl\|ddl]] | 값이 아니라 값이 들어갈 틀(DB 객체)을 만들고 고치는 SQL 부류 |  |
-| 336 | `db` | [[para/areas/concept/db/derived-predicate\|derived-predicate]] | 새 개념을 저장하지 않고 기존 컬럼 조합식으로 정의하는 것. 원장 이원화·migration 파급을 막는다 |  |
+| 336 | `db` | [[para/areas/concept/db/derived-predicate\|derived-predicate]] | 새 개념을 저장하지 않고 기존 컬럼 조합식으로 정의하는 것. 원장 이원화·migration 파급을 막는다 · 숨김 칸 대신 「안 놓임」 |  |
 | 337 | `db` | [[para/areas/concept/db/dml\|dml]] | 틀이 아니라 그 안에 든 값을 넣고 고치고 지우는 SQL 부류 |  |
 | 338 | `db` | [[para/areas/concept/db/dql\|dql]] | 테이블에서 원하는 행과 컬럼을 골라 읽어 오는 select 계열 SQL |  |
 | 339 | `db` | [[para/areas/concept/db/elasticsearch\|elasticsearch]] | 모든 단어를 미리 색인해 두고 색인만 뒤지는 검색 전용 저장소 |  |
@@ -612,7 +612,7 @@ para/areas/
 | 499 | `back` | [[para/areas/concept/back/failure-reason-classification\|failure-reason-classification]] | 사유는 판정이 본 만큼만 정확하다. 얕은 판정 · 예외를 False 로 삼킴 · 저장에서 상태 뭉갬 · 판정보다 넓은 문구 |  |
 | 500 | `front` | [[para/areas/concept/front/uv-atlas-overlay\|uv-atlas-overlay]] | 같은 UV 아틀라스의 검출 이미지를 셰이더로 겹쳐 3D 위 필터를 만든다. flipY · 색 공간 · 얇은 선은 팽창 후 max 축소 · hit.uv 로 부위 CSS 크롭 |  |
 | 501 | `front` | [[para/areas/concept/front/broadcast-channel-snapshot-sync\|broadcast-channel-snapshot-sync]] | 한쪽이 전체 스냅샷+seq 를 쏘고 다른 쪽은 받기만. sessionId 예외 · 연결 판정 최악 = 문턱 + tick |  |
-| 502 | `back` | [[para/areas/concept/back/external-write-queue\|external-write-queue]] | 내 상태 먼저 · 원천 쓰기는 op 대기열로. 2xx ≠ 반영 — 다시 읽어 확인 · 재전송 · 3회 실패 · 뒤 op 이 덮으면 앞은 확인 · 자동 쓰기는 그 사실을 아는 조작 안에 · 보내기 직전 다시 읽기 |  |
+| 502 | `back` | [[para/areas/concept/back/external-write-queue\|external-write-queue]] | 내 상태 먼저 · 원천 쓰기는 op 대기열로. 2xx ≠ 반영 — 다시 읽어 확인 · 재전송 · 3회 실패 · 뒤 op 이 덮으면 앞은 확인 · 자동 쓰기는 그 사실을 아는 조작 안에 · 보내기 직전 다시 읽기 · 동기화가 다시 계산하는 재료까지 옮기기 |  |
 | 503 | `back` | [[para/areas/concept/back/apns-direct-push\|apns-direct-push]] | FCM 없이 .p8 ES256 JWT(40분)로 APNs HTTP/2 직접. 카테고리 액션은 네이티브가 키체인 토큰으로 · 죽은 토큰 400 · 410 은 행 삭제 |  |
 | 504 | `back` | [[para/areas/concept/back/password-login-hardening\|password-login-hardening]] | bcrypt 해시 · 없는 아이디도 가짜 해시로 같은 401 · 같은 시간 · 연속 실패 잠금 · 로그인 전 계정 목록 표면 제거 |  |
 | 505 | `front` | [[para/areas/concept/front/proportional-ui-scale\|proportional-ui-scale]] | 고정 px 대신 짧은 변 배율 하나를 글자(textScaler) · 높이 · 최소 폭에. 판의 절반은 cqh 같은 비율 단위로 |  |
@@ -660,6 +660,8 @@ para/areas/
 | 544 | `db` | [[para/areas/concept/db/usage-time-snapshot\|usage-time-snapshot]] | 나눠 쓰는 자원이 어느 사건에서 어떻게 쓰였나는 그 사건 기록의 복사값으로만 그린다. 지금 공유 상태로 다시 그리면 다른 사건이 샌다 |  |
 | 545 | `infra` | [[para/areas/concept/infra/shared-service-account-quota\|shared-service-account-quota]] | 환경끼리 외부 계정을 나눠 쓰면 한도도 한 통. 로컬이 남긴 로그인이 서버 재로그인을 막는다 · 계정을 나누거나 내릴 때 해제 |  |
 | 547 | `ai` | [[para/areas/concept/ai/cross-model-review\|cross-model-review]] | 쓰는 모델과 보는 모델을 나누고, 검수는 출처를 열어 줄 대조 · 이견은 원문 인용으로 가르며 검수 기준 밖(품질 · 중복 · 인쇄본)은 아무도 안 본다 |  |
+| 548 | `design` | [[para/areas/concept/design/surface-state-matrix\|surface-state-matrix]] | 한 대상이 여러 화면에 나오면 표면 × 상태 표 한 장에 실제 데이터로 나란히. 말 · 한 표면만으로 오가면 결정이 뒤집힌다 · 다른 점 = 표시 하나 |  |
+| 549 | `design` | [[para/areas/concept/design/zoomable-canvas-editor\|zoomable-canvas-editor]] | 크기가 데이터로 자라는 도면 편집은 화면 맞춤 대신 줌 · 팬 캔버스. 커서 기준 줌 · 빈 곳 끌기 팬 · 배율 단계 글자 · 읽기 판은 줌 없음 |  |
 
 ---
 

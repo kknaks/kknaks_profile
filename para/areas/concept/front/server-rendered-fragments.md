@@ -9,9 +9,12 @@ aliases:
   - 서버 렌더 웹
   - 하이퍼미디어
   - 웹 · 앱 API 가르기
+  - 사이드만 교체
+  - hx-select
 up:
   - 2026-11-09-day-data-architecture
   - 2026-11-28-day-reservations-fix
+  - 2026-12-08-day-room-settings
 tags:
   - frontend
   - 서버 렌더
@@ -64,6 +67,16 @@ GET  /api/...               → 앱 전용 JSON(웹은 안 씀)
 - 고친 길: 누른 요소는 `e.detail.requestConfig.elt` 로 찾거나, 갈아 끼우기 전(`htmx:beforeSwap`)에 응답에서 값을 읽는다.
 - 같은 갈아 끼우기가 JS 로 넣은 위치 `style` 을 **속성째** 새 요소로 옮기면서 CSP `style-src-attr` 위반도 냈다. 위치는 속성이 아니라 CSSOM 으로 다시 계산해 넣는다.
 
+## 일부만 다시 그리면 생기는 구멍 — 남은 조각이 옛 상태를 든다
+
+DAY 원내 현황은 방을 누를 때마다 판 전체(`#hospital-board-main`)를 다시 받아 도면이 번쩍였다. 사이드(탭 · 상세)만 갈아 끼우고, 선택 테두리는 클라이언트가 옮기게 했다. 확인은 MutationObserver 로 했다. 방을 6번 누르는 동안 도면 DOM 노드가 그대로였고 변경은 0이었다. 그런데 「안 바꾸는 조각」이 생기자 검수가 구멍 셋을 찾았다.
+
+- **안 바꾼 조각 속 링크가 옛 주소 상태를 굳힌다** — 서버가 그려 둔 구역 탭 · 방 링크에 `tab=` 이 박혀 있었다. 사이드 탭만 바꾸면 그 링크는 여전히 옛 탭을 가리킨다. 주소 상태를 링크에 구워 넣었다면, 그 링크를 담은 조각도 같이 갈아 끼우거나 클라이언트가 지금 상태를 붙여야 한다.
+- **조작 응답이 바꾸는 범위 = 그 조작이 바꾸는 화면 범위여야 한다** — 시술 현황에서 구역 칩을 고른 채 카드를 다른 구역으로 [이동]했다. 응답은 카드 안쪽만 OOB 로 바꿨고, 자기 조작이 낸 SSE 신호는 건너뛰었다(위 version 절). 그래서 카드가 남의 신호가 올 때까지 그 구역 판에 남았다. 거름이 걸린 화면에서는 「카드가 이 판에 계속 속하는가」까지 바뀌므로 판을 다시 받는다.
+- **같은 대상을 가리키는 값은 한 원천에서** — 고객 카드의 방 **글자**는 `visit.room_id` 에서, 누르면 가는 **포커스 방**은 도면 방 계산에서 왔다. 귀가 대기 고객이 「A-룸6」이라고 찍히는데 누르면 「접수대기」로 갔다. 글자 · 포커스 · 링크를 같은 값에서 그리게 맞췄다.
+
+출처: [[2026-12-08-day-room-settings]] §2(`review-hb-3-report.md` W1 ~ W3 · `qa-hb-3-report.md` 10 · §3-1)
+
 ## 함께 보는 개념
 
 - [[server-sent-events]] — 조각을 밀어 보내는 통로
@@ -77,3 +90,4 @@ GET  /api/...               → 앱 전용 JSON(웹은 안 씀)
 - [[2026-11-09-day-data-architecture]] §2 — DAY 웹 = Jinja2 + HTMX + SSE · 화면 라우트 HTML 조각 · JSON `/api/*` 는 앱 전용 · CSRF 는 사내 기존 관리자 앱 방식(코드 `9c7376ca` · `3cbb2e08` · 결정 2026-11-06)
 - [[2026-11-11-day-procedure-board-2]] §2 — DAY 시술 현황 #236 v3 · 로컬 확인 F7 · F8 · 리뷰 W1 · 앱 스펙과 version 뜻 맞춤(`review-236v3-report.md` · `review-doc-merge921-report.md` F1)
 - [[2026-11-28-day-reservations-fix]] §2 — 모달 전체 교체 뒤 afterRequest `elt` 가 폼이 아님 → 링크 복사 · 열기 실패 · settle 이 위치 style 을 옮겨 CSP 위반(`qa-1-report.md` FAIL-1 · WARN-1 · `day.js` `dpLinkAfterRequest`)
+- [[2026-12-08-day-room-settings]] §2 — 원내 현황 사이드만 교체(도면 DOM 유지) · 부분 교체 뒤 링크 탭 굳힘 · 구역 거름 판에서 이동한 카드 남음 · 카드 방 글자 ≠ 포커스(`review-hb-3-report.md` W1 ~ W3 · `qa-hb-3-report.md`)

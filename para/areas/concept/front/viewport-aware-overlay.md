@@ -7,10 +7,13 @@ aliases:
   - 오버레이 뒤집기
   - flip / clamp
   - 뷰포트 안에서 잘리지 않는 팝오버
+  - 위로 열린 팝오버
+  - 아래 끝 붙이기
 up:
   - 2026-09-12-sc-meeting
   - 2026-09-09-sc-design-system
   - 2026-10-30-internal-chat
+  - 2026-12-08-day-room-settings
 tags:
   - popover
   - overlay
@@ -57,6 +60,7 @@ panel.style.maxHeight = `${Math.max(MIN, Math.min(room, MAX))}px`; // MAX = 420
 - **자리 계산이 맞아도 렌더 위치가 틀리면 잘린다.** 오버레이가 `overflow:hidden` 인 카드·표 안에 absolute 로 그려지면 컨테이너 경계에서 잘린다(sc-meeting DS-18: 드로어 정보 카드 안의 달력·Select). 원인은 앵커 계산이 아니라 렌더 위치 — `document.body` 포털 + `position:fixed` 로 빼고, 열릴 때·resize·중간 스크롤 컨테이너의 scroll(capture) 마다 다시 잰다. 포털이면 바깥 클릭 판정에 패널을 더해야 하고 z-index 층(드로어·모달·팝오버·토스트)을 정해야 한다.
 - **한 번 잰 자리는 낡는다 — 자리를 바꾸는 계기를 전부 듣는다** — 길게 누르기 메뉴가 route 로 뜨면 포커스를 가져가 키보드가 닫히고, 아래 기준(`reverse`) 목록이 다시 잡힌다. 누른 순간 잰 rect 에 고정한 복사본 · 메뉴는 공중에 뜬다. 다시 재는 계기는 키보드만이 아니다 — 새 항목 · 삭제 · 수정 · 높이가 바뀌는 장식(읽음 숫자) · 스크롤 · 글자 크기. 하나를 고치면 같은 모양의 버그가 다른 계기로 남는다
 - **재사용되는 목록에서는 element 가 아니라 항목 id 로 찾는다** — 지연 생성 목록은 줄 번호로 element 를 다시 쓴다. 붙잡아 둔 element 는 새 항목이 끼면 다른 항목을 그리고 있다. 항목 id → 지금 그 항목을 그리는 element 로 찾아 잰다
+- **위로 열면 기준이 아래 끝이다 — 붙임 · 처음 스크롤 · 다시 붙임** — DAY 방 고르기 팝오버(구역 탭 + 사용 가능 → 사용 불가 목록)는 카드가 화면 아래면 위로 열린다. ① 위 끝 기준으로 놓으면 목록이 짧을 때 단추에서 멀리 뜬다 → `bottom` 을 단추 위에 붙인다. ② 목록이 길면 스크롤이 맨 위에서 시작해, 단추 쪽에 있는 구역 탭 · 「사용 가능」이 스크롤 아래로 숨는다 → **처음 스크롤 = 단추 쪽 끝**(위로 열면 맨 아래). ③ 열린 채 탭을 바꿔 목록 길이가 바뀌면 다시 붙인다(다시 그릴 때마다 위치 계산). QA 는 단추와의 간격(px) · 스크롤 위치(262/262)로 쟀다. 같은 팝오버를 쓰는 두 화면에서 「짧아지면 뒤집기 / 위 유지」가 갈린 것은 남았다 · [[2026-12-08-day-room-settings]]
 
 ## 함께 보는 개념
 
@@ -68,3 +72,4 @@ panel.style.maxHeight = `${Math.max(MIN, Math.min(room, MAX))}px`; // MAX = 420
 - 2026-09-12-sc-meeting §2 — ax-workspace `frontend/src/Popover.tsx`(포털+fixed, 커밋 b941846)
 - [[2026-10-30-internal-chat]] §2 「바텀 시트 · 드로어 높이」
 - [[2026-11-11-fix]] §2 「겹쳐 띄운 것의 자리는 다시 잰다」 — DAY 채팅 길게 누르기: 다시 재는 계기 12종 · 메시지 id 로 말풍선 찾기(`app-3-report.md` · `review-app-3-report.md` W1 · `app-fix3-report.md`)
+- [[2026-12-08-day-room-settings]] §2 — 방 고르기 팝오버 위로 열림: 아래 끝 붙임 · 처음 스크롤 맨 아래 · 탭 바꿀 때 다시 붙임(`qa-hb-3-report.md` 13 · §4 · §6 · `hb-fix-5-instructions.md`)

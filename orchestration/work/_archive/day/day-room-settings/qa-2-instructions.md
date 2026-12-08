@@ -1,0 +1,3 @@
+# qa 2차 — 4층 방 순서 바꾸기(사용자 요청 · KOS 데모 쓰기)
+
+스택 11240 그대로(켜고 끄지 마라). 데모 계정(~/.config/day/dev-login.local.json)으로 DAY 로그인 → 같은 브라우저 세션에서 `POST /settings/rooms/order` 폼(zone_id=a3222a9e-903d-486d-9f09-aa11835fe911 · room_ids = `/Users/kknaks/orca/workspaces/kknaks_profile/day-원내현황/orchestration/work/day-room-board/room-order-4f.txt` 의 순서 그대로 32개 · 화면 JS 가 보내는 꼴 그대로 — CSRF 등은 화면이 보내는 방식 따라) 한 번. 또는 화면 방 목록 끌기로 같은 순서. 결과: 로컬 outbox room_reorder confirmed · KOS get-rooms 4층 순서가 목록과 같음 · 화면 캡처 `qa-shots/order-4f.png`. 끝나면 DAY 로그아웃(사용자가 다른 브라우저로 로그인 중 — 사용자 세션은 건드리지 마라). 보고는 처음 브리프 §9 두 명령(subject 「qa 2차 완료: 4층 순서」).
