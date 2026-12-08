@@ -43,6 +43,11 @@ tags:
 
 - [[field-level-visibility]] · `defense-in-depth` (개념 노트 미작성)
 
+
+## 누른 사람이 있으면 그 사람 · 없을 때만 시스템
+
+DAY(2026-11-26): KOS 담당자를 cc 프로토타입 결정대로 늘 「시스템 계정」으로 썼더니 KOS 기록 · DAY 이벤트 로그가 실제 한 사람을 잃었다 → 호출 · 바로 시작 · 귀가 대기는 **누른 직원**(KOS 연결 없을 때만 시스템). 동기화가 쌓는 자동 완료처럼 누른 사람이 없는 쓰기만 시스템 계정이고, 그 분기는 「발신자가 시스템 계정인가」가 아니라 **op 출처**로 가른다 — 시스템 계정으로 로그인한 사람의 조작까지 번지지 않게. 사람 칸(담당자)과 다른 뜻의 칸(간호관리차트 작성자)을 폴백으로 섞지 않는다. ← [[2026-11-26-day-room-board]]
+
 ## 출처
 
 - 2026-09-12-sc-meeting §2 · ax-workspace `modules/work/requests.py` · 커밋 d939dae · D40 · SCAX-SPEC-001 §12 R-48
@@ -53,3 +58,4 @@ tags:
 - 그래서 같은 「시작」을 이벤트 이름으로 나눴다. `task.auto_start` 는 `SYSTEM_ORIGIN_EVENTS` 에 넣어 시스템 토큰으로 보내고, 기록의 actor 는 수락한 의사로 둔다. 「누가 했나」(의사)와 「무엇으로 보냈나」(시스템 토큰)를 나눈 것이다.
 - 이벤트 이름을 나눠도 같은 사건으로 다뤄야 하는 자리는 집합으로 묶는다(`START_EVENTS` = 둘 다 → 반영 대기 중 시작 되돌리기 잠금).
 - 출처: [[para/projects/company/day/log/2026-12-02-day-accept-autostart|day-accept-autostart 회고]] §2 · CENTURION_DAY#313
+- [[2026-11-26-day-room-board]] §2 — KOS 담당자 = 누른 직원 · 자동 완료만 시스템 · op 출처 분기(code r2 W2 · r5 W1)

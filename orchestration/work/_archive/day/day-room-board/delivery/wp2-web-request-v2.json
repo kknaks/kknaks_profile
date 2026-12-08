@@ -1,0 +1,73 @@
+{
+ "idempotency_key": "day/day-room-board-web",
+ "title": "시술 현황 「방별 순」 = 방 칸 ① ~ ④ 그리기 (WP-2 웹 · DAY-SPEC-002 U-17)",
+ "product_id": "day",
+ "document_root": "products/day",
+ "contract_version": 2,
+ "risk_level": "L2",
+ "target_specs": [
+  "DAY-SPEC-002"
+ ],
+ "spec_baseline_revision": "ae8cec61b459692fc074100386cb33a45b0665d9",
+ "target_delta": [
+  "[계약 원천] mediness PR #967 이 main 에 스쿼시 머지됨(ae8cec61 · 2026-11-26) — baseline = 그 main(spec-baseline:ready) · DAY-SPEC-001 개정 ⑭ · 002 개정 ㉛(규칙 17 · 25 · 28 · 29 · 34 · 41 · 42 · U-15 · U-17 · §4 X1 ~ X26) · 003 개정 ㉑(U-23 · D-7 · OQ-A65) · 007 고침 5 가 main 에 있음 → v1 의 「main 판 개정 전 · 재결속 예정」 해소. v2 = 같은 idempotency key · contract_version 2 · 범위 추가(planner-wp-2 Issue 댓글 ①~⑤ · 사용자 2026-11-26) · E2E 3차 점유 규칙(room-rule-2-decision.md 1 ~ 9 · 스펙 sync-7 · sync-8)을 target_delta · acceptance 에 반영.",
+  "「방별 순」 탭(`GET /board?sort=room`)이 카드 줄 대신 방 칸 줄을 그린다(DAY-SPEC-002 개정 ㉛ U-17 · 사용자 2026-11-25) — 서버 `roomView` 순서 그대로 · 끌어 놓기 없음(지금대로).",
+  "① 빈 방 = 방 이름 + `ui.html` `empty_state`(size compact — 아이콘 `empty-inbox`) 「방이 비었어요」 · ② 시술 대기 이전 = 지금 카드 머리(방 이름 — 버튼 아님 · 방 옮기기 막음) · 고객 부분(`customer` 매크로 — 고객 줄 · 「수납 필요」 · 바이탈) + 한 줄 `● {stage.label} · {경과}`(점 색 `--day-st-reception` · `--day-st-consult-wait` · `--day-st-consult` · 경과 = `ui.elapsed(since, …, \"short\")` · since null 이면 경과 없음) · 마취 칩 · 점유 띠 · 오더 메모 · 시술 줄 · 호출 바 없음 · 누르는 동작 없음 · ③ = `room_card` 그대로 · ④ = 방 이름 + `empty_state` 자리에 「{toRoom.title} 시술 중에서 이동 진행중입니다」 글자만(아이콘 없음 · OQ-118) · 한 칸 여럿 = 위아래 쌓기(서버 순서) · ④ 만 있으면 ① 안 그림.",
+  "「시술대기 순」 · 인박스 세 탭 · 조작 · 판 다시 받기(탭 유지) 그대로.",
+  "[BE ↔ 웹 · 앱 계약 — 세 Delivery 공통 · 이름 고정] 서버가 `sort=room` 일 때만 스냅샷에 `roomView` 를 싣는다(웹 `GET /board?sort=room` 렌더 · `GET /api/board?sort=room` · 스트림 `GET /api/board/stream?sort=room` 의 `event: board` data — 셋 다 같은 객체 · `sort` 없으면 칸 자체가 없음 = 지금 앱 · 웹 그대로). 모양: `roomView: [{ room: {id, title}, items: [ {kind: \"card\", visitId} | {kind: \"pre\", visitId, customer: {name, phoneticName, gender, birthDate, nationality, isNew}, paymentRequired, stage: {key: \"reception\"|\"consultation_waiting\"|\"consultation\", label}, since} | {kind: \"hold\", visitId, toRoom: {id, title}} ] }]`. 배열 순서 = 방 목록 순(`room.sort_order` → title → id · 지운 방에 앉은 방문이 있으면 그 방 칸을 맨 뒤에) · `items` 순서 = `card`(시술대기 순) → `pre`(consultation → consultation_waiting → reception · 같은 단계면 `since` 이른 순 · visitId) → `hold`(잡은 카드의 시술대기 순) · `items: []` = 빈 방 · `hold` 만 있으면 웹 · 앱 모두 「방이 비었어요」를 그리지 않음. `card` 의 내용은 같은 스냅샷 `cards[]` 의 그 `visitId`(다시 싣지 않음) · `customer` 는 `cards[].customer` 와 같은 모양 · `stage.label` = `policies/reservation_inhouse.py` STAGES 글자 · `since` = ISO8601(`visit_flow_log` 지금 단계 행 중 가장 늦은 `changed_at`) 또는 null · `hold` = 그 방이 판 카드(귀가 대기 아님)의 점유 방 · `toRoom` = 그 카드의 지금 방. 화면 글자는 웹 · 앱이 짓는다(「방이 비었어요」 · 「● {label} · {경과}」 · 「{toRoom.title} 시술 중에서 이동 진행중입니다」). SPEC 의 「제안 이름」(`roomView` · `kind` · `sort`)을 이 Delivery 들이 이 이름으로 고정한다.",
+  "[v2 ④ 칸 높이] 방별 순 한 줄 = 그 줄에서 가장 큰 칸 높이 · ③ = 고정 높이 + 안쪽 스크롤(시술대기 순과 같은 안쪽 구조) · ① ② ④ = 최소 판 카드 한 장 높이 · 메모 펼치기 = 그 줄이 메모가 늘어난 만큼만 늘어남(transitionend · 창 · 글자 크기 바뀜 때 다시 잼) — U-17 · r4 L4 · r5 L5.",
+  "[v2 ⑤ 검수 결정] 방 칸 격자 gap 12(앱과 같음 · L12) · ④ 여러 줄 간격 4px(웹 · 앱 같게 · L14) · `room.title` · `toRoom.title` 없으면 그 ④ 줄 안 그림 · 칸 머리 이름 null = 빈 글자(L10/L16) · `test_screen_copy.py` 두 줄 사후 승인(W6) — fix-1-decisions.md.",
+  "[v2 점유 규칙] ④(hold) = 열린 「방 배정」 점유만(서버 `roomView` 그대로 · 웹은 다시 계산 안 함 — WP-1 v2)."
+ ],
+ "acceptance": [
+  "A1: `GET /board?sort=room` 렌더 — `roomView` 각 칸이 방 목록 순으로 · ① ② ③ ④ 분기 · 쌓는 순서 · ④ 만이면 ① 없음 · ② 에 방 옮기기 팝오버 트리거 · 체크 · 액션바 없음 — pytest(템플릿 · 라우터 · 서버 더블).",
+  "A2: 「시술대기 순」(`/board`) 화면 · 인박스 · 조작 응답 OOB 무변화 · SSE `board` 뒤 다시 받기가 `sort=room` 유지 — pytest 회귀.",
+  "A3: 새 글자 = 「방이 비었어요」 · STAGES 단계 이름 · 「{방} 시술 중에서 이동 진행중입니다」뿐 · 색 = 기존 `--day-st-*` 토큰 · 인라인 스크립트 없음(CSP) · 빌드 CSS 커밋 규칙 지킴 — 파일 검사.",
+  "A4: 로컬 화면 확인(완료 조건) — 로컬에서 ① 빈 방 · ② 접수 / 상담 대기 / 상담 진행 각 1 · ③ · ④(점유 이동 1건) · 한 칸에 ③ + ② + ④ 쌓임을 스크린샷으로 남김.",
+  "A5: [v2] 칸 높이 — 줄 = 가장 큰 칸 · ③ 고정 높이 안쪽 스크롤 · ① ② ④ 최소 카드 한 장 · 메모 펼침이 그 줄만 메모만큼 늘림 · 다시 재기(transitionend · resize) — pytest · node 시험.",
+  "A6: [v2] gap 12 · ④ 줄 간격 4px · 이름 null 이면 ④ 줄 없음 · 칸 머리 빈 글자 — pytest · 파일 검사."
+ ],
+ "non_goals": [
+  "서버 값(`roomView` · `sort` · 자동 완료) — WP-1 BE Delivery 몫(이 Delivery 는 그 계약을 씀).",
+  "앱 — WP-3.",
+  "「시술대기 순」 · 인박스 · 다른 화면 변경 — 없음.",
+  "새 색 · 새 아이콘 · 새 글자 — 없음(정해진 셋만)."
+ ],
+ "review_surface": [
+  "[계약 원천] mediness PR #967 이 main 에 스쿼시 머지됨(ae8cec61 · 2026-11-26) — baseline = 그 main(spec-baseline:ready) · DAY-SPEC-001 개정 ⑭ · 002 개정 ㉛(규칙 17 · 25 · 28 · 29 · 34 · 41 · 42 · U-15 · U-17 · §4 X1 ~ X26) · 003 개정 ㉑(U-23 · D-7 · OQ-A65) · 007 고침 5 가 main 에 있음 → v1 의 「main 판 개정 전 · 재결속 예정」 해소. v2 = 같은 idempotency key · contract_version 2 · 범위 추가(planner-wp-2 Issue 댓글 ①~⑤ · 사용자 2026-11-26) · E2E 3차 점유 규칙(room-rule-2-decision.md 1 ~ 9 · 스펙 sync-7 · sync-8)을 target_delta · acceptance 에 반영.",
+  "[BE ↔ 웹 · 앱 계약 — 세 Delivery 공통 · 이름 고정] 서버가 `sort=room` 일 때만 스냅샷에 `roomView` 를 싣는다(웹 `GET /board?sort=room` 렌더 · `GET /api/board?sort=room` · 스트림 `GET /api/board/stream?sort=room` 의 `event: board` data — 셋 다 같은 객체 · `sort` 없으면 칸 자체가 없음 = 지금 앱 · 웹 그대로). 모양: `roomView: [{ room: {id, title}, items: [ {kind: \"card\", visitId} | {kind: \"pre\", visitId, customer: {name, phoneticName, gender, birthDate, nationality, isNew}, paymentRequired, stage: {key: \"reception\"|\"consultation_waiting\"|\"consultation\", label}, since} | {kind: \"hold\", visitId, toRoom: {id, title}} ] }]`. 배열 순서 = 방 목록 순(`room.sort_order` → title → id · 지운 방에 앉은 방문이 있으면 그 방 칸을 맨 뒤에) · `items` 순서 = `card`(시술대기 순) → `pre`(consultation → consultation_waiting → reception · 같은 단계면 `since` 이른 순 · visitId) → `hold`(잡은 카드의 시술대기 순) · `items: []` = 빈 방 · `hold` 만 있으면 웹 · 앱 모두 「방이 비었어요」를 그리지 않음. `card` 의 내용은 같은 스냅샷 `cards[]` 의 그 `visitId`(다시 싣지 않음) · `customer` 는 `cards[].customer` 와 같은 모양 · `stage.label` = `policies/reservation_inhouse.py` STAGES 글자 · `since` = ISO8601(`visit_flow_log` 지금 단계 행 중 가장 늦은 `changed_at`) 또는 null · `hold` = 그 방이 판 카드(귀가 대기 아님)의 점유 방 · `toRoom` = 그 카드의 지금 방. 화면 글자는 웹 · 앱이 짓는다(「방이 비었어요」 · 「● {label} · {경과}」 · 「{toRoom.title} 시술 중에서 이동 진행중입니다」). SPEC 의 「제안 이름」(`roomView` · `kind` · `sort`)을 이 Delivery 들이 이 이름으로 고정한다.",
+  "WP-1 BE 의 `roomView` 가 먼저(또는 같은 PR 묶음) 들어와야 화면이 그려진다 — 순서는 코디가 정함.",
+  "기본값: ② 경과 형식 `short`(OQ-115) · ④ 아이콘 없음(OQ-118) · 한 칸 순서(OQ-112)."
+ ],
+ "execution": {
+  "code_surface": [
+   "backend/day/templates/partials/board_main.html(방별 순 분기)",
+   "backend/day/templates/partials/board_parts.html(`room_card` · `customer` · 새 ② · ④ 조각)",
+   "backend/day/templates/ui.html(`empty_state` · `elapsed` · `card_head` 재사용)",
+   "backend/day/styles/app.css(`--day-st-*` 토큰 · 빌드 CSS)",
+   "backend/day/static/day.js(경과 다시 셈 — 기존 G13 그대로)",
+   "backend/tests/day/web/"
+  ],
+  "domain_candidates": [],
+  "dependencies": [
+   "WP-1 BE `roomView`"
+  ],
+  "phases": [
+   "P1 방 칸 틀 · ① · ③",
+   "P2 ② 카드(머리 · 고객 · 단계 줄 · 경과) · ④ 글자",
+   "P3 테스트 · 로컬 화면 확인(A4)"
+  ],
+  "verification": [
+   "uv run pytest -q -m \"not infra\" backend/tests/day/web",
+   "로컬 화면 스크린샷 ① ~ ④"
+  ],
+  "predeploy": [],
+  "rollback": [
+   "Code PR revert — migration 없음 · 새 칸 없음"
+  ],
+  "open_questions": [
+   "DAY-SPEC-002 OQ-112 · 115 · 118(기본값대로)"
+  ]
+ },
+ "scope_delta": "2026-11-26 재결속 — #967 머지(main ae8cec61) · 구현 = CENTURION_DAY#292(dev 스쿼시 d03baacb · Closes #289 · #290 · #291) · v1 승인 뒤 늘어난 범위를 계약에 넣음(아래 target_delta [v2] 줄 · acceptance [v2] 항목)."
+}

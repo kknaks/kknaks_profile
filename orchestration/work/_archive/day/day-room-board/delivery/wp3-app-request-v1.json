@@ -1,0 +1,70 @@
+{
+ "idempotency_key": "day/day-room-board-app",
+ "title": "직원 앱 시술현황 정렬 탭 · 「방별 순」 방 칸 (WP-3 앱 · DAY-SPEC-003 U-23)",
+ "product_id": "day",
+ "document_root": "products/day",
+ "contract_version": 1,
+ "risk_level": "L2",
+ "target_specs": [
+  "DAY-SPEC-003",
+  "DAY-SPEC-002"
+ ],
+ "spec_baseline_revision": "3b7798700bb36f17a589c15957015d85468459a9",
+ "target_delta": [
+  "[계약 원천] mediness PR #967 브랜치 kknaksss/day-room-board-spec 9154e77132022af0c8e30e1a2a6a25b8650b50d5(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — SPEC 검수 r3 PASS · 미머지(코드 끝날 때까지 머지 안 함 · 사용자). baseline = origin/main 3b7798700bb36f17a589c15957015d85468459a9(spec-baseline:ready)이지만 main 판 DAY-SPEC-001 · 002 · 003 · 007 은 개정 전(DAY-SPEC-002 개정 ㉛ · 규칙 41 · 42 · U-17 / 003 개정 ㉑ · U-23 / 001 개정 ⑭ / 007 고침 5 없음)이라 이 계약의 근거가 아니다. #967 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속(사용자 2026-11-25 · 코디).",
+  "앱 시술현황 탭에 정렬 탭 「시술대기 순」 · 「방별 순」(웹 글자 그대로 · 처음 = 시술대기 순 · 기억 안 함)을 더한다(DAY-SPEC-003 개정 ㉑ U-23 · 사용자 2026-11-25 「웹 · 앱 같게」).",
+  "「방별 순」 = 스트림 `GET /api/board/stream?sort=room` 으로 다시 연결해 `board` 의 `roomView` 를 배열 순서 그대로 방 칸으로 — ① 빈 방 「방이 비었어요」(웹 `empty-inbox` 모양) · ② 지금 카드 1 ~ 3줄 + `● {stage.label} · {경과}`(점 색 = 웹 `--day-st-*` 값 · 누르면 없음) · ③ 지금 카드 그대로(룸 상세) · ④ 「{toRoom.title} 시술 중에서 이동 진행중입니다」 글자만 · 방별 순에서 거르기 칩 숨김(OQ-A63) · 「시술대기 순」 으로 돌아오면 `sort` 없이 다시 연결 · 앱은 다시 계산 · 정렬하지 않음.",
+  "[BE ↔ 웹 · 앱 계약 — 세 Delivery 공통 · 이름 고정] 서버가 `sort=room` 일 때만 스냅샷에 `roomView` 를 싣는다(웹 `GET /board?sort=room` 렌더 · `GET /api/board?sort=room` · 스트림 `GET /api/board/stream?sort=room` 의 `event: board` data — 셋 다 같은 객체 · `sort` 없으면 칸 자체가 없음 = 지금 앱 · 웹 그대로). 모양: `roomView: [{ room: {id, title}, items: [ {kind: \"card\", visitId} | {kind: \"pre\", visitId, customer: {name, phoneticName, gender, birthDate, nationality, isNew}, paymentRequired, stage: {key: \"reception\"|\"consultation_waiting\"|\"consultation\", label}, since} | {kind: \"hold\", visitId, toRoom: {id, title}} ] }]`. 배열 순서 = 방 목록 순(`room.sort_order` → title → id · 지운 방에 앉은 방문이 있으면 그 방 칸을 맨 뒤에) · `items` 순서 = `card`(시술대기 순) → `pre`(consultation → consultation_waiting → reception · 같은 단계면 `since` 이른 순 · visitId) → `hold`(잡은 카드의 시술대기 순) · `items: []` = 빈 방 · `hold` 만 있으면 웹 · 앱 모두 「방이 비었어요」를 그리지 않음. `card` 의 내용은 같은 스냅샷 `cards[]` 의 그 `visitId`(다시 싣지 않음) · `customer` 는 `cards[].customer` 와 같은 모양 · `stage.label` = `policies/reservation_inhouse.py` STAGES 글자 · `since` = ISO8601(`visit_flow_log` 지금 단계 행 중 가장 늦은 `changed_at`) 또는 null · `hold` = 그 방이 판 카드(귀가 대기 아님)의 점유 방 · `toRoom` = 그 카드의 지금 방. 화면 글자는 웹 · 앱이 짓는다(「방이 비었어요」 · 「● {label} · {경과}」 · 「{toRoom.title} 시술 중에서 이동 진행중입니다」). SPEC 의 「제안 이름」(`roomView` · `kind` · `sort`)을 이 Delivery 들이 이 이름으로 고정한다."
+ ],
+ "acceptance": [
+  "A1: 정렬 탭 · 스트림 다시 연결(`sort=room` ↔ 없음) · `roomView` 파싱(card · pre · hold · 빈 items · since null) · ① ~ ④ 위젯 · ④ 만이면 ① 없음 · 칩 숨김 — flutter test.",
+  "A2: `sort` 없는 스트림(서버 옛 판 · `roomView` 없음)에서도 깨지지 않음 · 「시술대기 순」 목록 · 칩 · 룸 상세 무변화 — flutter test 회귀 · flutter analyze.",
+  "A3: 새 글자 = 「시술대기 순」 · 「방별 순」 · 「방이 비었어요」 · STAGES 단계 이름 · ④ 글자뿐 · 색 = 웹 토큰 값 그대로 — 파일 검사.",
+  "A4: iPad 시뮬레이터 화면 확인(완료 조건) — 로컬 서버에 붙여 ① · ② · ③ · ④ · 한 칸 쌓임 · 탭 전환을 스크린샷으로 남김."
+ ],
+ "non_goals": [
+  "서버 값 — WP-1 BE.",
+  "웹 — WP-2.",
+  "앱 끌어 놓기 · 방별 순에서 방 옮기기(②) — 없음.",
+  "스토어 제출 · 심사 · 빌드 배포 — 사람 gate(OQ-A66)."
+ ],
+ "review_surface": [
+  "[계약 원천] mediness PR #967 브랜치 kknaksss/day-room-board-spec 9154e77132022af0c8e30e1a2a6a25b8650b50d5(+ 이번 Delivery 발행 커밋 — 30-work Spec Coverage · log) — SPEC 검수 r3 PASS · 미머지(코드 끝날 때까지 머지 안 함 · 사용자). baseline = origin/main 3b7798700bb36f17a589c15957015d85468459a9(spec-baseline:ready)이지만 main 판 DAY-SPEC-001 · 002 · 003 · 007 은 개정 전(DAY-SPEC-002 개정 ㉛ · 규칙 41 · 42 · U-17 / 003 개정 ㉑ · U-23 / 001 개정 ⑭ / 007 고침 5 없음)이라 이 계약의 근거가 아니다. #967 머지 뒤 같은 idempotency key · contract_version 2 · 새 main SHA 로 재결속(사용자 2026-11-25 · 코디).",
+  "[BE ↔ 웹 · 앱 계약 — 세 Delivery 공통 · 이름 고정] 서버가 `sort=room` 일 때만 스냅샷에 `roomView` 를 싣는다(웹 `GET /board?sort=room` 렌더 · `GET /api/board?sort=room` · 스트림 `GET /api/board/stream?sort=room` 의 `event: board` data — 셋 다 같은 객체 · `sort` 없으면 칸 자체가 없음 = 지금 앱 · 웹 그대로). 모양: `roomView: [{ room: {id, title}, items: [ {kind: \"card\", visitId} | {kind: \"pre\", visitId, customer: {name, phoneticName, gender, birthDate, nationality, isNew}, paymentRequired, stage: {key: \"reception\"|\"consultation_waiting\"|\"consultation\", label}, since} | {kind: \"hold\", visitId, toRoom: {id, title}} ] }]`. 배열 순서 = 방 목록 순(`room.sort_order` → title → id · 지운 방에 앉은 방문이 있으면 그 방 칸을 맨 뒤에) · `items` 순서 = `card`(시술대기 순) → `pre`(consultation → consultation_waiting → reception · 같은 단계면 `since` 이른 순 · visitId) → `hold`(잡은 카드의 시술대기 순) · `items: []` = 빈 방 · `hold` 만 있으면 웹 · 앱 모두 「방이 비었어요」를 그리지 않음. `card` 의 내용은 같은 스냅샷 `cards[]` 의 그 `visitId`(다시 싣지 않음) · `customer` 는 `cards[].customer` 와 같은 모양 · `stage.label` = `policies/reservation_inhouse.py` STAGES 글자 · `since` = ISO8601(`visit_flow_log` 지금 단계 행 중 가장 늦은 `changed_at`) 또는 null · `hold` = 그 방이 판 카드(귀가 대기 아님)의 점유 방 · `toRoom` = 그 카드의 지금 방. 화면 글자는 웹 · 앱이 짓는다(「방이 비었어요」 · 「● {label} · {경과}」 · 「{toRoom.title} 시술 중에서 이동 진행중입니다」). SPEC 의 「제안 이름」(`roomView` · `kind` · `sort`)을 이 Delivery 들이 이 이름으로 고정한다.",
+  "앱 새 빌드 · 심사 필요(OQ-A66) — 깔린 앱은 `sort` 없이 연결해 영향 없음.",
+  "기본값: 칩 숨김(OQ-A63) · 스트림 다시 연결(OQ-A64) · 아이콘 · 색 웹 값 옮김(OQ-A65)."
+ ],
+ "execution": {
+  "code_surface": [
+   "app/lib/ui/board_screen.dart(정렬 탭 · 방 칸 · 칩 숨김)",
+   "app/lib/data/board_stream.dart(`sort` 쿼리 · 다시 연결)",
+   "app/lib/state/board_controller.dart",
+   "app/lib/model/board.dart(`roomView` 파싱)",
+   "app/lib/ui/theme.dart(단계 색 · 빈 상태)",
+   "app/test/"
+  ],
+  "domain_candidates": [],
+  "dependencies": [
+   "WP-1 BE 스트림 `sort` · `roomView`"
+  ],
+  "phases": [
+   "P1 모델 · 스트림 sort",
+   "P2 정렬 탭 · 방 칸 ① ~ ④",
+   "P3 flutter test · analyze · iPad 시뮬레이터(A4)"
+  ],
+  "verification": [
+   "flutter test",
+   "flutter analyze",
+   "iPad 시뮬레이터 스크린샷"
+  ],
+  "predeploy": [
+   "새 빌드 · 심사(사람)"
+  ],
+  "rollback": [
+   "Code PR revert · 앱 이전 빌드"
+  ],
+  "open_questions": [
+   "DAY-SPEC-003 OQ-A63 ~ A66(기본값대로)"
+  ]
+ }
+}

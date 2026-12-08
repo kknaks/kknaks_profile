@@ -1,0 +1,103 @@
+{
+ "idempotency_key": "day/day-room-board-be",
+ "title": "「방 배정」 자동 완료 · 방별 순 서버 값(roomView) · 배정됨 넓힘 · 예약 상세 판정 (WP-1 BE · DAY-SPEC-002 규칙 41 · 42 · DAY-SPEC-001 ⑭ · DAY-SPEC-007 고침 5)",
+ "product_id": "day",
+ "document_root": "products/day",
+ "contract_version": 2,
+ "risk_level": "L2",
+ "target_specs": [
+  "DAY-SPEC-001",
+  "DAY-SPEC-002",
+  "DAY-SPEC-003",
+  "DAY-SPEC-007"
+ ],
+ "spec_baseline_revision": "ae8cec61b459692fc074100386cb33a45b0665d9",
+ "target_delta": [
+  "[계약 원천] mediness PR #967 이 main 에 스쿼시 머지됨(ae8cec61 · 2026-11-26) — baseline = 그 main(spec-baseline:ready) · DAY-SPEC-001 개정 ⑭ · 002 개정 ㉛(규칙 17 · 25 · 28 · 29 · 34 · 41 · 42 · U-15 · U-17 · §4 X1 ~ X26) · 003 개정 ㉑(U-23 · D-7 · OQ-A65) · 007 고침 5 가 main 에 있음 → v1 의 「main 판 개정 전 · 재결속 예정」 해소. v2 = 같은 idempotency key · contract_version 2 · 범위 추가(planner-wp-2 Issue 댓글 ①~⑤ · 사용자 2026-11-26) · E2E 3차 점유 규칙(room-rule-2-decision.md 1 ~ 9 · 스펙 sync-7 · sync-8)을 target_delta · acceptance 에 반영.",
+  "현장(명동점) 불편: KOS 카드에 「시술 진행중 + 방 배정 준비중」이 같이 뜬다 → 시술 대기 이후(`procedure_waiting` · `procedure` · `procedure_done`) 방문의 안 끝난 「방 배정」을 10초 동기화 회차가 KOS `change-tasks-complete complete = true` 로 완료한다(DAY-SPEC-002 개정 ㉛ 규칙 41 · 새 KOS 명령 없음 — 기존 `CompleteWriteData`).",
+  "규칙 41 ② 판정 자리 = 같은 회차 transaction 에서 `outbox.confirm` · `board.follow_room_assign` 뒤 commit 직전(`services/emr_sync.py:262-293`) · 상태 판정(DAY 경로 · 늦은 관측 같게 · 오늘만) · ③ 건너뜀 = 그 방문 반영 대기 쓰기 있음 · 그 「방 배정」 sequence 에 오늘 failed 된 자동 완료 있음 · ④ 방문 잠금(`board:{visit_id}`) 안에서 판정 · 쌓기 · DAY 사본 `done` · event_log `room_assign.auto_complete`.",
+  "토큰(규칙 41 ④ · DAY-SPEC-001 개정 ⑭ 규칙 4 예외) = 병원 시스템 계정 토큰(Redis · 시스템 계정 규칙 9 ⓐ · 401 이면 ⓑ 뒤 다시) — 쓰기 큐 분기 기준 = op 출처(동기화가 쌓은 자동 완료 op · event_log 종류 `room_assign.auto_complete`) · `sender_staff_id` = 시스템 계정 직원(기록용) · 시스템 계정으로 로그인해 누른 조작은 규칙 4 그대로.",
+  "[귀가 대기] 의 남은 「방 배정」 = 취소 → 완료(규칙 17 · `services/board_tasks.py` `home` `CancelRoomTasksWriteData` → `CompleteWriteData(complete=True)` · `emr/kos/writes.py` 맨 위 표 행 고침).",
+  "방 옮기기 목록 「배정됨」: `ROOM_TAKEN_STEPS` 에 `consultation_waiting` · `consultation` 더함(OQ-51 닫음 · X17) · 귀가 대기(`procedure_done`) 방문의 점유는 세지 않음(`hold_room` · `room_takers` · 스냅샷 `holdRoom` — OQ-111 기본값 · X6).",
+  "예약 상세(DAY-SPEC-007 고침 5): 상담 대기 관리실 바꾸기의 「방 배정 있음」 = 취소 아님(완료 포함 — `services/reservation_care_writes.py` `OPEN_TASK` 판정 두 곳 · W11 로 옮기고 새로 만들지 않음) · 관리실 목록 「사용 중」(`queries/reservation_treatments.py:102-130`)의 「방 배정」 쪽 = 그 방문이 `room_takers` 단계(접수 · 상담 대기 · 상담 진행 · 시술 대기 · 시술 진행)일 때만 · 귀가 대기 · 귀가 안 셈 · 상태 취소 아님(완료 포함).",
+  "방별 순 서버 값(규칙 42): `roomView`(아래 계약) · 판 조회가 `visit_flow_log` ② 단계 행도 읽음(`queries/board.py:119-122` 넓힘) · `GET /api/board` · `GET /api/board/stream` 이 `sort` 쿼리를 받음(웹 `GET /board` 는 이미 받음) · 정렬 = 방 목록 순(옛 `room.title` 문자열 정렬 대체).",
+  "[BE ↔ 웹 · 앱 계약 — 세 Delivery 공통 · 이름 고정] 서버가 `sort=room` 일 때만 스냅샷에 `roomView` 를 싣는다(웹 `GET /board?sort=room` 렌더 · `GET /api/board?sort=room` · 스트림 `GET /api/board/stream?sort=room` 의 `event: board` data — 셋 다 같은 객체 · `sort` 없으면 칸 자체가 없음 = 지금 앱 · 웹 그대로). 모양: `roomView: [{ room: {id, title}, items: [ {kind: \"card\", visitId} | {kind: \"pre\", visitId, customer: {name, phoneticName, gender, birthDate, nationality, isNew}, paymentRequired, stage: {key: \"reception\"|\"consultation_waiting\"|\"consultation\", label}, since} | {kind: \"hold\", visitId, toRoom: {id, title}} ] }]`. 배열 순서 = 방 목록 순(`room.sort_order` → title → id · 지운 방에 앉은 방문이 있으면 그 방 칸을 맨 뒤에) · `items` 순서 = `card`(시술대기 순) → `pre`(consultation → consultation_waiting → reception · 같은 단계면 `since` 이른 순 · visitId) → `hold`(잡은 카드의 시술대기 순) · `items: []` = 빈 방 · `hold` 만 있으면 웹 · 앱 모두 「방이 비었어요」를 그리지 않음. `card` 의 내용은 같은 스냅샷 `cards[]` 의 그 `visitId`(다시 싣지 않음) · `customer` 는 `cards[].customer` 와 같은 모양 · `stage.label` = `policies/reservation_inhouse.py` STAGES 글자 · `since` = ISO8601(`visit_flow_log` 지금 단계 행 중 가장 늦은 `changed_at`) 또는 null · `hold` = 그 방이 판 카드(귀가 대기 아님)의 점유 방 · `toRoom` = 그 카드의 지금 방. 화면 글자는 웹 · 앱이 짓는다(「방이 비었어요」 · 「● {label} · {경과}」 · 「{toRoom.title} 시술 중에서 이동 진행중입니다」). SPEC 의 「제안 이름」(`roomView` · `kind` · `sort`)을 이 Delivery 들이 이 이름으로 고정한다.",
+  "[v2 ① 담당자 없는 「방 배정」] 자동 완료 때 같은 회차 KOS 원본(`assignee_external_ids`)이 빈 「방 배정」이면 `change-tasks-assignees`(시스템 계정 KOS id) → `change-tasks-complete` 순서 · KOS 담당자가 DAY 에 없는 직원이면 완료 하나만 · [귀가 대기]는 DAY 사본 기준(한계) — 규칙 41 ④ · 17 · OQ-110 ⓐ.",
+  "[v2 ② 방 넣기] 시술 대기 이후 방문의 방 없고 끝나지 · 취소되지 않은 시술 작업에 **회차마다** `change-tasks-room` 카드 방(`visit.room_id` · 폴백 없음 — 카드 방이 없으면 방 넣기 · 자동 완료 둘 다 없음 · 검수 r7 S1) · 자동 완료와 같은 거름(반영 대기 · 오늘 실패 · 방문 잠금 · 시스템 토큰) · 같은 회차면 assignees → room → complete 한 조작 · 단독이면 event_log `task.auto_room` — 규칙 41 ④ · KOS 쓰기 표 · X20.",
+  "[v2 ③ KOS 담당자] 호출 · 재호출 · 바로 시작(새 assignees 쓰기 — doctors → assignees → flow-step) · [귀가 대기]의 KOS 담당자 = 누른 직원 KOS id(없으면 시스템 계정) · 자동 완료만 시스템 계정 · 집도의 무변화 · 간호관리차트 담당자는 DAY 값 · 고객 이력 「간호 관리」 열 = 차트 작성자만 — 규칙 25 · 34 · 17 · X21.",
+  "[v2 점유 = 열린 「방 배정」 · v1 A5 「완료된 「방 배정」도 점유」 대체] 점유 = `status` ∉ {done · canceled} 인 「방 배정」의 방 ≠ 카드 방(완료는 점유 아님 · KOS 와 같음) — 점유 띠 · [복귀하기] · 「배정됨」 · 방별 순 ④ · 예약 상세 「사용 중」(`room_takers`) · 「방 배정 있음」은 취소 아님 그대로 · KOS 쪽 시술만 이동을 DAY 가 추측하지 않음 — 규칙 28 · 29 · 42 · U-15 · SPEC-007 고침 5 ② · X22 · X23.",
+  "[v2 자동 완료 대상 좁힘] 규칙 41 ① 대상 = 열린 「방 배정」 중 방 = 카드 방인 것만 · 다른 방 = 점유로 열어 둠(점유 이동이 남긴 · 만든 것 포함) · 방 없는 「방 배정」은 방이 카드 방과 같아지는 회차까지 건너뜀(X24) · 「방 배정」 방 ≠ 시술 방 · 열린 채 KOS 시술만 이동한 방문은 점유로 [귀가 대기]까지 미완료(결정 9 · X25 · X26).",
+  "[v2 점유 이동] 지금 방의 열린 「방 배정」만 남김 · 없으면(완료뿐) `add-flow-tasks` 로 새로 만들어 원래 방에 남김(X3 연쇄) · 완료된 「방 배정」은 나머지와 같이 새 방 · complete=false 다시 열기 안 씀 — 규칙 28 · 결정 8.",
+  "[v2 ⑤ 검수 결정] 시스템 계정 직원 없으면 자동 완료 안 쌓음(warning 1줄 · r1 L3) · `room.title` · `toRoom.title` null 안 냄(지운 방도 저장된 이름 · r1 L10/L16) · 지운 방에 잡은 점유도 그 방 칸 맨 뒤(L6) · since null ② = 같은 단계 맨 뒤(L7) — fix-1-decisions.md."
+ ],
+ "acceptance": [
+  "A1: 동기화 회차 — 시술 대기 · 시술 진행 · 귀가 대기 방문의 안 끝난 「방 배정」 → `change-tasks-complete` `{scheduleId, sequences, complete: true}` op 1건 · expect status=done · DAY 사본 `done` · event_log `room_assign.auto_complete` 1행 · 접수 · 상담 단계 · 귀가 · 오늘 아님 · 설정 id 없음(OQ-49) · 이미 done/canceled · 반영 대기 있음 · 오늘 failed 있음 = 안 쌓음 — pytest.",
+  "A2: 판정 자리 — 한 회차에서 `add-flow-tasks` 확인 + `follow_room_assign` 이 ①② 를 쌓은 방문은 그 회차에 자동 완료를 쌓지 않고 ①② 확인 다음 회차에 쌓음(규칙 41 ② 인수 조건) — pytest.",
+  "A3: 토큰 — 자동 완료 op 은 로그인 세션이 없어도 Redis 시스템 계정 토큰으로 나감 · 401 → 규칙 9 ⓑ 뒤 다시 · 시스템 계정으로 로그인해 누른 조작 op 은 그 세션 토큰(규칙 4) · 그 밖 op 무변화 — pytest.",
+  "A4: [귀가 대기] — 남은 「방 배정」 완료 op(complete true) → `change-flow-step(PROCEDURE_DONE)` · 이미 자동 완료면 첫 op 없음 · API 와 동기화가 같은 방문에 겹쳐도 완료 op 1건(방문 잠금 · X19) — pytest.",
+  "A5: 점유 · 배정됨 — ~~완료된 「방 배정」도 점유(hold) 유지~~(→ v2 A13: 점유 = 열린 「방 배정」만) · 귀가 대기 방문 점유는 「배정됨」 · `holdRoom` 에 안 셈 · 상담 대기 · 상담 진행(방 있음) 방문의 방 = 「배정됨」 · 방 옮기기 · 복귀 판정 무변화(X1 · X2 · X4 · X5 · X17) — pytest.",
+  "A6: 예약 상세 — 상담 대기 관리실 바꾸기가 완료된 「방 배정」을 W11 로 옮김(새로 만들지 않음) · 관리실 목록 「사용 중」은 귀가 대기 · 귀가 방문의 「방 배정」 방을 안 셈 · 접수 ~ 시술 진행 방문의 완료된 「방 배정」 방은 셈 — pytest.",
+  "A7: `roomView` — 위 계약 모양 · 순서 그대로(① 빈 방 · ② pre stage/label/since · ③ card · ④ hold · 지운 방 맨 뒤 · sort 없으면 칸 없음) · 웹 `GET /board?sort=room` · `GET /api/board?sort=room` · 스트림 `?sort=room` 이 같은 값 · 기존 스냅샷 칸 무변화 — pytest.",
+  "A8: 회귀 — 기존 판 · 예약 상세 · 동기화 · 쓰기 큐 테스트 전부 통과 · ruff · 아키텍처 import 경계 통과 · migration 없음.",
+  "A9: 로컬 KOS DEMO 지점 실물(완료 조건) — KOS 에서 고객을 시술 대기로 → 다음 회차 뒤 KOS 「방 배정」 완료(KOS 카드에 「방 배정 준비중」 없음) · DAY [귀가 대기] → 남은 「방 배정」 완료 · 이것으로 DAY-SPEC-002 OQ-110 ⓐ ~ ⓔ(기타 작업 complete true · 완료 때 방/배정 시각 · 완료된 기타 작업 change-tasks-room · 완료된 「방 배정」 복귀 complete false → DELETE · 시스템 계정 토큰 쓰기)를 닫는다(결과는 spec-sync 에서 SPEC 반영).",
+  "A10: [v2] 담당자 없는 「방 배정」 — 같은 회차 KOS 원본 담당자 빈 것만 assignees → complete · KOS 담당자 = DAY 에 없는 직원이면 완료 op 하나 · 시스템 계정 직원 없으면 안 쌓음 — pytest.",
+  "A11: [v2] 방 넣기 — 회차마다 · 카드 방 · 카드 방 없으면 방 넣기 · 완료 둘 다 없음 · 반영 대기 · 오늘 실패 건너뜀 · 같은 회차 assignees → room → complete 순서 · 단독 `task.auto_room` · 시스템 토큰 — pytest.",
+  "A12: [v2] KOS 담당자 = 누른 직원(호출 · 재호출 · 바로 시작 · [귀가 대기]) · 없으면 시스템 계정 · 자동 완료 = 시스템 계정 · 고객 이력 「간호 관리」 = 차트 작성자만 — pytest.",
+  "A13: [v2 · A5 대체] 점유 = 열린 「방 배정」만(완료 = 점유 아님) · 자동 완료 = 카드 방과 같은 방만 · 방 없는 「방 배정」 건너뜀 → 방 들어온 회차에 완료 · 점유 이동 = 열린 것만 남김(없으면 새로 만듦) · 룸 ≠ 시술실 · 열린 채 시술만 이동 = 점유 · [귀가 대기]까지 미완료 · 예약 상세 「사용 중」 = 열린 점유 — pytest(박선호 · 시연고객06 · 오소율 사례 포함)."
+ ],
+ "non_goals": [
+  "웹 화면 그리기 — WP-2 Delivery 몫.",
+  "앱 화면 — WP-3 Delivery 몫.",
+  "새 KOS 명령 · 새 칸 · 테이블 · migration — 없음.",
+  "지난 날 남은 「방 배정」 백필 — 하지 않음(오늘만 · OQ-116).",
+  "「방 배정」 다시 열기(되돌리기 · 상담 단계 되돌림) — 하지 않음.",
+  "dev → prod 배포 · migrate-prod — 이 Delivery 밖(사람 gate)."
+ ],
+ "review_surface": [
+  "[계약 원천] mediness PR #967 이 main 에 스쿼시 머지됨(ae8cec61 · 2026-11-26) — baseline = 그 main(spec-baseline:ready) · DAY-SPEC-001 개정 ⑭ · 002 개정 ㉛(규칙 17 · 25 · 28 · 29 · 34 · 41 · 42 · U-15 · U-17 · §4 X1 ~ X26) · 003 개정 ㉑(U-23 · D-7 · OQ-A65) · 007 고침 5 가 main 에 있음 → v1 의 「main 판 개정 전 · 재결속 예정」 해소. v2 = 같은 idempotency key · contract_version 2 · 범위 추가(planner-wp-2 Issue 댓글 ①~⑤ · 사용자 2026-11-26) · E2E 3차 점유 규칙(room-rule-2-decision.md 1 ~ 9 · 스펙 sync-7 · sync-8)을 target_delta · acceptance 에 반영.",
+  "[BE ↔ 웹 · 앱 계약 — 세 Delivery 공통 · 이름 고정] 서버가 `sort=room` 일 때만 스냅샷에 `roomView` 를 싣는다(웹 `GET /board?sort=room` 렌더 · `GET /api/board?sort=room` · 스트림 `GET /api/board/stream?sort=room` 의 `event: board` data — 셋 다 같은 객체 · `sort` 없으면 칸 자체가 없음 = 지금 앱 · 웹 그대로). 모양: `roomView: [{ room: {id, title}, items: [ {kind: \"card\", visitId} | {kind: \"pre\", visitId, customer: {name, phoneticName, gender, birthDate, nationality, isNew}, paymentRequired, stage: {key: \"reception\"|\"consultation_waiting\"|\"consultation\", label}, since} | {kind: \"hold\", visitId, toRoom: {id, title}} ] }]`. 배열 순서 = 방 목록 순(`room.sort_order` → title → id · 지운 방에 앉은 방문이 있으면 그 방 칸을 맨 뒤에) · `items` 순서 = `card`(시술대기 순) → `pre`(consultation → consultation_waiting → reception · 같은 단계면 `since` 이른 순 · visitId) → `hold`(잡은 카드의 시술대기 순) · `items: []` = 빈 방 · `hold` 만 있으면 웹 · 앱 모두 「방이 비었어요」를 그리지 않음. `card` 의 내용은 같은 스냅샷 `cards[]` 의 그 `visitId`(다시 싣지 않음) · `customer` 는 `cards[].customer` 와 같은 모양 · `stage.label` = `policies/reservation_inhouse.py` STAGES 글자 · `since` = ISO8601(`visit_flow_log` 지금 단계 행 중 가장 늦은 `changed_at`) 또는 null · `hold` = 그 방이 판 카드(귀가 대기 아님)의 점유 방 · `toRoom` = 그 카드의 지금 방. 화면 글자는 웹 · 앱이 짓는다(「방이 비었어요」 · 「● {label} · {경과}」 · 「{toRoom.title} 시술 중에서 이동 진행중입니다」). SPEC 의 「제안 이름」(`roomView` · `kind` · `sort`)을 이 Delivery 들이 이 이름으로 고정한다.",
+  "동작 변화: 시술 대기 이후 KOS 「방 배정」이 자동으로 완료된다(배포 직후 첫 회차에 오늘 대상 방문마다 1건씩 한꺼번에 · OQ-116) · 귀가 대기 취소 뒤 점유 띠가 다시 보인다(X13) · 상담 단계 방이 방 옮기기 목록에서 「배정됨」 · 예약 상세 관리실 목록에서 시술 중 점유 방이 계속 「사용 중」.",
+  "KOS 기록상 「방 배정」 완료자 = 병원 시스템 계정(DAY-SPEC-001 규칙 4 예외 · 사용자 2026-11-25).",
+  "기본값으로 남은 OQ: DAY-SPEC-002 OQ-109(자동 완료 실패 = 기존 규칙 · 그 사이 누른 [귀가 대기]도 같이 failed 가능) · OQ-110(실물 — A9 로 닫음) · OQ-111 · 113 · 116 — 사람 확인 축."
+ ],
+ "execution": {
+  "code_surface": [
+   "backend/day/services/emr_sync.py(회차 순서 · confirm · follow_room_assign 뒤 자동 완료 판정 자리)",
+   "backend/day/emr/sync_schedules.py `lock_visits` · backend/day/services/board_transactions.py(방문 잠금 · `_queue` · event_log)",
+   "backend/day/emr/outbox_delivery.py `staff_token` · bootstrap/kos_tokens.py `RedisSystemTokenStore`(op 출처 분기)",
+   "backend/day/services/board_tasks.py `home` · backend/day/emr/kos/writes.py(맨 위 표 · `CompleteWriteData`)",
+   "backend/day/policies/board_rule_values.py `ROOM_TAKEN_STEPS` · policies/board_rules.py `hold_room` · `room_takers` · `sort` · presentation/board.py `snapshot`(roomView)",
+   "backend/day/queries/board.py(visit_flow_log 범위 · 방 목록) · routers/board.py · routers/api/board.py · routers/board_streams.py(`sort`)",
+   "backend/day/services/reservation_care_writes.py `OPEN_TASK` 두 곳 · queries/reservation_treatments.py(사용 중)",
+   "backend/tests/day/(board · emr · reservation)"
+  ],
+  "domain_candidates": [],
+  "dependencies": [
+   "SPEC PR mediness#967 머지 뒤 baseline 재결속(사람)",
+   "WP-2 웹 · WP-3 앱이 이 Delivery 의 roomView 를 씀"
+  ],
+  "phases": [
+   "P1 ROOM_TAKEN_STEPS · 귀가 대기 점유 · 예약 상세 OPEN_TASK · 사용 중 거름",
+   "P2 [귀가 대기] 취소 → 완료 · writes.py 표",
+   "P3 규칙 41 자동 완료(자리 · 잠금 · 건너뜀 · event_log) · 쓰기 큐 op 출처 시스템 토큰 분기",
+   "P4 roomView · flow_log 범위 · sort 쿼리(api · 스트림) · 방 목록 순 정렬",
+   "P5 pytest · ruff · 아키텍처 · 로컬 KOS DEMO 실물(A9)"
+  ],
+  "verification": [
+   "uv run pytest -q -m \"not infra\" backend/tests/day",
+   "ruff · 아키텍처 import 경계 테스트",
+   "로컬 KOS DEMO 지점 실물 — 시술 대기 진입 · [귀가 대기] · 점유 이동 · 복귀 각 1회(KOS 화면 · DB · outbox 행 증거)"
+  ],
+  "predeploy": [
+   "배포 직후 첫 회차의 한꺼번에 완료 쓰기 — 데모 지점에서 A9 확인 뒤"
+  ],
+  "rollback": [
+   "Code PR revert — migration 없음 · 새 칸 없음",
+   "이미 KOS 에서 완료된 「방 배정」은 되돌리지 않음(완료 상태로 남음 — 판 · 점유 판정은 완료를 살아 있음으로 봄)"
+  ],
+  "open_questions": [
+   "DAY-SPEC-002 OQ-109 · 110 · 111 · 113 · 116(기본값대로 구현)"
+  ]
+ },
+ "scope_delta": "2026-11-26 재결속 — #967 머지(main ae8cec61) · 구현 = CENTURION_DAY#292(dev 스쿼시 d03baacb · Closes #289 · #290 · #291) · v1 승인 뒤 늘어난 범위를 계약에 넣음(아래 target_delta [v2] 줄 · acceptance [v2] 항목)."
+}
