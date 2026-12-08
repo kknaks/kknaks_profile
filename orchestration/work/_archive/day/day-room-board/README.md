@@ -6,7 +6,7 @@
 
 ## 회고
 
-[[para/projects/company/day/log/2026-12-08-day-room-board|회고]]
+[[para/projects/company/day/log/2026-11-26-day-room-board|회고]]
 
 ## 당시 문서
 

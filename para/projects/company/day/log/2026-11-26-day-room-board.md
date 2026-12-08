@@ -89,3 +89,9 @@
 - **앱 `board_messages_contract_test`** — 이번 변경 전부터 실패(웹 차트 글자가 앱 표에 없음).
 - **iPad 시뮬레이터 실물** — 사용자 「나중에」.
 - 로컬 볼륨 `day-local-d5c0004b9b` · DEMO 시드 고객(오늘 11:30 · 시연고객) 남음.
+
+<!-- work-links:start -->
+## 작업 기록
+
+- [[orchestration/work/_archive/day/day-room-board/README|day-room-board]]
+<!-- work-links:end -->
