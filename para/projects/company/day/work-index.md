@@ -16,6 +16,7 @@
 | [[orchestration/work/_archive/day/day-cc-mig/README\|day-cc-mig]] | 아카이브 | [[para/projects/company/day/log/2026-11-20-day-cc-mig\|회고]] |
 | [[orchestration/work/_archive/day/day-chart-photo/README\|day-chart-photo]] | 아카이브 | [[para/projects/company/day/log/2026-11-24-day-chart-photo\|회고]] |
 | [[orchestration/work/_archive/day/day-data-architecture/README\|day-data-architecture]] | 아카이브 | 회고 미확인 |
+| [[orchestration/work/_archive/day/day-db-lock-spec/README\|day-db-lock-spec]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-db-lock-survey\|회고]] |
 | [[orchestration/work/_archive/day/day-db-lock-survey/README\|day-db-lock-survey]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-db-lock-survey\|회고]] |
 | [[orchestration/work/_archive/day/day-kos-call-notify/README\|day-kos-call-notify]] | 아카이브 | [[para/projects/company/day/log/2026-11-25-day-kos-call-notify\|회고]] |
 | [[orchestration/work/_archive/day/day-mobile-v2/README\|day-mobile-v2]] | 아카이브 | [[para/projects/company/day/log/2026-11-22-day-mobile-v2\|회고]] |
