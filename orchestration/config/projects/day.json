@@ -165,6 +165,17 @@
       ],
       "verify": "질문마다 답 + 근거(파일:줄 · git ref · 문서 URL). 확인 못 한 것은 「확인 안 됨」. 결정하지 않고 「정할 것」으로 모은다"
     },
+    "fix": {
+      "repo": "app",
+      "agent": "claude",
+      "brief_suffix": "fix",
+      "roles_dir": "roles/day/fix",
+      "workspace": "coordinator",
+      "allowed_paths": [
+        "(read-only — 브리프가 지정한 리포트 파일 1개만 생성)"
+      ],
+      "verify": "원인 한 줄(확인됨/추정) + 타임라인(KST) + 근거(로그 쿼리 · 결과 요약 · 파일:줄). 같은 시각 dev · prod · DB 를 함께 봤는지. 확인 못 한 것은 「확인 안 됨」 · 결정은 「정할 것」"
+    },
     "planner": {
       "repo": "spec",
       "agent": "claude",
