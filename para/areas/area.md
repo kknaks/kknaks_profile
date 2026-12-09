@@ -663,6 +663,7 @@ para/areas/
 | 548 | `design` | [[para/areas/concept/design/surface-state-matrix\|surface-state-matrix]] | 한 대상이 여러 화면에 나오면 표면 × 상태 표 한 장에 실제 데이터로 나란히. 말 · 한 표면만으로 오가면 결정이 뒤집힌다 · 다른 점 = 표시 하나 |  |
 | 549 | `design` | [[para/areas/concept/design/zoomable-canvas-editor\|zoomable-canvas-editor]] | 크기가 데이터로 자라는 도면 편집은 화면 맞춤 대신 줌 · 팬 캔버스. 커서 기준 줌 · 빈 곳 끌기 팬 · 배율 단계 글자 · 읽기 판은 줌 없음 |  |
 | 550 | `back` | [[para/areas/concept/back/changed-fields-only-write\|changed-fields-only-write]] | 칸을 전부 보내는 수정 폼은 원값끼리 먼저 비교해 바뀐 칸만 쓴다. 안 바뀐 값은 정규화 · 검사 안 함 · select 는 지금 값 지킴 · 시험 입력은 화면 폼 그대로 |  |
+| 551 | `infra` | [[para/areas/concept/infra/client-server-release-pairing\|client-server-release-pairing]] | 앱 판은 붙을 서버 판과 짝으로 낸다. 서버 먼저 · 앱 나중 · iOS 는 수동 출시로 묶고 Android 는 통과 즉시 나감 · 남의 앱 변경이 섞이면 다음 prod sha 로 |  |
 
 ---
 
