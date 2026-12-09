@@ -652,6 +652,7 @@ para/areas/
 | 539 | `ai` | [[para/areas/concept/ai/target-leakage\|target-leakage]] | 결과를 정한 자료(예약표 회신)가 특징 입력에 섞여 관계가 부풂 — 결과 자료는 입력에서 빼고 근거 id 로 점검 |  |
 | 540 | `design` | [[para/areas/concept/design/screen-flow-map\|screen-flow-map]] | 화면을 버튼 단위 화살표로 잇고 옆에 원천 줄 단 정책 메모. 데이터(JSON)가 원본 · 캔버스는 멱등 렌더 결과 |  |
 | 546 | `design` | [[para/areas/concept/design/coverage-based-region-selection\|coverage-based-region-selection]] | 대충 그린 영역이 구역 면적의 절반 이상을 덮을 때만 고르는 그림 구역 선택. 점 판정은 이웃을 주워 온다 |  |
+| 552 | `design` | [[para/areas/concept/design/frequency-threshold-form-fields\|frequency-threshold-form-fields]] | 자유 글에 내용이 나오는 문서 비율로 칸(25%)과 칸 안 필수 · 선택 · 빼기(50/5%)를 정하고 나머지는 특이사항 한 칸으로 |  |
 | 537 | `qa` | [[para/areas/concept/qa/input-space-enumeration\|input-space-enumeration]] | 증상마다 규칙 덧대기 전에 입력 꼴 × 데이터 조합 표를 짓고 지금 시스템에 돌려 실패 층을 센다. 완료 = 표 통과율 |  |
 | 538 | `back` | [[para/areas/concept/back/graceful-degradation\|graceful-degradation]] | 선택적 하위 시스템의 모든 실패를 그 경로만 503 으로 가두고 본체 health · 계약은 그대로 뜬다. 조용한 폴백과 다르다 |  |
 | 541 | `back` | [[para/areas/concept/back/external-id-mapping-table\|external-id-mapping-table]] | 외부 id 는 대응표 한 곳에만 · 내 테이블은 내 id 로만 잇기. 떼면 대응표만 지운다 · 외부 id 유일성은 실물로 확인 |  |

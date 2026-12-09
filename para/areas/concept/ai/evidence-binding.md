@@ -12,6 +12,7 @@ up:
   - 2026-10-02-strong-hajin-polish
   - 2026-10-03-strong-hajin-polish2
   - 2026-11-16-phub-recommend
+  - 2026-12-09-phub-consult-memo
 tags:
   - llm
   - grounding
@@ -71,3 +72,4 @@ LLM 이 낸 정리 줄마다 **어느 원문 구간(시각 범위)에서 나왔�
 - [[2026-10-02-strong-hajin-polish]] §2 — Strong Hajin WORK-008 Phase 5(`answer_documents.py` project 종류 · `mcp.py` `_remember` 범위 · `review-p5-report.md`)
 - [[2026-10-03-strong-hajin-polish2]] §2 — Strong Hajin WORK-009 E2E-1·E2E-6(SPEC-001 S-9 7·8 · `review-be-p3-report.md` W1 · 커밋 `1d4cd1f`)
 - [[2026-11-16-phub-recommend]] §2 — `claude_contract`(SPEC-005 O-3 · 10-30) · 앱 인용 id 완전성 검사 · 출처 결속(`app-walk-phase-a-fix6-report.md` · `app-wp4-relation-report.md` · `hub-selected-fix4-report.md` · `_RESUME.md` 11-01 「2차 분류 결과」)
+- [[2026-12-09-phub-consult-memo]] §2 — 상담 메모 요약: 항목마다 `근거` = 원문 글 조각, 공백 무시로 그 방문 원문 안인지 셈 · 정답 314 · 시험 289 밖 0 (`상담단계/정답/verify.py` · `시험/score.py`)
