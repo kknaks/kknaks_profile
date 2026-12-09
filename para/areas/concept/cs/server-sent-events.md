@@ -13,6 +13,8 @@ aliases:
   - SSE 스냅샷
   - 기기 SSE
   - 앱 복귀 재연결
+  - 실제로 바꾼 행
+  - 화면 신호 조건
 up:
   - 2024-12-30-Day01
   - 2025-01-02-Day03
@@ -23,6 +25,7 @@ up:
   - 2026-10-30-internal-chat
   - 2026-11-24-day-reservation2
   - 2026-12-08-day-room-settings
+  - 2026-12-09-day-kos-socket
 tags:
   - web
   - 통신
@@ -140,6 +143,17 @@ DAY 로컬 스택은 uvicorn `--reload` 로 떠 있었다. 같은 워크트리�
 - 운영 규칙: **코드 워커가 도는 동안 실물 QA 를 같은 reload 스택에 붙이지 않는다.** 붙여야 한다면 reload 를 끄고 코디가 재시작 시점을 정한다. 「화면이 안 뜬다」를 보면 먼저 reload 가 걸려 있는지 본다.
 - 출처: [[2026-12-08-day-room-settings]] §2(`qa-hb-1-report.md` §0 · `qa-hb-3-report.md` §3-6 · `fe-hb-1-report.md`)
 
+## 신호 조건 = 「DB 가 실제로 바꾼 행」 (DAY 2026-12-09)
+
+「바뀐 때만 보낸다」(위 빈 신호 함정)를 DAY 는 **「KOS 응답 지문이 지난번과 다름」**으로 판정했다. 소켓으로 반영이 빨라지자 두 경우에 신호가 빠졌다 — 화면은 새로고침해야 바뀌었다.
+
+- 지문은 그대로인데 DB 는 바뀐 회차: 앞 회차의 반영이 가드로 밀렸다가 이번에 들어간 경우 · 지워졌던 것을 되살린 경우.
+- 회차 신호보다 늦게 commit 되는 반영: 새 예약은 KOS 키 보충이 commit 된 뒤에야 화면에 보였는데, 신호는 그 전에 나갔다.
+
+고친 길: **화면이 읽는 표에 이 transaction 이 실제로 쓴 행 수**(넣기 · 고치기 · 지우기, `pg_stat_xact_user_tables` 의 시작 ↔ commit 전 차이)가 0 보다 크면 신호. upsert 가 같은 값은 안 쓰므로([[changed-fields-only-write]] · 같은 값 upsert 생략) 쓴 행 수가 곧 「보이는 값이 바뀜」이다. 키 보충처럼 회차 밖에서 판 행을 바꾸는 경로도 같은 조건으로 신호를 낸다. 원천 비교(지문)가 아니라 **내 DB 결과**로 판정해야 반영 시점과 신호 시점이 어긋나지 않는다.
+
+- 출처: [[2026-12-09-day-kos-socket]] §2(`backend/day/emr/sync_changes.py` · `test_schedule_round_signal.py` · SPEC-000 ⑯ D)
+
 ## 출처
 
 - [[2026-10-28-overall-board]] §2 — 전체현황판 앱 띄우기가 업데이트 뒤 저장된 로그인에서 안 열림. 등록 전 옛 deviceId 로 SSE 가 붙고 같은 id 응답에 다시 안 붙음 → 시작 · 복귀마다 등록 뒤 다시 연결 · 앞 푸시도 Dart 로(`display-device-bug-instructions.md` · `app-mobile-report.md` 「띄우기 실기기 안 열림」 · 코드 `113c5e1`)
@@ -151,3 +165,4 @@ DAY 로컬 스택은 uvicorn `--reload` 로 떠 있었다. 같은 워크트리�
 - [[2026-10-30-internal-chat]] §2 「푸시 · SSE 는 커밋 뒤」 — 계정 허브 재사용 · 백그라운드 = 푸시가 유일 신호
 - [[2026-11-24-day-reservation2]] §2 — DAY 예약 현황 SSE(10초 폴링 대체) · 쓰기 즉시 확인(D53 · B28) · 빈 신호 렉(B41) · 연결 한도 6(B42)
 - [[2026-12-08-day-room-settings]] §2 — uvicorn reload + 열린 SSE = 로컬 스택 멈춤 반복(`qa-hb-3-report.md` §3-6)
+- [[2026-12-09-day-kos-socket]] §2 — 화면 신호 = 판 표에 실제로 쓴 행 수 > 0 · 지문 같은데 되살림 · 키 보충 commit 뒤 신호(`be-report-2.md` 「추가 지시 13」 D)
