@@ -17,6 +17,7 @@
 | [[orchestration/work/_archive/day/day-bug-fix/README\|day-bug-fix]] | 아카이브 | [[para/projects/company/day/log/2026-12-10-day-bug-fix\|회고]] |
 | [[orchestration/work/_archive/day/day-cc-mig/README\|day-cc-mig]] | 아카이브 | [[para/projects/company/day/log/2026-11-20-day-cc-mig\|회고]] |
 | [[orchestration/work/_archive/day/day-chart-photo/README\|day-chart-photo]] | 아카이브 | [[para/projects/company/day/log/2026-11-24-day-chart-photo\|회고]] |
+| [[orchestration/work/_archive/day/day-chatting/README\|day-chatting]] | 아카이브 | [[para/projects/company/day/log/2026-12-10-day-chatting\|회고]] |
 | [[orchestration/work/_archive/day/day-data-architecture/README\|day-data-architecture]] | 아카이브 | 회고 미확인 |
 | [[orchestration/work/_archive/day/day-db-lock-spec/README\|day-db-lock-spec]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-db-lock-survey\|회고]] |
 | [[orchestration/work/_archive/day/day-db-lock-survey/README\|day-db-lock-survey]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-db-lock-survey\|회고]] |
@@ -35,6 +36,7 @@
 | [[orchestration/work/_archive/day/day-room-hold-stg/README\|day-room-hold-stg]] | 아카이브 | [[para/projects/company/day/log/2026-12-07-day-room-hold-stg\|회고]] |
 | [[orchestration/work/_archive/day/day-room-settings/README\|day-room-settings]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-room-settings\|회고]] |
 | [[orchestration/work/_archive/day/day-staff-schedule/README\|day-staff-schedule]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-staff-schedule\|회고]] |
+| [[orchestration/work/_archive/day/day-status-fix1/README\|day-status-fix1]] | 아카이브 | [[para/projects/company/day/log/2026-12-10-day-status-fix1\|회고]] |
 | [[orchestration/work/_archive/day/day-write-transaction/README\|day-write-transaction]] | 아카이브 | [[para/projects/company/day/log/2026-12-02-day-write-transaction\|회고]] |
 | [[orchestration/work/_archive/day/fix/README\|fix]] | 아카이브 | [[para/projects/company/day/log/2026-11-11-fix\|회고]] |
 | [[orchestration/work/_archive/day/fix-feedback/README\|fix-feedback]] | 아카이브 | [[para/projects/company/day/log/2026-11-17-fix-feedback\|회고]] |

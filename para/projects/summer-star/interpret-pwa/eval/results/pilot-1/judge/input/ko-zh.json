@@ -1,0 +1,105 @@
+{
+  "batch": "ko-zh",
+  "pair": "ko-zh",
+  "run_id": "pilot-1",
+  "items": [
+    {
+      "sentence_id": "F-012",
+      "pair": "ko→zh",
+      "source_text": "사각턱 보톡스는 50유닛으로 하고, 제오민이랑 국산 중에 고르실 수 있어요.",
+      "answer": "咬肌肉毒素注射打50单位，您可以选择思奥美（XEOMIN）或韩国品牌。",
+      "engines": {
+        "deepl": {
+          "translation": "“四角托克”肉毒杆菌注射剂剂量为50单位，您可以从“泽奥明”和国产产品中选择。",
+          "recognized_source": " 사각톡 보톡스는 50유닛으로 하고 제오민이랑 국산 중에 고르실 수 있어요."
+        },
+        "gpt": {
+          "translation": "没错,打四方下巴肉毒打五十单位,可以选捷优明或者国产。",
+          "recognized_source": " 사각톡 보톡스는 50유닛으로 하고 제오민이랑 국산 중에 고르실 수 있어요."
+        },
+        "soniox": {
+          "translation": "颏角补充剂使用50单位， 您可以和在浩民一起选择国产的。",
+          "recognized_source": "사각턱 보톡스는 50유닛으로 하고, 재호민이랑 국산 중에 고르실 수 있어요."
+        }
+      }
+    },
+    {
+      "sentence_id": "F-037",
+      "pair": "ko→zh",
+      "source_text": "처음이라 좀 무서워요. 많이 아파요?",
+      "answer": "我是第一次，有点害怕。会很疼吗？",
+      "engines": {
+        "deepl": {
+          "translation": "因为是第一次，所以有点害怕。会很痛吗？",
+          "recognized_source": " 처음이라 좀 무서워요. 많이 아파요?"
+        },
+        "gpt": {
+          "translation": "因为是第一次,有点害怕。很疼吗?",
+          "recognized_source": " 처음이라 좀 무서워요. 많이 아파요?"
+        },
+        "soniox": {
+          "translation": "因为是第一次，有点害怕。 疼得厉害吗？",
+          "recognized_source": "처음이라 좀 무서워요. 많이 아파요?"
+        }
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "pair": "ko→zh",
+      "source_text": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "answer": "Elravie Re2O打全脸，Elravie Re2O Fine用在眼下这种薄的地方。",
+      "engines": {
+        "deepl": {
+          "translation": "埃拉比的“丽图尔”适用于整个面部，而“丽图尔派”则适用于眼下等皮肤较薄的部位。",
+          "recognized_source": " 엘라비의 리투어는 얼굴 전체에 엘라비의 리투어파이는 눈 밑처럼 얇은 데 써요."
+        },
+        "gpt": {
+          "translation": "她在鸡尾酒会上,ELLE LABIO V2是全脸的,而ELLE LABIO V2 Fine像眼下那样更薄,就用那个。",
+          "recognized_source": " 엘라비어 리투어는 얼굴 전체, 엘라비에 리투어 파인은 눈 밑처럼 얇은 데 써요."
+        },
+        "soniox": {
+          "translation": "埃拉维耶·里图奥在整张脸上， 埃拉维耶·里图奥·派则像眼下一样薄。",
+          "recognized_source": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은데 써요."
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "sentence_id": "F-012",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "soniox"
+    }
+  ]
+}

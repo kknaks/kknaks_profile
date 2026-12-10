@@ -1,0 +1,1 @@
+- code 1 app: A4 발음 줄 · A5 예약 일시 시작만 — app/lib/{model/reservation,core/reservation_copy,ui/reservation_detail}.dart · test 3파일 — analyze 0 · test 39/39 · build ios OK

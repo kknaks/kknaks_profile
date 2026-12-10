@@ -1,0 +1,83 @@
+{
+  "reviewed_at": "2026-12-09",
+  "sources": [
+    {
+      "id": "ROOT-01",
+      "title": "Ultherapy PRIME 원제조사 소개",
+      "url": "https://ultherapy.com/physicians-the-gold-standard",
+      "evidence_scope": "PRIME은 기존 Ultherapy 장비에서 발전한 플랫폼이며 모든 Ultherapy의 단순 정식명은 아님"
+    },
+    {
+      "id": "ROOT-02",
+      "title": "Wellcomet LDM 기술",
+      "url": "https://www.wellcomet.de/html/page.php?lan=de&page_id=38",
+      "evidence_scope": "LDM은 Wellcomet의 등록상표와 기술명"
+    },
+    {
+      "id": "ROOT-03",
+      "title": "MEDICON ULKIN",
+      "url": "https://www.medicon.co.kr/page/ulkin",
+      "evidence_scope": "ULKIN은 MEDICON이 별도로 소개하는 HDU 초음파 장비"
+    },
+    {
+      "id": "ROOT-04",
+      "title": "식약처 데이터 기반 하이주 의약품 정보",
+      "url": "https://doumdoc.com/User_inform/inform_drug_detail/du01_pk/43554",
+      "evidence_scope": "동명 하이주는 히알루론산나트륨 프리필드 제품으로 관절 내 투여. 입력의 수액 상품과 동일하다는 증거는 없음"
+    },
+    {
+      "id": "ROOT-05",
+      "title": "Olidia 원제조사 제품 정보",
+      "url": "https://www.olidia.co.kr/",
+      "evidence_scope": "Olidia 365mg, Olidia120 121.7mg 등은 제품 용량/라인 구분. 120/365일 유지기간이라는 의미 아님"
+    }
+  ],
+  "issues": [
+    {
+      "id": "SRC-01",
+      "sentence_id": "P-032",
+      "severity": "원문 수정 필요",
+      "issue": "울쎄라 전체의 정식 이름이 울쎄라피 프라임이라는 문장이 브랜드와 특정 모델을 혼동한다.",
+      "recommendation": "실제 장비가 PRIME이면 “저희가 사용하는 울쎄라 장비는 울쎄라피 프라임이고, 깊은 근막층까지 잡아 줘요.”처럼 모델을 특정한 원문으로 수정 후 6개 언어 재번역.",
+      "evidence_ids": [
+        "ROOT-01"
+      ],
+      "blocks_auto_apply": true
+    },
+    {
+      "id": "SRC-02",
+      "sentence_id": "P-046",
+      "severity": "원문 수정 필요",
+      "issue": "LDM과 별도 제조사 ULKIN을 같은 장비로 읽히게 결합했다. 일부 한국 병원의 상품 관행은 제조사 동일성 근거가 아니다.",
+      "recommendation": "ULKIN 시술이면 “물방울 초음파 관리는 울킨이라는 장비로 6분 정도 해요.”로 분리하고, LDM 시술이면 실제 Wellcomet 장비명 확인.",
+      "evidence_ids": [
+        "ROOT-02",
+        "ROOT-03"
+      ],
+      "blocks_auto_apply": true
+    },
+    {
+      "id": "SRC-03",
+      "sentence_id": "P-106",
+      "severity": "제품 식별 필요",
+      "issue": "하이주를 Hiju로 음역하고 수액으로 안내했지만 원제품·성분·경로를 식별할 수 없다. 같은 한글명 관절주사 존재가 실제 상품 동일성을 뜻하지는 않는다.",
+      "recommendation": "명동점 상품표의 제조사, 정확한 허가명, 성분, 투여 경로를 확인할 때까지 정답 번역·사전 매핑 적용 보류.",
+      "evidence_ids": [
+        "ROOT-04"
+      ],
+      "blocks_auto_apply": true
+    },
+    {
+      "id": "SRC-04",
+      "sentence_id": "P-080",
+      "severity": "원문 근거 확인 필요",
+      "issue": "120/365는 용량 또는 제품 라인 표기다. 원문의 유지기간 차이는 제품 명칭 자체만으로 입증되지 않는다.",
+      "recommendation": "두 제품명을 보존하되 기간 차이의 별도 원문 근거를 확인한다. 120일/365일로 번역하지 않는다.",
+      "evidence_ids": [
+        "ROOT-05"
+      ],
+      "blocks_auto_apply": true
+    }
+  ],
+  "scope_note": "번역 정답 확정에 영향을 주는 원문 식별·모델 문제만 확인. 전체 문장의 의학적 효능·용량·시술 적합성 심사가 아님."
+}

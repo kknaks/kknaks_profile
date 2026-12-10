@@ -1,0 +1,141 @@
+{
+  "_doc": "평가 실행 설정 한 곳. 단가 · 동시 한도 · 모델 · 언어 지정 값. 근거는 eval/engine/*.md. assumption=true 인 값은 문서에 없어 가정한 것 — 실물 1회 시험에서 확인한다.",
+  "chunk_sec": 0.1,
+  "tail_silence_sec": 2.0,
+  "receive_timeout_sec": 30,
+  "connect_timeout_sec": 15,
+  "retry": {
+    "max_attempts": 5,
+    "base_wait_sec": 5,
+    "max_wait_sec": 120
+  },
+  "names_table": {
+    "path": "check/names-by-lang.json",
+    "_doc": "언어별 시술명 정답 표기 표(eval/ 기준 상대 경로). 없으면 decisions.json 에 기준 없는 이름은 「기준 없음」. 형식은 scripts/README.md 「시술명 표」."
+  },
+  "engines": {
+    "soniox": {
+      "label": "Soniox",
+      "model": "stt-rt-v6",
+      "url": "wss://stt-rt.soniox.com/transcribe-websocket",
+      "usage_url": "https://api.soniox.com/v1/usage-logs",
+      "audio": "mp3",
+      "concurrency": 10,
+      "price_per_min_usd": 0.002,
+      "price_note": "실시간 STT $0.12/시간(soniox.com/pricing). 토큰 과금(오디오 입력 · 출력 텍스트)은 예상 비용에 넣지 않음 — 사전 끔이라 context 없음",
+      "endpoint": {
+        "enable_endpoint_detection": true,
+        "max_endpoint_delay_ms": 2000,
+        "endpoint_sensitivity": -0.3
+      },
+      "language_hints_strict": true,
+      "lang_map": {
+        "zh-Hant": "zh",
+        "yue": "zh"
+      },
+      "display": {
+        "zh-Hant": {
+          "opencc": "s2tw",
+          "replace": {
+            "激光": "雷射"
+          }
+        },
+        "yue": {
+          "opencc": "s2tw",
+          "replace": {}
+        }
+      },
+      "display_note": "운영(interpret-pwa langs.py TRADITIONAL_CONFIG · DISPLAY_REPLACE)과 같은 변환. 원본 간체는 translation_raw 에 남김",
+      "usage_wait_sec": 90,
+      "usage_wait_note": "2차 — 쌍이 끝난 뒤 usage logs 가 문장 수만큼 올라올 때까지 기다리는 상한(초). 못 채우면 note 를 남기고 --refresh-usage 로 다시"
+    },
+    "gpt": {
+      "label": "GPT",
+      "model": "gpt-realtime-translate",
+      "url": "wss://api.openai.com/v1/realtime/translations?model=gpt-realtime-translate",
+      "audio": "pcm24k",
+      "concurrency": 10,
+      "concurrency_assumption": true,
+      "concurrency_note": "동시 세션 수 문서에 없음(분당 오디오 200분 · Build). Soniox 와 같은 10 으로 가정",
+      "price_per_min_usd": 0.034,
+      "transcription": {
+        "model": null,
+        "price_per_min_usd": 0.017,
+        "_doc": "끔 — 2026-12-09 실물: 켜면 ko→ja 등에서 번역 자막 0자 · 번역 음성 무음(probe 대조). 원문 인식 칸은 비움"
+      },
+      "drain": {
+        "enabled": true,
+        "idle_sec": 6,
+        "max_sec": 20,
+        "_doc": "끝 무음 2초 뒤에도 무음을 계속 보내며 출력(오디오 · 자막 델타)이 idle_sec 동안 멈추면 session.close. 상한 max_sec. 더 보낸 무음 = 기록 extra_silence_ms(예상 비용 · 보낸 오디오에 포함). eval-fix 사용자 결정 가"
+      },
+      "output_language": {
+        "zh": "zh",
+        "zh-Hant": "zh",
+        "yue": "yue",
+        "ja": "ja",
+        "en": "en",
+        "th": "th",
+        "ko": "ko"
+      },
+      "output_language_assumption": false,
+      "output_language_note": "실물 확인 2026-12-09(live-3): zh-Hant 는 invalid_value(허용 목록에 zh 만) → zh 로 받고 s2tw 변환. yue 는 받아들여 광둥어 번체로 출력",
+      "display": {
+        "zh-Hant": {
+          "opencc": "s2tw",
+          "replace": {
+            "激光": "雷射"
+          }
+        }
+      },
+      "display_note": "Soniox · 운영과 같은 변환. 원본은 translation_raw"
+    },
+    "deepl": {
+      "label": "DeepL",
+      "session_url": "https://api.deepl.com/v3/voice/realtime",
+      "usage_url": "https://api.deepl.com/v2/usage",
+      "audio": "mp3",
+      "content_type": "audio/mpeg",
+      "concurrency": 10,
+      "concurrency_assumption": true,
+      "concurrency_note": "동시 세션 한도 문서에 없음 — 10 으로 가정",
+      "price_per_min_usd": null,
+      "price_note": "분당 단가 문서에 없음 → 예상 비용 null. 실제는 /v2/usage 의 speechToText 분 수로",
+      "source_language_mode": "fixed",
+      "source_map": {
+        "zh-Hant": "zh"
+      },
+      "target_map": {
+        "zh-Hant": "zh-HANT"
+      },
+      "unsupported": [
+        "yue"
+      ],
+      "translate_url": "https://api.deepl.com/v2/translate",
+      "spoken_terms_url": "https://api.deepl.com/v3/spoken-terms",
+      "glossary_url": "https://api.deepl.com/v3/glossaries",
+      "translate_source_map": {
+        "zh-Hant": "ZH"
+      },
+      "translate_target_map": {
+        "zh": "ZH-HANS",
+        "zh-Hant": "ZH-HANT",
+        "yue": "YUE",
+        "en": "EN-US"
+      },
+      "translate_note": "2차 deepl-3 두 단계 /v2/translate 언어 값(문서 supported-languages · EN 은 옛 값이라 EN-US) · 자원 API(spoken terms · glossary v3) 근거는 run/deepl_resources.py"
+    }
+  },
+  "fake": {
+    "first_result_delay_sec": 0.6,
+    "final_delay_sec": 0.4,
+    "variants": {
+      "soniox": "exact",
+      "gpt": "drop_tail",
+      "deepl": "swap_number",
+      "soniox-3": "exact",
+      "deepl-2": "swap_number",
+      "deepl-3": "drop_tail"
+    }
+  }
+}

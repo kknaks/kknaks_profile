@@ -1,0 +1,1669 @@
+{
+  "version": "translations-revised-2",
+  "source": "raw/ko-sentences.json",
+  "languages": [
+    "zh",
+    "zh-Hant",
+    "yue",
+    "ja",
+    "en",
+    "th"
+  ],
+  "rule": "Claude 초안 · 원어민 확인 전. 사전 고유명사는 통키 시드 2026-11-16.11 의 언어별 name 을 쓰되, dictionary_issues 의 자리는 맞는 이름으로 씀. 사전에 없는 명동점 시술명은 영문 브랜드 · 현지 통용어로 씀(정답 이름 미정). 태국어 어미는 디렉션 목소리 성별(여 ค่ะ/คะ · 남 ครับ). 숫자는 아라비아 숫자 유지.",
+  "dictionary_issues": [
+    {
+      "lang": "zh-Hant",
+      "term": "클라리티2 · 엑셀V",
+      "dictionary": "雷射",
+      "used": "Clarity II · Excel V",
+      "why": "사전 이름이 일반어(레이저)라 시술을 가리키지 못함",
+      "sentences": [
+        "P-051"
+      ]
+    },
+    {
+      "lang": "zh-Hant",
+      "term": "리쥬란 힐러 · 리쥬란 HB+ · 리쥬란아이",
+      "dictionary": "麗珠蘭 (셋 다 같음)",
+      "used": "麗珠蘭 · 麗珠蘭HB+ · 麗珠蘭i",
+      "why": "세 제품이 한 이름이라 구분 안 됨",
+      "sentences": [
+        "F-014",
+        "F-045",
+        "P-066",
+        "P-067"
+      ]
+    },
+    {
+      "lang": "zh",
+      "term": "보툴렉스",
+      "dictionary": "乐提葆 (레티보와 같음)",
+      "used": "Botulax",
+      "why": "다른 제품과 이름이 겹침",
+      "sentences": [
+        "P-016"
+      ]
+    },
+    {
+      "lang": "zh-Hant",
+      "term": "보툴렉스",
+      "dictionary": "保提拉 (레티보와 같음)",
+      "used": "Botulax",
+      "why": "다른 제품과 이름이 겹침",
+      "sentences": [
+        "P-016"
+      ]
+    },
+    {
+      "lang": "zh-Hant",
+      "term": "쥬베룩볼륨",
+      "dictionary": "喬雅露 (쥬베룩과 같음)",
+      "used": "Juvelook Volume",
+      "why": "다른 제품과 이름이 겹침",
+      "sentences": [
+        "P-079"
+      ]
+    },
+    {
+      "lang": "zh-Hant",
+      "term": "EXOSOME SKIN",
+      "dictionary": "ASCE+ 外泌體 (ASCEplus와 같음)",
+      "used": "Exosome Skin",
+      "why": "다른 제품과 이름이 겹침",
+      "sentences": [
+        "P-087"
+      ]
+    },
+    {
+      "lang": "zh-Hant",
+      "term": "채움",
+      "dictionary": "Chaeum 玻尿酸",
+      "used": "Chaeum",
+      "why": "이름에 일반어(玻尿酸)가 붙어 있음",
+      "sentences": [
+        "P-004",
+        "P-005"
+      ]
+    },
+    {
+      "lang": "yue",
+      "term": "벨로테로 · 벨로테로 리바이브",
+      "dictionary": "彩虹針 · 保柔緹Revive",
+      "used": "사전 그대로",
+      "why": "같은 계열인데 이름 꼴이 다름(확인만)",
+      "sentences": [
+        "P-001",
+        "P-070"
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "sentence_id": "F-001",
+      "zh": "您是自己洗过脸来的吗？如果还没洗，我先带您去化妆间卸妆清洁。",
+      "zh-Hant": "您已經洗過臉了嗎？還沒洗的話，我先帶您到梳妝區卸妝清潔。",
+      "yue": "你洗咗面未？未洗嘅話，我帶你去化妝間清潔先。",
+      "ja": "洗顔はお済みですか？まだでしたら、先にパウダールームでクレンジングをご案内します。",
+      "en": "Did you wash your face before coming in? If not, we'll take you to the powder room for a cleanse first.",
+      "th": "ล้างหน้ามาแล้วหรือยังคะ ถ้ายัง เดี๋ยวพาไปทำความสะอาดหน้าที่ห้องล้างหน้าและแต่งหน้าก่อนนะคะ"
+    },
+    {
+      "sentence_id": "F-002",
+      "zh": "您今天是第一次来吧？做项目之前请先填写一下问诊表。",
+      "zh-Hant": "您今天是第一次來吧？做療程之前麻煩先填一下問診單。",
+      "yue": "你今日係第一次嚟，係咪呀？做療程之前麻煩你先填份問診表。",
+      "ja": "本日は初めてのご来院ですよね？施術の前に、まず問診票のご記入をお願いします。",
+      "en": "This is your first visit to our clinic, right? Please fill out the medical questionnaire before your treatment.",
+      "th": "วันนี้มาครั้งแรกใช่ไหมครับ ก่อนทำหัตถการรบกวนกรอกแบบสอบถามสุขภาพก่อนนะครับ"
+    },
+    {
+      "sentence_id": "F-003",
+      "zh": "请问您目前在服用什么药，或者有没有药物等过敏史？",
+      "zh-Hant": "請問您有正在吃的藥或是過敏嗎？",
+      "yue": "請問你有冇食緊咩藥或者有冇敏感？",
+      "ja": "服用中のお薬やアレルギーはございますか？",
+      "en": "Are you taking any medication, or do you have any allergies?",
+      "th": "มียาที่ทานอยู่หรือมีอาการแพ้อะไรไหมคะ"
+    },
+    {
+      "sentence_id": "F-004",
+      "zh": "您脸上有没有金属类的东西？比如假牙或者线雕之类的。",
+      "zh-Hant": "您臉上有沒有金屬的東西？像是假牙或埋線之類的。",
+      "yue": "你面上有冇金屬嘢？好似假牙或者埋線嗰啲。",
+      "ja": "お顔に金属が入っているところはありますか？差し歯や糸リフトなどです。",
+      "en": "Do you have any metal in your face, such as dental work? Have you also had a thread lift?",
+      "th": "ที่หน้ามีโลหะอะไรอยู่ไหมครับ เช่น ฟันปลอมหรือร้อยไหม"
+    },
+    {
+      "sentence_id": "F-005",
+      "zh": "最近6个月内打过填充剂或者肉毒素吗？",
+      "zh-Hant": "最近6個月內有打過玻尿酸或肉毒嗎？",
+      "yue": "最近6個月有冇打過玻尿酸或者肉毒？",
+      "ja": "最近6か月以内にフィラーやボトックスを打たれたことはありますか？",
+      "en": "Have you had any filler or Botox in the last 6 months?",
+      "th": "ภายใน 6 เดือนที่ผ่านมาเคยฉีดฟิลเลอร์หรือโบท็อกซ์ไหมคะ"
+    },
+    {
+      "sentence_id": "F-006",
+      "zh": "您今天最在意的部位是哪里？",
+      "zh-Hant": "您今天最在意的是哪個部位？",
+      "yue": "你今日最在意邊個位？",
+      "ja": "本日いちばん気になる部位はどこですか？",
+      "en": "Which area bothers you the most today?",
+      "th": "วันนี้กังวลตรงไหนมากที่สุดครับ"
+    },
+    {
+      "sentence_id": "F-007",
+      "zh": "您是觉得法令纹和前脸颊（中面部）那一块看起来凹陷，对吧？",
+      "zh-Hant": "您是覺得法令紋跟前臉頰（中臉部）那邊看起來凹陷，對嗎？",
+      "yue": "你係覺得法令紋同面頰前面（中面部）凹咗，係咪？",
+      "ja": "ほうれい線と頬の前側（中顔面）がこけて見えるのがお悩みですね？",
+      "en": "So your concern is that your nasolabial folds and the front of your cheeks (midface) look hollow, right?",
+      "th": "กังวลเรื่องร่องแก้มกับแก้มด้านหน้า (ช่วงกลางใบหน้า) ที่ดูตอบใช่ไหมคะ"
+    },
+    {
+      "sentence_id": "F-008",
+      "zh": "如果您在意下颌赘肉和双下巴，建议做Shurink Universe 300发，做整个下半脸。",
+      "zh-Hant": "如果在意下巴底下的肉跟雙下巴，建議做海芙音波媚必提300發，打整個下半臉。",
+      "yue": "如果你在意下巴底嘅肉同雙下巴，建議你做鋼筋索300發，做成個下半面。",
+      "ja": "あご下の脂肪や二重あごが気になる場合は、シュリンク ユニバース300ショットを下顔面全体におすすめします。",
+      "en": "If the fullness under your chin and your double chin bother you, I would recommend 300 shots of Shurink Universe (Ultraformer MPT) across your lower face.",
+      "th": "ถ้ากังวลเรื่องเหนียงกับคางสองชั้น แนะนำทำ Ultraformer MPT หรือที่เกาหลีเรียกว่า SHURINK UNIVERSE จำนวน 300 ช็อตให้ทั่วช่วงล่างของใบหน้าครับ"
+    },
+    {
+      "sentence_id": "F-009",
+      "zh": "松弛的话美版超声刀能提拉深层，皮肤弹性的话超玛吉FLX更合适。",
+      "zh-Hant": "鬆弛的話美國音波可以拉提深層，皮膚彈性的話鳳凰電波比較適合。",
+      "yue": "鬆弛嘅話美版超聲刀可以拉緊深層，皮膚彈性嘅話熱瑪吉FLX會啱啲。",
+      "ja": "たるみはウルセラが深い層を引き締めてくれて、肌のハリにはサーマクールFLXのほうが合っています。",
+      "en": "For sagging, Ultherapy lifts the deep layers, and for skin elasticity, Thermage FLX is a better fit.",
+      "th": "ถ้าหย่อนคล้อย อัลเทอร่าจะช่วยยกชั้นลึก แต่ถ้าเรื่องความยืดหยุ่นของผิว เทอร์มาจ FLX จะเหมาะกว่าค่ะ"
+    },
+    {
+      "sentence_id": "F-010",
+      "zh": "美版超声刀300发做全脸的话发数可能有点不够，所以建议您做600发。",
+      "zh-Hant": "美國音波300發要做全臉的話發數可能有點不夠，所以建議您做600發。",
+      "yue": "美版超聲刀300發做全面嘅話發數可能唔多夠，所以建議你做600發。",
+      "ja": "ウルセラ300ショットだと顔全体には少しショット数が足りないかもしれないので、600ショットをおすすめします。",
+      "en": "300 shots of Ultherapy may be a bit short for the full face, so I'd recommend 600 shots.",
+      "th": "อัลเทอร่า 300 ช็อตถ้าทำทั้งหน้าอาจจะน้อยไปนิด เลยแนะนำเป็น 600 ช็อตครับ"
+    },
+    {
+      "sentence_id": "F-011",
+      "zh": "毛孔和痘坑的话，建议用Potenza泵式导入针头，重点做鼻部及两侧面颊的区域。",
+      "zh-Hant": "毛孔跟痘疤的話，用無限電波的導入探頭重點做蝴蝶區會比較好。",
+      "yue": "毛孔同暗瘡疤嘅話，用POTENZA泵壓導入探頭，集中做鼻翼同兩邊面頰會好啲。",
+      "ja": "毛穴やニキビ跡は、ポテンツァのポンピングチップで頬の毛穴ゾーンを中心にされるといいですよ。",
+      "en": "For pores and acne scars, Potenza with a pumping tip, focusing on the nose and inner cheeks, may be a good option.",
+      "th": "รูขุมขนกับหลุมสิว แนะนำทำ Potenza แบบหัวปั๊ม โดยเน้นบริเวณจมูกและแก้มข้างจมูกค่ะ"
+    },
+    {
+      "sentence_id": "F-012",
+      "zh": "咬肌肉毒素注射打50单位，您可以选择思奥美（XEOMIN）或韩国品牌。",
+      "zh-Hant": "國字臉肉毒打50單位，可以選淨優明或韓國製品牌。",
+      "yue": "瘦面針打50單位，可以喺淨優明同韓國貨入面揀。",
+      "ja": "エラボトックスは50単位で、ゼオミンか韓国製の中からお選びいただけます。",
+      "en": "For masseter Botox, we will use 50 units. You can choose Xeomin or a Korean brand.",
+      "th": "โบท็อกซ์กรามฉีด 50 ยูนิต เลือกได้ระหว่างซีโอมินกับยี่ห้อเกาหลีครับ"
+    },
+    {
+      "sentence_id": "F-013",
+      "zh": "额头肉毒素打多了，眼皮可能会有沉重感，所以这次只打少量。",
+      "zh-Hant": "額頭肉毒打太多眼睛會變沉重，所以只打少量。",
+      "yue": "額頭肉毒打得多會令眼好重，所以只會打少少。",
+      "ja": "おでこのボトックスは多く入れるとまぶたが重くなることがあるので、少量だけにしますね。",
+      "en": "Too much forehead Botox can make your eyes feel heavy, so we'll use just a small amount.",
+      "th": "โบท็อกซ์หน้าผากถ้าฉีดมากเกินไป อาจทำให้รู้สึกหนังตาหนัก เลยจะฉีดปริมาณเล็กน้อยนะคะ"
+    },
+    {
+      "sentence_id": "F-014",
+      "zh": "丽驻兰黑盒打2cc，想要效果的话最好间隔一个月打三次。",
+      "zh-Hant": "麗珠蘭Healer打2cc，想看到效果的話，建議每隔一個月打一次，共三次。",
+      "yue": "麗珠蘭黑盒打2cc，想見效嘅話最好隔一個月打一次，打三次。",
+      "ja": "リジュラン ヒーラーは2ccで、効果を出すには1か月おきに3回受けられるのがおすすめです。",
+      "en": "REJURAN Healer is 2cc, and for results, it's best to get three sessions a month apart.",
+      "th": "รีจูรัน ฮีลเลอร์ฉีด 2 ซีซี ถ้าอยากเห็นผล แนะนำทำ 3 ครั้ง ห่างกันเดือนละครั้งครับ"
+    },
+    {
+      "sentence_id": "F-015",
+      "zh": "素芙波对皮肤比较薄的眼周和额头的紧致有帮助。",
+      "zh-Hant": "索夫波對皮膚比較薄的眼周跟額頭的緊緻有幫助。",
+      "yue": "Sofwave對皮膚比較薄嘅眼周同額頭嘅緊緻有幫助。",
+      "ja": "ソフウェーブは皮膚の薄い目元やおでこのハリに効果があります。",
+      "en": "Sofwave helps tighten thin-skinned areas like around the eyes and the forehead.",
+      "th": "ซอฟเวฟช่วยเรื่องความกระชับของผิวบางๆ ตรงรอบตากับหน้าผากค่ะ"
+    },
+    {
+      "sentence_id": "F-016",
+      "zh": "和Volnewmer一起做的话，可以相互配合。",
+      "zh-Hant": "跟海芙電波一起做的話會有加乘效果。",
+      "yue": "同黃金樁一齊做會有相輔相成嘅效果。",
+      "ja": "ボルニューマと一緒にされると相乗効果がありますよ。",
+      "en": "Combining it with Volnewmer may enhance the results.",
+      "th": "ถ้าทำคู่กับโวลนิวเมอร์จะเสริมผลกันครับ"
+    },
+    {
+      "sentence_id": "F-017",
+      "zh": "法令纹用填充剂填充，皮肤质地用Juvelook一起改善。",
+      "zh-Hant": "法令紋用玻尿酸填補，膚質用喬雅露一起改善。",
+      "yue": "法令紋用填充劑填，膚質就用JUVELOOK素顏針一齊改善。",
+      "ja": "ほうれい線はフィラーで埋めて、肌のキメはジュベルックで一緒に整えますね。",
+      "en": "We'll fill the nasolabial folds with filler and improve your skin texture with Juvelook at the same time.",
+      "th": "ร่องแก้มจะเติมด้วยฟิลเลอร์ ส่วนผิวสัมผัสจะดูแลให้เรียบเนียนด้วย Juvelook ไปพร้อมกันค่ะ"
+    },
+    {
+      "sentence_id": "F-018",
+      "zh": "皮秒激光调肤主要针对黄褐斑部位，再配合O2Derm氧气护理也可以。",
+      "zh-Hant": "皮秒淨膚主要做有肝斑的地方，再加做O2Derm氧氣護理會更好。",
+      "yue": "皮秒淨膚主要做有黃褐斑嘅位，再加埋O2Derm氧氣護理會更好。",
+      "ja": "ピコトーニングは肝斑のある部分を中心に行い、O2Dermも一緒に受けていただくとよいですよ。",
+      "en": "We'll focus the pico toning on the areas with melasma, and it's good to add an O2Derm treatment too.",
+      "th": "พิโคโทนนิ่งจะเน้นตรงที่มีฝ้า แล้วทำ O2Derm ไปด้วยจะดีครับ"
+    },
+    {
+      "sentence_id": "F-019",
+      "zh": "这次做全脸，额头也一起包括进去吗？",
+      "zh-Hant": "這次是做全臉，額頭也要一起包含嗎？",
+      "yue": "今次做全面，額頭都一齊做埋嗎？",
+      "ja": "顔全体で行いますが、おでこも含めますか？",
+      "en": "We're doing the full face. Should we include the forehead as well?",
+      "th": "วันนี้ทำทั้งหน้า จะรวมหน้าผากด้วยไหมคะ"
+    },
+    {
+      "sentence_id": "F-020",
+      "zh": "完全对称比较难，但我们会尽量帮您矫正。",
+      "zh-Hant": "要完全對稱比較難，不過我們會盡量幫您矯正。",
+      "yue": "完全對稱係有難度，不過我哋會盡量幫你矯正。",
+      "ja": "完全に左右対称にするのは難しいですが、できるだけ整えてみますね。",
+      "en": "It's hard to make it perfectly symmetrical, but we'll correct it as much as we can.",
+      "th": "ให้สมมาตรทุกจุดคงยาก แต่จะพยายามแก้ให้มากที่สุดครับ"
+    },
+    {
+      "sentence_id": "F-021",
+      "zh": "一次就大幅改善比较难，要持续做才能维持效果。",
+      "zh-Hant": "一次就大幅改善比較難，要持續做效果才能維持。",
+      "yue": "一次就好大改善係比較難，要持續做先可以維持效果。",
+      "ja": "1回で大きく良くなるのは難しいです。続けて受けていただくと効果が維持されます。",
+      "en": "It's hard to see a big improvement in one session. You need regular treatments to keep the results.",
+      "th": "ทำครั้งเดียวให้ดีขึ้นมากๆ คงยากค่ะ ต้องทำต่อเนื่องผลถึงจะอยู่"
+    },
+    {
+      "sentence_id": "F-022",
+      "zh": "院长会亲自看，把剂量分配到需要的部位。",
+      "zh-Hant": "院長會親自看，把劑量分配到需要的部位。",
+      "yue": "院長會親自睇，將份量分開打落需要嘅位。",
+      "ja": "院長が直接見て、必要な部位に量を分けて入れますね。",
+      "en": "The doctor will assess you personally and distribute the dose among the areas that need it.",
+      "th": "คุณหมอจะดูเองแล้วแบ่งปริมาณไปฉีดตรงจุดที่จำเป็นครับ"
+    },
+    {
+      "sentence_id": "F-023",
+      "zh": "我会转告院长，不要让脸颊凹陷，只把下颌线做清晰。",
+      "zh-Hant": "我會跟院長轉達，臉頰不要凹，只把下顎線做清楚。",
+      "yue": "我會同院長講，面頰唔好凹，淨係將下顎線整清晰啲。",
+      "ja": "頬がこけないように、フェイスラインだけシャープにしてほしいと院長にお伝えしますね。",
+      "en": "I'll tell the doctor you want a sharper jawline without any hollowing in your cheeks.",
+      "th": "จะแจ้งคุณหมอให้เน้นกรอบหน้าและแนวขากรรไกรให้ชัด โดยไม่ให้แก้มตอบนะคะ"
+    },
+    {
+      "sentence_id": "F-024",
+      "zh": "做之前院长会仔细帮您设计。",
+      "zh-Hant": "療程前院長會仔細幫您設計。",
+      "yue": "做之前院長會好仔細咁幫你設計。",
+      "ja": "施術の前に院長がしっかりデザインしてくれます。",
+      "en": "The doctor will carefully plan the treatment areas before the procedure.",
+      "th": "ก่อนทำ คุณหมอจะออกแบบให้อย่างละเอียดครับ"
+    },
+    {
+      "sentence_id": "F-025",
+      "zh": "我给您厚厚地涂上麻药膏，请等40分钟左右。",
+      "zh-Hant": "我幫您厚厚地擦上麻藥膏，請等40分鐘左右。",
+      "yue": "我幫你搽厚啲麻膏，請你等大概40分鐘。",
+      "ja": "麻酔クリームを厚めに塗りますので、40分ほどお待ちください。",
+      "en": "I'll apply a thick layer of numbing cream, so please wait about 40 minutes.",
+      "th": "จะทายาชาให้หนาๆ แล้วรอประมาณ 40 นาทีนะคะ"
+    },
+    {
+      "sentence_id": "F-026",
+      "zh": "如果您比较怕疼，也可以同时打止痛点滴。",
+      "zh-Hant": "如果您比較怕痛，也可以一起打止痛點滴。",
+      "yue": "如果你好怕痛，可以一齊吊止痛藥水。",
+      "ja": "痛みに敏感でしたら、痛み止めの点滴も一緒にできますよ。",
+      "en": "If you're sensitive to pain, you can get a pain-relief IV at the same time.",
+      "th": "ถ้าไวต่อความเจ็บปวด สามารถให้ยาแก้ปวดทางสายน้ำเกลือไปพร้อมกันได้ครับ"
+    },
+    {
+      "sentence_id": "F-027",
+      "zh": "做之前先拍照，正面和侧面各一张。",
+      "zh-Hant": "療程前先拍照，正面跟側面各一張。",
+      "yue": "做之前影相先，正面同側面各一張。",
+      "ja": "施術前の写真を先に撮りますね。正面と横顔を1枚ずつです。",
+      "en": "We'll take before photos first. One from the front and one from the side.",
+      "th": "ขอถ่ายรูปก่อนทำก่อนนะคะ ด้านหน้ากับด้านข้างอย่างละรูป"
+    },
+    {
+      "sentence_id": "F-028",
+      "zh": "现在会有一点发热的感觉，如果太烫请马上告诉我。",
+      "zh-Hant": "現在會感覺有點熱，太燙的話請馬上跟我說。",
+      "yue": "而家會有少少熱嘅感覺，太熱嘅話即刻話我知。",
+      "ja": "今から少し熱く感じると思います。熱すぎたらすぐおっしゃってください。",
+      "en": "You'll feel some heat now. If it gets too hot, tell me right away.",
+      "th": "ตอนนี้จะรู้สึกร้อนนิดหน่อย ถ้าร้อนมากบอกได้เลยนะครับ"
+    },
+    {
+      "sentence_id": "F-029",
+      "zh": "现在开始做额头，请把眼睛闭紧。",
+      "zh-Hant": "現在開始做額頭，請把眼睛閉緊。",
+      "yue": "而家開始做額頭，請你合埋眼。",
+      "ja": "今からおでこを始めますね。目をしっかり閉じていてください。",
+      "en": "I'm starting on the forehead now. Please keep your eyes closed tight.",
+      "th": "จะเริ่มทำหน้าผากแล้วนะคะ หลับตาไว้แน่นๆ นะคะ"
+    },
+    {
+      "sentence_id": "F-030",
+      "zh": "肿胀可能会持续2到3天。",
+      "zh-Hant": "腫的情況可能會持續2到3天。",
+      "yue": "腫可能會維持2至3日。",
+      "ja": "腫れは2〜3日ほど続くことがあります。",
+      "en": "The swelling may last about 2 to 3 days.",
+      "th": "อาการบวมอาจอยู่ประมาณ 2-3 วันครับ"
+    },
+    {
+      "sentence_id": "F-031",
+      "zh": "今天请不要洗脸和化妆，明天开始一定要涂防晒霜。",
+      "zh-Hant": "今天請不要洗臉跟化妝，明天開始一定要擦防曬。",
+      "yue": "今日唔好洗面同化妝，聽日開始一定要搽防曬。",
+      "ja": "今日は洗顔とメイクは控えていただいて、明日から日焼け止めを必ず塗ってください。",
+      "en": "Please avoid washing your face and wearing makeup today, and be sure to apply sunscreen starting tomorrow.",
+      "th": "วันนี้งดล้างหน้ากับแต่งหน้านะคะ แล้วตั้งแต่พรุ่งนี้ทากันแดดทุกครั้งนะคะ"
+    },
+    {
+      "sentence_id": "F-032",
+      "zh": "一周之内请避免桑拿和喝酒。",
+      "zh-Hant": "一個禮拜內請避免三溫暖跟喝酒。",
+      "yue": "一個禮拜之內唔好焗桑拿同飲酒。",
+      "ja": "1週間はサウナと飲酒を控えてください。",
+      "en": "Please avoid saunas and alcohol for a week.",
+      "th": "หนึ่งสัปดาห์งดซาวน่ากับแอลกอฮอล์นะครับ"
+    },
+    {
+      "sentence_id": "F-033",
+      "zh": "可能会留下探头印，一两天就会消失。",
+      "zh-Hant": "可能會留下探頭的印子，一兩天就會消掉。",
+      "yue": "可能會有探頭印，一兩日就會冇咗。",
+      "ja": "チップの跡が残ることがありますが、1〜2日で消えます。",
+      "en": "There may be some tip marks, but they'll fade in a day or two.",
+      "th": "อาจมีรอยหัวทิปบ้าง แต่หนึ่งสองวันก็หายค่ะ"
+    },
+    {
+      "sentence_id": "F-034",
+      "zh": "做完项目之后再付款也可以。",
+      "zh-Hant": "做完療程再結帳也可以。",
+      "yue": "做完療程先畀錢都得。",
+      "ja": "お会計は施術が終わってからで大丈夫です。",
+      "en": "You can pay after the treatment.",
+      "th": "ชำระเงินหลังทำเสร็จก็ได้ครับ"
+    },
+    {
+      "sentence_id": "F-035",
+      "zh": "下次4周后来就可以了。您什么时候会再来韩国？",
+      "zh-Hant": "下次4週後再來就可以了。您什麼時候會再來韓國？",
+      "yue": "下次4個禮拜之後再嚟就得。你幾時會再嚟韓國？",
+      "ja": "次の施術は4週間後にいらしてください。次はいつ韓国にいらっしゃいますか？",
+      "en": "Come back for the next session in 4 weeks. When will you be in Korea again?",
+      "th": "ครั้งถัดไปมาอีก 4 สัปดาห์นะคะ จะมาเกาหลีอีกเมื่อไหร่คะ"
+    },
+    {
+      "sentence_id": "F-036",
+      "zh": "因为航班时间，如果今天连Shurink也一起做，您离开的时间可能会推迟。",
+      "zh-Hant": "因為班機時間，今天如果連Shurink都做的話，離開的時間可能會延後。",
+      "yue": "因為航班時間，今日如果連Shurink都做埋，你走嘅時間可能會遲咗。",
+      "ja": "飛行機の時間があるので、今日シュリンクまでされると、お帰りの時間が遅くなるかもしれません。",
+      "en": "With your flight schedule in mind, adding Shurink today could delay your departure from the clinic.",
+      "th": "ถ้าวันนี้ทำ SHURINK เพิ่มด้วย อาจเสร็จและออกจากคลินิกช้าลงจนกระทบเวลาเที่ยวบินนะครับ"
+    },
+    {
+      "sentence_id": "F-037",
+      "zh": "我是第一次，有点害怕。会很疼吗？",
+      "zh-Hant": "我第一次做，有點怕。會很痛嗎？",
+      "yue": "我第一次做，有啲驚。會唔會好痛？",
+      "ja": "初めてなので少し怖いです。すごく痛いですか？",
+      "en": "It's my first time, so I'm a little scared. Does it hurt a lot?",
+      "th": "มาครั้งแรกเลยกลัวนิดหน่อยค่ะ เจ็บมากไหมคะ"
+    },
+    {
+      "sentence_id": "F-038",
+      "zh": "我会说一点韩语，不用翻译也没关系。",
+      "zh-Hant": "我會講一點韓文，沒有翻譯也沒關係。",
+      "yue": "我識少少韓文，冇翻譯都冇問題。",
+      "ja": "韓国語は少しできます。通訳がいなくても大丈夫です。",
+      "en": "I can speak a little Korean. It's okay without an interpreter.",
+      "th": "ผมพูดเกาหลีได้นิดหน่อยครับ ไม่มีล่ามก็ไม่เป็นไรครับ"
+    },
+    {
+      "sentence_id": "F-039",
+      "zh": "我最在意的是法令纹。",
+      "zh-Hant": "我最在意的是法令紋。",
+      "yue": "我最在意係法令紋。",
+      "ja": "ほうれい線がいちばん気になります。",
+      "en": "My nasolabial folds bother me the most.",
+      "th": "กังวลเรื่องร่องแก้มมากที่สุดค่ะ"
+    },
+    {
+      "sentence_id": "F-040",
+      "zh": "我左边脸颊比右边更凹。",
+      "zh-Hant": "我左邊臉頰比右邊更凹。",
+      "yue": "我左邊面頰凹過右邊。",
+      "ja": "左の頬が右よりこけています。",
+      "en": "My left cheek is more sunken than my right.",
+      "th": "แก้มซ้ายตอบกว่าแก้มขวาครับ"
+    },
+    {
+      "sentence_id": "F-041",
+      "zh": "我希望下颌线清晰一点，但脸颊不要凹进去。",
+      "zh-Hant": "我希望下顎線清楚一點，可是臉頰不要凹下去。",
+      "yue": "我想下顎線清晰啲，但係面頰唔好凹落去。",
+      "ja": "フェイスラインはシャープにしたいけど、頬はこけないようにしてください。",
+      "en": "I'd like a sharper jawline, but please don't let my cheeks get hollow.",
+      "th": "อยากให้แนวขากรรไกรชัด แต่ช่วยระวังไม่ให้แก้มตอบนะคะ"
+    },
+    {
+      "sentence_id": "F-042",
+      "zh": "我不想额头变得沉重，请做得自然一点。",
+      "zh-Hant": "我不想要額頭變沉重，請幫我做自然一點。",
+      "yue": "我唔想額頭變重，幫我做自然啲。",
+      "ja": "おでこが重くなるのは嫌です。自然にしてください。",
+      "en": "I don't want my forehead to feel heavy. Please keep it natural.",
+      "th": "ไม่อยากให้หน้าผากหนัก ขอแบบธรรมชาติครับ"
+    },
+    {
+      "sentence_id": "F-043",
+      "zh": "美版超声刀和热玛吉哪个效果更持久？",
+      "zh-Hant": "美國音波Ultherapy跟Thermage電波拉提，哪一個效果比較持久？",
+      "yue": "美版超聲刀同熱瑪吉邊個效果持久啲？",
+      "ja": "ウルセラとサーマクール、どちらのほうが長持ちしますか？",
+      "en": "Which lasts longer, Ultherapy or Thermage?",
+      "th": "อัลเทอร่ากับเทอร์มาจ อันไหนอยู่นานกว่ากันคะ"
+    },
+    {
+      "sentence_id": "F-044",
+      "zh": "Shurink Universe 300发能做全脸吗？",
+      "zh-Hant": "海芙音波媚必提300發可以做全臉嗎？",
+      "yue": "鋼筋索300發可唔可以做全面？",
+      "ja": "シュリンク ユニバース300ショットで顔全体できますか？",
+      "en": "Is 300 shots of Shurink Universe enough to do the full face?",
+      "th": "Ultraformer MPT หรือ SHURINK UNIVERSE จำนวน 300 ช็อต ทำได้ทั่วทั้งหน้าไหมครับ"
+    },
+    {
+      "sentence_id": "F-045",
+      "zh": "我去年在别的医院打过丽驻兰黑盒，效果不太好。",
+      "zh-Hant": "我去年在別家醫院打過麗珠蘭Healer，效果不太好。",
+      "yue": "我舊年喺第二間醫院打過麗珠蘭黑盒，效果麻麻。",
+      "ja": "去年ほかのクリニックでリジュラン ヒーラーを打ったんですが、あまり効果がありませんでした。",
+      "en": "I got REJURAN Healer at another clinic last year, but it didn't really work.",
+      "th": "ปีที่แล้วฉีดรีจูรัน ฮีลเลอร์ที่คลินิกอื่น แต่ผลไม่ค่อยดีค่ะ"
+    },
+    {
+      "sentence_id": "F-046",
+      "zh": "我7月份在法令纹打过填充剂，今天可以一起做吗？",
+      "zh-Hant": "我7月在法令紋打過玻尿酸，今天可以一起做嗎？",
+      "yue": "我7月喺法令紋打過玻尿酸，今日可唔可以一齊做？",
+      "ja": "7月にほうれい線にフィラーを打ったんですが、今日一緒にしても大丈夫ですか？",
+      "en": "I had filler in my nasolabial folds in July. Is it okay to have today's treatment as well?",
+      "th": "เดือนกรกฎาคมฉีดฟิลเลอร์ร่องแก้มไป วันนี้ทำด้วยได้ไหมครับ"
+    },
+    {
+      "sentence_id": "F-047",
+      "zh": "Potenza的恢复期大概多久？",
+      "zh-Hant": "無限電波的恢復期大概多久？",
+      "yue": "Potenza嘅恢復期大概幾耐？",
+      "ja": "ポテンツァのダウンタイムはどのくらいですか？",
+      "en": "How long is the downtime for Potenza?",
+      "th": "โพเทนซ่าพักฟื้นนานแค่ไหนคะ"
+    },
+    {
+      "sentence_id": "F-048",
+      "zh": "我特别怕疼，麻药膏请多敷一会儿。",
+      "zh-Hant": "我超怕痛的，麻藥膏請幫我敷久一點。",
+      "yue": "我好怕痛㗎，麻膏幫我敷耐啲。",
+      "ja": "痛みにすごく弱いんです。麻酔クリームを長めにお願いします。",
+      "en": "I'm really sensitive to pain. Please leave the numbing cream on longer.",
+      "th": "ผมเจ็บง่ายมากครับ ขอทายาชานานๆ หน่อยครับ"
+    },
+    {
+      "sentence_id": "F-049",
+      "zh": "纹过眉毛的地方请避开。",
+      "zh-Hant": "有紋眉的地方請幫我避開。",
+      "yue": "紋咗眉嘅位幫我避開。",
+      "ja": "眉のアートメイクをしたところは避けてください。",
+      "en": "Please avoid the area where I have eyebrow tattooing.",
+      "th": "ตรงที่สักคิ้วไว้ ช่วยเว้นด้วยนะคะ"
+    },
+    {
+      "sentence_id": "F-050",
+      "zh": "我不想拍术前术后的照片。",
+      "zh-Hant": "我不想拍術前術後的照片。",
+      "yue": "我唔想影術前術後相。",
+      "ja": "ビフォーアフターの写真は撮りたくないです。",
+      "en": "I don't want before-and-after photos taken.",
+      "th": "ไม่อยากถ่ายรูปก่อนและหลังครับ"
+    },
+    {
+      "sentence_id": "F-051",
+      "zh": "我明天要坐飞机，如果肿得厉害怎么办？",
+      "zh-Hant": "我明天要搭飛機，如果腫得很厲害怎麼辦？",
+      "yue": "我聽日要搭飛機，如果腫得好犀利點算？",
+      "ja": "明日飛行機に乗るのですが、ひどく腫れたらどうしたらいいですか？",
+      "en": "I'm flying tomorrow. What if the swelling is bad?",
+      "th": "พรุ่งนี้ต้องขึ้นเครื่องบิน ถ้าบวมมากจะทำยังไงดีคะ"
+    },
+    {
+      "sentence_id": "F-052",
+      "zh": "做完可以马上化妆吗？",
+      "zh-Hant": "做完可以馬上化妝嗎？",
+      "yue": "做完可唔可以即刻化妝？",
+      "ja": "終わったらすぐメイクしてもいいですか？",
+      "en": "Can I put on makeup right after?",
+      "th": "ทำเสร็จแล้วแต่งหน้าได้เลยไหมครับ"
+    },
+    {
+      "sentence_id": "F-053",
+      "zh": "今天付款的话，剩下的可以下次来再做吗？",
+      "zh-Hant": "今天付款的話，剩下的可以下次來再做嗎？",
+      "yue": "今日畀錢嘅話，剩低嘅可唔可以下次嚟再做？",
+      "ja": "今日お支払いしたら、残りは次に来たときに受けられますか？",
+      "en": "If I pay today, can I get the rest done next time I come?",
+      "th": "ถ้าจ่ายวันนี้ ที่เหลือมาทำครั้งหน้าได้ไหมคะ"
+    },
+    {
+      "sentence_id": "F-054",
+      "zh": "做两次的话有优惠吗？",
+      "zh-Hant": "做兩次的話有折扣嗎？",
+      "yue": "做兩次有冇折？",
+      "ja": "2回するなら割引になりますか？",
+      "en": "Is there a discount if I do it twice?",
+      "th": "ทำสองครั้งมีส่วนลดไหมครับ"
+    },
+    {
+      "sentence_id": "P-001",
+      "zh": "玻尿酸可以在乔雅登、瑞蓝、保柔缇里面选。",
+      "zh-Hant": "玻尿酸可以在喬雅登、瑞絲朗、保柔緹裡面選。",
+      "yue": "玻尿酸可以喺喬雅登、瑞然美、彩虹針入面揀。",
+      "ja": "ヒアルロン酸はジュビダーム、レスチレン、ベロテロの中からお選びいただけます。",
+      "en": "For filler, you can choose from Juvéderm, Restylane, or Belotero.",
+      "th": "ฟิลเลอร์เลือกได้ระหว่างจูวีเดิม เรสเทอเลน และเบโลเทโรค่ะ"
+    },
+    {
+      "sentence_id": "P-002",
+      "zh": "韩国品牌玻尿酸有Neuramis和伊婉（Yvoire），比从其他国家进口的产品价格更实惠一些。",
+      "zh-Hant": "韓國製玻尿酸有優美施Neuramis跟伊婉Yvoire，比韓國診所從其他國家進口的品牌價格更實惠一些。",
+      "yue": "韓國製嘅填充劑有Neuramis同Yvoire，比韓國診所用嘅進口品牌平啲。",
+      "ja": "韓国製のヒアルロン酸にはニューラミスとイヴアールがあって、輸入品よりお手頃です。",
+      "en": "We offer Korean filler brands such as Neuramis and Yvoire, which cost less than brands imported into Korea.",
+      "th": "ฟิลเลอร์แบรนด์เกาหลีมี Neuramis กับ Yvoire ราคาย่อมเยากว่าฟิลเลอร์ที่เกาหลีนำเข้าจากประเทศอื่นครับ"
+    },
+    {
+      "sentence_id": "P-003",
+      "zh": "Elravie颗粒比较柔软，所以常用在眼下这种薄的部位。",
+      "zh-Hant": "Elravie的顆粒比較柔軟，所以很常用在眼下這種比較薄的部位。",
+      "yue": "Elravie粒子比較軟，所以好多時用喺眼底呢啲薄嘅位。",
+      "ja": "Elravieは粒子がやわらかいので、目の下のような薄い部位によく使います。",
+      "en": "Elravie has soft particles, so it's often used in thin areas like under the eyes.",
+      "th": "Elravie เนื้อเจลนุ่ม เลยใช้บ่อยกับจุดที่ผิวบางอย่างใต้ตาค่ะ"
+    },
+    {
+      "sentence_id": "P-004",
+      "zh": "朋友说THE CHAEUM比Synpurl维持得更久，是真的吗？",
+      "zh-Hant": "朋友說THE CHAEUM比Synpurl維持更久，是真的嗎？",
+      "yue": "我朋友話THE CHAEUM比Synpurl持久啲，係咪真㗎？",
+      "ja": "友達がSynpurlよりTHE CHAEUMのほうが長持ちするって言ってたんですけど、本当ですか？",
+      "en": "My friend said THE CHAEUM lasts longer than Synpurl. Is that true?",
+      "th": "เพื่อนบอกว่า THE CHAEUM อยู่นานกว่า Synpurl จริงไหมคะ"
+    },
+    {
+      "sentence_id": "P-005",
+      "zh": "THE CHAEUM的编号越高，体积感就越强。",
+      "zh-Hant": "THE CHAEUM的編號越高，份量感就越強。",
+      "yue": "THE CHAEUM個編號越高，份量感就越強。",
+      "ja": "THE CHAEUMは番号が高いほどボリューム感が出る製品です。",
+      "en": "With THE CHAEUM, the higher the number, the more volume the product gives.",
+      "th": "THE CHAEUM ยิ่งเบอร์สูงยิ่งให้วอลุ่มมากขึ้นครับ"
+    },
+    {
+      "sentence_id": "P-006",
+      "zh": "卧蚕填充和眼下填充可以一起做，不过肿胀可能会持续得稍久一些。",
+      "zh-Hant": "臥蠶填充跟眼下填充可以一起做，不過腫的時間可能會久一點。",
+      "yue": "臥蠶填充同眼底填充可以一齊做，不過腫可能會耐少少。",
+      "ja": "涙袋フィラーと目の下フィラーは一緒にできますが、腫れが少し長引くことがあります。",
+      "en": "You can do aegyo-sal filler and under-eye filler together, but the swelling may last a little longer.",
+      "th": "ฟิลเลอร์ดอลลี่อายกับฟิลเลอร์ใต้ตาทำพร้อมกันได้ แต่อาจบวมนานขึ้นเล็กน้อยค่ะ"
+    },
+    {
+      "sentence_id": "P-007",
+      "zh": "眼皮填充是填补凹陷的上眼皮，减少看起来没精神的感觉。",
+      "zh-Hant": "眼皮玻尿酸是補凹陷的上眼皮，讓看起來想睡的感覺減少。",
+      "yue": "眼皮玻尿酸係填返凹咗嘅上眼皮，令人冇咁似眼瞓。",
+      "ja": "まぶたのフィラーは、くぼんだ上まぶたを埋めて眠そうな印象をやわらげます。",
+      "en": "Upper-eyelid filler fills hollowing above the eyes so you look less sleepy.",
+      "th": "ฟิลเลอร์เปลือกตาคือเติมเปลือกตาบนที่ลึก ให้ดูไม่ง่วงครับ"
+    },
+    {
+      "sentence_id": "P-008",
+      "zh": "眉骨填充是把眉骨那里凹进去的地方稍微填一下。",
+      "zh-Hant": "眉骨玻尿酸是把眉骨那邊凹下去的地方稍微補一點。",
+      "yue": "眉骨玻尿酸係將眉骨嗰度凹咗嘅位輕輕填返。",
+      "ja": "眉のフィラーは、眉骨のあたりのくぼみを少し埋めるものです。",
+      "en": "Eyebrow filler gently fills the hollow area along the brow bone.",
+      "th": "ฟิลเลอร์คิ้วคือเติมตรงกระดูกคิ้วที่ยุบลงไปเล็กน้อยค่ะ"
+    },
+    {
+      "sentence_id": "P-009",
+      "zh": "颈纹填充是每一条纹路薄薄地打进去。",
+      "zh-Hant": "頸紋玻尿酸是每一條紋路薄薄地打進去。",
+      "yue": "頸紋玻尿酸係每條紋薄薄咁打入去。",
+      "ja": "首のシワへのフィラー注入は、シワ1本ずつに沿って少量ずつ入れていきます。",
+      "en": "Neck-wrinkle filler is injected thinly, one line at a time.",
+      "th": "ฟิลเลอร์ร่องคอจะฉีดบางๆ ทีละเส้นครับ"
+    },
+    {
+      "sentence_id": "P-010",
+      "zh": "额头和眉间纹填充因为血管多，院长会用钝针慢慢打。",
+      "zh-Hant": "額頭跟眉間紋玻尿酸因為血管多，院長會用鈍針慢慢打。",
+      "yue": "額頭同眉間紋玻尿酸因為血管多，院長會用鈍針慢慢打。",
+      "ja": "おでこや眉間は血管が多いので、シワへのフィラーは院長がカニューレでゆっくり注入します。",
+      "en": "There are many blood vessels in the forehead and between the eyebrows, so the doctor will inject the filler slowly using a cannula.",
+      "th": "ฟิลเลอร์หน้าผากกับร่องระหว่างคิ้วมีเส้นเลือดเยอะ คุณหมอจะใช้เข็มทู่ฉีดช้าๆ ค่ะ"
+    },
+    {
+      "sentence_id": "P-011",
+      "zh": "全脸填充会把前颧部、法令纹和下巴尖一起设计好再进行注射。",
+      "zh-Hant": "全臉玻尿酸會把蘋果肌、法令紋到下巴一次設計好再打。",
+      "yue": "全面玻尿酸會由蘋果肌、法令紋到下巴尖一次過設計好先打。",
+      "ja": "フルフェイスのフィラーは、頬骨の前からほうれい線、あご先まで一度にデザインして入れます。",
+      "en": "For full-face filler, the doctor plans the front of the cheekbones, nasolabial folds, and chin together before injecting.",
+      "th": "ฟิลเลอร์ทั้งหน้าจะออกแบบบริเวณหน้าโหนกแก้ม ร่องแก้ม จนถึงปลายคางในครั้งเดียวครับ"
+    },
+    {
+      "sentence_id": "P-012",
+      "zh": "我以前打的填充剂结块了，可以溶掉再重新打吗？",
+      "zh-Hant": "我以前打的玻尿酸結塊了，可以溶掉再重打嗎？",
+      "yue": "我以前打嘅玻尿酸結咗粒，可唔可以溶咗佢再打過？",
+      "ja": "前に打ったフィラーがしこりになっているんですが、溶かしてからやり直せますか？",
+      "en": "Filler I got before has clumped. Can you dissolve it and redo it?",
+      "th": "ฟิลเลอร์ที่ฉีดไว้ก่อนหน้าเป็นก้อน ละลายแล้วฉีดใหม่ได้ไหมครับ"
+    },
+    {
+      "sentence_id": "P-013",
+      "zh": "结块的填充剂要先用溶解酶，也就是玻璃酸酶溶掉，2周后再重新打比较好。",
+      "zh-Hant": "結塊的填充物要先用溶解針，也就是Hyalase（玻尿酸酶）溶解，2週後再重打比較好。",
+      "yue": "結粒嘅玻尿酸要先用溶解針，即係玻尿酸酶溶咗佢，2個禮拜之後再打返會好啲。",
+      "ja": "しこりになったヒアルロン酸は、溶解注射、つまりヒアルロニダーゼで先に溶かして、2週間後に入れ直すのがいいです。",
+      "en": "For clumped filler, it's best to dissolve it first with a filler-dissolving injection, hyaluronidase, and re-inject two weeks later.",
+      "th": "ฟิลเลอร์ที่เป็นก้อนควรฉีดยาสลายฟิลเลอร์ คือไฮยาลูโรนิเดสก่อน แล้วค่อยฉีดใหม่หลัง 2 สัปดาห์ค่ะ"
+    },
+    {
+      "sentence_id": "P-014",
+      "zh": "锁骨填充和肩膀填充属于身体填充，用量比脸部多。",
+      "zh-Hant": "鎖骨玻尿酸跟肩膀玻尿酸算身體玻尿酸，用量比臉多。",
+      "yue": "鎖骨玻尿酸同膊頭玻尿酸係身體玻尿酸，份量比面多。",
+      "ja": "鎖骨と肩のフィラーはボディ用なので、顔より量が多く入ります。",
+      "en": "Collarbone and shoulder fillers are body fillers, so they use more volume than the face.",
+      "th": "ฟิลเลอร์ไหปลาร้ากับฟิลเลอร์ไหล่เป็นฟิลเลอร์ร่างกาย ใช้ปริมาณมากกว่าหน้าครับ"
+    },
+    {
+      "sentence_id": "P-015",
+      "zh": "臀部填充不会一次打很多，会分两三次进行。",
+      "zh-Hant": "臀部玻尿酸不會一次打很多，會分兩三次做。",
+      "yue": "臀部玻尿酸唔會一次打好多，會分兩三次做。",
+      "ja": "ヒップのフィラーは一度にたくさん入れず、2〜3回に分けて行います。",
+      "en": "For buttock filler, we avoid injecting a large amount all at once and spread the treatment over 2 or 3 sessions.",
+      "th": "ฟิลเลอร์สะโพกจะไม่ฉีดเยอะในครั้งเดียว แบ่งทำสองสามครั้งค่ะ"
+    },
+    {
+      "sentence_id": "P-016",
+      "zh": "韩国品牌肉毒素有Nabota、Meditoxin、Botulax、Liztox；其他国家的品牌有思奥美（XEOMIN）、Allergan旗下产品和吉适（Dysport）。",
+      "zh-Hant": "韓國製肉毒品牌有Nabota娜柏塔、Medytoxin、Botulax、Liztox；韓國進口品牌有Xeomin淨優明、Allergan愛力根、Dysport儷緻。",
+      "yue": "韓國製肉毒品牌有Nabota、Meditoxin、Botulax、Liztox；韓國診所嘅進口品牌有Xeomin淨優明、Allergan同Dysport麗舒妥。",
+      "ja": "ボツリヌストキシン製剤は、韓国製ではナボタ、メディトキシン、ボツラックス、リズトックス、輸入品ではゼオミン、アラガン製、ディスポートがあります。",
+      "en": "For botulinum toxin injections, Korean brands include Nabota, Meditoxin, Botulax, and Liztox. Brands from other countries include Xeomin, Allergan products, and Dysport.",
+      "th": "โบท็อกซ์แบรนด์เกาหลีมี Nabota, Meditoxin, Botulax และ Liztox ส่วนแบรนด์จากประเทศอื่นมี Xeomin, Allergan และ Dysport ครับ"
+    },
+    {
+      "sentence_id": "P-017",
+      "zh": "也可以选择Coretox或者HITOX。院长会根据部位给您推荐。",
+      "zh-Hant": "也可以選Coretox或Hitox。院長會看部位幫您推薦。",
+      "yue": "都可以揀Coretox或者HITOX。醫生會睇位置推薦畀你。",
+      "ja": "コアトックスとハイトックスもお選びいただけます。院長が部位を見ておすすめします。",
+      "en": "You can also choose Coretox or HITOX. The doctor will recommend one after assessing the area.",
+      "th": "เลือก Coretox หรือไฮท็อก (HITOX) ก็ได้ค่ะ คุณหมอจะดูบริเวณแล้วแนะนำให้"
+    },
+    {
+      "sentence_id": "P-018",
+      "zh": "有NEWLUX或者The Toxin吗？",
+      "zh-Hant": "有NEWLUX或The Toxin嗎？",
+      "yue": "有冇NEWLUX或者The Toxin？",
+      "ja": "NEWLUXやThe Toxinもありますか？",
+      "en": "Do you have NEWLUX or The Toxin?",
+      "th": "มี NEWLUX หรือ The Toxin ไหมคะ"
+    },
+    {
+      "sentence_id": "P-019",
+      "zh": "乐提葆和Tyemvers我问一下院长再告诉您。",
+      "zh-Hant": "保提拉跟Tyemvers我問一下院長再跟您說。",
+      "yue": "Letybo同Tyemvers我問咗院長先話你知。",
+      "ja": "LetyboとTyemversは院長に確認してからお伝えしますね。",
+      "en": "I'll check with the doctor about Letybo and Tyemvers and let you know.",
+      "th": "Letybo กับ Tyemvers ขอถามคุณหมอก่อนแล้วจะแจ้งนะครับ"
+    },
+    {
+      "sentence_id": "P-020",
+      "zh": "额头纹肉毒素、眉间肉毒素、鱼尾纹肉毒素这三个部位一起做就可以。",
+      "zh-Hant": "抬頭紋肉毒、眉間肉毒、魚尾紋肉毒三個部位一起做就可以。",
+      "yue": "抬頭紋肉毒、眉間肉毒、眼尾紋肉毒三個位一齊做就得。",
+      "ja": "おでこのシワボトックスと眉間ボトックス、目尻のシワボトックスまで3部位一緒にできます。",
+      "en": "You can do forehead-wrinkle Botox, frown-line Botox, and crow's-feet Botox, all three areas together.",
+      "th": "โบท็อกซ์ริ้วรอยหน้าผาก ระหว่างคิ้ว และหางตา ทำพร้อมกันสามจุดได้ค่ะ"
+    },
+    {
+      "sentence_id": "P-021",
+      "zh": "鼻背肉毒素、鼻翼肉毒素、人中肉毒素只打很少的量。",
+      "zh-Hant": "鼻背肉毒、鼻翼肉毒、人中肉毒都只打很少量。",
+      "yue": "鼻樑肉毒、鼻翼肉毒、人中肉毒都係打好少量。",
+      "ja": "鼻筋ボトックス、小鼻ボトックス、人中ボトックスはごく少量だけ入れます。",
+      "en": "Nose-bridge Botox, nostril Botox, and philtrum Botox use only a very small amount.",
+      "th": "โบท็อกซ์สันจมูก ปีกจมูก และร่องใต้จมูก ฉีดแค่นิดเดียวครับ"
+    },
+    {
+      "sentence_id": "P-022",
+      "zh": "嘴角肉毒素和唇纹肉毒素笑的时候可能会不自然，所以只打一点点。",
+      "zh-Hant": "嘴角肉毒跟唇紋肉毒笑的時候可能會不自然，所以只打一點點。",
+      "yue": "嘴角肉毒同唇紋肉毒笑嘅時候可能會唔自然，所以只係打少少。",
+      "ja": "口角ボトックスと唇のシワボトックスは笑ったときに不自然になることがあるので、少しだけ入れます。",
+      "en": "Mouth-corner Botox and lip-line Botox can look awkward when you smile, so we only use a little.",
+      "th": "โบท็อกซ์มุมปากกับริ้วรอยริมฝีปากอาจทำให้ยิ้มดูไม่เป็นธรรมชาติ เลยฉีดนิดเดียวค่ะ"
+    },
+    {
+      "sentence_id": "P-023",
+      "zh": "瘦脸针是50单位，颞肌肉毒素在侧头部，要另外打30单位左右。",
+      "zh-Hant": "國字臉肉毒是50單位，顳肌肉毒在側頭那邊，要另外打30單位左右。",
+      "yue": "瘦面針係50單位，顳肌肉毒喺側頭嗰度，要另外打30單位左右。",
+      "ja": "エラボトックスは50単位で、側頭筋ボトックスは横の頭のほうなので別に30単位ほど入ります。",
+      "en": "Masseter Botox is 50 units. Botox for the temporalis muscles at the sides of your head uses about 30 units separately.",
+      "th": "โบท็อกซ์กราม 50 ยูนิต ส่วนโบท็อกซ์ขมับอยู่ด้านข้างศีรษะ ฉีดแยกประมาณ 30 ยูนิตครับ"
+    },
+    {
+      "sentence_id": "P-024",
+      "zh": "唾液腺肉毒素对下巴下面鼓鼓的人效果很好。",
+      "zh-Hant": "唾液腺肉毒對下巴底下鼓鼓的人效果很好。",
+      "yue": "口水腺肉毒對下巴底脹脹哋嘅人效果好好。",
+      "ja": "唾液腺ボトックスは、あごの下がふっくらしている方に効果的です。",
+      "en": "Salivary-gland Botox works well for people with fullness under the jaw.",
+      "th": "โบท็อกซ์ต่อมน้ำลายได้ผลดีกับคนที่ใต้คางนูนค่ะ"
+    },
+    {
+      "sentence_id": "P-025",
+      "zh": "斜方肌肉毒素是100单位，瘦腿针在150到200单位之间。",
+      "zh-Hant": "斜方肌肉毒是100單位，蘿蔔腿肉毒在150到200單位之間。",
+      "yue": "斜方肌肉毒係100單位，瘦小腿針喺150至200單位之間。",
+      "ja": "肩ボトックスは100単位、ふくらはぎボトックスは150単位から200単位の間です。",
+      "en": "Trapezius Botox is 100 units, and calf Botox is between 150 and 200 units.",
+      "th": "โบท็อกซ์บ่า 100 ยูนิต ส่วนโบท็อกซ์น่องอยู่ระหว่าง 150 ถึง 200 ยูนิตครับ"
+    },
+    {
+      "sentence_id": "P-026",
+      "zh": "大腿和身体其他部位的肉毒素注射用量较大，所以通常会选韩国品牌的肉毒素。",
+      "zh-Hant": "大腿肉毒跟身體肉毒用量大，所以多半用韓國製的肉毒。",
+      "yue": "大髀肉毒同身體肉毒份量大，所以多數用韓國肉毒。",
+      "ja": "太ももボトックスとボディボトックスは量が多いので、韓国製のボトックスをよく使います。",
+      "en": "Thigh Botox and body Botox use large doses, so we mostly use Korean toxins.",
+      "th": "โบท็อกซ์ต้นขากับโบท็อกซ์ร่างกายใช้ปริมาณเยอะ เลยมักใช้ยี่ห้อเกาหลีค่ะ"
+    },
+    {
+      "sentence_id": "P-027",
+      "zh": "打颈部肉毒素的话，颈纹也会变平一点吗？",
+      "zh-Hant": "打頸部肉毒的話，頸紋也會比較平嗎？",
+      "yue": "打頸肉毒嘅話，頸紋會唔會都平啲？",
+      "ja": "首にボトックスを打つと、首のシワも少し伸びますか？",
+      "en": "If I get neck Botox, will my neck lines smooth out a bit too?",
+      "th": "ฉีดโบท็อกซ์คอแล้วริ้วรอยคอจะเรียบขึ้นไหมครับ"
+    },
+    {
+      "sentence_id": "P-028",
+      "zh": "腋下多汗症肉毒素效果一般维持4到6个月。",
+      "zh-Hant": "腋下多汗肉毒效果一般可以維持4到6個月。",
+      "yue": "腋下多汗肉毒效果一般維持4至6個月。",
+      "ja": "わきの多汗症ボトックスは、効果がだいたい4か月から6か月続きます。",
+      "en": "Underarm hyperhidrosis Botox usually lasts 4 to 6 months.",
+      "th": "โบท็อกซ์รักแร้แก้เหงื่อออกมากปกติอยู่ได้ 4 ถึง 6 เดือนครับ"
+    },
+    {
+      "sentence_id": "P-029",
+      "zh": "如果手脚出汗多，也有手部多汗症肉毒素和脚部多汗症肉毒素。多汗症肉毒素每个部位分开收费。",
+      "zh-Hant": "如果手腳很會流汗，也有手汗肉毒跟腳汗肉毒。多汗肉毒每個部位分開計費。",
+      "yue": "如果手腳好多汗，都有手汗肉毒同腳汗肉毒。多汗肉毒每個位分開收費。",
+      "ja": "手足の汗が多い方には、手の多汗症ボトックスと足の多汗症ボトックスもあります。多汗症ボトックスは部位ごとに別料金です。",
+      "en": "If your hands and feet sweat a lot, there's also hand hyperhidrosis Botox and foot hyperhidrosis Botox. Hyperhidrosis Botox is charged separately for each area.",
+      "th": "ถ้ามือเท้าเหงื่อออกเยอะ มีโบท็อกซ์แก้เหงื่อมือกับโบท็อกซ์แก้เหงื่อเท้าด้วยค่ะ โบท็อกซ์แก้เหงื่อคิดเงินแยกตามจุดนะคะ"
+    },
+    {
+      "sentence_id": "P-030",
+      "zh": "水光肉毒是在全脸浅层注射，可以缩小毛孔、减少出油。",
+      "zh-Hant": "皮膚淺層肉毒是全臉淺層施打，可以縮小毛孔、減少出油。",
+      "yue": "淺層肉毒注射係全面淺層打，可以收細毛孔同減少出油。",
+      "ja": "スキンボトックスは顔全体に浅く入れて、毛穴と皮脂を減らします。",
+      "en": "Skin Botox involves shallow injections across the face to reduce the appearance of pores and oiliness.",
+      "th": "สกินโบท็อกซ์ฉีดตื้นๆ ทั้งหน้า ช่วยลดรูขุมขนกับความมันครับ"
+    },
+    {
+      "sentence_id": "P-031",
+      "zh": "面部肉毒素可以选您想要的部位来打。",
+      "zh-Hant": "臉部肉毒可以挑您想要的部位來打。",
+      "yue": "面部肉毒可以揀你想要嘅位嚟打。",
+      "ja": "顔のボトックスはご希望の部位を選んで入れます。",
+      "en": "Face Botox is done on whichever areas you choose.",
+      "th": "โบท็อกซ์หน้าเลือกจุดที่ต้องการได้เลยค่ะ"
+    },
+    {
+      "sentence_id": "P-032",
+      "zh": "我们的超声刀是最新型号Ultherapy PRIME，可以作用到深层筋膜层。",
+      "zh-Hant": "我們的Ultherapy是最新機型Ultherapy PRIME，可以作用到深層筋膜層。",
+      "yue": "我哋嘅Ultherapy係最新型號Ultherapy PRIME，可以去到深層筋膜。",
+      "ja": "当院のウルセラは最新モデルのUltherapy PRIMEです。深いSMAS層まで引き締めます。",
+      "en": "Our Ultherapy is the latest model, Ultherapy PRIME. It works down to the deep SMAS layer.",
+      "th": "Ultherapy ของที่นี่เป็นรุ่นล่าสุด Ultherapy PRIME ครับ ยกกระชับได้ถึงชั้นพังผืดลึกครับ"
+    },
+    {
+      "sentence_id": "P-033",
+      "zh": "超玛吉FLX比Thermage CPT是新版本，做的时间短，也没那么疼。",
+      "zh-Hant": "鳳凰電波Thermage FLX是比黃金電波Thermage CPT更新的版本，施作時間較短，也比較不痛。",
+      "yue": "熱瑪吉FLX比Thermage CPT新一代，做得快啲，又冇咁痛。",
+      "ja": "サーマクールCPTよりサーマクールFLXのほうが新しいバージョンなので、施術時間が短くて痛みも少ないです。",
+      "en": "Thermage FLX is a newer version than Thermage CPT, so it takes less time and hurts less.",
+      "th": "เทอร์มาจ FLX เป็นรุ่นใหม่กว่าเทอร์มาจ ซีพีที ใช้เวลาสั้นกว่าและเจ็บน้อยกว่าค่ะ"
+    },
+    {
+      "sentence_id": "P-034",
+      "zh": "热玛吉要做多少发才有效果？",
+      "zh-Hant": "Thermage電波拉提要做幾發才有效果？",
+      "yue": "熱瑪吉要做幾多發先有效果？",
+      "ja": "サーマクールは何ショットやれば効果がありますか？",
+      "en": "How many shots of Thermage do I need to see results?",
+      "th": "เทอร์มาจต้องทำกี่ช็อตถึงจะเห็นผลคะ"
+    },
+    {
+      "sentence_id": "P-035",
+      "zh": "眼周另外做眼部热玛吉的话，对眼皮下垂有帮助。",
+      "zh-Hant": "眼周另外做眼部Thermage電波療程，對眼皮下垂有幫助。",
+      "yue": "眼周另外做眼部熱瑪吉嘅話，對眼皮下垂有幫助。",
+      "ja": "目元はアイサーマクールで別にされると、まぶたのたるみに効果があります。",
+      "en": "A separate Thermage treatment using the eye tip can help with eyelid laxity.",
+      "th": "รอบดวงตาทำอายเทอร์มาจแยก จะช่วยเรื่องเปลือกตาหย่อนครับ"
+    },
+    {
+      "sentence_id": "P-036",
+      "zh": "Shurink Universe做全脸，Shurink Universe Eye做眼周，Shurink Universe Derma做皮肤浅层。",
+      "zh-Hant": "Shurink Universe做全臉，Shurink Universe Eye做眼周，Shurink Universe Derma是做皮膚淺層的。",
+      "yue": "Shurink Universe做全面，Shurink Universe Eye做眼周，Shurink Universe Derma係做皮膚淺層。",
+      "ja": "Shurink Universeは顔全体、Shurink Universe Eyeは目元、Shurink Universe Dermaは肌の浅い層用です。",
+      "en": "Shurink Universe is for the full face, Shurink Universe Eye is for the eye area, and Shurink Universe Derma is for the shallow skin layer.",
+      "th": "Shurink Universe ทำทั้งหน้า Shurink Universe Eye ทำรอบดวงตา ส่วน Shurink Universe Derma ทำผิวชั้นตื้นค่ะ"
+    },
+    {
+      "sentence_id": "P-037",
+      "zh": "InMode用于脂肪较多的脸颊或双下巴，Oligio则主要针对紧致度。",
+      "zh-Hant": "鑽石超塑用在脂肪多的臉頰或雙下巴，玩美電波以緊緻為主。",
+      "yue": "鑽石超塑用喺脂肪多嘅面頰或者雙下巴，Oligio就主要做緊緻。",
+      "ja": "インモードは脂肪の多い頬や二重あごに使って、オリジオはハリが中心です。",
+      "en": "InMode is for fatty cheeks or a double chin, and Oligio focuses on tightening.",
+      "th": "InMode ใช้กับแก้มที่มีไขมันเยอะหรือคางสองชั้น ส่วนโอลิจิโอเน้นความกระชับครับ"
+    },
+    {
+      "sentence_id": "P-038",
+      "zh": "Doublo Gold和Shurink Universe有什么区别？",
+      "zh-Hant": "Doublo Gold跟Shurink Universe有什麼不一樣？",
+      "yue": "Doublo Gold同Shurink Universe有咩分別？",
+      "ja": "Doublo GoldとShurink Universeは何が違うんですか？",
+      "en": "What's the difference between Doublo Gold and Shurink Universe?",
+      "th": "Doublo Gold กับ Shurink Universe ต่างกันยังไงครับ"
+    },
+    {
+      "sentence_id": "P-039",
+      "zh": "面部ONDA提升做50千焦，身体ONDA提升每个部位不一样。",
+      "zh-Hant": "臉部ONDA昂達超微波以50千焦耳施作，身體ONDA療程則依部位而不同。",
+      "yue": "面部ONDA（一叮溶脂）提升做50千焦，身體ONDA提升每個位唔同。",
+      "ja": "顔のオンダリフトは50キロジュールで行い、ボディのオンダリフトは部位によって違います。",
+      "en": "For the face, we use 50 kilojoules with ONDA Coolwaves. For the body, the energy depends on the treatment area.",
+      "th": "การยกกระชับใบหน้าด้วย ONDA ใช้พลังงาน 50 กิโลจูล ส่วนการทำที่ลำตัวจะแตกต่างกันตามบริเวณค่ะ"
+    },
+    {
+      "sentence_id": "P-040",
+      "zh": "钛提升用Soprano Titanium仪器，以30千焦为准，疼痛比较少，很多第一次做的人选择。",
+      "zh-Hant": "鈦金拉提使用Soprano Titanium設備，以30千焦耳為基準，比較不痛，很多第一次做的人會選。",
+      "yue": "鈦金提升用Soprano Titanium機，以30千焦為準，冇咁痛，好多第一次做嘅人都揀。",
+      "ja": "チタニウムリフトはSoprano Titaniumの機械で30キロジュールが基準で、痛みが少ないので初めての方によく選ばれます。",
+      "en": "Titanium lifting uses the Soprano Titanium device, based on 30 kilojoules, and since it's less painful, many first-timers choose it.",
+      "th": "ไทเทเนียมลิฟติ้งใช้เครื่อง Soprano Titanium 30 กิโลจูลเป็นเกณฑ์ เจ็บน้อย คนทำครั้งแรกเลยเลือกเยอะครับ"
+    },
+    {
+      "sentence_id": "P-041",
+      "zh": "素芙波（Sofwave）从100个脉冲开始，Volnewmer从300发开始。",
+      "zh-Hant": "索夫波是100脈衝，海芙電波從300發開始。",
+      "yue": "Sofwave由100個脈衝開始，VOLNEWMER黃金樁由300發開始。",
+      "ja": "ソフウェーブは100パルス、ボルニューマは300ショットからです。",
+      "en": "Sofwave starts at 100 pulses, and Volnewmer starts at 300 shots.",
+      "th": "ซอฟเวฟเริ่มที่ 100 พัลส์ ส่วนโวลนิวเมอร์เริ่มที่ 300 ช็อตค่ะ"
+    },
+    {
+      "sentence_id": "P-042",
+      "zh": "EXION和DENSITY在这里也能做吗？",
+      "zh-Hant": "EXION跟DENSITY這裡也可以做嗎？",
+      "yue": "呢度都可以做EXION同DENSITY嗎？",
+      "ja": "EXIONとDENSITYもここで受けられますか？",
+      "en": "Can I get EXION and DENSITY here too?",
+      "th": "ที่นี่ทำ EXION กับ DENSITY ได้ด้วยไหมคะ"
+    },
+    {
+      "sentence_id": "P-043",
+      "zh": "EMFACE是同时刺激肌肉、有提升感的项目，TeslaFormer也是类似的方式。",
+      "zh-Hant": "EMFACE是同時刺激肌肉、有拉提感的療程，TeslaFormer也是類似的方式。",
+      "yue": "EMFACE係同時刺激肌肉、有提升感嘅療程，TeslaFormer都係差唔多嘅做法。",
+      "ja": "EMFACEは筋肉も一緒に刺激してリフトアップ感が出る施術で、TeslaFormerも似た方式です。",
+      "en": "EMFACE stimulates the muscles at the same time for a lifting effect, and TeslaFormer works in a similar way.",
+      "th": "EMFACE กระตุ้นกล้ามเนื้อไปพร้อมกันให้ความรู้สึกยกกระชับ ส่วน TeslaFormer ก็เป็นแบบคล้ายกันครับ"
+    },
+    {
+      "sentence_id": "P-044",
+      "zh": "FORTRA今天先咨询，下次来再做也可以。",
+      "zh-Hant": "FORTRA今天先諮詢，下次來再做也可以。",
+      "yue": "FORTRA今日先諮詢，下次嚟再做都得。",
+      "ja": "FORTRAは、今日はカウンセリングを受けて、次回のご来院時に施術していただいても大丈夫です。",
+      "en": "For FORTRA, you can have the consultation today and the treatment at your next visit.",
+      "th": "สำหรับ FORTRA วันนี้ปรึกษาก่อน แล้วมาทำครั้งหน้าก็ได้ค่ะ"
+    },
+    {
+      "sentence_id": "P-045",
+      "zh": "Platinum PTT如果是第一次，建议先短时间做一下试试。",
+      "zh-Hant": "Platinum PTT如果是第一次，建議先做短一點試試看。",
+      "yue": "Platinum PTT第一次做嘅話，建議先做短啲試吓。",
+      "ja": "Platinum PTTは初めてでしたら、まず短めに受けてみてください。",
+      "en": "If it's your first time with Platinum PTT, try a short session first.",
+      "th": "Platinum PTT ถ้าเป็นครั้งแรก ลองทำสั้นๆ ก่อนนะครับ"
+    },
+    {
+      "sentence_id": "P-046",
+      "zh": "LDM也叫水滴提升，用ULKIN仪器做6分钟左右。",
+      "zh-Hant": "LDM也叫水滴拉提，用ULKIN機器做6分鐘左右。",
+      "yue": "LDM又叫水滴提升，用ULKIN部機做6分鐘左右。",
+      "ja": "LDMは水玉リフティングとも言って、ULKINという機械で6分ほど行います。",
+      "en": "LDM is also called water-drop lifting, and it takes about 6 minutes with a device called ULKIN.",
+      "th": "LDM เรียกอีกชื่อว่าวอเตอร์ดรอปลิฟติ้ง ทำด้วยเครื่อง ULKIN ประมาณ 6 นาทีค่ะ"
+    },
+    {
+      "sentence_id": "P-047",
+      "zh": "线雕会由院长看皮肤，在Miracle Thread、Everline、MINT Lift、TESSLIFT、Silhouette Soft里面选。",
+      "zh-Hant": "埋線會由院長看皮膚，在Miracle Thread、Everline、MINT Lift、TESSLIFT、Silhouette Soft裡面選。",
+      "yue": "埋線會由院長睇皮膚，喺Miracle Thread、Everline、MINT Lift、TESSLIFT、Silhouette Soft入面揀。",
+      "ja": "糸リフトは、Miracle Thread、Everline、MINT Lift、TESSLIFT、Silhouette Softの中から院長が肌を見て選びます。",
+      "en": "For thread lifting, the doctor will choose from Miracle Thread, Everline, MINT Lift, TESSLIFT, and Silhouette Soft after looking at your skin.",
+      "th": "ร้อยไหม คุณหมอจะดูผิวแล้วเลือกระหว่าง Miracle Thread, Everline, MINT Lift, TESSLIFT และ Silhouette Soft ครับ"
+    },
+    {
+      "sentence_id": "P-048",
+      "zh": "黄褐斑可以安排大约10次皮秒激光调肤，我们有PicoSure和PicoWay设备。",
+      "zh-Hant": "肝斑的話，皮秒淨膚建議做10次左右，設備有PicoSure跟PicoWay。",
+      "yue": "黃褐斑嘅話用皮秒淨膚做10次左右，機有PicoSure同PicoWay。",
+      "ja": "肝斑にはピコトーニングを10回ほど行います。機器はピコシュアとピコウェイがあります。",
+      "en": "For melasma, we do about 10 sessions of pico toning, and the devices are PicoSure and PicoWay.",
+      "th": "ฝ้าทำพิโคโทนนิ่งประมาณ 10 ครั้ง เครื่องมี PicoSure กับ PicoWay ค่ะ"
+    },
+    {
+      "sentence_id": "P-049",
+      "zh": "我们用PicoLight Black仪器做美白。",
+      "zh-Hant": "我們用PicoLight Black機器做淨膚。",
+      "yue": "我哋用PicoLight Black部機做淨膚。",
+      "ja": "当院ではPicoLight Blackという機械でトーニングをしています。",
+      "en": "We use the PicoLight Black device for toning.",
+      "th": "ที่นี่ใช้เครื่อง PicoLight Black ทำโทนนิ่งครับ"
+    },
+    {
+      "sentence_id": "P-050",
+      "zh": "Genesis激光嫩肤适用于面部潮红、泛红等问题。",
+      "zh-Hant": "Genesis淨膚對泛紅或皮膚發紅有幫助。",
+      "yue": "Laser Genesis對潮紅或者泛紅有幫助。",
+      "ja": "ジェネシストーニングは赤ら顔や赤みにいいですよ。",
+      "en": "Genesis toning is good for flushing and redness.",
+      "th": "เจเนซิสโทนนิ่งดีสำหรับหน้าแดงและรอยแดงค่ะ"
+    },
+    {
+      "sentence_id": "P-051",
+      "zh": "RevLite、Clarity II、Excel V是用来处理色素或血管的激光。",
+      "zh-Hant": "RevLite、Clarity II、Excel V是用在色素或血管的雷射。",
+      "yue": "RevLite、Clarity II、Excel V係用嚟處理色素或者血管嘅激光。",
+      "ja": "RevLite、Clarity II、Excel Vはシミや血管に使うレーザーです。",
+      "en": "RevLite, Clarity II, and Excel V are lasers used for pigmentation and blood vessels.",
+      "th": "RevLite, Clarity II และ Excel V เป็นเลเซอร์สำหรับเม็ดสีหรือเส้นเลือดครับ"
+    },
+    {
+      "sentence_id": "P-052",
+      "zh": "痘坑可以做皮秒点阵激光或Fraxel点阵激光，联合皮下剥离时，凹陷性瘢痕会改善得更明显。",
+      "zh-Hant": "痘疤可以做皮秒飛梭或Fraxel飛梭雷射，再一起做皮下分離，凹疤會改善得更好。",
+      "yue": "暗瘡疤可以做皮秒點陣或者Fraxel，再一齊做皮下分離嘅話，凹疤會填得更好。",
+      "ja": "ニキビ跡はピコフラクショナルかフラクセルで行って、サブシジョンも一緒にするとへこんだ跡がよりふっくらします。",
+      "en": "For acne scars, we use fractional picosecond laser treatment or Fraxel. Adding subcision can help improve depressed scars.",
+      "th": "หลุมสิวทำเลเซอร์พิโคแบบแฟรกชันนัลหรือ Fraxel ได้ค่ะ ถ้าทำซับซิชั่นร่วมด้วยจะช่วยให้หลุมดูตื้นขึ้น"
+    },
+    {
+      "sentence_id": "P-053",
+      "zh": "Clear + Brilliant几乎没有恢复期，出国前做也可以。",
+      "zh-Hant": "Clear + Brilliant幾乎沒有恢復期，出國前做也沒問題。",
+      "yue": "Clear + Brilliant差唔多冇恢復期，出國之前做都得。",
+      "ja": "Clear + Brilliantはダウンタイムがほとんどないので、出国前に受けても大丈夫です。",
+      "en": "Clear + Brilliant has almost no downtime, so you can get it before you fly out.",
+      "th": "Clear + Brilliant แทบไม่มีพักฟื้น ทำก่อนบินกลับได้เลยครับ"
+    },
+    {
+      "sentence_id": "P-054",
+      "zh": "身体皮秒美白是针对手臂或背上的色素做的。",
+      "zh-Hant": "身體皮秒淨膚是針對手臂或背上的斑做的。",
+      "yue": "身體皮秒淨膚係做手臂或者背脊上面嘅色素。",
+      "ja": "ボディのピコトーニングは、腕や背中のシミに行います。",
+      "en": "Body pico toning is for pigmentation on the arms or back.",
+      "th": "พิโคโทนนิ่งตัวทำกับเม็ดสีที่แขนหรือหลังค่ะ"
+    },
+    {
+      "sentence_id": "P-055",
+      "zh": "洗纹身一次就能完全洗掉吗？",
+      "zh-Hant": "洗紋身一次就能全部洗掉嗎？",
+      "yue": "洗紋身一次可唔可以洗晒？",
+      "ja": "タトゥー除去は1回で全部消えますか？",
+      "en": "Does tattoo removal erase everything in one session?",
+      "th": "ลบรอยสักครั้งเดียวหายหมดไหมครับ"
+    },
+    {
+      "sentence_id": "P-056",
+      "zh": "祛痣用CO2激光做，小痣按个数计算。",
+      "zh-Hant": "除痣用CO2雷射，小顆的痣按顆數計算。",
+      "yue": "脫痣用CO2激光，細粒嘅痣按粒計。",
+      "ja": "ほくろ除去はCO2レーザーで行い、小さいほくろは個数で計算します。",
+      "en": "Mole removal is done with a CO2 laser, and small moles are charged per mole.",
+      "th": "กำจัดไฝใช้เลเซอร์ CO2 ไฝเม็ดเล็กคิดตามจำนวนเม็ดครับ"
+    },
+    {
+      "sentence_id": "P-057",
+      "zh": "粟丘疹去除，就是把眼周那些小颗粒逐个清除。",
+      "zh-Hant": "除粟粒腫是把眼周那些小顆粒一顆一顆清掉。",
+      "yue": "去油脂粒係將眼周嗰啲細粒粒逐粒清走。",
+      "ja": "稗粒腫除去は、目元のぽつぽつしたものを1つずつ取るものです。",
+      "en": "Milia removal is taking out those little bumps around the eyes one by one.",
+      "th": "การกำจัดสิวข้าวสารหรือ milia คือการเอาตุ่มเล็ก ๆ รอบดวงตาออกทีละเม็ดค่ะ"
+    },
+    {
+      "sentence_id": "P-058",
+      "zh": "面部BBL Hero可以同时改善肤色和肤质，身体BBL Hero做在背部或手臂。",
+      "zh-Hant": "臉部BBL Hero可以同時改善膚色跟膚質，身體BBL Hero是做在背部或手臂。",
+      "yue": "面部BBL Hero可以同時改善膚色同膚質，身體BBL Hero就做背脊或者手臂。",
+      "ja": "顔のBBLヒーローは肌のトーンとキメを一緒に整えて、ボディのBBLヒーローは背中や腕に行います。",
+      "en": "Face BBL Hero evens out skin tone and texture, and body BBL Hero is done on the back or arms.",
+      "th": "BBL Hero หน้าช่วยปรับสีผิวกับเนื้อผิวไปพร้อมกัน ส่วน BBL Hero ตัวทำที่หลังหรือแขนครับ"
+    },
+    {
+      "sentence_id": "P-059",
+      "zh": "LED修复光会在做完项目后一起做，用来镇静。",
+      "zh-Hant": "LED修復光會在療程後一起做，用來鎮靜。",
+      "yue": "LED修復光會喺療程之後一齊做，用嚟鎮靜。",
+      "ja": "LEDによる光治療は、施術後に肌を落ち着かせるために一緒に行います。",
+      "en": "We will also use LED light therapy after the procedure to soothe your skin.",
+      "th": "หลังหัตถการจะฉายแสง LED ร่วมด้วยเพื่อช่วยปลอบประโลมผิวค่ะ"
+    },
+    {
+      "sentence_id": "P-060",
+      "zh": "Potenza用Potenza泵式探头做的话，可以同时导入外泌体。",
+      "zh-Hant": "Potenza用Potenza pumping tip做的話，可以同時導入外泌體。",
+      "yue": "Potenza用Potenza pumping tip做嘅話，可以同時導入外泌體。",
+      "ja": "PotenzaはPotenza pumping tipで行うと、エクソソームを一緒に入れられます。",
+      "en": "If Potenza is done with the Potenza pumping tip, exosomes can be infused at the same time.",
+      "th": "Potenza ถ้าทำด้วย Potenza pumping tip จะใส่เอ็กโซโซมไปพร้อมกันได้ครับ"
+    },
+    {
+      "sentence_id": "P-061",
+      "zh": "Secret RF和INTRAcel都是微针射频，对毛孔和疤痕很好。",
+      "zh-Hant": "Secret RF跟INTRAcel都是微針電波，對毛孔跟痘疤很好。",
+      "yue": "Secret RF同INTRAcel都係微針射頻，對毛孔同疤痕好好。",
+      "ja": "Secret RFとINTRAcelはニードルRFなので、毛穴や傷跡に効果的です。",
+      "en": "Secret RF and INTRAcel are RF microneedling treatments for pores and scars.",
+      "th": "Secret RF กับ INTRAcel เป็นเข็มคลื่นวิทยุ ดีกับรูขุมขนและแผลเป็นค่ะ"
+    },
+    {
+      "sentence_id": "P-062",
+      "zh": "AGNES是减少总是长痘的皮脂腺的项目。",
+      "zh-Hant": "AGNES是減少一直長痘痘的皮脂腺的療程。",
+      "yue": "AGNES係減少成日出暗瘡嘅皮脂腺嘅療程。",
+      "ja": "AGNESは、ニキビができやすい皮脂腺を減らす施術です。",
+      "en": "AGNES is a treatment that reduces the oil glands that keep causing acne.",
+      "th": "AGNES เป็นหัตถการลดต่อมไขมันที่ทำให้สิวขึ้นบ่อยครับ"
+    },
+    {
+      "sentence_id": "P-063",
+      "zh": "我是因为腋下出汗来的，可以做miraDry吗？",
+      "zh-Hant": "我是因為腋下流汗來的，可以做miraDry嗎？",
+      "yue": "我係因為腋下出汗嚟嘅，可唔可以做miraDry？",
+      "ja": "わきの汗で来たんですが、miraDryは受けられますか？",
+      "en": "I came because of underarm sweating. Can I get miraDry?",
+      "th": "มาเพราะเหงื่อรักแร้ค่ะ ทำ miraDry ได้ไหมคะ"
+    },
+    {
+      "sentence_id": "P-064",
+      "zh": "冷冻护理用Cryocell仪器，做完之后给您冰镇镇静。",
+      "zh-Hant": "冷凍護理用Cryocell機器，療程後幫您冰鎮鎮靜。",
+      "yue": "冷凍護理用Cryocell部機，做完之後幫你凍敷鎮靜。",
+      "ja": "クライオはCryocellという機械で、施術後に冷やして鎮静します。",
+      "en": "For cryo care, we use the Cryocell device to cool and soothe your skin after the treatment.",
+      "th": "ไครโอใช้เครื่อง Cryocell ทำให้เย็นเพื่อลดการระคายเคืองหลังหัตถการค่ะ"
+    },
+    {
+      "sentence_id": "P-065",
+      "zh": "最后的护理用Avalanche仪器给您做。",
+      "zh-Hant": "最後的護理會用Avalanche機器幫您做。",
+      "yue": "最後嘅護理會用Avalanche部機幫你做。",
+      "ja": "仕上げのケアはAvalancheという機械で行いますね。",
+      "en": "We'll do the finishing care with the Avalanche device.",
+      "th": "การดูแลขั้นสุดท้ายจะทำด้วยเครื่อง Avalanche ครับ"
+    },
+    {
+      "sentence_id": "P-066",
+      "zh": "水光类可以根据部位在REJURAN Healer、REJURAN HB plus、REJURAN i里面选。",
+      "zh-Hant": "水光類可以依部位在REJURAN Healer、REJURAN HB plus、REJURAN i裡面選。",
+      "yue": "水光類可以按位置喺REJURAN Healer、REJURAN HB plus、REJURAN i入面揀。",
+      "ja": "スキンブースターはREJURAN Healer、REJURAN HB plus、REJURAN iの中から部位に合わせて選びます。",
+      "en": "For skin boosters, we choose between REJURAN Healer, REJURAN HB plus, and REJURAN i depending on the area.",
+      "th": "สกินบูสเตอร์เลือกตามจุดระหว่าง REJURAN Healer, REJURAN HB plus และ REJURAN i ค่ะ"
+    },
+    {
+      "sentence_id": "P-067",
+      "zh": "REJURAN HB和REJURAN Healer有什么区别？",
+      "zh-Hant": "REJURAN HB跟REJURAN Healer有什麼不一樣？",
+      "yue": "REJURAN HB同REJURAN Healer有咩分別？",
+      "ja": "REJURAN HBはREJURAN Healerと何が違うんですか？",
+      "en": "What's the difference between REJURAN HB and REJURAN Healer?",
+      "th": "REJURAN HB กับ REJURAN Healer ต่างกันยังไงครับ"
+    },
+    {
+      "sentence_id": "P-068",
+      "zh": "Elravie Re2O打全脸，Elravie Re2O Fine用在眼下这种薄的地方。",
+      "zh-Hant": "Elravie Re2O打全臉，Elravie Re2O Fine用在眼下這種比較薄的地方。",
+      "yue": "Elravie Re2O打全面，Elravie Re2O Fine用喺眼底呢啲薄嘅位。",
+      "ja": "Elravie Re2Oは顔全体に、Elravie Re2O Fineは目の下のような薄いところに使います。",
+      "en": "Elravie Re2O is used on the whole face, and Elravie Re2O Fine is used on thin areas like under the eyes.",
+      "th": "Elravie Re2O ใช้ทั้งหน้า ส่วน Elravie Re2O Fine ใช้กับจุดที่บางอย่างใต้ตาครับ"
+    },
+    {
+      "sentence_id": "P-069",
+      "zh": "Re2O要打几次？",
+      "zh-Hant": "Re2O要打幾次？",
+      "yue": "Re2O要打幾多次？",
+      "ja": "Re2Oは何回打てばいいですか？",
+      "en": "How many sessions of Re2O do I need?",
+      "th": "Re2O ต้องฉีดกี่ครั้งคะ"
+    },
+    {
+      "sentence_id": "P-070",
+      "zh": "Profhilo和Belotero Revive属于以补水为主的皮肤注射类项目。",
+      "zh-Hant": "逆時針跟素妍針是以補水為主的水光類產品。",
+      "yue": "逆時針同保柔緹Revive係主打補水嘅水光類產品。",
+      "ja": "プロファイロとベロテロリバイブは保湿中心のスキンブースターです。",
+      "en": "Profhilo and Belotero Revive are hydration-focused skin boosters.",
+      "th": "โปรฟิโลกับเบโลเทโร รีไวฟ์เป็นสกินบูสเตอร์ที่เน้นความชุ่มชื้นค่ะ"
+    },
+    {
+      "sentence_id": "P-071",
+      "zh": "SKINVIVE by JUVÉDERM像水光针一样，能补充皮肤里的水分。",
+      "zh-Hant": "SKINVIVE by JUVÉDERM像水光針一樣，可以補充皮膚裡的水分。",
+      "yue": "SKINVIVE by JUVÉDERM好似水光針咁，可以補充皮膚入面嘅水分。",
+      "ja": "SKINVIVE by JUVÉDERMは水光注射のように肌の内側に水分を満たします。",
+      "en": "SKINVIVE by JUVÉDERM fills the skin with moisture, like a skin-hydrating injection.",
+      "th": "SKINVIVE by JUVÉDERM เติมความชุ่มชื้นใต้ผิวเหมือนฉีดผิวฉ่ำน้ำครับ"
+    },
+    {
+      "sentence_id": "P-072",
+      "zh": "BelPN和REJURAN是类似的类型。",
+      "zh-Hant": "BelPN跟REJURAN是類似的類型。",
+      "yue": "BelPN同REJURAN係差唔多嘅類型。",
+      "ja": "BelPNはREJURANと似た系統です。",
+      "en": "BelPN is in a similar category to REJURAN.",
+      "th": "BelPN เป็นกลุ่มเดียวกันกับ REJURAN ค่ะ"
+    },
+    {
+      "sentence_id": "P-073",
+      "zh": "Cellcore打5cc全脸就可以。",
+      "zh-Hant": "Cellcore打5cc全臉就可以。",
+      "yue": "Cellcore打5cc全面就得。",
+      "ja": "Cellcoreは5ccで顔全体に打っていただければ大丈夫です。",
+      "en": "Cellcore is 5cc for the whole face.",
+      "th": "Cellcore ฉีด 5 ซีซีทั้งหน้าได้เลยครับ"
+    },
+    {
+      "sentence_id": "P-074",
+      "zh": "外泌体和Exoje是帮助修复的成分，所以会在激光之后一起导入。",
+      "zh-Hant": "外泌體跟Exoje是幫助修復的成分，所以會在雷射後一起導入。",
+      "yue": "外泌體同Exoje係幫助修復嘅成分，所以會喺激光之後配合使用。",
+      "ja": "エクソソームとExojeは再生を助ける成分なので、レーザーの後に一緒に入れます。",
+      "en": "Exosomes and Exoje help with regeneration, so we infuse them after the laser.",
+      "th": "เอ็กโซโซมกับ Exoje เป็นสารช่วยฟื้นฟู เลยใส่ไปพร้อมกันหลังเลเซอร์ค่ะ"
+    },
+    {
+      "sentence_id": "P-075",
+      "zh": "HILO WAVE和REJURAN有什么区别？",
+      "zh-Hant": "HILO WAVE跟REJURAN有什麼不一樣？",
+      "yue": "HILO WAVE同REJURAN有咩分別？",
+      "ja": "HILO WAVEはREJURANと何が違うんですか？",
+      "en": "What's the difference between HILO WAVE and REJURAN?",
+      "th": "HILO WAVE กับ REJURAN ต่างกันยังไงครับ"
+    },
+    {
+      "sentence_id": "P-076",
+      "zh": "Lilied、Celestella、Injucell、Epitique会由院长看皮肤状态帮您选。",
+      "zh-Hant": "Lilied、Celestella、Injucell、Epitique會由院長看皮膚狀況幫您挑。",
+      "yue": "Lilied、Celestella、Injucell、Epitique會由院長睇皮膚狀況幫你揀。",
+      "ja": "Lilied、Celestella、Injucell、Epitiqueは、肌の状態を見て院長が選びます。",
+      "en": "The doctor will choose from Lilied, Celestella, Injucell, and Epitique based on your skin condition.",
+      "th": "Lilied, Celestella, Injucell และ Epitique คุณหมอจะดูสภาพผิวแล้วเลือกให้ครับ"
+    },
+    {
+      "sentence_id": "P-077",
+      "zh": "Halfcelline今天会和其他项目一起给您打。",
+      "zh-Hant": "Halfcelline今天會跟其他療程一起幫您打。",
+      "yue": "Halfcelline今日會同其他療程一齊幫你打。",
+      "ja": "Halfcellineは今日ほかの施術と一緒にお入れしますね。",
+      "en": "We'll add Halfcelline today along with your other treatment.",
+      "th": "Halfcelline วันนี้จะใส่ไปพร้อมกับหัตถการอื่นนะคะ"
+    },
+    {
+      "sentence_id": "P-078",
+      "zh": "Dermashine是用设备进行密集、均匀水光注射的方式。",
+      "zh-Hant": "Dermashine是用機器把水光針打得很密。",
+      "yue": "Dermashine係用機將水光針打得好密。",
+      "ja": "ダーマシャインは水光注射を機械で細かく入れるものです。",
+      "en": "Dermashine delivers the skin-hydrating injection densely with a machine.",
+      "th": "Dermashine คือการฉีดผิวฉ่ำน้ำด้วยเครื่องแบบถี่ๆ ครับ"
+    },
+    {
+      "sentence_id": "P-079",
+      "zh": "Juvelook改善皮肤质地，Juvelook Volume用来填充凹陷的地方。只在意皮肤质地的话也有Juvelook Skin。",
+      "zh-Hant": "Juvelook改善膚質，Juvelook Volume用來補凹陷的地方。只在意膚質的話也有Juvelook Skin。",
+      "yue": "Juvelook改善膚質，Juvelook Volume用嚟填凹位。只係在意膚質嘅話都有Juvelook Skin。",
+      "ja": "Juvelookは肌のキメ、Juvelook Volumeはくぼみのボリューム用です。キメだけでしたらJuvelook Skinもあります。",
+      "en": "Juvelook is for skin texture, and Juvelook Volume is for adding volume to hollow areas. If you're only concerned about texture, there's also Juvelook Skin.",
+      "th": "Juvelook เพื่อเนื้อผิว Juvelook Volume เพื่อเติมวอลุ่มจุดที่ยุบ ถ้าเน้นเนื้อผิวอย่างเดียวมี Juvelook Skin ด้วยค่ะ"
+    },
+    {
+      "sentence_id": "P-080",
+      "zh": "Olidia 120和Olidia 365的维持时间不一样。",
+      "zh-Hant": "Olidia 120跟Olidia 365的維持時間不一樣。",
+      "yue": "Olidia 120同Olidia 365維持嘅時間唔同。",
+      "ja": "Olidia 120とOlidia 365は持続期間が違います。",
+      "en": "Olidia 120 and Olidia 365 last for different lengths of time.",
+      "th": "Olidia 120 กับ Olidia 365 อยู่ได้นานไม่เท่ากันครับ"
+    },
+    {
+      "sentence_id": "P-081",
+      "zh": "伊妍仕、芮得怡、塑妍萃会帮助生成胶原蛋白，几个月内慢慢饱满起来。",
+      "zh-Hant": "洢蓮絲、晶亮瓷、舒顏萃會幫助生成膠原蛋白，幾個月內慢慢膨起來。",
+      "yue": "少女針、美肌針、塑然雅會幫助生成膠原蛋白，幾個月之內慢慢脹返。",
+      "ja": "エランセ、レディエッセ、スカルプトラはコラーゲンの生成を助けるので、数か月かけてふっくらしてきます。",
+      "en": "Ellansé, Radiesse, and Sculptra help your body make collagen, so the volume builds up over a few months.",
+      "th": "Ellansé เรเดียส และสกัลป์ทรา ช่วยสร้างคอลลาเจน ผิวจะค่อยๆ เต็มขึ้นในหลายเดือนค่ะ"
+    },
+    {
+      "sentence_id": "P-082",
+      "zh": "Glovella和AestheFill也是同一类胶原蛋白刺激剂。",
+      "zh-Hant": "Glovella跟AestheFill也是同一類的膠原蛋白增生劑。",
+      "yue": "Glovella同AestheFill都係同一類嘅膠原蛋白增生劑。",
+      "ja": "GlovellaとAestheFillも同じコラーゲンブースター系です。",
+      "en": "Glovella and AestheFill are also in the same collagen-booster category.",
+      "th": "Glovella กับ AestheFill ก็เป็นกลุ่มคอลลาเจนบูสเตอร์เหมือนกันครับ"
+    },
+    {
+      "sentence_id": "P-083",
+      "zh": "我帮您记上今天也一起做Belacolin。",
+      "zh-Hant": "我幫您記上今天也一起做Belacolin。",
+      "yue": "我幫你記低今日都一齊做Belacolin。",
+      "ja": "今日Belacolinも一緒にされるということで記入しておきますね。",
+      "en": "I'll note that you're also doing Belacolin today.",
+      "th": "จะจดไว้ว่าวันนี้ทำ Belacolin ด้วยนะคะ"
+    },
+    {
+      "sentence_id": "P-084",
+      "zh": "PRP是抽取您自己的血，分离之后再打回去的项目。",
+      "zh-Hant": "PRP是抽您自己的血，分離之後再打回去的療程。",
+      "yue": "PRP係抽你自己啲血，分離咗之後再打返入去嘅療程。",
+      "ja": "PRPはご自身の血液を採って、分離したものを再び注入する施術です。",
+      "en": "PRP is a treatment where we draw your own blood, separate it, and inject it back.",
+      "th": "PRP คือการเจาะเลือดตัวเอง แยกแล้วฉีดกลับเข้าไปครับ"
+    },
+    {
+      "sentence_id": "P-085",
+      "zh": "自体血套装会用Mycell、Cellpia、RegenACR中的一种。",
+      "zh-Hant": "自體血套組會用Mycell、Cellpia、RegenACR其中一種。",
+      "yue": "自體血套裝會用Mycell、Cellpia、RegenACR其中一款。",
+      "ja": "自己血のキットは、Mycell、Cellpia、RegenACRのうちどれかで行います。",
+      "en": "For the autologous blood kit, we use one of Mycell, Cellpia, or RegenACR.",
+      "th": "ชุดเลือดตัวเองใช้ Mycell, Cellpia หรือ RegenACR อย่างใดอย่างหนึ่งค่ะ"
+    },
+    {
+      "sentence_id": "P-086",
+      "zh": "干细胞类的有SF Injection、CureSkin、MetaCell (MCT)。",
+      "zh-Hant": "幹細胞類的有SF Injection、CureSkin、MetaCell (MCT)。",
+      "yue": "幹細胞類有SF Injection、CureSkin、MetaCell (MCT)。",
+      "ja": "幹細胞系はSF Injection、CureSkin、MetaCell (MCT)があります。",
+      "en": "For stem cell options, there are SF Injection, CureSkin, and MetaCell (MCT).",
+      "th": "กลุ่มสเต็มเซลล์มี SF Injection, CureSkin และ MetaCell (MCT) ครับ"
+    },
+    {
+      "sentence_id": "P-087",
+      "zh": "ASCEplus和EXOSOME SKIN会在做完之后帮您涂上，用来修复。",
+      "zh-Hant": "ASCEplus跟EXOSOME SKIN會在療程後幫您擦上，用來修復。",
+      "yue": "ASCEplus同EXOSOME SKIN會喺療程之後幫你搽，用嚟修復。",
+      "ja": "ASCEplusとEXOSOME SKINは、施術後の再生用にお塗りします。",
+      "en": "We'll apply ASCEplus and EXOSOME SKIN after the treatment for regeneration.",
+      "th": "ASCEplus กับ EXOSOME SKIN จะทาให้หลังหัตถการเพื่อฟื้นฟูผิวค่ะ"
+    },
+    {
+      "sentence_id": "P-088",
+      "zh": "血液干细胞项目用Lajuness干细胞来做。",
+      "zh-Hant": "血液幹細胞療程是用Lajuness幹細胞來做。",
+      "yue": "血液幹細胞療程用Lajuness幹細胞嚟做。",
+      "ja": "血液幹細胞の施術は、Lajuness幹細胞で行います。",
+      "en": "The blood stem cell treatment is done with Lajuness stem cells.",
+      "th": "หัตถการสเต็มเซลล์จากเลือดทำด้วยสเต็มเซลล์ Lajuness ครับ"
+    },
+    {
+      "sentence_id": "P-089",
+      "zh": "换肤会看皮肤状态，在Lala Peel、Black Peel、Pink Peel、Yes Peel、南瓜换肤里面决定。",
+      "zh-Hant": "換膚會看皮膚狀況，在Lala Peel、Black Peel、Pink Peel、Yes Peel、南瓜換膚裡面決定。",
+      "yue": "換膚會睇皮膚狀況，喺Lala Peel、Black Peel、Pink Peel、Yes Peel、南瓜換膚入面決定。",
+      "ja": "ピーリングはLala Peel、Black Peel、Pink Peel、Yes Peel、パンプキンピールの中から肌の状態を見て決めます。",
+      "en": "For peels, we decide between Lala Peel, Black Peel, Pink Peel, Yes Peel, and Pumpkin Peel depending on your skin.",
+      "th": "พีลลิ่งจะดูสภาพผิวแล้วเลือกระหว่าง Lala Peel, Black Peel, Pink Peel, Yes Peel และพีลฟักทองค่ะ"
+    },
+    {
+      "sentence_id": "P-090",
+      "zh": "Pumpkin Peel和南瓜换肤是同一个。",
+      "zh-Hant": "Pumpkin Peel跟南瓜換膚是同一個。",
+      "yue": "Pumpkin Peel同南瓜換膚係同一樣嘢。",
+      "ja": "パンプキンピールとかぼちゃピールは同じものです。",
+      "en": "The pumpkin peel is the same treatment as what we call hobak peel in Korean.",
+      "th": "พัมป์กินพีลกับพีลฟักทองเป็นตัวเดียวกันครับ"
+    },
+    {
+      "sentence_id": "P-091",
+      "zh": "自选高级换肤是您挑选想要的换肤来做。",
+      "zh-Hant": "自選頂級換膚是挑您想要的換膚來做。",
+      "yue": "自選高級換膚係揀你想要嘅換膚嚟做。",
+      "ja": "お好みプレミアムピーリングは、ご希望のピーリングを選んで受けていただくものです。",
+      "en": "Our Choose-Your-Own Premium Peel lets you choose your preferred peel.",
+      "th": "พรีเมียมพีลลิ่งตามใจชอบคือเลือกพีลลิ่งที่ต้องการได้เองค่ะ"
+    },
+    {
+      "sentence_id": "P-092",
+      "zh": "Plapeel会由院长看皮肤状态给您推荐。",
+      "zh-Hant": "Plapeel會由院長看皮膚狀況幫您推薦。",
+      "yue": "Plapeel會由院長睇皮膚狀況推薦畀你。",
+      "ja": "Plapeelは肌の状態を見て院長がおすすめします。",
+      "en": "The doctor will recommend Plapeel depending on your skin condition.",
+      "th": "Plapeel คุณหมอจะดูสภาพผิวแล้วแนะนำให้ครับ"
+    },
+    {
+      "sentence_id": "P-093",
+      "zh": "粉刺清理和镇静护理之后，用软膜面膜收尾。",
+      "zh-Hant": "清粉刺和鎮靜護理結束後，用軟膜面膜收尾。",
+      "yue": "清粉刺同鎮靜護理之後，用軟膜面膜收尾。",
+      "ja": "圧出ケアと鎮静ケアが終わったら、モデリングパックで仕上げます。",
+      "en": "After extraction and soothing care, we finish with a modeling mask.",
+      "th": "กดสิวกับทรีตเมนต์ลดการระคายเคืองเสร็จแล้ว จะปิดท้ายด้วยโมเดลลิ่งมาสก์ค่ะ"
+    },
+    {
+      "sentence_id": "P-094",
+      "zh": "高浓度氧气护理是用O2Derm仪器做的，适合敏感肌肤。",
+      "zh-Hant": "高濃度氧氣護理是用O2Derm機器做的，適合敏感肌。",
+      "yue": "高濃度氧氣護理係用O2Derm部機做，啱敏感肌。",
+      "ja": "高濃度酸素ケアはO2Dermという機械で行うもので、敏感肌に向いています。",
+      "en": "The high-concentration oxygen treatment uses the O2Derm device, and it's good for sensitive skin.",
+      "th": "ทรีตเมนต์ออกซิเจนเข้มข้นใช้เครื่อง O2Derm เหมาะกับผิวแพ้ง่ายครับ"
+    },
+    {
+      "sentence_id": "P-095",
+      "zh": "美白护理是用Ionzyme和离子导入来吸收维生素。",
+      "zh-Hant": "美白護理是用Ionzyme跟離子導入讓維他命吸收進去。",
+      "yue": "美白護理係用Ionzyme同離子導入將維他命吸收入去。",
+      "ja": "美白ケアはIonzymeとイオン導入でビタミンを浸透させます。",
+      "en": "The brightening treatment uses Ionzyme and iontophoresis to help vitamins absorb.",
+      "th": "ทรีตเมนต์ผิวขาวใช้ Ionzyme กับการนำวิตามินเข้าผิวด้วยไอออนให้วิตามินซึมเข้าผิวค่ะ"
+    },
+    {
+      "sentence_id": "P-096",
+      "zh": "Sono超声波护理用SonoCare仪器帮您消肿。",
+      "zh-Hant": "Sono超音波護理用SonoCare機器幫您消腫。",
+      "yue": "Sono超聲波護理用SonoCare部機幫你消腫。",
+      "ja": "ソノ超音波ケアはSonoCareという機械で、むくみを取っていきます。",
+      "en": "The Sono ultrasound care uses the SonoCare device to bring down swelling.",
+      "th": "ทรีตเมนต์อัลตราซาวด์โซโนใช้เครื่อง SonoCare ช่วยลดบวมครับ"
+    },
+    {
+      "sentence_id": "P-097",
+      "zh": "木乃伊面膜是做完项目之后盖在脸上的镇静面膜。",
+      "zh-Hant": "木乃伊面膜是療程後蓋在臉上的鎮靜面膜。",
+      "yue": "木乃伊面膜係做完療程之後敷喺面上嘅鎮靜面膜。",
+      "ja": "マミーマスクは施術後にお顔にかぶせる鎮静マスクです。",
+      "en": "The mummy mask is a soothing mask we cover your face with after the treatment.",
+      "th": "มัมมี่มาสก์คือมาสก์ลดการระคายเคืองที่คลุมหน้าให้หลังหัตถการค่ะ"
+    },
+    {
+      "sentence_id": "P-098",
+      "zh": "长得很大的痘痘会马上打消炎针，也就是曲安奈德，让它消下去。",
+      "zh-Hant": "很大顆的痘痘會馬上打痘痘消炎針，也就是Triam，讓它消下去。",
+      "yue": "好大粒嘅暗瘡會即刻打暗瘡針，即係트리암呢款類固醇針，令佢消落去。",
+      "ja": "大きくできたニキビには、ニキビ注射、つまりトリアムシノロンをすぐに打って炎症を抑えます。",
+      "en": "For a large, inflamed pimple, we can give a triamcinolone injection to help it settle down.",
+      "th": "สิวอักเสบเม็ดใหญ่จะฉีดยาไตรแอมซิโนโลนให้ทันทีเพื่อช่วยให้สิวยุบครับ"
+    },
+    {
+      "sentence_id": "P-099",
+      "zh": "HydraFacial和Aqua Peel都是清除毛孔里角质的护理。我们用的是Aqua Peel仪器。",
+      "zh-Hant": "HydraFacial跟Aqua Peel都是清掉毛孔裡角質的護理。我們用的是Aqua Peel機器。",
+      "yue": "HydraFacial同Aqua Peel都係清毛孔入面角質嘅護理。我哋用嘅係Aqua Peel機。",
+      "ja": "HydraFacialとアクアピールは、どちらも毛穴の中の角質を取るケアです。当院ではアクアピールの機械で行います。",
+      "en": "HydraFacial and Aqua Peel are both treatments that clear dead skin from your pores. We use an Aqua Peel machine.",
+      "th": "HydraFacial กับ Aqua Peel เป็นทรีตเมนต์ทำความสะอาดเซลล์ผิวที่อุดตันในรูขุมขนค่ะ ที่นี่ใช้เครื่อง Aqua Peel ค่ะ"
+    },
+    {
+      "sentence_id": "P-100",
+      "zh": "只做皮肤护理也可以，也可以在项目之后一起搭配。",
+      "zh-Hant": "只做皮膚保養也可以，療程後一起搭配也可以。",
+      "yue": "淨係做皮膚護理都得，做完療程之後一齊配埋都得。",
+      "ja": "スキンケアだけでも大丈夫ですし、施術の後にセットにされても大丈夫です。",
+      "en": "You can have skincare on its own or add it after your procedure.",
+      "th": "จะรับเฉพาะสกินแคร์ก็ได้ หรือจะทำเป็นแพ็กเกจร่วมกับการดูแลหลังหัตถการก็ได้ครับ"
+    },
+    {
+      "sentence_id": "P-101",
+      "zh": "点滴可以在白玉针（谷胱甘肽）、灰姑娘针（硫辛酸）、大蒜针（维生素B1衍生物）、甘草针（甘草酸）、胎盘针（胎盘提取物）里面选。",
+      "zh-Hant": "點滴可以在白玉針（穀胱甘肽）、灰姑娘針（硫辛酸）、大蒜針（維生素B1衍生物）、甘草針（甘草酸）、胎盤針（胎盤萃取物）裡面選。",
+      "yue": "點滴可以喺白玉針（穀胱甘肽）、灰姑娘針（硫辛酸）、大蒜針（維他命B1衍生物）、甘草針（甘草酸）、胎盤針（胎盤提取物）入面揀。",
+      "ja": "点滴は白玉注射（グルタチオン）、シンデレラ注射（αリポ酸）、ニンニク注射（ビタミンB1誘導体）、甘草注射（グリチルリチン）、プラセンタ注射（プラセンタエキス）の中からお選びいただけます。",
+      "en": "For IV drips, you can choose from the White Jade (glutathione), Cinderella (alpha-lipoic acid), Garlic (vitamin B1 derivative), Licorice (glycyrrhizin), or Placenta (placenta extract) shot.",
+      "th": "น้ำเกลือเลือกได้ระหว่างไวต์เจด (กลูตาไธโอน) ซินเดอเรลล่า (กรดอัลฟาไลโปอิก) กระเทียม (อนุพันธ์วิตามินบี 1) ชะเอม (กลีไซร์ไรซิน) และรก (สารสกัดจากรก) ค่ะ"
+    },
+    {
+      "sentence_id": "P-102",
+      "zh": "美容点滴或营养点滴可以在做项目的时候一起打。",
+      "zh-Hant": "美容點滴或營養點滴可以在做療程的時候一起打。",
+      "yue": "美容或者營養藥水可以喺做療程嗰陣一齊吊。",
+      "ja": "美容点滴や栄養点滴は、施術を受けている間に一緒に打っていただけます。",
+      "en": "You can get a beauty IV or nutrition IV during your treatment.",
+      "th": "สามารถให้สารบำรุงหรือสารอาหารทางหลอดเลือดสำหรับแพ็กเกจความงามไปพร้อมกับการทำหัตถการได้ครับ"
+    },
+    {
+      "sentence_id": "P-103",
+      "zh": "止痛点滴里有曲马多，可能会有点困。",
+      "zh-Hant": "止痛點滴裡面有曲馬多，可能會有點想睡。",
+      "yue": "止痛點滴入面有曲馬多，可能會有啲眼瞓。",
+      "ja": "痛みケアの点滴にはトラマドールが入っているので、少し眠くなるかもしれません。",
+      "en": "The pain-care IV contains tramadol, so you may feel a bit drowsy.",
+      "th": "ยาที่ให้ทางสายน้ำเกลือเพื่อดูแลความปวดมีทรามาดอล อาจทำให้ง่วงเล็กน้อยนะคะ"
+    },
+    {
+      "sentence_id": "P-104",
+      "zh": "减肥点滴和综合维生素针大概需要一个小时。",
+      "zh-Hant": "減肥點滴跟綜合維他命針大概要一個小時。",
+      "yue": "減肥點滴同綜合維他命針大概要一個鐘。",
+      "ja": "ダイエット点滴とマルチビタミン注射は1時間ほどかかります。",
+      "en": "The diet IV and the multivitamin shot take about an hour.",
+      "th": "น้ำเกลือลดน้ำหนักกับวิตามินรวมใช้เวลาประมาณหนึ่งชั่วโมงครับ"
+    },
+    {
+      "sentence_id": "P-105",
+      "zh": "点滴无限次只有交了会员入会费的客人才可以使用。",
+      "zh-Hant": "點滴無限次只有繳了會員入會費的客人才可以用。",
+      "yue": "無限次吊藥水只限交咗入會費嘅會員使用。",
+      "ja": "点滴の打ち放題は、会員登録料をお支払いいただいた方だけご利用いただけます。",
+      "en": "Unlimited IVs are only available to those who paid the membership fee.",
+      "th": "แพ็กเกจดริปแบบไม่จำกัดใช้ได้เฉพาะผู้ที่ชำระค่าสมัครสมาชิกแล้วค่ะ"
+    },
+    {
+      "sentence_id": "P-106",
+      "zh": "Hiju也可以作为点滴一起打。",
+      "zh-Hant": "Hiju也可以當點滴一起打。",
+      "yue": "Hiju都可以當點滴一齊吊。",
+      "ja": "Hijuも点滴として一緒に打っていただけます。",
+      "en": "You can also get Hiju as an IV at the same time.",
+      "th": "Hiju ให้เป็นน้ำเกลือไปพร้อมกันได้ครับ"
+    },
+    {
+      "sentence_id": "P-107",
+      "zh": "面部溶脂针分为脸颊溶脂针和双下巴溶脂针来打。",
+      "zh-Hant": "臉部消脂針會分成臉頰消脂針跟雙下巴消脂針來打。",
+      "yue": "面部溶脂針會分開面頰溶脂針同雙下巴溶脂針嚟打。",
+      "ja": "顔の脂肪溶解注射は、頬の脂肪溶解注射と二重あごの脂肪溶解注射に分けて入れます。",
+      "en": "Face fat-dissolving injections are split into cheek fat-dissolving injections and double-chin fat-dissolving injections.",
+      "th": "ฉีดสลายไขมันหน้าจะแบ่งเป็นฉีดสลายไขมันแก้มกับฉีดสลายไขมันคางสองชั้นค่ะ"
+    },
+    {
+      "sentence_id": "P-108",
+      "zh": "手臂溶脂针和大腿溶脂针是身体溶脂针，用量比较大。",
+      "zh-Hant": "手臂消脂針跟大腿消脂針是身體消脂針，用量比較大。",
+      "yue": "手臂溶脂針同大髀溶脂針係身體溶脂針，份量大啲。",
+      "ja": "腕の脂肪溶解注射と太ももの脂肪溶解注射はボディ用なので量が多いです。",
+      "en": "Arm and thigh fat-dissolving injections are body fat-dissolving injections, so the dose is larger.",
+      "th": "ฉีดสลายไขมันแขนกับต้นขาเป็นการฉีดสลายไขมันร่างกาย ใช้ปริมาณเยอะครับ"
+    },
+    {
+      "sentence_id": "P-109",
+      "zh": "腹部溶脂针和腰侧溶脂针很多人会一起做。",
+      "zh-Hant": "腹部消脂針跟腰側消脂針很多人一起做。",
+      "yue": "肚腩溶脂針同腰側溶脂針好多人一齊做。",
+      "ja": "お腹の脂肪溶解注射とわき腹の脂肪溶解注射は、一緒にされる方が多いです。",
+      "en": "Many people do belly and flank fat-dissolving injections together.",
+      "th": "ฉีดสลายไขมันหน้าท้องกับเอวด้านข้าง คนส่วนใหญ่ทำพร้อมกันค่ะ"
+    },
+    {
+      "sentence_id": "P-110",
+      "zh": "副乳溶脂针和内衣线溶脂针是做在穿衣服时会在意的部位。",
+      "zh-Hant": "副乳消脂針跟內衣線消脂針是做在穿衣服會在意的部位。",
+      "yue": "副乳溶脂針同胸圍線溶脂針係做喺著衫會在意嘅位。",
+      "ja": "副乳の脂肪溶解注射とブラジャーラインの脂肪溶解注射は、服を着たときに気になる部位に行います。",
+      "en": "Fat-dissolving injections for the accessory breast area and bra-line area target areas that bother you when wearing clothes.",
+      "th": "ฉีดสลายไขมันบริเวณเต้านมส่วนเกินใกล้รักแร้กับแนวขอบเสื้อชั้นใน เป็นการดูแลบริเวณที่กังวลเวลาใส่เสื้อผ้าครับ"
+    },
+    {
+      "sentence_id": "P-111",
+      "zh": "面部脱毛可以分成额头脱毛、人中脱毛、下巴脱毛、下巴尖脱毛、鬓角脱毛来选。",
+      "zh-Hant": "臉部除毛可以分成額頭除毛、人中除毛、下巴除毛、下巴尖除毛、鬢角除毛來選。",
+      "yue": "面部脫毛可以分開額頭脫毛、人中脫毛、下巴脫毛、下巴尖脫毛、鬢角脫毛嚟揀。",
+      "ja": "顔の脱毛は、おでこ脱毛、鼻下脱毛、あご脱毛、あご先脱毛、もみあげ脱毛に分けて選べます。",
+      "en": "For facial hair removal, you can choose the forehead, upper lip, jaw area, chin tip, or sideburns separately.",
+      "th": "กำจัดขนหน้าเลือกแยกได้เป็นหน้าผาก ใต้จมูก คาง ปลายคาง และจอนค่ะ"
+    },
+    {
+      "sentence_id": "P-112",
+      "zh": "腋下脱毛、手臂脱毛、腿部脱毛很多人做5次套餐。",
+      "zh-Hant": "腋下除毛、手臂除毛、腿部除毛很多人做5次的套組。",
+      "yue": "腋下脫毛、手臂脫毛、腳脫毛好多人做5次套餐。",
+      "ja": "わき脱毛、腕脱毛、足脱毛は5回パッケージで受ける方が多いです。",
+      "en": "Underarm, arm, and leg hair removal are popular as a 5-session package.",
+      "th": "กำจัดขนรักแร้ แขน และขา ส่วนใหญ่ทำแพ็กเกจ 5 ครั้งครับ"
+    },
+    {
+      "sentence_id": "P-113",
+      "zh": "背部脱毛、胸部脱毛、腹部脱毛也可以做吗？",
+      "zh-Hant": "背部除毛、胸部除毛、腹部除毛也可以做嗎？",
+      "yue": "背脊脫毛、心口脫毛、肚脫毛都做得嗎？",
+      "ja": "背中脱毛と胸脱毛、お腹脱毛もできますか？",
+      "en": "Can you also do back, chest, and stomach hair removal?",
+      "th": "กำจัดขนหลัง หน้าอก และหน้าท้องได้ไหมคะ"
+    },
+    {
+      "sentence_id": "P-114",
+      "zh": "后颈脱毛和颈部脱毛男士做得比较多。",
+      "zh-Hant": "後頸除毛跟頸部除毛男生做比較多。",
+      "yue": "後頸脫毛同頸脫毛男士做得比較多。",
+      "ja": "うなじ脱毛と首脱毛は男性の方がよくされます。",
+      "en": "Back-of-neck and neck hair removal are popular with men.",
+      "th": "กำจัดขนท้ายทอยกับขนคอ ผู้ชายทำกันเยอะค่ะ"
+    },
+    {
+      "sentence_id": "P-115",
+      "zh": "手背和手指脱毛、脚背和脚趾脱毛也可以分开做。",
+      "zh-Hant": "手背跟手指除毛、腳背跟腳趾除毛也可以分開做。",
+      "yue": "手背同手指脫毛、腳背同腳趾脫毛都可以分開做。",
+      "ja": "手の甲と指の脱毛、足の甲と足の指の脱毛も別にできます。",
+      "en": "Hair removal for the back of the hands and fingers, and the tops of the feet and toes, is also available separately.",
+      "th": "กำจัดขนหลังมือกับนิ้วมือ หลังเท้ากับนิ้วเท้าก็แยกทำได้ครับ"
+    },
+    {
+      "sentence_id": "P-116",
+      "zh": "肚脐下毛发脱毛、小腿和膝盖脱毛、大腿脱毛也可以分开选。",
+      "zh-Hant": "肚臍下方除毛、小腿跟膝蓋除毛、大腿除毛也可以分開選。",
+      "yue": "肚臍下面脫毛、小腿同膝頭脫毛、大髀脫毛都可以分開揀。",
+      "ja": "へそ下脱毛、ひざ下とひざの脱毛、太もも脱毛も別にお選びいただけます。",
+      "en": "You can also choose happy-trail, lower-leg and knee, and thigh hair removal separately.",
+      "th": "กำจัดขนใต้สะดือ น่องกับเข่า และต้นขาก็เลือกแยกได้ค่ะ"
+    },
+    {
+      "sentence_id": "P-117",
+      "zh": "手臂脱毛也可以分成上臂脱毛和前臂脱毛来做。",
+      "zh-Hant": "手臂除毛也可以分成上臂除毛跟前臂除毛。",
+      "yue": "手臂脫毛都可以分開上臂脫毛同前臂脫毛。",
+      "ja": "腕脱毛は、ひじ上脱毛とひじ下脱毛に分けることもできます。",
+      "en": "Arm hair removal can also be split into upper-arm and forearm hair removal.",
+      "th": "กำจัดขนแขนแบ่งเป็นแขนท่อนบนกับแขนท่อนล่างได้ครับ"
+    },
+    {
+      "sentence_id": "P-118",
+      "zh": "如果采用镇静麻醉，需要有一位成年陪同人员一起过来。",
+      "zh-Hant": "如果選擇鎮靜麻醉，需要有人陪同一起來。",
+      "yue": "如果做睡眠麻醉，需要有一位成年陪同人士一齊嚟。",
+      "ja": "静脈麻酔でされる場合は、付き添いの方と一緒にいらしてください。",
+      "en": "If you have sedation, a responsible adult must accompany you.",
+      "th": "ถ้าทำโดยให้ยานอนหลับหรือยาระงับประสาท ต้องมีผู้ติดตามมาด้วยนะคะ"
+    },
+    {
+      "sentence_id": "P-119",
+      "zh": "如果麻药膏不够，会再加利多卡因麻醉。",
+      "zh-Hant": "如果麻藥膏不夠，會再加利多卡因麻醉。",
+      "yue": "如果麻膏唔夠，會再加利多卡因麻醉。",
+      "ja": "クリーム麻酔で足りなければ、リドカインの麻酔を追加しますね。",
+      "en": "If the numbing cream isn't enough, I'll add lidocaine anesthesia.",
+      "th": "ถ้ายาชาแบบครีมไม่พอ จะเพิ่มยาชาลิโดเคนให้ครับ"
+    },
+    {
+      "sentence_id": "P-120",
+      "zh": "除皱肉毒素做三个部位的套餐会更便宜。",
+      "zh-Hant": "除皺肉毒做三個部位的組合會比較便宜。",
+      "yue": "除皺肉毒做三個位嘅套餐會平啲。",
+      "ja": "シワボトックスは3部位セットにされるとお得です。",
+      "en": "Wrinkle Botox is cheaper if you do it as a three-area bundle.",
+      "th": "โบท็อกซ์ริ้วรอยทำเป็นแพ็กเกจสามจุดจะถูกกว่าค่ะ"
+    }
+  ],
+  "revised_from": "raw + check/decisions.json(확인 불가) + review 수정 권장·오역 권장안"
+}

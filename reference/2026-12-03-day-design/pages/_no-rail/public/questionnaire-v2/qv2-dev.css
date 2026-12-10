@@ -1,0 +1,66 @@
+/* CENTURION_DAY dev 4a507d0c backend/day/static/day.css 에서 그대로 옮긴 규칙(기준판 12-03 에 없는 것만).
+   생년월일 달력 연도 · 월 고르기(고침 7 F6 · #346) · 생년월일 칸 상자. 고치지 않는다. */
+.day-res-cal__ym {
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.day-res-cal__ym:hover {
+  background: var(--ms-gray-200);
+}
+.day-res-cal__pick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: calc(var(--day-res-cal-cell) * 7 + 48px);
+}
+.day-res-cal__pick.is-year {
+  grid-template-columns: repeat(4, 1fr);
+  max-height: 240px;
+  overflow-y: auto;
+}
+.day-res-cal__ym-o {
+  height: var(--day-res-cal-cell);
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ms-gray-800);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.day-res-cal__ym-o:hover:not(:disabled) {
+  background: var(--ms-gray-200);
+}
+.day-res-cal__ym-o.is-on {
+  background: var(--ms-primary);
+  color: var(--ms-white);
+}
+.day-res-cal__ym-o:disabled {
+  color: var(--day-text-disabled);
+}
+.day-res-birth {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.day-res-birth > input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 32px;
+}
+.day-res-birth > .day-res-birth__btn {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+}
+.day-res-birth__btn {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ms-gray-600);
+}

@@ -154,6 +154,10 @@ DAY 로컬 스택은 uvicorn `--reload` 로 떠 있었다. 같은 워크트리�
 
 - 출처: [[2026-12-09-day-kos-socket]] §2(`backend/day/emr/sync_changes.py` · `test_schedule_round_signal.py` · SPEC-000 ⑯ D)
 
+## 부분 교체한 조각은 초기화를 따로 태운다
+
+SSE 신호마다 조각을 통째로 갈면(htmx outerHTML) settle 뒤 JS 배치 전에 흩어진 그림이 보인다 → 판 번호로 같은 판 신호는 요청 취소 · 칸 서명이 다른 칸만 교체. 단 htmx 교체를 막고(`shouldSwap=false`) 직접 끼우면 공용 초기화(경과 시계 · autofocus)가 안 돈다 — 「끼움」 이벤트 하나로 같은 초기화를 태운다. 테스트가 「함수 이름 있음」만 보면 이 구멍이 초록으로 지나간다.
+
 ## 출처
 
 - [[2026-10-28-overall-board]] §2 — 전체현황판 앱 띄우기가 업데이트 뒤 저장된 로그인에서 안 열림. 등록 전 옛 deviceId 로 SSE 가 붙고 같은 id 응답에 다시 안 붙음 → 시작 · 복귀마다 등록 뒤 다시 연결 · 앞 푸시도 Dart 로(`display-device-bug-instructions.md` · `app-mobile-report.md` 「띄우기 실기기 안 열림」 · 코드 `113c5e1`)
@@ -166,3 +170,4 @@ DAY 로컬 스택은 uvicorn `--reload` 로 떠 있었다. 같은 워크트리�
 - [[2026-11-24-day-reservation2]] §2 — DAY 예약 현황 SSE(10초 폴링 대체) · 쓰기 즉시 확인(D53 · B28) · 빈 신호 렉(B41) · 연결 한도 6(B42)
 - [[2026-12-08-day-room-settings]] §2 — uvicorn reload + 열린 SSE = 로컬 스택 멈춤 반복(`qa-hb-3-report.md` §3-6)
 - [[2026-12-09-day-kos-socket]] §2 — 화면 신호 = 판 표에 실제로 쓴 행 수 > 0 · 지문 같은데 되살림 · 키 보충 commit 뒤 신호(`be-report-2.md` 「추가 지시 13」 D)
+- [[2026-12-10-day-status-fix1]] §2 — 원내 현황 도면 깜빡임 · 끼운 칸 n분 멈춤(검수 F1)

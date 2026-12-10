@@ -665,6 +665,8 @@ para/areas/
 | 549 | `design` | [[para/areas/concept/design/zoomable-canvas-editor\|zoomable-canvas-editor]] | 크기가 데이터로 자라는 도면 편집은 화면 맞춤 대신 줌 · 팬 캔버스. 커서 기준 줌 · 빈 곳 끌기 팬 · 배율 단계 글자 · 읽기 판은 줌 없음 |  |
 | 550 | `back` | [[para/areas/concept/back/changed-fields-only-write\|changed-fields-only-write]] | 칸을 전부 보내는 수정 폼은 원값끼리 먼저 비교해 바뀐 칸만 쓴다. 안 바뀐 값은 정규화 · 검사 안 함 · select 는 지금 값 지킴 · 시험 입력은 화면 폼 그대로 |  |
 | 551 | `infra` | [[para/areas/concept/infra/client-server-release-pairing\|client-server-release-pairing]] | 앱 판은 붙을 서버 판과 짝으로 낸다. 서버 먼저 · 앱 나중 · iOS 는 수동 출시로 묶고 Android 는 통과 즉시 나감 · 남의 앱 변경이 섞이면 다음 prod sha 로 |  |
+| 553 | `ai` | [[para/areas/concept/ai/singing-voice-synthesis-pipeline\|singing-voice-synthesis-pipeline]] | 악보 → 음소 → 길이 → 음정 → variance → acoustic → 보코더의 모델 사슬. 이음매(프레임 누적 반올림 · 반음/Hz · 모델별 토큰표)가 구현의 대부분 · 정본은 get_inputs() 실측 |  |
+| 554 | `ai` | [[para/areas/concept/ai/korean-sound-change-dictionary-gap\|korean-sound-change-dictionary-gap]] | 음운 변동 뒤 음절 사전 조회는 변동 결과(읻 · 몯)가 2,350 음절 사전 밖으로 떨어져 무음이 된다 · 사전 밖 0 을 시험 조건으로 · 실패 처리는 정책으로 |  |
 
 ---
 

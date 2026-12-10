@@ -1,0 +1,3 @@
+# be-dial-region — 공개 문진 `dialOptions[].region`
+
+공개 문진 응답 `dialOptions` 항목에 `region`(ISO 지역 코드 · `str | null`)을 더했다. `backend/day/policies/questionnaire.py` `dial_options()` 는 `DIALS`(예약 등록 창과 같은 목록)의 줄마다 그 줄의 국적 코드를 싣는다(국적 표 `NATIONS` 에 없으면 null · 지금 목록은 전부 있음). +1 은 목록이 이미 미국 · 캐나다 두 줄이라 각 `US` · `CA`. 스키마는 `backend/day/schemas/public_questionnaire.py` `DialOption.region`(기본 null — 옛 응답 안전)이다. 순서 · `code` · `label` 은 그대로다. 시험: 새 `backend/tests/day/test_questionnaire_dial_rules.py`(정책 · 스키마 2)와 고친 `backend/tests/day/board/test_public_questionnaire.py`(첫 항목에 `region` · 10줄 순서 KR TW JP CN HK US AU CA AR CO)를 돌렸다. 결과는 pure 2 + `architecture/test_api_contracts` 181 passed, 격리 인프라 9 passed, ruff · mypy 0 이다. `day.js` 는 건드리지 않았고 커밋하지 않았다.

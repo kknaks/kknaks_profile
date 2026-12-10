@@ -1,0 +1,119 @@
+{
+  "pairs": {
+    "ko-zh": {
+      "deepl": {
+        "manual_actual_cost_usd": null,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-09T10:02:33+00:00",
+              "error": "HTTPError: 조회 실패(본문 생략)"
+            },
+            "after": {
+              "at": "2026-12-09T10:02:49+00:00",
+              "error": "HTTPError: 조회 실패(본문 생략)"
+            }
+          },
+          {
+            "before": {
+              "at": "2026-12-09T10:13:04+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 0,
+              "account_minutes": 0
+            },
+            "after": {
+              "at": "2026-12-09T10:13:20+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 1,
+              "account_minutes": 1
+            }
+          }
+        ],
+        "before": {
+          "at": "2026-12-09T10:02:33+00:00",
+          "error": "HTTPError: 조회 실패(본문 생략)"
+        },
+        "after": {
+          "at": "2026-12-09T10:13:20+00:00",
+          "source": "deepl /v2/usage",
+          "api_key_minutes": 1,
+          "account_minutes": 1
+        },
+        "runs": 1,
+        "estimated_total_usd": null,
+        "minutes_delta": 1,
+        "actual_cost_usd": null,
+        "actual_cost_per_run_usd": null
+      },
+      "gpt": {
+        "manual_actual_cost_usd": null,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-09T10:02:34+00:00",
+              "source": "manual",
+              "note": "admin 키 필요 — 수동 입력"
+            },
+            "after": {
+              "at": "2026-12-09T10:02:50+00:00",
+              "source": "manual",
+              "note": "admin 키 필요 — 수동 입력"
+            }
+          }
+        ],
+        "before": {
+          "at": "2026-12-09T10:02:34+00:00",
+          "source": "manual",
+          "note": "admin 키 필요 — 수동 입력"
+        },
+        "after": {
+          "at": "2026-12-09T10:02:50+00:00",
+          "source": "manual",
+          "note": "admin 키 필요 — 수동 입력"
+        },
+        "runs": 1,
+        "estimated_total_usd": 0.003717,
+        "actual_cost_usd": null,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox": {
+        "manual_actual_cost_usd": null,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-09T10:02:34+00:00",
+              "source": "soniox usage-logs",
+              "note": "요청 단위 로그라 「후」에서 합산"
+            },
+            "after": {
+              "at": "2026-12-09T10:02:50+00:00",
+              "source": "soniox usage-logs",
+              "requests": 1,
+              "cost_usd": 0.000484
+            }
+          }
+        ],
+        "before": {
+          "at": "2026-12-09T10:02:34+00:00",
+          "source": "soniox usage-logs",
+          "note": "요청 단위 로그라 「후」에서 합산"
+        },
+        "after": {
+          "at": "2026-12-09T10:02:50+00:00",
+          "source": "soniox usage-logs",
+          "requests": 1,
+          "cost_usd": 0.000484
+        },
+        "runs": 1,
+        "estimated_total_usd": 0.000219,
+        "actual_cost_usd": 0.000484,
+        "actual_cost_per_run_usd": 0.000484
+      }
+    }
+  },
+  "notes": {
+    "soniox": "usage-logs API 로 자동(client_reference_id 접두어 합계)",
+    "deepl": "/v2/usage speechToText 분 차이 자동 · 금액은 단가가 없어 수동(manual_actual_cost_usd)",
+    "gpt": "조회 API 는 admin 키 필요 → 수동 입력(manual_actual_cost_usd) — 대시보드 Usage 에서 쌍 시간대 금액"
+  }
+}

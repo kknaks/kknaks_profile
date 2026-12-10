@@ -1,0 +1,3383 @@
+{
+  "lang": "ko",
+  "files": 174,
+  "missing": [],
+  "unexpected": [],
+  "failed_decode": [],
+  "duration_outliers": [],
+  "duration_min_sec": 1.52,
+  "duration_max_sec": 10.0,
+  "duration_total_sec": 857.04,
+  "protected_input_and_pilot_hashes_unchanged": true,
+  "protected_file_count": 24,
+  "pilot_request_fingerprints_unchanged": true,
+  "slot_voice_consistency": {
+    "staff|여 20대": [
+      "uyVNoMrnUku1dZyVEXwD"
+    ],
+    "staff|남 20대": [
+      "Ir7oQcBXWiq4oFGROCfj"
+    ],
+    "staff|여 30대": [
+      "UqW1DivwFt1NwUMSGnTn"
+    ],
+    "staff|남 30대": [
+      "fHzGR8qcnsDR2uaj9r16"
+    ],
+    "staff|여 40대": [
+      "WgprsrXyIhhsM0RgsoEI"
+    ],
+    "staff|남 40대": [
+      "8Pp9ClZqX0feKMedyiVv"
+    ],
+    "staff|여 50대": [
+      "yRmdk4uAroYKBbnnUxB8"
+    ],
+    "staff|남 50대": [
+      "kiVK4omWhBQ9AzwcaRq7"
+    ],
+    "customer|여 20대": [
+      "AW5wrnG1jVizOYY7R1Oo"
+    ],
+    "customer|남 20대": [
+      "A4GromdbA395g7EjIUwX"
+    ],
+    "customer|여 30대": [
+      "Tmo9d2579FXr2wO9aMqa"
+    ],
+    "customer|남 30대": [
+      "4JJwo477JUAx3HV0T7n7"
+    ],
+    "customer|여 40대": [
+      "dtMRFtN5a08FfwTiGG0n"
+    ],
+    "customer|남 40대": [
+      "hp3u3xWyyDK3Zr5h8Ltt"
+    ],
+    "customer|여 50대": [
+      "aIyfYczcAioGTbdEA7R1"
+    ],
+    "customer|남 50대": [
+      "WEybw5aP7FYx4jmMmBm6"
+    ]
+  },
+  "staff_customer_voice_overlap": [],
+  "provider_metadata_gender_and_language_match": true,
+  "all_audio_git_ignored": true,
+  "full_decode_and_non_silent_peak_checks_passed": true,
+  "direct_listening_performed": false,
+  "paid_asr_performed": false,
+  "limitations": [
+    "Provider metadata validates the assigned voice, not perceived output gender or exact age.",
+    "Peak-volume screening detects fully silent/very quiet output, not omitted words or mispronunciation.",
+    "Brand pronunciation, natural accent, style and pace require listening or a separately authorized ASR review."
+  ],
+  "checks": [
+    {
+      "sentence_id": "F-001",
+      "path": "audio/ko/F-001.mp3",
+      "duration_sec": 6.24,
+      "sha256": "c8f95395c76dc9a77121e2fa41ae1beeb733d929d3804b15215f087b50925294",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -2.0,
+      "mean_volume_db": -19.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-002",
+      "path": "audio/ko/F-002.mp3",
+      "duration_sec": 5.04,
+      "sha256": "883410f14515053860720a3aaeb22c379348bf5d80254160a48080f1512c3b7c",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -6.6,
+      "mean_volume_db": -22.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-003",
+      "path": "audio/ko/F-003.mp3",
+      "duration_sec": 4.4,
+      "sha256": "f3ab5f4070be99fa8af58bb594120fd5e0ef702e581ccfc403f4ee0264dd5315",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -5.1,
+      "mean_volume_db": -22.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-004",
+      "path": "audio/ko/F-004.mp3",
+      "duration_sec": 5.36,
+      "sha256": "74060e47c1608f1145ed437439c667e6c0af9a7e4df12cfeb7e13be828148c19",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.3,
+      "mean_volume_db": -20.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-005",
+      "path": "audio/ko/F-005.mp3",
+      "duration_sec": 3.84,
+      "sha256": "c72bd957df361f2c0ce7ef9390adc894b0fa7d9bab900133efe980024c10ed55",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -3.1,
+      "mean_volume_db": -18.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-006",
+      "path": "audio/ko/F-006.mp3",
+      "duration_sec": 2.56,
+      "sha256": "953cc1639d1af3a9e301055335a41369797cb9e9e34006ac3cc877d890b4c529",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -5.6,
+      "mean_volume_db": -19.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-007",
+      "path": "audio/ko/F-007.mp3",
+      "duration_sec": 4.72,
+      "sha256": "67d9294c11bdd9f29af82103f1358c4f89dc3a4296104d34632b4f2c3f18f066",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -5.8,
+      "mean_volume_db": -21.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-008",
+      "path": "audio/ko/F-008.mp3",
+      "duration_sec": 6.16,
+      "sha256": "8a9c09e3887b05ddb4995690ae3c3a8c6549b6c6fc1441f23a0dfe7db24144ed",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -3.1,
+      "mean_volume_db": -20.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-009",
+      "path": "audio/ko/F-009.mp3",
+      "duration_sec": 7.84,
+      "sha256": "b8b1a527e34842322c718f366b9c6b01834d217d1325586f6a89da3333de83ec",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -3.8,
+      "mean_volume_db": -20.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-010",
+      "path": "audio/ko/F-010.mp3",
+      "duration_sec": 6.72,
+      "sha256": "1762ff76b3e987e13083a06e12d625382efd108f50e450705295627985acf262",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -4.2,
+      "mean_volume_db": -21.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-011",
+      "path": "audio/ko/F-011.mp3",
+      "duration_sec": 5.92,
+      "sha256": "4cfcf3ee12aeee9e4e257f4559b5845b0f172ce30126cbefd18639328a4c31dc",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -2.4,
+      "mean_volume_db": -20.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-012",
+      "path": "audio/ko/F-012.mp3",
+      "duration_sec": 4.56,
+      "sha256": "e563a27f9aac944a84259dd67dbb6ed97083e290f48fe624b179c2df77af41d4",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.1,
+      "mean_volume_db": -16.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-013",
+      "path": "audio/ko/F-013.mp3",
+      "duration_sec": 5.52,
+      "sha256": "7c80729c7d89aa6b0d98bd330f9b69e5a4383a0ff0c26ed424e920fdafbfafef",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -2.9,
+      "mean_volume_db": -21.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-014",
+      "path": "audio/ko/F-014.mp3",
+      "duration_sec": 6.32,
+      "sha256": "fa3a33fb907c5827f3ea66fc8f1038710e297239bf325c7a23a5bcb9ddf2bc07",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -4.3,
+      "mean_volume_db": -21.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-015",
+      "path": "audio/ko/F-015.mp3",
+      "duration_sec": 5.76,
+      "sha256": "dcae9d6cf3c31b5cf438f49c8803f9a4d9a88c55e3dc6c2f889bf3554559a8be",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -4.5,
+      "mean_volume_db": -21.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-016",
+      "path": "audio/ko/F-016.mp3",
+      "duration_sec": 2.88,
+      "sha256": "b618f63886372df988663a5877f77ff0f2e03ea2aa4d365ccdbd4e46d767a7d2",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -2.8,
+      "mean_volume_db": -18.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-017",
+      "path": "audio/ko/F-017.mp3",
+      "duration_sec": 4.8,
+      "sha256": "cae82623035a92af9623ea863430da6f748a582d5fda9b31115feae967fc237d",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -1.3,
+      "mean_volume_db": -19.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-018",
+      "path": "audio/ko/F-018.mp3",
+      "duration_sec": 4.32,
+      "sha256": "7bb4e7c293199c491c17acf76256e25080d2c6398e86da1c0b5d643f40570b8d",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -3.5,
+      "mean_volume_db": -19.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-019",
+      "path": "audio/ko/F-019.mp3",
+      "duration_sec": 4.32,
+      "sha256": "49f9030673535cd90a6c11def9049e31a52e3905956f22c7ec769e830f6803e7",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -6.0,
+      "mean_volume_db": -21.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-020",
+      "path": "audio/ko/F-020.mp3",
+      "duration_sec": 4.56,
+      "sha256": "a7df724ea55fec5c45f09b5333e2387c54e4f479dd38b0342963c81994cb33b2",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.6,
+      "mean_volume_db": -21.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-021",
+      "path": "audio/ko/F-021.mp3",
+      "duration_sec": 6.88,
+      "sha256": "db81cc6c4666c32c42706fc912b95afe2070bf321fadbd61b712bf934966ddf9",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -5.5,
+      "mean_volume_db": -23.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-022",
+      "path": "audio/ko/F-022.mp3",
+      "duration_sec": 4.88,
+      "sha256": "90e1f78907a1b4ce582c30cda00d0d71048eb0ae8968342fe6c2133879280f05",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -3.0,
+      "mean_volume_db": -19.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-023",
+      "path": "audio/ko/F-023.mp3",
+      "duration_sec": 4.48,
+      "sha256": "f2fa89b1ec0292ed37800ac3aa99b50498e326dd3ed000e063ba4eff08f9faa5",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -3.8,
+      "mean_volume_db": -20.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-024",
+      "path": "audio/ko/F-024.mp3",
+      "duration_sec": 3.2,
+      "sha256": "783b0b16ce87152fe4964be57697c4271208082bac7b6f43665d7355f9ec09ec",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -1.7,
+      "mean_volume_db": -17.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-025",
+      "path": "audio/ko/F-025.mp3",
+      "duration_sec": 4.88,
+      "sha256": "50247274bbf32ba492ac886d50067d1d1995641c6f6084532cad40f5c876988a",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -2.6,
+      "mean_volume_db": -20.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-026",
+      "path": "audio/ko/F-026.mp3",
+      "duration_sec": 4.32,
+      "sha256": "41fccc7f8cf371c492a4d6c321502072273ac4cfb4804e4631ce1c01a2ebd366",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -5.2,
+      "mean_volume_db": -22.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-027",
+      "path": "audio/ko/F-027.mp3",
+      "duration_sec": 6.0,
+      "sha256": "111df21770f665553bc0ae94fbb1d55f7ab24c46caa52f726f3a9780d0c8823f",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -5.0,
+      "mean_volume_db": -21.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-028",
+      "path": "audio/ko/F-028.mp3",
+      "duration_sec": 4.96,
+      "sha256": "a0fd257a2fc3ffa8f2dd35940421abc85876546a74a4bacc4f24b54cf2f20cc8",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.4,
+      "mean_volume_db": -19.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-029",
+      "path": "audio/ko/F-029.mp3",
+      "duration_sec": 3.6,
+      "sha256": "f6869b51866180015f1f802c06f1b3f4efe7af11676d7ece5a13bd522c8cadb4",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -2.6,
+      "mean_volume_db": -18.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-030",
+      "path": "audio/ko/F-030.mp3",
+      "duration_sec": 2.32,
+      "sha256": "881b94ad0d2950ed3ec824fc168bfa0134c023da78f5ea03e6d51bb8a8889462",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -4.6,
+      "mean_volume_db": -19.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-031",
+      "path": "audio/ko/F-031.mp3",
+      "duration_sec": 6.24,
+      "sha256": "8ff47da3d9c9ddf2b06fa69c8388aa968c7671bde9ebeb6237c98d228223be09",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -4.3,
+      "mean_volume_db": -21.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-032",
+      "path": "audio/ko/F-032.mp3",
+      "duration_sec": 3.36,
+      "sha256": "5ea46079a0ad8628dd64b0c4907a21cb86105349a7c5d705c0ebac2c5d4bd0c2",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -5.3,
+      "mean_volume_db": -20.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-033",
+      "path": "audio/ko/F-033.mp3",
+      "duration_sec": 4.56,
+      "sha256": "6bb8863444b97949930bf07154aef24cd3d3e8d939984d90bb716fb236657ce3",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -2.8,
+      "mean_volume_db": -20.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-034",
+      "path": "audio/ko/F-034.mp3",
+      "duration_sec": 2.64,
+      "sha256": "69e3717dacedb02f002410b0ec5bdd3e80769a72d9c4713fd3f2263583c2bf38",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -4.6,
+      "mean_volume_db": -20.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-035",
+      "path": "audio/ko/F-035.mp3",
+      "duration_sec": 4.48,
+      "sha256": "8057fa0c2df51112097b011ff68691d75b44964ebeea5104e90f00c226c27145",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -2.5,
+      "mean_volume_db": -19.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-036",
+      "path": "audio/ko/F-036.mp3",
+      "duration_sec": 4.48,
+      "sha256": "20f6e73d78d40ef826aeda6ffa751eb00c03e2e85b5120f3c8a922ce80e072cc",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -0.7,
+      "mean_volume_db": -16.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-037",
+      "path": "audio/ko/F-037.mp3",
+      "duration_sec": 4.48,
+      "sha256": "99de82cb3cfb18309fa6871e16959a1d04b913b48a6cc8c0a7ff3a3d8c9b5e7b",
+      "voice_id": "AW5wrnG1jVizOYY7R1Oo",
+      "slot": "customer|여 20대",
+      "max_volume_db": -16.6,
+      "mean_volume_db": -31.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-038",
+      "path": "audio/ko/F-038.mp3",
+      "duration_sec": 4.48,
+      "sha256": "18a25050fd0c5e9aa79d9e9c39caa4aad3cfcd50a143d471e3b3257577af096c",
+      "voice_id": "A4GromdbA395g7EjIUwX",
+      "slot": "customer|남 20대",
+      "max_volume_db": -5.5,
+      "mean_volume_db": -23.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-039",
+      "path": "audio/ko/F-039.mp3",
+      "duration_sec": 2.56,
+      "sha256": "6e54a810a739f532497173c35fe1c576d80fbaead2a3bea5c6c33d122a638fc7",
+      "voice_id": "Tmo9d2579FXr2wO9aMqa",
+      "slot": "customer|여 30대",
+      "max_volume_db": -5.8,
+      "mean_volume_db": -19.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-040",
+      "path": "audio/ko/F-040.mp3",
+      "duration_sec": 4.24,
+      "sha256": "e0c989a0b75d05bb0b3172677723fe5607a68b1a49bb9be01970b8b58beafab5",
+      "voice_id": "4JJwo477JUAx3HV0T7n7",
+      "slot": "customer|남 30대",
+      "max_volume_db": -9.8,
+      "mean_volume_db": -27.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-041",
+      "path": "audio/ko/F-041.mp3",
+      "duration_sec": 5.04,
+      "sha256": "d69ac511dab484ae2e265a044e0cb0896e466600b5b72a1c48c12f31fb9d6268",
+      "voice_id": "dtMRFtN5a08FfwTiGG0n",
+      "slot": "customer|여 40대",
+      "max_volume_db": -3.7,
+      "mean_volume_db": -19.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-042",
+      "path": "audio/ko/F-042.mp3",
+      "duration_sec": 3.6,
+      "sha256": "9dbc936b3735a7ab5771d225814a4606ec831796163d93c70918e621cb28782d",
+      "voice_id": "hp3u3xWyyDK3Zr5h8Ltt",
+      "slot": "customer|남 40대",
+      "max_volume_db": -1.6,
+      "mean_volume_db": -16.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-043",
+      "path": "audio/ko/F-043.mp3",
+      "duration_sec": 4.56,
+      "sha256": "819f6d5b5c86e4d6d108c5c633bf1b3dcaaebc0d721e86e9ca99dc276399ce75",
+      "voice_id": "aIyfYczcAioGTbdEA7R1",
+      "slot": "customer|여 50대",
+      "max_volume_db": -9.4,
+      "mean_volume_db": -23.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-044",
+      "path": "audio/ko/F-044.mp3",
+      "duration_sec": 5.04,
+      "sha256": "d40e089fcda26cfab2a6d7ada1d26c5791f1964d8df352a38682cbe3b4604a1e",
+      "voice_id": "WEybw5aP7FYx4jmMmBm6",
+      "slot": "customer|남 50대",
+      "max_volume_db": -9.1,
+      "mean_volume_db": -24.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-045",
+      "path": "audio/ko/F-045.mp3",
+      "duration_sec": 4.88,
+      "sha256": "4d34dfb2d776ae1dd00af78313ee6886759b2f3a63fdbb10457f33fec9483d30",
+      "voice_id": "AW5wrnG1jVizOYY7R1Oo",
+      "slot": "customer|여 20대",
+      "max_volume_db": -13.6,
+      "mean_volume_db": -28.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-046",
+      "path": "audio/ko/F-046.mp3",
+      "duration_sec": 4.72,
+      "sha256": "f0abd9b432c7bc0d2d9f7f354dd94b10ae5f20b0ad1a69fa4bb6c66c1118795d",
+      "voice_id": "A4GromdbA395g7EjIUwX",
+      "slot": "customer|남 20대",
+      "max_volume_db": -8.3,
+      "mean_volume_db": -24.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-047",
+      "path": "audio/ko/F-047.mp3",
+      "duration_sec": 2.88,
+      "sha256": "aa9fc5fe24b3a13ea3084d674adff2af16b7cdceafcd980da44b00293264ec81",
+      "voice_id": "Tmo9d2579FXr2wO9aMqa",
+      "slot": "customer|여 30대",
+      "max_volume_db": -5.4,
+      "mean_volume_db": -18.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-048",
+      "path": "audio/ko/F-048.mp3",
+      "duration_sec": 3.84,
+      "sha256": "3bb3e9fa0cef800341679d7cb5157335dcafbc00e14045d0279e6ca2bf53e888",
+      "voice_id": "4JJwo477JUAx3HV0T7n7",
+      "slot": "customer|남 30대",
+      "max_volume_db": -3.2,
+      "mean_volume_db": -20.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-049",
+      "path": "audio/ko/F-049.mp3",
+      "duration_sec": 3.6,
+      "sha256": "858b59420953702abfbde2c586d31d3b84655a891e16de03d9cfeed368aefdb3",
+      "voice_id": "dtMRFtN5a08FfwTiGG0n",
+      "slot": "customer|여 40대",
+      "max_volume_db": -5.8,
+      "mean_volume_db": -20.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-050",
+      "path": "audio/ko/F-050.mp3",
+      "duration_sec": 2.32,
+      "sha256": "07324852732bfd7abdcc6820cebe362f719202e2d2633e02681ca53c5a5956a6",
+      "voice_id": "hp3u3xWyyDK3Zr5h8Ltt",
+      "slot": "customer|남 40대",
+      "max_volume_db": -2.4,
+      "mean_volume_db": -19.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-051",
+      "path": "audio/ko/F-051.mp3",
+      "duration_sec": 3.12,
+      "sha256": "6ba201f1766e148119800ce5a15e89509a9b64595402294b802ad19a5f4e200d",
+      "voice_id": "aIyfYczcAioGTbdEA7R1",
+      "slot": "customer|여 50대",
+      "max_volume_db": -4.5,
+      "mean_volume_db": -20.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-052",
+      "path": "audio/ko/F-052.mp3",
+      "duration_sec": 2.16,
+      "sha256": "46b94f10ff8f13800508549cc114ef071273fb9fe5a4b1e4a99dd0cf2832675b",
+      "voice_id": "WEybw5aP7FYx4jmMmBm6",
+      "slot": "customer|남 50대",
+      "max_volume_db": -3.4,
+      "mean_volume_db": -21.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-053",
+      "path": "audio/ko/F-053.mp3",
+      "duration_sec": 4.32,
+      "sha256": "be657c40c4bc84427d1168956cf7e2117594719dc65a7d88dab5db8cc8c0087c",
+      "voice_id": "AW5wrnG1jVizOYY7R1Oo",
+      "slot": "customer|여 20대",
+      "max_volume_db": -14.7,
+      "mean_volume_db": -28.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "F-054",
+      "path": "audio/ko/F-054.mp3",
+      "duration_sec": 1.52,
+      "sha256": "aeeb34c3211b463ac8fe9e1e4a9473deef73ce74bb2b9a221b0bb7dc29a09c13",
+      "voice_id": "A4GromdbA395g7EjIUwX",
+      "slot": "customer|남 20대",
+      "max_volume_db": -3.3,
+      "mean_volume_db": -17.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-001",
+      "path": "audio/ko/P-001.mp3",
+      "duration_sec": 5.36,
+      "sha256": "634c060193a9f71de8c72bce9a95efc566b00256e6c2ead797b0807457ef25f1",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -3.2,
+      "mean_volume_db": -20.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-002",
+      "path": "audio/ko/P-002.mp3",
+      "duration_sec": 5.44,
+      "sha256": "1fe197e732ffeed2cac9c39e175c59621bfba7171999638ec462618122736d79",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -4.2,
+      "mean_volume_db": -21.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-003",
+      "path": "audio/ko/P-003.mp3",
+      "duration_sec": 6.0,
+      "sha256": "21716c3ca0d0837c70689411c3d753a334dc67ff373cb5a4bd1723d3d9634c4c",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -7.2,
+      "mean_volume_db": -21.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-004",
+      "path": "audio/ko/P-004.mp3",
+      "duration_sec": 5.36,
+      "sha256": "69134c4c9d77381ee09e1796b4dd5539b56f29926e4222ae0d361f81bbebe175",
+      "voice_id": "Tmo9d2579FXr2wO9aMqa",
+      "slot": "customer|여 30대",
+      "max_volume_db": -7.2,
+      "mean_volume_db": -23.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-005",
+      "path": "audio/ko/P-005.mp3",
+      "duration_sec": 4.48,
+      "sha256": "7765890216522380ddbeb39182b66e23f833408bb653d01e286291fb3f30eddd",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -2.9,
+      "mean_volume_db": -19.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-006",
+      "path": "audio/ko/P-006.mp3",
+      "duration_sec": 5.52,
+      "sha256": "0dc50a6528f4089a26f82d402653194f0085aee1030293225c759cffdcf81bdc",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -2.5,
+      "mean_volume_db": -18.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-007",
+      "path": "audio/ko/P-007.mp3",
+      "duration_sec": 4.24,
+      "sha256": "df454ece35e1048a4dcb265fdcd9b23fe6987016ce5f654b79f921fbc0557e0c",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -5.1,
+      "mean_volume_db": -19.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-008",
+      "path": "audio/ko/P-008.mp3",
+      "duration_sec": 5.76,
+      "sha256": "fe6bae7f1ab1cdb33294a3f766e64ce3b67fcdf510b67b982f586b5ef862db03",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -7.8,
+      "mean_volume_db": -22.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-009",
+      "path": "audio/ko/P-009.mp3",
+      "duration_sec": 3.92,
+      "sha256": "ef33058bd6062f718303b50a55f343bb6922f74345cf9c91b74a052ea896b738",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -6.5,
+      "mean_volume_db": -24.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-010",
+      "path": "audio/ko/P-010.mp3",
+      "duration_sec": 6.96,
+      "sha256": "8aa853d771cd763dc482463c863e0a86e24b9862d3bd29686108b693711352f0",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -2.5,
+      "mean_volume_db": -21.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-011",
+      "path": "audio/ko/P-011.mp3",
+      "duration_sec": 5.52,
+      "sha256": "481151e381f3eb469c1ee73100629fc36bfd7596e9ed6ce0dbc83f3b42789218",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -3.1,
+      "mean_volume_db": -21.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-012",
+      "path": "audio/ko/P-012.mp3",
+      "duration_sec": 4.48,
+      "sha256": "6db56a47f6488fdac2c3310be5c25dfcdf86ea43185ef06dc888bf8f44550166",
+      "voice_id": "4JJwo477JUAx3HV0T7n7",
+      "slot": "customer|남 30대",
+      "max_volume_db": -7.1,
+      "mean_volume_db": -25.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-013",
+      "path": "audio/ko/P-013.mp3",
+      "duration_sec": 6.24,
+      "sha256": "04764776b08a5543c008dee4fa9b16b22666e6a550455348c2ae49e7a7918e1e",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -4.1,
+      "mean_volume_db": -20.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-014",
+      "path": "audio/ko/P-014.mp3",
+      "duration_sec": 4.32,
+      "sha256": "4aa0f10faa18f22321aac37331d1af2324bb55ad022c0e9edfe466c13a57bc59",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -1.2,
+      "mean_volume_db": -17.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-015",
+      "path": "audio/ko/P-015.mp3",
+      "duration_sec": 5.12,
+      "sha256": "405c8dc82b07ff44489866492575e3045ce834c069eb0b4157f412984053affe",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -2.7,
+      "mean_volume_db": -18.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-016",
+      "path": "audio/ko/P-016.mp3",
+      "duration_sec": 10.0,
+      "sha256": "69c2a7ae8f3558ecdef9a6773b60bd4f7d8d73ae95a37114df7615b23443ae65",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -3.7,
+      "mean_volume_db": -22.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-017",
+      "path": "audio/ko/P-017.mp3",
+      "duration_sec": 7.28,
+      "sha256": "f1a698210e721504d236e19b84a1697d9e1338b64e682c670743cd711ece580e",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -4.6,
+      "mean_volume_db": -21.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-018",
+      "path": "audio/ko/P-018.mp3",
+      "duration_sec": 2.16,
+      "sha256": "505e6c71f800587c583f3777e36efa0929339038d15cf6f1147bf43972f6f52b",
+      "voice_id": "dtMRFtN5a08FfwTiGG0n",
+      "slot": "customer|여 40대",
+      "max_volume_db": -1.5,
+      "mean_volume_db": -17.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-019",
+      "path": "audio/ko/P-019.mp3",
+      "duration_sec": 4.16,
+      "sha256": "962348d520e8f6e3bc453d91be9d3ce59aaa92cb57f73bc01dec0d4e38e2d2c1",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.0,
+      "mean_volume_db": -20.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-020",
+      "path": "audio/ko/P-020.mp3",
+      "duration_sec": 5.36,
+      "sha256": "6fda502dbd44a61d73b8b876e032306ed02a9551a39004a0a950c6c6f67ffdd6",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -2.7,
+      "mean_volume_db": -20.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-021",
+      "path": "audio/ko/P-021.mp3",
+      "duration_sec": 4.24,
+      "sha256": "1452fa50e29445e8e9935540b3f3aa98115ee80b69ca36df91a5c7171e54aab6",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -4.3,
+      "mean_volume_db": -20.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-022",
+      "path": "audio/ko/P-022.mp3",
+      "duration_sec": 6.4,
+      "sha256": "35ca4138dede6cf0b645e904f28a922d5a0aa3504bce55092e3850674ab465c0",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -6.7,
+      "mean_volume_db": -22.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-023",
+      "path": "audio/ko/P-023.mp3",
+      "duration_sec": 6.16,
+      "sha256": "708fc190ea6fbfe07e9c424874e1a645ab8bf9ed7418f37a289eb2f5809a3da4",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -3.4,
+      "mean_volume_db": -20.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-024",
+      "path": "audio/ko/P-024.mp3",
+      "duration_sec": 5.36,
+      "sha256": "792bce0bdf900d783de80f53e1394dd7fa2a54cfb7612dc3e6453572e23891a5",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -3.8,
+      "mean_volume_db": -20.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-025",
+      "path": "audio/ko/P-025.mp3",
+      "duration_sec": 6.4,
+      "sha256": "0abfa5aea4a91c97cc94f8a4a4eb81ede0ef9ea848f70cdf3972453d40c2212e",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -3.6,
+      "mean_volume_db": -21.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-026",
+      "path": "audio/ko/P-026.mp3",
+      "duration_sec": 5.28,
+      "sha256": "04ae6bffc7c14a88397462b35e7c993f864824bf6bf4170fdb6caa16e7caf18f",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -1.0,
+      "mean_volume_db": -20.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-027",
+      "path": "audio/ko/P-027.mp3",
+      "duration_sec": 4.24,
+      "sha256": "38dc75bd7bd9053213edbaa017cc05bfe50722ff86c2a80c1780132f493a65a9",
+      "voice_id": "hp3u3xWyyDK3Zr5h8Ltt",
+      "slot": "customer|남 40대",
+      "max_volume_db": -6.7,
+      "mean_volume_db": -23.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-028",
+      "path": "audio/ko/P-028.mp3",
+      "duration_sec": 3.92,
+      "sha256": "070b49c2240a4dc471623185fe9fa9d5b1c0e29b819af4d9f7bdf0b7974c81d1",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.1,
+      "mean_volume_db": -17.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-029",
+      "path": "audio/ko/P-029.mp3",
+      "duration_sec": 8.96,
+      "sha256": "00cf96d55be58541f554c580e1378991f2d444a9ad90d9bc54985f9473f4de52",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -1.8,
+      "mean_volume_db": -19.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-030",
+      "path": "audio/ko/P-030.mp3",
+      "duration_sec": 5.36,
+      "sha256": "2c3b94a6f02ba918f7b8e2766ab4d977e79fe10398e4db386a1ca91ec60502b0",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -5.5,
+      "mean_volume_db": -21.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-031",
+      "path": "audio/ko/P-031.mp3",
+      "duration_sec": 4.64,
+      "sha256": "412b3d03ff56a92516308ac4ee589843f4d49513b2102bdb9497b1b0b01c957e",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -6.5,
+      "mean_volume_db": -21.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-032",
+      "path": "audio/ko/P-032.mp3",
+      "duration_sec": 6.0,
+      "sha256": "e67bc0a25e8eb7ab793bdd1a04a83e1be3e70bc70386183f4538098530c4c519",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -2.0,
+      "mean_volume_db": -19.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-033",
+      "path": "audio/ko/P-033.mp3",
+      "duration_sec": 5.84,
+      "sha256": "7a64a07d67b36ac9921a2f5c5b3809b4cf7b1038ddb18c9c190803243f5ab050",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -1.3,
+      "mean_volume_db": -18.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-034",
+      "path": "audio/ko/P-034.mp3",
+      "duration_sec": 3.76,
+      "sha256": "ace4cffcacada46f98e0a720f8356e9a86b1cf9ea86375c9ab04a4d3c6da346c",
+      "voice_id": "aIyfYczcAioGTbdEA7R1",
+      "slot": "customer|여 50대",
+      "max_volume_db": -8.7,
+      "mean_volume_db": -24.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-035",
+      "path": "audio/ko/P-035.mp3",
+      "duration_sec": 3.76,
+      "sha256": "e9311df8f32da801358269d9be0a3fc94bef5278fb7bbcc1b815f963c04d0976",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -2.0,
+      "mean_volume_db": -19.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-036",
+      "path": "audio/ko/P-036.mp3",
+      "duration_sec": 9.76,
+      "sha256": "cabee418b52cd51d58a09cc79ed917b250729000e31d386c3dc8edcf7ed4a816",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -5.0,
+      "mean_volume_db": -22.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-037",
+      "path": "audio/ko/P-037.mp3",
+      "duration_sec": 5.68,
+      "sha256": "9e3e6ce3e882ea912b4d5fda556fca8737a1d37979201ac1618d7a89c459503d",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.2,
+      "mean_volume_db": -20.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-038",
+      "path": "audio/ko/P-038.mp3",
+      "duration_sec": 3.12,
+      "sha256": "28e419a0145004c234276892d95cf8d359241a5a19f16bb9b951525f5b9ae33c",
+      "voice_id": "WEybw5aP7FYx4jmMmBm6",
+      "slot": "customer|남 50대",
+      "max_volume_db": -2.8,
+      "mean_volume_db": -19.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-039",
+      "path": "audio/ko/P-039.mp3",
+      "duration_sec": 6.72,
+      "sha256": "7ce9fd6a470bf1c63bcce642eaa0b911c5b0cde93a7d8efdb03cfa0b9a32c9fb",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -5.2,
+      "mean_volume_db": -21.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-040",
+      "path": "audio/ko/P-040.mp3",
+      "duration_sec": 7.76,
+      "sha256": "63dc5ac4aee66e645bc168d95387c2b3591bf6a965a1739d84752b5b89697d19",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -4.6,
+      "mean_volume_db": -21.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-041",
+      "path": "audio/ko/P-041.mp3",
+      "duration_sec": 4.16,
+      "sha256": "2731c04eb1d991fb35b7e013597c09f1a3be5fb03155a5499b1f060a3f6733bb",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -4.3,
+      "mean_volume_db": -20.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-042",
+      "path": "audio/ko/P-042.mp3",
+      "duration_sec": 4.48,
+      "sha256": "0ec029009e498cd7176c9d6182721791e57617f0c2b9b64c064cd15b1f1e4551",
+      "voice_id": "AW5wrnG1jVizOYY7R1Oo",
+      "slot": "customer|여 20대",
+      "max_volume_db": -15.8,
+      "mean_volume_db": -30.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-043",
+      "path": "audio/ko/P-043.mp3",
+      "duration_sec": 5.52,
+      "sha256": "46df62bc9aa5b786ae6b92aba159e50fb08f1d555352ad738f9ff61dba10f368",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -2.7,
+      "mean_volume_db": -17.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-044",
+      "path": "audio/ko/P-044.mp3",
+      "duration_sec": 4.96,
+      "sha256": "34ae7eca0cd51cdc94371849a2b49751aa2b4b49eaca12dc1cb10db7c206afb0",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -1.8,
+      "mean_volume_db": -19.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-045",
+      "path": "audio/ko/P-045.mp3",
+      "duration_sec": 4.08,
+      "sha256": "325e2be8c6536762464f22007eb3570ad0408f16b291330eeb6186c04c042eec",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -5.1,
+      "mean_volume_db": -21.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-046",
+      "path": "audio/ko/P-046.mp3",
+      "duration_sec": 7.04,
+      "sha256": "4759d5adcc99410eb7d226883c233047a344c136ca100d6e5fb76081fdb41610",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -6.7,
+      "mean_volume_db": -21.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-047",
+      "path": "audio/ko/P-047.mp3",
+      "duration_sec": 8.56,
+      "sha256": "9d0b11692be416e4500b9f58510a3e991daf5cc8e2add51ed13f123d7b89eed8",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.0,
+      "mean_volume_db": -21.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-048",
+      "path": "audio/ko/P-048.mp3",
+      "duration_sec": 5.52,
+      "sha256": "8bce0590208f761da47663aec7fff4089a684a008319d6ab8957253d39f4d50d",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -2.9,
+      "mean_volume_db": -19.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-049",
+      "path": "audio/ko/P-049.mp3",
+      "duration_sec": 2.64,
+      "sha256": "13794c9c2a86b0a473b0ef7a6264f267b03c7f3b639d7195cd315e1c9c26f325",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -2.7,
+      "mean_volume_db": -17.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-050",
+      "path": "audio/ko/P-050.mp3",
+      "duration_sec": 4.24,
+      "sha256": "32e1f03f2761dec44689c0b73506f9ef7a4ff31bd20c7b83e95b2763a3a244b1",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -5.3,
+      "mean_volume_db": -21.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-051",
+      "path": "audio/ko/P-051.mp3",
+      "duration_sec": 5.76,
+      "sha256": "01e99e46a1ed60a8ec945be18e848ef7b54277251c6625d564bc294368c06e58",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -4.5,
+      "mean_volume_db": -21.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-052",
+      "path": "audio/ko/P-052.mp3",
+      "duration_sec": 7.92,
+      "sha256": "575a2e05b6f406b249f91db7e93aef2a729696bae0741c5ad8df02309fc86855",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -1.5,
+      "mean_volume_db": -20.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-053",
+      "path": "audio/ko/P-053.mp3",
+      "duration_sec": 4.8,
+      "sha256": "bf0b294f675bcad24cd2f0b51efdd7e8a6e2d3fd6be6369cc22fba597ee430bb",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -3.8,
+      "mean_volume_db": -21.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-054",
+      "path": "audio/ko/P-054.mp3",
+      "duration_sec": 3.6,
+      "sha256": "3a082f1ec63970e716de0caf86e6324df02b598929bb540d4a37a4ad9a928086",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -2.8,
+      "mean_volume_db": -20.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-055",
+      "path": "audio/ko/P-055.mp3",
+      "duration_sec": 2.96,
+      "sha256": "bc1dcf6e8a216c071ed288c653e35d935ccefc4e90016fc3689c525e6c5c7de6",
+      "voice_id": "A4GromdbA395g7EjIUwX",
+      "slot": "customer|남 20대",
+      "max_volume_db": -7.8,
+      "mean_volume_db": -23.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-056",
+      "path": "audio/ko/P-056.mp3",
+      "duration_sec": 3.76,
+      "sha256": "4018f8e3cc0191dce7625c85ad199226bdd5aa499de2a938ec79decb69ffee68",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -0.9,
+      "mean_volume_db": -17.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-057",
+      "path": "audio/ko/P-057.mp3",
+      "duration_sec": 5.84,
+      "sha256": "43bea16032193f97625a6c883f68511c3d17473eba97dbdfe3dccda9838c2412",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -5.0,
+      "mean_volume_db": -21.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-058",
+      "path": "audio/ko/P-058.mp3",
+      "duration_sec": 6.96,
+      "sha256": "415aa34033a1ed87da0e196a0eb34173b6e991fafe84f641ac823ebdd0929808",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -2.1,
+      "mean_volume_db": -21.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-059",
+      "path": "audio/ko/P-059.mp3",
+      "duration_sec": 5.36,
+      "sha256": "b8f14b8f48df191cbf9acca4a15865084a88a54663d568ddd65d2ec0583e71cc",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -3.8,
+      "mean_volume_db": -21.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-060",
+      "path": "audio/ko/P-060.mp3",
+      "duration_sec": 4.48,
+      "sha256": "dd0b375f73414c6ecbdac84af5a124436085b5da3ca49bf2b585a7ed4caa1410",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -2.9,
+      "mean_volume_db": -20.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-061",
+      "path": "audio/ko/P-061.mp3",
+      "duration_sec": 4.96,
+      "sha256": "08bfa913d160ed813580f3ad9709717ceac79977aa8c30f2abe86106c88278bf",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -1.7,
+      "mean_volume_db": -18.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-062",
+      "path": "audio/ko/P-062.mp3",
+      "duration_sec": 3.76,
+      "sha256": "2f21edaf115b95bb057613983c36d573a8ce2161f7def9a9bd779c5cf321502a",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -1.7,
+      "mean_volume_db": -20.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-063",
+      "path": "audio/ko/P-063.mp3",
+      "duration_sec": 3.52,
+      "sha256": "caff022cc153eaf7c328da859f5062d673cb0c233ddf27a60fe3cfcc1386a69a",
+      "voice_id": "Tmo9d2579FXr2wO9aMqa",
+      "slot": "customer|여 30대",
+      "max_volume_db": -5.5,
+      "mean_volume_db": -19.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-064",
+      "path": "audio/ko/P-064.mp3",
+      "duration_sec": 6.0,
+      "sha256": "e974aa362a478b0f07802314e87cc9dfd24ef54119a6e7c63e4983d75befe422",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -5.7,
+      "mean_volume_db": -21.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-065",
+      "path": "audio/ko/P-065.mp3",
+      "duration_sec": 3.12,
+      "sha256": "ca3344a43a99a818c9913d4d8825f131138c3bdfd7b7a4b2321eed2214f131af",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.1,
+      "mean_volume_db": -20.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-066",
+      "path": "audio/ko/P-066.mp3",
+      "duration_sec": 7.68,
+      "sha256": "6056ed978065f6ee1069e0376076efef66daa6276e43ea65dd615887dc7ffbf1",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -2.7,
+      "mean_volume_db": -20.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-067",
+      "path": "audio/ko/P-067.mp3",
+      "duration_sec": 4.72,
+      "sha256": "7fbf11752a8a887ebdc55d31df0ffab88643a4f1a9ff99a1f81465c85049bc4f",
+      "voice_id": "4JJwo477JUAx3HV0T7n7",
+      "slot": "customer|남 30대",
+      "max_volume_db": -8.3,
+      "mean_volume_db": -25.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-068",
+      "path": "audio/ko/P-068.mp3",
+      "duration_sec": 6.4,
+      "sha256": "6ef0d17e49c8f387c2077c393b2a09782af57106aefc88dc6effd221445c7102",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -2.5,
+      "mean_volume_db": -20.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-069",
+      "path": "audio/ko/P-069.mp3",
+      "duration_sec": 2.4,
+      "sha256": "ede0d086fec1357a63e315e777d2649ec7972ff90d4c41fe68babe1d4412925e",
+      "voice_id": "dtMRFtN5a08FfwTiGG0n",
+      "slot": "customer|여 40대",
+      "max_volume_db": -3.7,
+      "mean_volume_db": -18.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-070",
+      "path": "audio/ko/P-070.mp3",
+      "duration_sec": 4.4,
+      "sha256": "bef8e84f381309bc4cdc33d3dbff5f8b7a985cba6b2b0124a09f7201346b651c",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -3.5,
+      "mean_volume_db": -20.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-071",
+      "path": "audio/ko/P-071.mp3",
+      "duration_sec": 3.76,
+      "sha256": "74c61fb916ce769daca3d0f3cf1d6cc594474f0d4f8780a7d60858fafbdc1b4f",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -2.4,
+      "mean_volume_db": -17.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-072",
+      "path": "audio/ko/P-072.mp3",
+      "duration_sec": 4.0,
+      "sha256": "e78ba23fbbc1a84ec121b4fdee6f1e8656689d8839f629d7474b61eba1ed3275",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -1.6,
+      "mean_volume_db": -19.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-073",
+      "path": "audio/ko/P-073.mp3",
+      "duration_sec": 3.92,
+      "sha256": "2377977d55e0f6b8beb8fe4d1af048dbacf982293812a397b90d6ea58117cd72",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -4.6,
+      "mean_volume_db": -21.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-074",
+      "path": "audio/ko/P-074.mp3",
+      "duration_sec": 6.08,
+      "sha256": "41f56cc0f7b2d9f42d849563a68f9216065250904ba5ba47268ad1361c1f3d34",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -6.1,
+      "mean_volume_db": -21.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-075",
+      "path": "audio/ko/P-075.mp3",
+      "duration_sec": 2.8,
+      "sha256": "49490783409798190c6e11694efcaa4650fca0d185108750e197fc913abf20d7",
+      "voice_id": "hp3u3xWyyDK3Zr5h8Ltt",
+      "slot": "customer|남 40대",
+      "max_volume_db": -2.2,
+      "mean_volume_db": -19.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-076",
+      "path": "audio/ko/P-076.mp3",
+      "duration_sec": 6.4,
+      "sha256": "f023fa7c7371c372721b8a2cc47e017c7cf5a187b423ae99a56c82170fb24c2b",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -0.4,
+      "mean_volume_db": -20.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-077",
+      "path": "audio/ko/P-077.mp3",
+      "duration_sec": 3.52,
+      "sha256": "da2c4f38db06b8878f0a43f5595fc4058a756c71d73ff96d50a92ee13e4bd431",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -3.2,
+      "mean_volume_db": -19.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-078",
+      "path": "audio/ko/P-078.mp3",
+      "duration_sec": 3.52,
+      "sha256": "892611c2e70ff0a872232c01e0dd64e426738553a9d0e6e064b3e61213c1629e",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -3.1,
+      "mean_volume_db": -18.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-079",
+      "path": "audio/ko/P-079.mp3",
+      "duration_sec": 8.96,
+      "sha256": "b3cb30d89d3468ace6702330b54b9f9bef1dad25fc9aa6f4b150fdc6f114fe73",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -2.0,
+      "mean_volume_db": -21.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-080",
+      "path": "audio/ko/P-080.mp3",
+      "duration_sec": 4.88,
+      "sha256": "9598c5ed33e434f76fb562af5d50e7a5fbc330526d9e48f24b695555e2846644",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -2.7,
+      "mean_volume_db": -20.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-081",
+      "path": "audio/ko/P-081.mp3",
+      "duration_sec": 7.04,
+      "sha256": "c40f17eee6357e881b31c40a91763144089811828309daab57ffd62a7f1869a0",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -1.9,
+      "mean_volume_db": -20.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-082",
+      "path": "audio/ko/P-082.mp3",
+      "duration_sec": 4.16,
+      "sha256": "4a2b90715b1ecc350876ca1bd6f59ac3489e5b068c9956ad608fbe9f1abe2375",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -4.0,
+      "mean_volume_db": -20.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-083",
+      "path": "audio/ko/P-083.mp3",
+      "duration_sec": 3.6,
+      "sha256": "9aa5ada5e4b3f40a0fc7f86753b7ac32f3cb76d3d8920a44c7c40bc2feedef28",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -2.3,
+      "mean_volume_db": -19.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-084",
+      "path": "audio/ko/P-084.mp3",
+      "duration_sec": 3.52,
+      "sha256": "0e969138d9ee2d430561cda7caab4658f8733dc940546ccc470b75a5216f9ccd",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.2,
+      "mean_volume_db": -16.9,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-085",
+      "path": "audio/ko/P-085.mp3",
+      "duration_sec": 5.68,
+      "sha256": "77975a1f34466ba340167b44263f0ca0701cb1ae9190734c9ff99e40e67297af",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -2.5,
+      "mean_volume_db": -19.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-086",
+      "path": "audio/ko/P-086.mp3",
+      "duration_sec": 4.72,
+      "sha256": "ca12173c7763675e5e82b118a74f1f163930aa17422d434c91aef5f670806295",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -3.6,
+      "mean_volume_db": -22.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-087",
+      "path": "audio/ko/P-087.mp3",
+      "duration_sec": 6.24,
+      "sha256": "a8a2d177818e21308f7373a7885c40718c68f6e0625cc5342c14dbff68222c63",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -7.0,
+      "mean_volume_db": -22.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-088",
+      "path": "audio/ko/P-088.mp3",
+      "duration_sec": 3.76,
+      "sha256": "abff1878bae8136c58e24831c8c2d33ea2bcf7df28861984a6d92e8a7910d25b",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -2.0,
+      "mean_volume_db": -21.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-089",
+      "path": "audio/ko/P-089.mp3",
+      "duration_sec": 6.4,
+      "sha256": "18f2083509c43cdad0ea61fa241915c6a4b1b3344a4fcd9b9dba6cec77630e93",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -1.7,
+      "mean_volume_db": -19.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-090",
+      "path": "audio/ko/P-090.mp3",
+      "duration_sec": 2.56,
+      "sha256": "4c6c2096fe7d317684572182a60613d5523ad69ba2a5f2af5881672e36499b28",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -3.5,
+      "mean_volume_db": -19.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-091",
+      "path": "audio/ko/P-091.mp3",
+      "duration_sec": 5.68,
+      "sha256": "9dfdeeb79f14dc6e602632431317570e2454a09182934c484c4d11c90384fdae",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -6.6,
+      "mean_volume_db": -20.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-092",
+      "path": "audio/ko/P-092.mp3",
+      "duration_sec": 4.08,
+      "sha256": "fe0b282794a73396192bf7d803d90291a0389ba038eec975a33ce82cc17401a3",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.4,
+      "mean_volume_db": -21.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-093",
+      "path": "audio/ko/P-093.mp3",
+      "duration_sec": 5.2,
+      "sha256": "36939b6d74db0db8cd78e37c467555345144afa94a233bb963530c282267fbef",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -5.9,
+      "mean_volume_db": -22.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-094",
+      "path": "audio/ko/P-094.mp3",
+      "duration_sec": 4.72,
+      "sha256": "2bf26d1a5d5ae19a3a52783f4f0b722e322ca6be565b4b935baebf054a094348",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -4.3,
+      "mean_volume_db": -19.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-095",
+      "path": "audio/ko/P-095.mp3",
+      "duration_sec": 4.16,
+      "sha256": "1d87208f637efd0ba27e91aac044e26689f1c52b8144d8f34cab060edaf3368c",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -3.2,
+      "mean_volume_db": -19.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-096",
+      "path": "audio/ko/P-096.mp3",
+      "duration_sec": 3.44,
+      "sha256": "fd7ee2fd0245ac04876f2861ce019fdc60b1d13ba4d63cf32a6d886113f480da",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -3.4,
+      "mean_volume_db": -17.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-097",
+      "path": "audio/ko/P-097.mp3",
+      "duration_sec": 5.68,
+      "sha256": "709ac4a5decc4114ed265d0d6b9157ed0902ecf7c67a7871d7919e8946b33b8d",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -1.9,
+      "mean_volume_db": -19.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-098",
+      "path": "audio/ko/P-098.mp3",
+      "duration_sec": 5.28,
+      "sha256": "d1fcffa3f17bfc58d3bcf8e187a5d1de76e346f3f6ece747f20fca75799dfa64",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -4.2,
+      "mean_volume_db": -21.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-099",
+      "path": "audio/ko/P-099.mp3",
+      "duration_sec": 8.08,
+      "sha256": "a91fb19faa056530d42ea94c5496fa1ce3b59bea0b78b34b2547f7ff207fb0c2",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -4.9,
+      "mean_volume_db": -22.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-100",
+      "path": "audio/ko/P-100.mp3",
+      "duration_sec": 4.16,
+      "sha256": "e52b6905ba247c75fcfdea42a9f64c0a289303a72dbaf7fefaaba770d3096e82",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.6,
+      "mean_volume_db": -20.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-101",
+      "path": "audio/ko/P-101.mp3",
+      "duration_sec": 6.4,
+      "sha256": "f1a5f912a3626b8eb90f56f435aa16876e6370fb7cb23aa171bd634e6ca88909",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -2.9,
+      "mean_volume_db": -19.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-102",
+      "path": "audio/ko/P-102.mp3",
+      "duration_sec": 4.08,
+      "sha256": "5a39795811b72ed5854b62a3daedc163166fbd9274e5d54fb8108a309b58543f",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -4.5,
+      "mean_volume_db": -19.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-103",
+      "path": "audio/ko/P-103.mp3",
+      "duration_sec": 5.28,
+      "sha256": "7f0b5c28abcb93e7e2d64f096ca312b212266a00ebdfa6d2f5c77b24f7d339c1",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -7.8,
+      "mean_volume_db": -22.3,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-104",
+      "path": "audio/ko/P-104.mp3",
+      "duration_sec": 4.0,
+      "sha256": "91c23cec89d2246a8de59f937af8f303c1c2eba0213414c3a5de66103067e400",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -2.8,
+      "mean_volume_db": -20.5,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-105",
+      "path": "audio/ko/P-105.mp3",
+      "duration_sec": 5.6,
+      "sha256": "0ffd3032990eb80c17a5a15aa9fa0d8ecc6ba76e1349214577daa46953d847a2",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -3.1,
+      "mean_volume_db": -19.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-106",
+      "path": "audio/ko/P-106.mp3",
+      "duration_sec": 3.2,
+      "sha256": "6d0563a6f11a74556309744754fc3091e0b8a72a545833c4935e387c8eceb3f3",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -4.3,
+      "mean_volume_db": -21.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-107",
+      "path": "audio/ko/P-107.mp3",
+      "duration_sec": 5.68,
+      "sha256": "955a56b1d22e3fa8c6decaef4ccf1594187ed5b55a68e15e4be7b3033b55723b",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -1.5,
+      "mean_volume_db": -19.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-108",
+      "path": "audio/ko/P-108.mp3",
+      "duration_sec": 4.8,
+      "sha256": "e2ccfce40c0d2a82abcca2e875b5948417406d6c4ba48b7054a64a7ce8a65c5c",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.2,
+      "mean_volume_db": -18.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-109",
+      "path": "audio/ko/P-109.mp3",
+      "duration_sec": 5.84,
+      "sha256": "d52502948940d7cf07fd6038f38fc355d255026de254b550452fb1e9247f251f",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -3.0,
+      "mean_volume_db": -21.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-110",
+      "path": "audio/ko/P-110.mp3",
+      "duration_sec": 6.08,
+      "sha256": "18e5a749703f9554cb5f645ae2671aeab324dd5c3e51787583435ecb4491b5e6",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -2.1,
+      "mean_volume_db": -20.6,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-111",
+      "path": "audio/ko/P-111.mp3",
+      "duration_sec": 8.64,
+      "sha256": "c1c9bf0d8f2aed1621a3e9ef787f212b72268cdcd1c7e695b02064575a40041f",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -4.5,
+      "mean_volume_db": -21.7,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-112",
+      "path": "audio/ko/P-112.mp3",
+      "duration_sec": 4.72,
+      "sha256": "aec58ef93f091d3173f0b5e8d03479b2177e9d49229bbdf4bf9df61f2599820c",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "slot": "staff|남 50대",
+      "max_volume_db": -5.1,
+      "mean_volume_db": -20.1,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-113",
+      "path": "audio/ko/P-113.mp3",
+      "duration_sec": 5.12,
+      "sha256": "a82f09c05e6d02e17b3dee738006b964d499df068d993850ccdd8fa729949734",
+      "voice_id": "aIyfYczcAioGTbdEA7R1",
+      "slot": "customer|여 50대",
+      "max_volume_db": -9.6,
+      "mean_volume_db": -24.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-114",
+      "path": "audio/ko/P-114.mp3",
+      "duration_sec": 3.36,
+      "sha256": "7f1d03d0a29af689765c951d020cf8df84543ea2f00ffc5f77759a060618c8b9",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "slot": "staff|여 20대",
+      "max_volume_db": -1.0,
+      "mean_volume_db": -17.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-115",
+      "path": "audio/ko/P-115.mp3",
+      "duration_sec": 3.68,
+      "sha256": "b65f31eaa78061bb50ca5bcd945ba09ba778285fb9a49f1e68d7ffec5bd9ca63",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "slot": "staff|남 20대",
+      "max_volume_db": -3.8,
+      "mean_volume_db": -20.0,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-116",
+      "path": "audio/ko/P-116.mp3",
+      "duration_sec": 6.8,
+      "sha256": "84620fc7cc63f84673ec0154ee5980cda3a5fae43a15408b955e33cb2bd66459",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "slot": "staff|여 30대",
+      "max_volume_db": -1.3,
+      "mean_volume_db": -20.8,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-117",
+      "path": "audio/ko/P-117.mp3",
+      "duration_sec": 4.64,
+      "sha256": "c23ceb2a945397cd385462ed148290b84dbbb81b9170149e2d0742631e9f9dc7",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "slot": "staff|남 30대",
+      "max_volume_db": -1.9,
+      "mean_volume_db": -21.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-118",
+      "path": "audio/ko/P-118.mp3",
+      "duration_sec": 4.72,
+      "sha256": "85027a90f2fbc47cb81a2f54566ec230e89e0453f6f668ff0e09b385dd3c503a",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "slot": "staff|여 40대",
+      "max_volume_db": -6.3,
+      "mean_volume_db": -23.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-119",
+      "path": "audio/ko/P-119.mp3",
+      "duration_sec": 3.6,
+      "sha256": "7fbec7458d0716697c64bd44c0e51d27faafb2b86fc2e703071a37447b4d6713",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "slot": "staff|남 40대",
+      "max_volume_db": -3.7,
+      "mean_volume_db": -20.4,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    },
+    {
+      "sentence_id": "P-120",
+      "path": "audio/ko/P-120.mp3",
+      "duration_sec": 3.68,
+      "sha256": "eb14af663f1cd7a2076a06d4a66ab498753734c547814e5741f88d64694dc802",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "slot": "staff|여 50대",
+      "max_volume_db": -4.4,
+      "mean_volume_db": -20.2,
+      "full_decode_ok": true,
+      "git_ignored": true,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ]
+    }
+  ]
+}

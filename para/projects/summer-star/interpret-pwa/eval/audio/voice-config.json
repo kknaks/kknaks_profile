@@ -1,0 +1,3787 @@
+{
+  "version": "voice-config-1",
+  "model": "eleven_v4",
+  "casting_ready": true,
+  "pilot_approved": true,
+  "input_sha256": {
+    "ko-sentences.json": "90affce87c463e4a21025f3dcdc02e96b87e5c438455cadab53e2fbf6aa121dc",
+    "ko-directions.json": "e076a28ccb7473b69a2d6b0b9ab1486ae0021be05a9aa0f767c2f5771b3eb1b5",
+    "ko-translations.json": "3224a70ecf790ab79b82c09624e532633e126d3461dc6e09a692ee8918bcb0af"
+  },
+  "pilot_sentence_ids": [
+    "F-012",
+    "F-037",
+    "P-068"
+  ],
+  "output_format": "mp3_44100_128",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "estimated_credits_per_character": 2.0,
+  "credit_estimate_note": "현재 시범 목소리의 최대 요율을 적용한 보수적 사전 추정. 최종 비용은 API 응답 및 계정 사용량 전후로 기록.",
+  "languages": {
+    "ko": {
+      "api_language_code": "ko",
+      "native_accent": "한국어"
+    },
+    "zh": {
+      "api_language_code": "zh",
+      "native_accent": "중국 본토 보통화"
+    },
+    "zh-Hant": {
+      "api_language_code": "zh",
+      "native_accent": "대만 보통화; zh-Hant는 파일/정답 분류이고 API에는 zh를 전달"
+    },
+    "yue": {
+      "api_language_code": "yue",
+      "native_accent": "홍콩 광둥어"
+    },
+    "ja": {
+      "api_language_code": "ja",
+      "native_accent": "일본어"
+    },
+    "en": {
+      "api_language_code": "en",
+      "native_accent": "미국 영어"
+    },
+    "th": {
+      "api_language_code": "th",
+      "native_accent": "태국어; 종결어와 화자 성별 일치"
+    }
+  },
+  "normalization": {
+    "ko": "off",
+    "zh": "auto",
+    "zh-Hant": "auto",
+    "yue": "auto",
+    "ja": "auto",
+    "en": "auto",
+    "th": "auto"
+  },
+  "style_tags": {
+    "친절한 안내": [
+      "[warmly]"
+    ],
+    "차분한 설명": [
+      "[calmly]"
+    ],
+    "꼼꼼한 설명": [
+      "[carefully]"
+    ],
+    "또렷한 안내": [
+      "[clearly]"
+    ],
+    "빠른 설명": [
+      "[clearly]"
+    ],
+    "바쁜 말투": [
+      "[hurriedly]"
+    ],
+    "처음 방문한 긴장": [
+      "[nervous]"
+    ],
+    "조심스러운 자신감": [
+      "[cautiously]"
+    ],
+    "차분한 고민": [
+      "[thoughtfully]"
+    ],
+    "걱정스러운 설명": [
+      "[worried]"
+    ],
+    "신중한 요청": [
+      "[cautiously]"
+    ],
+    "단호한 요청": [
+      "[firmly]"
+    ],
+    "궁금한 질문": [
+      "[curious]"
+    ],
+    "조심스러운 확인": [
+      "[cautiously]"
+    ],
+    "실망 섞인 불만": [
+      "[disappointed]"
+    ],
+    "걱정스러운 확인": [
+      "[worried]"
+    ],
+    "일정을 따지는 질문": [
+      "[curious]"
+    ],
+    "통증에 대한 긴장": [
+      "[nervous]"
+    ],
+    "출국을 앞둔 초조함": [
+      "[anxious]"
+    ],
+    "급한 질문": [
+      "[hurriedly]"
+    ],
+    "망설이는 확인": [
+      "[hesitantly]"
+    ],
+    "기대 섞인 질문": [
+      "[hopeful]"
+    ],
+    "반신반의하는 질문": [
+      "[skeptically]"
+    ],
+    "불편을 호소하는 질문": [
+      "[concerned]"
+    ]
+  },
+  "speed_tags": {
+    "느림": [
+      "[slowly]"
+    ],
+    "보통": [],
+    "빠름": [
+      "[quickly]"
+    ]
+  },
+  "pronunciation_overrides": {
+    "ko": [],
+    "zh": [],
+    "zh-Hant": [],
+    "yue": [],
+    "ja": [],
+    "en": [],
+    "th": []
+  },
+  "casting": {
+    "ko": {
+      "customer|남 20대": {
+        "name": "Jiseok - Calm Korean Narrator (차분한 내레이션)",
+        "source_labels": {
+          "language": "ko",
+          "accent": "ko-standard",
+          "gender": "male",
+          "age": "young"
+        },
+        "source_description": "Calm, clear, and steady mid-low Korean male narrator. Ideal for YouTube explainers, Shorts/Reels, documentaries, book summaries, finance/tech content, and e-learning.\r\n\r\n\r\n유튜브 정보 전달, 쇼츠·릴스, 책 요약, 다큐멘터리, 경제·IT 해설에 최적화된 20대 남성의 차분하고 또렷한 중저음 내레이션입니다. 과장되지 않은 안정적인 톤과 깔끔한 발음으로 긴 대본에서도 듣기 편합니다.",
+        "age_match": "provider description explicitly states requested decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "A4GromdbA395g7EjIUwX",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "age": "young",
+          "descriptive": "calm",
+          "gender": "male",
+          "accent": "standard",
+          "language": "ko",
+          "use_case": "narrative_story",
+          "locale": "ko-KR"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "A4GromdbA395g7EjIUwX"
+      },
+      "customer|남 30대": {
+        "name": "Yohan Koo - Confident authority, crafted for impact",
+        "source_labels": {
+          "use_case": "conversational",
+          "gender": "male",
+          "language": "ko",
+          "accent": "seoul",
+          "age": "middle_aged",
+          "descriptive": "confident"
+        },
+        "source_description": "YohanKoo - The voice of a confident, authoritative man in his 30s. ",
+        "age_match": "provider description explicitly states requested decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "4JJwo477JUAx3HV0T7n7",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "use_case": "conversational",
+          "gender": "male",
+          "language": "ko",
+          "accent": "seoul",
+          "age": "middle_aged",
+          "descriptive": "confident"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "4JJwo477JUAx3HV0T7n7"
+      },
+      "customer|남 40대": {
+        "name": "Sammy - Bright & Friendly Korean Male",
+        "source_labels": {
+          "language": "ko",
+          "accent": "ko-seoul",
+          "gender": "male",
+          "age": "middle-aged"
+        },
+        "source_description": "Bright, friendly Korean male voice in his 40s with natural Seoul speech. Warm and upbeat, great for YouTube explainers, vlogs, ads, podcasts and casual narration.",
+        "age_match": "provider description explicitly states requested decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "hp3u3xWyyDK3Zr5h8Ltt",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "descriptive": "casual",
+          "accent": "seoul",
+          "age": "middle_aged",
+          "gender": "male",
+          "language": "ko",
+          "use_case": "social_media",
+          "locale": "ko-KR"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "hp3u3xWyyDK3Zr5h8Ltt"
+      },
+      "customer|남 50대": {
+        "name": "이은상의중년목소리",
+        "source_labels": {
+          "language": "ko",
+          "accent": "ko-standard",
+          "gender": "male",
+          "age": "middle_aged"
+        },
+        "source_description": "낭랑하고 힘있는 50대 중년목소리",
+        "age_match": "provider description explicitly states requested decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "WEybw5aP7FYx4jmMmBm6",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "use_case": "social_media",
+          "accent": "standard",
+          "descriptive": "confident",
+          "gender": "male",
+          "age": "middle_aged",
+          "language": "ko",
+          "locale": "ko-KR"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "WEybw5aP7FYx4jmMmBm6"
+      },
+      "customer|여 20대": {
+        "voice_id": "AW5wrnG1jVizOYY7R1Oo",
+        "name": "JiYoung",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "use_case": "narrative_story",
+          "language": "ko",
+          "descriptive": "calm",
+          "gender": "female",
+          "accent": "seoul",
+          "age": "young"
+        },
+        "source_description": "JiYoung - A warm and clear Korean female voice with a friendly and natural tone. Suitable for narration, tutorials, and conversational content.",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "customer|여 30대": {
+        "name": "Hyerim - Bright Korean Narrator",
+        "source_labels": {
+          "language": "ko",
+          "accent": "ko-seoul",
+          "gender": "female",
+          "age": "middle-aged"
+        },
+        "source_description": "30대 한국 여성, 밝고 또렷한 서울 표준어. 친근하고 차분한 말투로 여행·맛집 브이로그, 유튜브 나레이션, 숏폼에 잘 어울립니다.",
+        "age_match": "provider description explicitly states requested decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "Tmo9d2579FXr2wO9aMqa",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "age": "young",
+          "use_case": "narrative_story",
+          "descriptive": "casual",
+          "gender": "female",
+          "accent": "seoul",
+          "language": "ko",
+          "locale": "ko-KR"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "Tmo9d2579FXr2wO9aMqa"
+      },
+      "customer|여 40대": {
+        "name": "Darae - Calm Korean",
+        "source_labels": {
+          "language": "ko",
+          "accent": "ko-standard",
+          "gender": "female",
+          "age": "middle-aged"
+        },
+        "source_description": "Calm, warm, and clear middle-aged Korean female voice. Ideal for audiobooks, storytelling, and informative narration.",
+        "age_match": "approximate: young/middle-aged metadata does not specify decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "dtMRFtN5a08FfwTiGG0n",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "accent": "standard",
+          "gender": "female",
+          "descriptive": "calm",
+          "language": "ko",
+          "use_case": "informative_educational",
+          "age": "middle_aged",
+          "locale": "ko-KR"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "dtMRFtN5a08FfwTiGG0n"
+      },
+      "customer|여 50대": {
+        "name": "순자",
+        "source_labels": {
+          "language": "ko",
+          "accent": "ko-gyeongsang",
+          "gender": "female",
+          "age": "middle_aged"
+        },
+        "source_description": "50대 20년차 가정주부 밝고차분한 경상도 사투리",
+        "age_match": "provider description explicitly states requested decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택. 제공자가 50대 여성·경상도 억양을 명시한다. 원문 단어는 바꾸지 않지만 서울말과 다른 억양이 들어갈 수 있어 검수에 남긴다.",
+        "voice_id": "aIyfYczcAioGTbdEA7R1",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "use_case": "conversational",
+          "accent": "gyeongsang",
+          "gender": "female",
+          "descriptive": "gentle",
+          "age": "middle_aged",
+          "language": "ko",
+          "locale": "ko-KR"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "aIyfYczcAioGTbdEA7R1"
+      },
+      "staff|남 20대": {
+        "name": "taemin",
+        "source_labels": {
+          "use_case": "characters_animation",
+          "gender": "male",
+          "language": "ko",
+          "accent": "seoul",
+          "age": "young",
+          "descriptive": "casual"
+        },
+        "source_description": "Taemin - A warm and natural Korean male voice in his 20s. Friendly and clear tone. Suitable for narration, casual conversation, and emotional delivery.",
+        "age_match": "provider description explicitly states requested decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "use_case": "characters_animation",
+          "gender": "male",
+          "language": "ko",
+          "accent": "seoul",
+          "age": "young",
+          "descriptive": "casual"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "Ir7oQcBXWiq4oFGROCfj"
+      },
+      "staff|남 30대": {
+        "voice_id": "fHzGR8qcnsDR2uaj9r16",
+        "name": "Jin Ho — Korean male voice, 30s",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "use_case": "social_media",
+          "language": "ko",
+          "descriptive": "calm",
+          "gender": "male",
+          "accent": "standard",
+          "age": "young"
+        },
+        "source_description": "Natural and engaging Korean male voice in his 30s. Calm, trustworthy tone optimized for YouTube narration, educational videos, and storytelling.",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 40대": {
+        "voice_id": "8Pp9ClZqX0feKMedyiVv",
+        "name": "Tae-yang - Deep and Composed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "age": "middle_aged",
+          "use_case": "narrative_story",
+          "accent": "ko-standard",
+          "gender": "male",
+          "descriptive": "pleasant",
+          "language": "ko"
+        },
+        "source_description": "A deep, composed middle-aged Korean male voice with a calm, resonant delivery, made for storytelling, documentaries and audiobooks.",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 50대": {
+        "name": "Hyeonwoo",
+        "source_labels": {
+          "language": "ko",
+          "accent": "ko-seoul",
+          "gender": "male",
+          "age": "middle-aged"
+        },
+        "source_description": "50대 중반, 점잖은 목소리",
+        "age_match": "provider description explicitly states requested decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "gender": "male",
+          "use_case": "narrative_story",
+          "language": "ko",
+          "accent": "seoul",
+          "descriptive": "calm",
+          "age": "middle_aged",
+          "locale": "ko-KR"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "kiVK4omWhBQ9AzwcaRq7"
+      },
+      "staff|여 20대": {
+        "name": "Anna Kim",
+        "source_labels": {
+          "use_case": "narrative_story",
+          "gender": "female",
+          "language": "ko",
+          "accent": "seoul",
+          "age": "young",
+          "descriptive": "formal"
+        },
+        "source_description": "Anna Kim - Young Korean female voice. Great for Narrations.",
+        "age_match": "approximate: young/middle-aged metadata does not specify decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "uyVNoMrnUku1dZyVEXwD",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "use_case": "narrative_story",
+          "gender": "female",
+          "language": "ko",
+          "accent": "seoul",
+          "age": "young",
+          "descriptive": "formal"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "uyVNoMrnUku1dZyVEXwD"
+      },
+      "staff|여 30대": {
+        "name": "suzie - Calm Korean 차분하고 또렷한 나래이션",
+        "source_labels": {
+          "language": "ko",
+          "accent": "ko-seoul",
+          "gender": "female",
+          "age": "middle-aged"
+        },
+        "source_description": "차분한 30대여성 서울 표준어 사용. 오디오북, 다큐멘터리, 인생 사연, 교양 컨텐츠및 고객상담에 적합",
+        "age_match": "provider description explicitly states requested decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "UqW1DivwFt1NwUMSGnTn",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "use_case": "narrative_story",
+          "descriptive": "classy",
+          "gender": "female",
+          "age": "middle_aged",
+          "language": "ko",
+          "accent": "seoul",
+          "locale": "ko-KR"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "UqW1DivwFt1NwUMSGnTn"
+      },
+      "staff|여 40대": {
+        "name": "선자",
+        "source_labels": {
+          "language": "ko",
+          "accent": "ko-seoul",
+          "gender": "female",
+          "age": "middle_aged"
+        },
+        "source_description": "한국 40대 여자 나레이션톤 리뷰,설명",
+        "age_match": "provider description explicitly states requested decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택.",
+        "voice_id": "WgprsrXyIhhsM0RgsoEI",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "descriptive": "classy",
+          "age": "middle_aged",
+          "accent": "seoul",
+          "use_case": "social_media",
+          "gender": "female",
+          "language": "ko",
+          "locale": "ko-KR"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "WgprsrXyIhhsM0RgsoEI"
+      },
+      "staff|여 50대": {
+        "name": "Hye-jin - Warm and Lyrical",
+        "source_labels": {
+          "language": "ko",
+          "accent": "ko-standard",
+          "gender": "female",
+          "age": "middle_aged",
+          "descriptive": "pleasant",
+          "use_case": "narrative_story"
+        },
+        "source_description": "A warm, lyrical middle-aged Korean female voice with a smooth, melodic flow, ideal for storytelling, audiobooks and documentaries.",
+        "age_match": "approximate: young/middle-aged metadata does not specify decade",
+        "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택. 정확한 50대 확인은 불가하고 middle-aged의 근사 배정이다.",
+        "voice_id": "yRmdk4uAroYKBbnnUxB8",
+        "verified": true,
+        "verification_scope": "Account GET and provider metadata verified; paid TTS and direct listening not performed in this phase.",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "account_labels": {
+          "use_case": "narrative_story",
+          "descriptive": "pleasant",
+          "gender": "female",
+          "language": "ko",
+          "accent": "standard",
+          "age": "middle_aged",
+          "locale": "ko-KR"
+        },
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "yRmdk4uAroYKBbnnUxB8"
+      }
+    },
+    "zh": {
+      "customer|남 20대": {
+        "voice_id": "ViMQ7ePTgTze8daAp4Hv",
+        "name": "Asaluffy",
+        "source_labels": {
+          "gender": "male",
+          "age": "young",
+          "language": "zh",
+          "accent": "zh-beijing-mandarin"
+        },
+        "source_description": "中国",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:13.721599+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 고객 질문용 자연스러운 대화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:38.236127+00:00",
+        "account_labels": {
+          "use_case": "conversational",
+          "accent": "standard",
+          "gender": "male",
+          "age": "young",
+          "language": "zh",
+          "descriptive": "casual",
+          "locale": "cmn-CN"
+        }
+      },
+      "customer|남 30대": {
+        "voice_id": "eLM7m1DaELuvfnZxisv1",
+        "name": "Christopher - Calm and Narrative",
+        "source_labels": {
+          "accent": "zh-standard",
+          "gender": "male",
+          "language": "zh",
+          "age": "young"
+        },
+        "source_description": "For steady passages and calm persuasion",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:13.993965+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 고객 질문용 자연스러운 대화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:42.949016+00:00",
+        "account_labels": {
+          "language": "zh",
+          "use_case": "narrative_story",
+          "age": "young",
+          "accent": "standard",
+          "descriptive": "calm",
+          "gender": "male",
+          "locale": "cmn-CN"
+        }
+      },
+      "customer|남 40대": {
+        "voice_id": "5ZLkf46acXLkRYeRYnqr",
+        "name": "Qing - warm bedtime storyteller",
+        "source_labels": {
+          "gender": "male",
+          "language": "zh",
+          "age": "young",
+          "accent": "zh-standard"
+        },
+        "source_description": "A warm, gentle Mandarin Chinese male voice with an intimate, calming delivery. Recorded from a real narrator in his early 40s, ideal for bedtime stories, audiobooks, sleep and relaxation content, and quiet companionship narration.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:13.822437+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 고객 질문용 자연스러운 대화 후보. 실제 청취는 미실시.",
+        "age_match": "provider_description_early_40s; age label young conflicts, verify by listening",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:49.848633+00:00",
+        "account_labels": {
+          "language": "zh",
+          "use_case": "characters_animation",
+          "age": "young",
+          "accent": "standard",
+          "descriptive": "classy",
+          "gender": "male",
+          "locale": "cmn-CN"
+        }
+      },
+      "customer|남 50대": {
+        "voice_id": "XAV9ErNepIMDFPmlJ3pQ",
+        "name": "Anzhao 北京普通话 男性",
+        "source_labels": {
+          "accent": "zh-beijing-mandarin",
+          "language": "zh",
+          "age": "middle-aged",
+          "gender": "male"
+        },
+        "source_description": "Standard Mandarin with a subtle Beijing accent. Warm and natural voice, ideal for voiceover and podcast.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:13.743863+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 고객 질문용 자연스러운 대화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider Beijing Mandarin metadata",
+        "source_verified_languages": [],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:53.648092+00:00",
+        "account_labels": {
+          "gender": "male",
+          "age": "young",
+          "descriptive": "casual",
+          "use_case": "conversational",
+          "accent": "beijing mandarin",
+          "language": "zh",
+          "locale": "cmn-CN"
+        }
+      },
+      "customer|여 20대": {
+        "voice_id": "bhJUNIXWQQ94l8eI2VUf",
+        "name": "Amy",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "use_case": "conversational",
+          "language": "zh",
+          "descriptive": "casual",
+          "gender": "female",
+          "accent": "beijing mandarin",
+          "age": "young"
+        },
+        "source_description": "Amy - Amy's voice sounds young and natural, with a relaxed and friendly tone—like she's chatting with a friend. Her delivery is soft and approachable, perfect for casual conversations, lifestyle content, or social media.",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "customer|여 30대": {
+        "voice_id": "bss6xwA9ygVKRihgIbhZ",
+        "name": "shuishui - Young Female Narrator",
+        "source_labels": {
+          "age": "young",
+          "gender": "female",
+          "accent": "zh-beijing-mandarin",
+          "language": "zh"
+        },
+        "source_description": "A young female Mandarin Chinese voice with a natural Beijing accent. Clear, authentic, warm, and expressive, with a youthful and approachable tone. Perfect for natural conversations, storytelling, narration, audiobooks, podcasts, and everyday dialogue. Her voice delivers fluent, native Mandarin with smooth pacing, natural intonation, and engaging expression, making it ideal for both casual conversations and immersive narrative content.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:13.985292+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 고객 질문용 자연스러운 대화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "beijing mandarin",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:57.358854+00:00",
+        "account_labels": {
+          "age": "young",
+          "descriptive": "pleasant",
+          "use_case": "narrative_story",
+          "gender": "female",
+          "accent": "beijing mandarin",
+          "language": "zh",
+          "locale": "cmn-CN"
+        }
+      },
+      "customer|여 40대": {
+        "voice_id": "5eoK8NqMBsMdqUmImHNs",
+        "name": "Yating Lin - Relaxed & Spontaneous",
+        "source_labels": {
+          "accent": "zh-beijing-mandarin",
+          "age": "middle-aged",
+          "gender": "female",
+          "language": "zh"
+        },
+        "source_description": "My voice has a contemporary, conversational style with a smooth and effortless rhythm. I speak with clarity and subtle expression, keeping my delivery relaxed and spontaneous rather than overly polished. My voice works well for social media, lifestyle content, everyday conversations, and modern storytelling.\r\n我的声音具有现代、生活化的对话风格，节奏流畅而轻松。表达清晰，语气变化细腻，整体风格放松自然，不会显得过于刻意。我的声音适合社交媒体、生活类内容、日常交流以及现代故事讲述。",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:14.005823+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 고객 질문용 자연스러운 대화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "beijing mandarin",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:02.191084+00:00",
+        "account_labels": {
+          "descriptive": "chill",
+          "use_case": "conversational",
+          "age": "middle_aged",
+          "accent": "beijing mandarin",
+          "gender": "female",
+          "language": "zh",
+          "locale": "cmn-CN"
+        }
+      },
+      "customer|여 50대": {
+        "voice_id": "sWFjfLoPg7p07sMt2Cfl",
+        "name": "Jade",
+        "source_labels": {
+          "language": "zh",
+          "gender": "female",
+          "accent": "zh-standard",
+          "age": "middle-aged"
+        },
+        "source_description": "Jade is a warm, natural female Mandarin voice with a clear, engaging delivery. Calm and approachable, her voice is well suited to business storytelling, knowledge sharing, product introductions, and video narration.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:14.100389+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 고객 질문용 자연스러운 대화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:05.841816+00:00",
+        "account_labels": {
+          "age": "middle_aged",
+          "gender": "female",
+          "use_case": "narrative_story",
+          "descriptive": "calm",
+          "language": "zh",
+          "accent": "standard",
+          "locale": "cmn-CN"
+        }
+      },
+      "staff|남 20대": {
+        "voice_id": "LjBeyznFen1k3zaKo7qS",
+        "name": "Newzhen - Sincere, Warm & Clear",
+        "source_labels": {
+          "accent": "zh-standard",
+          "language": "zh",
+          "gender": "male",
+          "age": "young"
+        },
+        "source_description": "My voice brings a warm, gentle, and comforting feel. Perfectly suited for narration, educational videos, and commercials—especially kids' content.\r\nThanks for Everything! 感謝~",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:13.458470+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 직원 설명용 명료한 발화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:20.766827+00:00",
+        "account_labels": {
+          "gender": "male",
+          "accent": "standard",
+          "descriptive": "upbeat",
+          "age": "young",
+          "language": "zh",
+          "use_case": "narrative_story",
+          "locale": "cmn-CN"
+        }
+      },
+      "staff|남 30대": {
+        "voice_id": "MI36FIkp9wRP7cpWKPTl",
+        "name": "Evan Zhao - Warm, Calm and Trustworthy",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "use_case": "narrative_story",
+          "language": "zh",
+          "descriptive": "gentle",
+          "gender": "male",
+          "age": "young",
+          "accent": "beijing mandarin"
+        },
+        "source_description": "Evan Zhao - Chinese - A calm and trustworthy Mandarin male voice with smooth rhythm and warm tone — perfect for audiobooks, language content, and emotional narration. ",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 40대": {
+        "voice_id": "4VZIsMPtgggwNg7OXbPY",
+        "name": "James ",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "use_case": "narrative_story",
+          "language": "zh",
+          "descriptive": "calm",
+          "gender": "male",
+          "accent": "standard",
+          "age": "middle_aged"
+        },
+        "source_description": "James Gao - A middle-aged Chinese voice in a calm, friendly tone. Perfect for narrative and storytelling. ",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 50대": {
+        "voice_id": "WuLq5z7nEcrhppO0ZQJw",
+        "name": "Martin Li",
+        "source_labels": {
+          "use_case": "narrative_story",
+          "gender": "male",
+          "language": "zh",
+          "accent": "standard",
+          "age": "middle_aged",
+          "descriptive": "deep"
+        },
+        "source_description": "Martin Li - Middle aged Male with a Serious and Intimate voice. Perfect for audiobooks.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:13.455690+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 직원 설명용 명료한 발화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:21.025539+00:00",
+        "account_labels": {
+          "use_case": "narrative_story",
+          "gender": "male",
+          "language": "zh",
+          "accent": "standard",
+          "age": "middle_aged",
+          "descriptive": "deep"
+        }
+      },
+      "staff|여 20대": {
+        "voice_id": "ByhETIclHirOlWnWKhHc",
+        "name": "ShanShan - Young, Energetic Female",
+        "source_labels": {
+          "use_case": "social_media",
+          "gender": "female",
+          "language": "zh",
+          "accent": "beijing mandarin",
+          "age": "young",
+          "descriptive": "calm"
+        },
+        "source_description": "ShanShan - Young, Energetic Female - A youthful Chinese female voice with lively energy. Suitable for narrating stories and creating content for social media videos. ",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:13.459820+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 직원 설명용 명료한 발화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "beijing mandarin",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:21.285883+00:00",
+        "account_labels": {
+          "use_case": "social_media",
+          "gender": "female",
+          "language": "zh",
+          "accent": "beijing mandarin",
+          "age": "young",
+          "descriptive": "calm"
+        }
+      },
+      "staff|여 30대": {
+        "voice_id": "QAe8SYEl8U8qnxlfuLRz",
+        "name": "Serena - Calm & Soothing Mandarin",
+        "source_labels": {
+          "language": "zh",
+          "age": "young",
+          "gender": "female",
+          "accent": "zh-beijing-mandarin"
+        },
+        "source_description": "Soft-spoken, elegant and soothing voice, with natural conversational pacing, subtle emotional warmth, and a gentle storytelling quality.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:13.478395+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 직원 설명용 명료한 발화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "beijing mandarin",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:25.747668+00:00",
+        "account_labels": {
+          "gender": "female",
+          "accent": "beijing mandarin",
+          "age": "young",
+          "descriptive": "classy",
+          "language": "zh",
+          "use_case": "narrative_story",
+          "locale": "cmn-CN"
+        }
+      },
+      "staff|여 40대": {
+        "voice_id": "8uceOSflAGVvQuMt4HPh",
+        "name": "Shasha - clear, friendly, posh & poised",
+        "source_labels": {
+          "age": "middle-aged",
+          "language": "zh",
+          "accent": "zh-beijing-mandarin",
+          "gender": "female"
+        },
+        "source_description": "Classically Trained Drama Actress and Professional News Narrator Voice in Mandarin",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:13.455957+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 직원 설명용 명료한 발화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "beijing mandarin",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:30.085666+00:00",
+        "account_labels": {
+          "gender": "female",
+          "language": "zh",
+          "use_case": "advertisement",
+          "descriptive": "classy",
+          "accent": "beijing mandarin",
+          "age": "young",
+          "locale": "cmn-CN"
+        }
+      },
+      "staff|여 50대": {
+        "voice_id": "0H4ruoQ81Ei2FCwjW5j1",
+        "name": "Susan - Warm Narrator",
+        "source_labels": {
+          "accent": "zh-beijing-mandarin",
+          "gender": "female",
+          "language": "zh",
+          "age": "middle-aged"
+        },
+        "source_description": "Warm and natural female Mandarin voice, ideal for audiobooks, storytelling, documentaries, educational content, and narration. Clear pronunciation with a calm and expressive delivery.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:17:14.284412+00:00",
+        "selection_reason": "제공자 언어 zh 및 표준/베이징 보통화 metadata를 확인. 대만·홍콩·광둥어·싱가포르 억양 표기는 제외. 직원 설명용 명료한 발화 후보. 실제 청취는 미실시.",
+        "age_match": "approximate: provider young/middle-aged band only; exact decade not verified",
+        "regional_accent_match": "provider verified_languages includes mainland Mandarin locale cmn-CN/zh-CN; actual accent listening pending",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "beijing mandarin",
+            "locale": "cmn-CN"
+          }
+        ],
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:23:34.230361+00:00",
+        "account_labels": {
+          "use_case": "narrative_story",
+          "accent": "beijing mandarin",
+          "descriptive": "calm",
+          "gender": "female",
+          "language": "zh",
+          "age": "middle_aged",
+          "locale": "cmn-CN"
+        }
+      }
+    },
+    "zh-Hant": {
+      "customer|남 20대": {
+        "voice_id": "rqrISfcDGsIjyIyWW56v",
+        "name": "Yu - Chill and Real, Like a Friend",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "male",
+          "age": "young"
+        },
+        "source_description": "Yu is a Taiwanese Mandarin male voice from Taiwan, recorded from real, everyday conversation. Chill and real, like a friend you've known for years. He can be polite, warm and friendly, or tease you a little, and he always sounds like himself. Great for conversational AI, voice agents, AI companions and game characters. Also a good fit for podcasts and vlogs.",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=young; exact 남 20대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.625285+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:34.575010+00:00",
+        "account_labels": {
+          "language": "zh",
+          "age": "young",
+          "use_case": "conversational",
+          "descriptive": "casual",
+          "accent": "taiwan mandarin",
+          "gender": "male",
+          "locale": "cmn-TW"
+        }
+      },
+      "customer|남 30대": {
+        "voice_id": "DyH9e97Wa42qFSY6i5lj",
+        "name": "Andrew Wang - Natural & Clear",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "male",
+          "age": "young"
+        },
+        "source_description": "Natural, clearly articulated Taiwanese male voice with a mid-low tone. Great for everyday voiceovers, tutorials, brand videos, and storytelling.",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=young; exact 남 30대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.523811+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:40.358990+00:00",
+        "account_labels": {
+          "use_case": "narrative_story",
+          "accent": "taiwan mandarin",
+          "descriptive": "confident",
+          "age": "young",
+          "language": "zh",
+          "gender": "male",
+          "locale": "cmn-TW"
+        }
+      },
+      "customer|남 40대": {
+        "voice_id": "VKHzdK6FDufrxXu6PLQA",
+        "name": "Kai-Xuan - Dubbing",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "male",
+          "age": "middle_aged"
+        },
+        "source_description": "Taiwanese accent, middle-aged male, and composed.\n",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=middle_aged; exact 남 40대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.579211+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:45.021169+00:00",
+        "account_labels": {
+          "accent": "taiwan mandarin",
+          "use_case": "conversational",
+          "descriptive": "confident",
+          "age": "middle_aged",
+          "language": "zh",
+          "gender": "male",
+          "locale": "cmn-TW"
+        }
+      },
+      "customer|남 50대": {
+        "voice_id": "Jbb2XME69aMsPUvhLJX3",
+        "name": "Adam - Taiwan Mandarin",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "male",
+          "age": "middle_aged"
+        },
+        "source_description": " Professional Taiwanese Mandarin.",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=middle_aged; exact 남 50대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.539287+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:48.833225+00:00",
+        "account_labels": {
+          "age": "middle_aged",
+          "use_case": "narrative_story",
+          "gender": "male",
+          "accent": "taiwan mandarin",
+          "descriptive": "confident",
+          "language": "zh",
+          "locale": "cmn-TW"
+        }
+      },
+      "customer|여 20대": {
+        "voice_id": "9lHjugDhwqoxA5MhX0az",
+        "name": "Anna Su - Casual, Friendly, Inviting, Podcast-style ",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "accent": "taiwan mandarin",
+          "language": "zh",
+          "descriptive": "casual",
+          "gender": "female",
+          "age": "young",
+          "use_case": "social_media"
+        },
+        "source_description": "Anna Su - Casual & Friendly - A youthful and bright Chinese female voice with a soft, friendly tone — warm, conversational, and effortlessly engaging, like a friend catching up with you over coffee.",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "customer|여 30대": {
+        "voice_id": "gW5C0LCj8As1GhC2w8rt",
+        "name": "FangYi - Warm Taiwanese Mandarin",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "female",
+          "age": "young"
+        },
+        "source_description": "A warm, clear Taiwanese Mandarin female voice with a natural, conversational delivery. Approachable and articulate, well-suited to podcasts, educational content, explainers, and professional presentations.",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=young; exact 여 30대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.783405+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:52.583873+00:00",
+        "account_labels": {
+          "use_case": "informative_educational",
+          "age": "young",
+          "language": "zh",
+          "descriptive": "calm",
+          "gender": "female",
+          "accent": "taiwan mandarin",
+          "locale": "cmn-TW"
+        }
+      },
+      "customer|여 40대": {
+        "voice_id": "MNwNcuqILoUHnUG7B9kO",
+        "name": "Jadestone - Podcast & Storytelling",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "female",
+          "age": "middle_aged"
+        },
+        "source_description": "Ideal for social media or storytelling",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=middle_aged; exact 여 40대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.800477+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:57.473031+00:00",
+        "account_labels": {
+          "gender": "female",
+          "accent": "taiwan mandarin",
+          "descriptive": "confident",
+          "use_case": "narrative_story",
+          "age": "middle_aged",
+          "language": "zh",
+          "locale": "cmn-TW"
+        }
+      },
+      "customer|여 50대": {
+        "voice_id": "0Aj540a9UWvQPWdx9Zq4",
+        "name": "Jane - Low, Calm and Slow",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "female",
+          "age": "middle_aged"
+        },
+        "source_description": "A woman with very low and calm voice in Taiwanese accent",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=middle_aged; exact 여 50대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.794869+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:59.862825+00:00",
+        "account_labels": {
+          "language": "zh",
+          "gender": "female",
+          "descriptive": "calm",
+          "use_case": "conversational",
+          "accent": "taiwan mandarin",
+          "age": "middle_aged",
+          "locale": "cmn-TW"
+        }
+      },
+      "staff|남 20대": {
+        "voice_id": "4aW8bNY2tSD8eaHmuXZ0",
+        "name": "Chen - 23 years old Male",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "male",
+          "age": "young"
+        },
+        "source_description": "Refreshing Taiwan Mandarin. Former band Vocal and Professional Voice Trainer.",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 직원 안내/설명에 적합한 명료하고 따뜻한 톤. 실제 청취 미실시.",
+        "age_match": "provider_name_decade_specific: 23 years old",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.253533+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:09.421917+00:00",
+        "account_labels": {
+          "descriptive": "crisp",
+          "accent": "taiwan mandarin",
+          "use_case": "conversational",
+          "gender": "male",
+          "language": "zh",
+          "age": "young",
+          "locale": "cmn-TW"
+        }
+      },
+      "staff|남 30대": {
+        "voice_id": "4q80HWg4sv4KIbB7wCZy",
+        "name": "Haku - 自然台灣男聲 | 短影音敘事與解說",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "gender": "male",
+          "language": "zh",
+          "accent": "zh-taiwan-mandarin",
+          "age": "young"
+        },
+        "source_description": "Authentic, natural Taiwanese Mandarin male voice with effortless English code-switching—zero robotic \"announcer\" stiffness. Crisp, warm, and authoritative tone tailored for high-retention storytelling.\r\n\r\nIdeal for: Tech reviews, luxury product commercials, YouTube documentaries, Reels/Shorts hooks, and e-learning. Recorded in a treated studio environment for crystal-clear, low-noise output.\r\n\r\n道地自然台灣口音男聲，中英夾雜流暢不生硬、無傳統播音腔。音色沉穩具說服力，專為高完播率短影音（Reels/Shorts）、科技開箱、商業產品廣告與知識型 YouTube 頻道打造。",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 40대": {
+        "voice_id": "3lnSnWOd6fpdWoeJzwNj",
+        "name": "Joy",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "language": "zh",
+          "accent": "zh-taiwan-mandarin",
+          "age": "middle-aged",
+          "gender": "male"
+        },
+        "source_description": "Mid-Age Man, Clear ,Friendly",
+        "fine_tuning_v4": null,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 50대": {
+        "voice_id": "kBM4yvnp8V7xqpQOsVaF",
+        "name": "Chih Wei - Taiwanese Explainer & Host",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "male",
+          "age": "middle_aged"
+        },
+        "source_description": "Natural, articulate Taiwanese Mandarin male voice with a warm, trustworthy tone and steady pacing. Sounds like an experienced host explaining complex topics clearly without sounding robotic. Ideal for: explainers, finance & tech, e-learning, corporate training, podcasts, audiobooks, and conversational AI agents. ",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 직원 안내/설명에 적합한 명료하고 따뜻한 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=middle_aged; exact 남 50대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.251863+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:14.233917+00:00",
+        "account_labels": {
+          "accent": "taiwan mandarin",
+          "use_case": "informative_educational",
+          "gender": "male",
+          "age": "middle_aged",
+          "language": "zh",
+          "descriptive": "calm",
+          "locale": "cmn-TW"
+        }
+      },
+      "staff|여 20대": {
+        "voice_id": "GtmTpQCao3r0Mlh20d92",
+        "name": "Kate - Clear & Warm Taiwan Mandarin",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "female",
+          "age": "young"
+        },
+        "source_description": "A warm, clear young female voice with a natural Taiwanese Mandarin accent. Friendly and easy to follow, great for educational videos, online courses, explainers and e-learning. Handles mixed Chinese-English terms smoothly.",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 직원 안내/설명에 적합한 명료하고 따뜻한 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=young; exact 여 20대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.262643+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:18.166803+00:00",
+        "account_labels": {
+          "language": "zh",
+          "descriptive": "calm",
+          "age": "young",
+          "gender": "female",
+          "accent": "taiwan mandarin",
+          "use_case": "informative_educational",
+          "locale": "cmn-TW"
+        }
+      },
+      "staff|여 30대": {
+        "voice_id": "1AKkSX7KMPHIWuz76m0n",
+        "name": "Tiffy - Taiwanese Bilingual Narrator",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "female",
+          "age": "young"
+        },
+        "source_description": "Professional Taiwanese female voice with crystal-clear Mandarin and natural, fluent English. Warm, confident, and highly engaging — perfect for Shorts, educational tutorials, AI automation content, e-learning courses, podcasts, and faceless creator videos. Ideal for bilingual projects and Asian market content.",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 직원 안내/설명에 적합한 명료하고 따뜻한 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=young; exact 여 30대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.272735+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:21.468583+00:00",
+        "account_labels": {
+          "language": "zh",
+          "gender": "female",
+          "descriptive": "confident",
+          "use_case": "informative_educational",
+          "accent": "taiwan mandarin",
+          "age": "young",
+          "locale": "cmn-TW"
+        }
+      },
+      "staff|여 40대": {
+        "voice_id": "Z8Aisvg1z70p27kGvkZZ",
+        "name": "Ling - Steady, Calm and Grounded",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "female",
+          "age": "middle_aged"
+        },
+        "source_description": "Ling is a grounded and steady female voice from Taiwan, known for her calm tone, natural pacing, and emotional depth. Her voice carries a quiet strength—warm, reassuring, and full of clarity—making it ideal for educational content, guided narration, personal development, and reflective storytelling. With a gentle but firm delivery, Ling invites listeners to slow down, stay present, and absorb each message with trust and ease.",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 직원 안내/설명에 적합한 명료하고 따뜻한 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=middle_aged; exact 여 40대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.263476+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:26.190578+00:00",
+        "account_labels": {
+          "use_case": "informative_educational",
+          "age": "middle_aged",
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "female",
+          "descriptive": "calm",
+          "locale": "cmn-TW"
+        }
+      },
+      "staff|여 50대": {
+        "voice_id": "5ypmms5LDLZQ1fRMo16H",
+        "name": "Jui - Calm, Warm & Pleasing ",
+        "source_labels": {
+          "language": "zh",
+          "accent": "taiwan mandarin",
+          "gender": "female",
+          "age": "middle_aged"
+        },
+        "source_description": "Clear, calm, and Comforting.",
+        "selection_reason": "제공자 목록의 대만 보통화 억양·성별을 확인. 직원 안내/설명에 적합한 명료하고 따뜻한 톤. 실제 청취 미실시.",
+        "age_match": "approximate/WARN: provider age=middle_aged; exact 여 50대 decade not verified",
+        "voice_credit_rate": 1.0,
+        "available": true,
+        "metadata_checked_at": "2026-12-09T05:16:06.520543+00:00",
+        "model_compatibility": "must verify model access/fine-tuning at account add; no paid test performed",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:24:29.487357+00:00",
+        "account_labels": {
+          "use_case": "narrative_story",
+          "age": "middle_aged",
+          "descriptive": "crisp",
+          "language": "zh",
+          "gender": "female",
+          "accent": "taiwan mandarin",
+          "locale": "cmn-TW"
+        }
+      }
+    },
+    "yue": {
+      "customer|남 20대": {
+        "voice_id": "SPRXwABrRtJGzRFBpO1H",
+        "name": "CY - Calm & Friendly",
+        "source_labels": {
+          "language": "yue",
+          "accent": "standard",
+          "gender": "male",
+          "age": "young"
+        },
+        "source_description": "Young calm male Hong kong speaker, good for conversation, narration use.",
+        "source_verified_languages": [
+          {
+            "language": "yue",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_eval",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_exp",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_hq",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "standard",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=young; requested 남 20대; exact decade not verified",
+        "available": true,
+        "availability_note": "ElevenLabs HTTP 400; response body omitted",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529739+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:02.972275+00:00",
+        "account_labels": {
+          "use_case": "conversational",
+          "accent": "standard",
+          "gender": "male",
+          "descriptive": "casual",
+          "age": "young",
+          "language": "yue"
+        }
+      },
+      "customer|남 30대": {
+        "voice_id": "pu1tF8vhX5qEx1v7a6UV",
+        "name": "Suuny Su - Energetic & Slightly Husky",
+        "source_labels": {
+          "language": "zh",
+          "accent": "hong kong cantonese",
+          "gender": "male",
+          "age": "young"
+        },
+        "source_description": "A youthful and energetic Cantonese male voice in his early 30s, with a slightly husky and textured tone. Natural, warm, lively, and conversational, with an authentic Hong Kong Cantonese accent. Clear and expressive without sounding overly polished, making it great for commercials, narration, podcasts, storytelling, dialogue, and everyday conversational content.",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_multilingual_v2",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_turbo_v2_5",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v2_5_flash",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_flash_v2_5",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_eval",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_hq",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_turbo",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "provider explicitly states early 30s",
+        "available": true,
+        "availability_note": "ElevenLabs HTTP 400; response body omitted",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529762+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:06.285153+00:00",
+        "account_labels": {
+          "age": "young",
+          "language": "zh",
+          "gender": "male",
+          "accent": "hong kong cantonese",
+          "use_case": "narrative_story",
+          "descriptive": "neutral"
+        }
+      },
+      "customer|남 40대": {
+        "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+        "name": "Lucky Chan - Warm & Calm Customer Care",
+        "source_labels": {
+          "language": "zh",
+          "accent": "hong kong cantonese",
+          "gender": "male",
+          "age": "middle_aged"
+        },
+        "source_description": "Lucky Chan delivers a professional, warm, and reassuring tone that feels respectful and easy to trust. His calm delivery helps customers feel heard and supported during service interactions. Ideal for customer care, IVR systems, inbound support calls, onboarding assistance, and helpdesk communication. Well-suited for telecom, banking, e-commerce, healthcare, SaaS platforms, and service-driven brands across calls, apps, and customer support systems.\r\n",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_turbo_v2_5",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v2_5_flash",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_flash_v2_5",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_multilingual_v2",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_eval",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_hq",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_turbo",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=middle_aged; requested 남 40대; exact decade not verified",
+        "available": true,
+        "availability_note": "ElevenLabs HTTP 400; response body omitted",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529774+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:10.743135+00:00",
+        "account_labels": {
+          "gender": "male",
+          "age": "middle_aged",
+          "descriptive": "pleasant",
+          "language": "zh",
+          "use_case": "conversational",
+          "accent": "hong kong cantonese"
+        }
+      },
+      "customer|남 50대": {
+        "voice_id": "8aHKOFwU7r5OMcvyX2He",
+        "name": "Yu Sir - Informative",
+        "source_labels": {
+          "language": "zh",
+          "accent": "hong kong cantonese",
+          "gender": "male",
+          "age": "middle_aged"
+        },
+        "source_description": "A professional, articulate speaking style with a confident, analytical, and authoritative tone. Clear and informative, ideal for stock market analysis and financial commentary.",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_eval",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_hq",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_turbo",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_multilingual_v2",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_multilingual_v2_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_turbo_v2_5",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_flash_v2_5",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_flash_v2_5_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_turbo_v2_5_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v2_5_flash",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_multilingual_sts_v2",
+            "accent": "hong kong cantonese",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=middle_aged; requested 남 50대; exact decade not verified",
+        "available": true,
+        "availability_note": "ElevenLabs HTTP 400; response body omitted",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529786+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:14.851686+00:00",
+        "account_labels": {
+          "accent": "hong kong cantonese",
+          "use_case": "informative_educational",
+          "gender": "male",
+          "descriptive": "confident",
+          "language": "zh",
+          "age": "middle_aged"
+        }
+      },
+      "customer|여 20대": {
+        "voice_id": "eVQGYWLFAYLvlBbvSyCs",
+        "name": "Lotus J",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "accent": "yue-standard",
+          "age": "young",
+          "gender": "female",
+          "language": "yue"
+        },
+        "source_description": "Calm & Storytelling",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "customer|여 30대": {
+        "voice_id": "eVQGYWLFAYLvlBbvSyCs",
+        "name": "Lotus J - Storyteller",
+        "source_labels": {
+          "language": "yue",
+          "accent": "standard",
+          "gender": "female",
+          "age": "young"
+        },
+        "source_description": "Calm & Storytelling.",
+        "source_verified_languages": [
+          {
+            "language": "yue",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_eval",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_exp",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_hq",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "standard",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=young; requested 여 30대; exact decade not verified",
+        "available": true,
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529796+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:15.140370+00:00",
+        "account_labels": {
+          "accent": "standard",
+          "language": "yue",
+          "descriptive": "calm",
+          "gender": "female",
+          "age": "young",
+          "use_case": "narrative_story"
+        }
+      },
+      "customer|여 40대": {
+        "voice_id": "xDISamJf8LV5rG5A2te1",
+        "name": "Aki | Deep & Suspenseful",
+        "source_labels": {
+          "language": "zh",
+          "accent": "hong kong cantonese",
+          "gender": "female",
+          "age": "middle_aged"
+        },
+        "source_description": "A unique, deep female voice built for suspense.\nVibe: Mature, dark, slightly snarky/sassy, and highly engaging.\nSpecialty: Masters rhetorical questions and dramatic pauses.\nBest for: True Crime podcasts, thriller audiobooks, and edgy documentary narrations.",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_turbo_v2_5",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v2_5_flash",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_flash_v2_5",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_multilingual_v2",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_eval",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_hq",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_turbo",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=middle_aged; requested 여 40대; exact decade not verified",
+        "available": true,
+        "availability_note": "ElevenLabs HTTP 400; response body omitted",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529806+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:18.934209+00:00",
+        "account_labels": {
+          "accent": "hong kong cantonese",
+          "gender": "female",
+          "use_case": "characters_animation",
+          "descriptive": "deep",
+          "age": "middle_aged",
+          "language": "zh"
+        }
+      },
+      "customer|여 50대": {
+        "voice_id": "xDISamJf8LV5rG5A2te1",
+        "name": "Aki | Deep & Suspenseful",
+        "source_labels": {
+          "language": "zh",
+          "accent": "hong kong cantonese",
+          "gender": "female",
+          "age": "middle_aged"
+        },
+        "source_description": "A unique, deep female voice built for suspense.\nVibe: Mature, dark, slightly snarky/sassy, and highly engaging.\nSpecialty: Masters rhetorical questions and dramatic pauses.\nBest for: True Crime podcasts, thriller audiobooks, and edgy documentary narrations.",
+        "source_verified_languages": [
+          {
+            "language": "zh",
+            "model_id": "eleven_turbo_v2_5",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v2_5_flash",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_flash_v2_5",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_multilingual_v2",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_eval",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_hq",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_turbo",
+            "accent": "hong kong cantonese",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "hong kong cantonese",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=middle_aged; requested 여 50대; exact decade not verified",
+        "available": true,
+        "availability_note": "ElevenLabs HTTP 400; response body omitted",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529816+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:19.190624+00:00",
+        "account_labels": {
+          "accent": "hong kong cantonese",
+          "gender": "female",
+          "use_case": "characters_animation",
+          "descriptive": "deep",
+          "age": "middle_aged",
+          "language": "zh"
+        }
+      },
+      "staff|남 20대": {
+        "voice_id": "QNw2aG63CKdVZC6Tafu1",
+        "name": "Chester - Dynamic & Engaged",
+        "source_labels": {
+          "language": "yue",
+          "accent": "standard",
+          "gender": "male",
+          "age": "young"
+        },
+        "source_description": "A warm Hong Kong voice with a clear mid-low register, an unhurried rhythm, and a touch of dry wit. He can make a thesis click, then bring the same curiosity to a story about a Berlin dance floor or the small details that make a room feel like home. Clear and precise when an idea gets complicated, animated when something catches his imagination.",
+        "source_verified_languages": [
+          {
+            "language": "yue",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_eval",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_exp",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_hq",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "standard",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=young; requested 남 20대; exact decade not verified",
+        "available": true,
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529822+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:19.447370+00:00",
+        "account_labels": {
+          "use_case": "conversational",
+          "descriptive": "casual",
+          "language": "yue",
+          "accent": "standard",
+          "gender": "male",
+          "age": "young"
+        }
+      },
+      "staff|남 30대": {
+        "voice_id": "QNw2aG63CKdVZC6Tafu1",
+        "name": "Chester - Dynamic & Engaged",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "gender": "male",
+          "language": "yue",
+          "accent": "yue-standard",
+          "age": "young"
+        },
+        "source_description": "帶有香港語感的年輕男聲，音色溫暖聲線沉穩，語速從容，偶爾流露一點淡淡的幽默。他能把複雜的市場觀點講得清楚，也能帶著同一份好奇，聊起柏林舞池裡的一個夜晚，或是房間裡一盞讓人想多待一會兒的燈。談到抽象的概念時，咬字清晰，停頓恰到好處；說到真正感興趣的事，語調自然亮起來。聽起來就像坐在你對面，聊得正起勁的人。A warm Hong Kong voice with a clear mid-low register, an unhurried rhythm, and a touch of dry wit. He can make a thesis click, then bring the same curiosity to a story about a Berlin dance floor or the small details that make a room feel like home. Clear and precise when an idea gets complicated, animated when something catches his imagination.",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 40대": {
+        "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+        "name": "Conrad - 香港青年/中年廣東話廣播聲音 Friendly & Chill",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "language": "yue",
+          "accent": "yue-standard"
+        },
+        "source_description": "輕鬆平穩，節奏悠閒，略微感性，咬字清晰",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 50대": {
+        "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+        "name": "Conrad - Friendly & Chill",
+        "source_labels": {
+          "language": "yue",
+          "accent": "standard",
+          "gender": "male",
+          "age": "middle_aged"
+        },
+        "source_description": "Relaxed and steady, with a leisurely pace, a touch of sentiment, and clear articulation.\n",
+        "source_verified_languages": [
+          {
+            "language": "yue",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_eval",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_exp",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_hq",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "zh",
+            "model_id": "eleven_flash_v2_5",
+            "accent": "zh-singapore-cantonese",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=middle_aged; requested 남 50대; exact decade not verified",
+        "available": true,
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529832+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:19.721694+00:00",
+        "account_labels": {
+          "accent": "standard",
+          "age": "middle_aged",
+          "gender": "male",
+          "use_case": "social_media",
+          "descriptive": "casual",
+          "language": "yue"
+        }
+      },
+      "staff|여 20대": {
+        "voice_id": "pyCpQJNpFBywhVAwOzn6",
+        "name": "Cathy - Natural Hong Kong Cantonese",
+        "source_labels": {
+          "language": "yue",
+          "accent": "standard",
+          "gender": "female",
+          "age": "young"
+        },
+        "source_description": "Warm, natural and expressive Hong Kong Cantonese female voice with a conversational tone and clear articulation. Friendly, confident and authentic, ideal for podcasts, storytelling, educational narration, lifestyle videos and brand content.",
+        "source_verified_languages": [
+          {
+            "language": "yue",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_eval",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_exp",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_hq",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "standard",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=young; requested 여 20대; exact decade not verified",
+        "available": true,
+        "availability_note": "ElevenLabs HTTP 400; response body omitted",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529838+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:22.649332+00:00",
+        "account_labels": {
+          "descriptive": "neutral",
+          "accent": "standard",
+          "use_case": "narrative_story",
+          "gender": "female",
+          "age": "young",
+          "language": "yue"
+        }
+      },
+      "staff|여 30대": {
+        "voice_id": "pyCpQJNpFBywhVAwOzn6",
+        "name": "Cathy - Natural Hong Kong Cantonese",
+        "source_labels": {
+          "language": "yue",
+          "accent": "standard",
+          "gender": "female",
+          "age": "young"
+        },
+        "source_description": "Warm, natural and expressive Hong Kong Cantonese female voice with a conversational tone and clear articulation. Friendly, confident and authentic, ideal for podcasts, storytelling, educational narration, lifestyle videos and brand content.",
+        "source_verified_languages": [
+          {
+            "language": "yue",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_eval",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_exp",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_hq",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "standard",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=young; requested 여 30대; exact decade not verified",
+        "available": true,
+        "availability_note": "ElevenLabs HTTP 400; response body omitted",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529844+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:22.904137+00:00",
+        "account_labels": {
+          "descriptive": "neutral",
+          "accent": "standard",
+          "use_case": "narrative_story",
+          "gender": "female",
+          "age": "young",
+          "language": "yue"
+        }
+      },
+      "staff|여 40대": {
+        "voice_id": "zkYOlpu35Uz1kmuazAAC",
+        "name": "Stardust - Bright & Crisp Cantonese",
+        "source_labels": {
+          "language": "yue",
+          "accent": "standard",
+          "gender": "female",
+          "age": "middle_aged"
+        },
+        "source_description": "A bright, crisp Hong Kong Cantonese voice with a slightly airy tone and clear articulation. Brisk, confident delivery with well-placed pauses that make each point easy to follow. A natural fit for narrators and short explainers.",
+        "source_verified_languages": [
+          {
+            "language": "yue",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_eval",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_exp",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_hq",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "standard",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=middle_aged; requested 여 40대; exact decade not verified",
+        "available": true,
+        "availability_note": "ElevenLabs HTTP 400; response body omitted",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529850+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:25.179967+00:00",
+        "account_labels": {
+          "descriptive": "confident",
+          "language": "yue",
+          "use_case": "narrative_story",
+          "age": "middle_aged",
+          "gender": "female",
+          "accent": "standard"
+        }
+      },
+      "staff|여 50대": {
+        "voice_id": "zkYOlpu35Uz1kmuazAAC",
+        "name": "Stardust - Bright & Crisp Cantonese",
+        "source_labels": {
+          "language": "yue",
+          "accent": "standard",
+          "gender": "female",
+          "age": "middle_aged"
+        },
+        "source_description": "A bright, crisp Hong Kong Cantonese voice with a slightly airy tone and clear articulation. Brisk, confident delivery with well-placed pauses that make each point easy to follow. A natural fit for narrators and short explainers.",
+        "source_verified_languages": [
+          {
+            "language": "yue",
+            "model_id": "eleven_v4",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_eval",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_exp",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_hq",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_post_trained",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo",
+            "accent": "standard",
+            "locale": null
+          },
+          {
+            "language": "yue",
+            "model_id": "eleven_v4_turbo_exp",
+            "accent": "standard",
+            "locale": null
+          }
+        ],
+        "selection_reason": "실제 yue 또는 legacy zh/hong kong cantonese 카탈로그와 제공자 설명을 대조한 홍콩 광둥어 배역. 직원/고객 ID를 분리하고 같은 역할 안에서 부족한 유사 나이대는 재사용한다. 정확한 decade 또는 청감은 보장하지 않는다.",
+        "age_match": "approximate/WARN: provider age=middle_aged; requested 여 50대; exact decade not verified",
+        "available": true,
+        "availability_note": "ElevenLabs HTTP 400; response body omitted",
+        "voice_credit_rate": 1.0,
+        "metadata_checked_at": "2026-12-09T05:19:07.529856+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:25.435168+00:00",
+        "account_labels": {
+          "descriptive": "confident",
+          "language": "yue",
+          "use_case": "narrative_story",
+          "age": "middle_aged",
+          "gender": "female",
+          "accent": "standard"
+        }
+      }
+    },
+    "ja": {
+      "customer|남 20대": {
+        "voice_id": "GKDaBI8TKSBJVhsCLD6n",
+        "name": "Asahi - Japanese male",
+        "source_labels": {
+          "use_case": "conversational",
+          "gender": "male",
+          "language": "ja",
+          "accent": "standard",
+          "age": "young",
+          "descriptive": "calm"
+        },
+        "source_description": "Asahi - Japanese male - Young male Japanese voice with a calm tone. Suitable for conversations.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "age_match": "approximate: provider age=young only; exact decade not verified",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:25.704503+00:00",
+        "account_labels": {
+          "use_case": "conversational",
+          "gender": "male",
+          "language": "ja",
+          "accent": "standard",
+          "age": "young",
+          "descriptive": "calm"
+        }
+      },
+      "customer|남 30대": {
+        "voice_id": "Sr9wtsKlCwxkw2g6rTNe",
+        "name": "Haru - Gentle & Natural Japanese Male",
+        "source_labels": {
+          "language": "ja",
+          "accent": "ja-standard",
+          "age": "middle-aged",
+          "gender": "male"
+        },
+        "source_description": "Haru is a warm, gentle, grounded Japanese male voice in his 30s. Approachable and easygoing, he's ideal for realistic AI dramas, everyday conversations, romance, late-night monologues, and calm storytelling. Supports both casual (\"ore\") and soft polite (\"boku\") Japanese. No anime exaggeration—just an authentic, natural voice.【日本語】30代後半〜40代の自然体で優しい日本人男性ボイス「Haru」。威圧感のないフラットな空気感で、AIドラマ・日常会話・恋愛・深夜の独白・落ち着いた語りに最適。「僕」の砕けた敬語から「俺」のタメ口まで、作り込みすぎないリアルな人間の温度感を表現します。",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "age_match": "provider_description_range_30s_to_40s; 30s assignment approximate",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:25:29.810529+00:00",
+        "account_labels": {
+          "age": "middle_aged",
+          "descriptive": "calm",
+          "gender": "male",
+          "accent": "standard",
+          "language": "ja",
+          "use_case": "conversational",
+          "locale": "ja-JP"
+        }
+      },
+      "customer|남 40대": {
+        "voice_id": "eDtW6SxNZjZKTqgKKd4C",
+        "name": "Kai -For narration and presentations",
+        "source_labels": {
+          "language": "ja",
+          "age": "middle-aged",
+          "accent": "ja-standard",
+          "gender": "male"
+        },
+        "source_description": "少し高めのトーンで良く通る声が特徴の日本人男性。ナレーションやプレゼンテーションの解説向け。ラジオ番組にもおすすめ。",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "age_match": "approximate: provider age=middle-aged only; exact decade not verified",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:03.811714+00:00",
+        "account_labels": {
+          "use_case": "narrative_story",
+          "descriptive": "calm",
+          "gender": "male",
+          "accent": "standard",
+          "language": "ja",
+          "age": "middle_aged",
+          "locale": "ja-JP"
+        }
+      },
+      "customer|남 50대": {
+        "voice_id": "XTgQjnpd8XhnncDb2jzd",
+        "name": "Joh - Calm Japanese Male Narration",
+        "source_labels": {
+          "gender": "male",
+          "age": "middle-aged",
+          "language": "ja",
+          "accent": "ja-kanto"
+        },
+        "source_description": "Calm and natural Japanese male narration voice in his 50s, cloned from real online course lectures. Clear, steady delivery that stays easy on the ears over long listening — well suited to e-learning, tutorials, audiobooks, explainer videos and training materials in Japanese.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "age_match": "provider_description_decade_specific",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:07.834623+00:00",
+        "account_labels": {
+          "accent": "kanto",
+          "age": "middle_aged",
+          "language": "ja",
+          "descriptive": "calm",
+          "gender": "male",
+          "use_case": "narrative_story",
+          "locale": "ja-JP"
+        }
+      },
+      "customer|여 20대": {
+        "voice_id": "RBnMinrYKeccY3vaUxlZ",
+        "name": "Sakura Suzuki",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "use_case": "conversational",
+          "language": "ja",
+          "descriptive": "calm",
+          "gender": "female",
+          "accent": "standard",
+          "age": "young"
+        },
+        "source_description": "Sakura Suzuki - Young Japanese female voice. Works well for podcasts.",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 2.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "customer|여 30대": {
+        "voice_id": "wM86Ix3LyzfKQdu5I09U",
+        "name": "Kyon - Calm Japanese Narration",
+        "source_labels": {
+          "accent": "ja-standard",
+          "age": "middle-aged",
+          "gender": "female",
+          "language": "ja"
+        },
+        "source_description": "Calm, mature Japanese female voice with a soft, warm tone. Ideal for narration, audiobooks, e-learning, corporate videos, documentaries, YouTube explainers, and meditation or relaxation content. Clear standard Japanese (Tokyo dialect) with natural pacing and gentle emotional range, from quiet storytelling to heartfelt gratitude.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "age_match": "approximate: provider age=middle-aged only; exact decade not verified",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:12.469452+00:00",
+        "account_labels": {
+          "accent": "standard",
+          "descriptive": "calm",
+          "gender": "female",
+          "language": "ja",
+          "age": "middle_aged",
+          "use_case": "narrative_story",
+          "locale": "ja-JP"
+        }
+      },
+      "customer|여 40대": {
+        "voice_id": "I3QsmdPk8xjR5aLpqCKN",
+        "name": "otomimi（オトミミ）",
+        "source_labels": {
+          "gender": "female",
+          "accent": "ja-standard",
+          "language": "ja",
+          "age": "middle-aged"
+        },
+        "source_description": "calm&friendly, japanese female voice.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "age_match": "approximate: provider age=middle-aged only; exact decade not verified",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:16.874189+00:00",
+        "account_labels": {
+          "descriptive": "chill",
+          "accent": "standard",
+          "language": "ja",
+          "gender": "female",
+          "age": "middle_aged",
+          "use_case": "narrative_story",
+          "locale": "ja-JP"
+        }
+      },
+      "customer|여 50대": {
+        "voice_id": "Mk2qrdYd4NGqn3AdOEbL",
+        "name": "Chisa",
+        "source_labels": {
+          "gender": "female",
+          "language": "ja",
+          "accent": "ja-kanto",
+          "age": "middle-aged"
+        },
+        "source_description": "落ち着いた中年女性の優しい声です。",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "age_match": "approximate: provider age=middle-aged only; exact decade not verified",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:20.825874+00:00",
+        "account_labels": {
+          "accent": "kanto",
+          "language": "ja",
+          "age": "middle_aged",
+          "use_case": "narrative_story",
+          "descriptive": "calm",
+          "gender": "female",
+          "locale": "ja-JP"
+        }
+      },
+      "staff|남 20대": {
+        "voice_id": "BHOPEJD64Om0OrY6Rglb",
+        "name": "Tomoya – Calm, Clear, Trustworthy",
+        "source_labels": {
+          "age": "young",
+          "use_case": "informative_educational",
+          "descriptive": "calm",
+          "language": "ja",
+          "gender": "male",
+          "accent": "ja-standard"
+        },
+        "source_description": "Calm and clear Japanese male narration in his late 20s. Steady, trustworthy delivery suited to explainer videos, e-learning, business presentations, product guides and documentary-style content. Clean studio recording, natural pacing, precise pronunciation of numbers and proper nouns.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "age_match": "provider_description_decade_specific",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:25.013562+00:00",
+        "account_labels": {
+          "language": "ja",
+          "descriptive": "calm",
+          "use_case": "informative_educational",
+          "accent": "standard",
+          "age": "young",
+          "gender": "male",
+          "locale": "ja-JP"
+        }
+      },
+      "staff|남 30대": {
+        "voice_id": "9McgrkQIjiZsl8vW6UbC",
+        "name": "Ren - Calm, Natural and Steady",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "gender": "male",
+          "language": "ja",
+          "age": "middle_aged",
+          "use_case": "narrative_story"
+        },
+        "source_description": "A calm, natural Japanese male voice in his 30s with a steady, conversational tone. Recorded from over 90 minutes of real speech, including narration, storytelling and everyday conversation. Perfect for YouTube narration, explainer videos, audiobooks, e-learning and calm storytelling in Japanese.",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 40대": {
+        "voice_id": "CI9pmVpFzzrp2bz1VYXO",
+        "name": "Sho - Calm & Warm Japanese Narrator",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "accent": "ja-standard",
+          "language": "ja",
+          "gender": "male",
+          "age": "middle-aged"
+        },
+        "source_description": "A calm, warm Japanese male voice in his 40s with a natural, conversational delivery. Clear standard Japanese, ideal for narration, explainer videos, e-learning, podcasts and healthcare or caregiving content. 落ち着いて温かみのある40代男性の日本語ボイス。ナレーション・解説動画・eラーニング・ポッドキャストに。",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 50대": {
+        "voice_id": "nqdhbUEz53YFOY0Wm6ov",
+        "name": "Ichiro(イチロー) - Trustworthy BusinessVoice",
+        "source_labels": {
+          "gender": "male",
+          "age": "middle-aged",
+          "language": "ja",
+          "accent": "ja-standard"
+        },
+        "source_description": "Calm, warm and trustworthy Japanese male voice. Clear standard Japanese with a steady, relaxed pace and natural intonation. Best for: narration, audiobooks, educational videos, e-learning, corporate presentations, documentaries, podcasts and explainer videos. Male, 50s. 落ち着きがあり、温かく信頼感のある標準語の男性の声です。ゆったりとした安定したペースで、自然な抑揚で読み上げます。ナレーション、オーディオブック、教育動画、eラーニング、企業のプレゼン、ドキュメンタリー、ポッドキャスト、解説動画に。",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "age_match": "provider_description_decade_specific",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:29.500377+00:00",
+        "account_labels": {
+          "descriptive": "calm",
+          "accent": "standard",
+          "gender": "male",
+          "use_case": "narrative_story",
+          "age": "middle_aged",
+          "language": "ja",
+          "locale": "ja-JP"
+        }
+      },
+      "staff|여 20대": {
+        "voice_id": "KH7zORgsew475JdF9jsK",
+        "name": "Hana - Warm, Clear and polite",
+        "source_labels": {
+          "age": "young",
+          "gender": "female",
+          "accent": "ja-standard",
+          "language": "ja"
+        },
+        "source_description": "A warm, polite Japanese female voice from a native speaker. Clear and easy to follow, with a gentle, reassuring tone. Ideal for tutorials, step-by-step guides, e-learning, and product explanations",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "age_match": "approximate: provider age=young only; exact decade not verified",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:34.173952+00:00",
+        "account_labels": {
+          "accent": "standard",
+          "use_case": "narrative_story",
+          "descriptive": "pleasant",
+          "age": "young",
+          "language": "ja",
+          "gender": "female",
+          "locale": "ja-JP"
+        }
+      },
+      "staff|여 30대": {
+        "voice_id": "1zDn39fNfsYODLsGC75y",
+        "name": "Popo - Professional Calm Japanese Female Voice",
+        "source_labels": {
+          "age": "middle-aged",
+          "accent": "ja-kanto",
+          "language": "ja",
+          "gender": "female"
+        },
+        "source_description": "Professional Native Japanese female voice actress and narrator in her early 30s. Characterized by a calm, friendly, and exceptionally clear voice. Perfect for YouTube commentary, business marketing videos, e-learning modules, and audiobooks.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "age_match": "provider_description_decade_specific",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:36.890483+00:00",
+        "account_labels": {
+          "accent": "kanto",
+          "use_case": "conversational",
+          "descriptive": "calm",
+          "gender": "female",
+          "language": "ja",
+          "age": "middle_aged",
+          "locale": "ja-JP"
+        }
+      },
+      "staff|여 40대": {
+        "voice_id": "1BCkQmw9Ax786CBBDyGf",
+        "name": "Akemi - Friendly Japanese Guide",
+        "source_labels": {
+          "gender": "female",
+          "age": "middle-aged",
+          "language": "ja",
+          "accent": "ja-standard"
+        },
+        "source_description": "落ち着いた、少しハスキーな日本語の女性音声。講師の親しみやすい語り口で、初心者向けの講座やアプリの操作ガイド、短い解説動画に。\r\n\r\nA calm, friendly Japanese female voice with a slightly husky tone, suited to beginner tutorials, app walkthroughs, and short explainer videos.explainer videos.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "age_match": "approximate: provider age=middle-aged only; exact decade not verified",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:40.990268+00:00",
+        "account_labels": {
+          "accent": "standard",
+          "language": "ja",
+          "gender": "female",
+          "age": "middle_aged",
+          "use_case": "informative_educational",
+          "descriptive": "calm",
+          "locale": "ja-JP"
+        }
+      },
+      "staff|여 50대": {
+        "voice_id": "ap9zmSxmFHMISXHjqIvs",
+        "name": "Naoko - Composed, Delicate & Literary",
+        "source_labels": {
+          "age": "middle-aged",
+          "accent": "ja-standard",
+          "language": "ja",
+          "gender": "female"
+        },
+        "source_description": "A mature Japanese female voice with a soft mid-range pitch, smooth texture, and gentle resonance. Precise Japanese articulation, slow, measured pacing, and restrained, natural intonation. Calm, composed, and subtly expressive, with thoughtful pauses and a refined literary delivery.",
+        "available": true,
+        "voice_credit_rate": 1.0,
+        "selection_reason": "제공자 metadata의 일본어·성별·표준/관동 억양을 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "age_match": "approximate: provider age=middle-aged only; exact decade not verified",
+        "metadata_checked_at": "2026-12-09T05:16:21.167909+00:00",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata; new audio listening pending",
+        "registered_at": "2026-12-09T05:27:45.192370+00:00",
+        "account_labels": {
+          "accent": "standard",
+          "use_case": "informative_educational",
+          "gender": "female",
+          "age": "middle_aged",
+          "language": "ja",
+          "descriptive": "chill",
+          "locale": "ja-JP"
+        }
+      }
+    },
+    "en": {
+      "customer|남 20대": {
+        "voice_id": "UgBBYS2sOqTuMpoF3BR0",
+        "name": "Mark - Natural Conversations",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "use_case": "conversational",
+          "gender": "male",
+          "language": "en",
+          "accent": "american",
+          "age": "young",
+          "descriptive": "casual"
+        },
+        "source_description": "A casual, young-adult speaking in a natural manner. Perfect for Conversational AI.",
+        "age_match": "approximate: provider age=young only; exact decade not verified",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "UgBBYS2sOqTuMpoF3BR0"
+      },
+      "customer|남 30대": {
+        "voice_id": "0vhQdVwZRUMSggJuflV7",
+        "name": "Michael - Friendly American",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "age": "middle-aged",
+          "gender": "male",
+          "use_case": "conversational",
+          "language": "en",
+          "accent": "american",
+          "descriptive": "casual",
+          "locale": "en-US"
+        },
+        "source_description": "A friendly American voice of a man in his mid-30s.",
+        "age_match": "provider_description_decade_specific",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "0vhQdVwZRUMSggJuflV7"
+      },
+      "customer|남 40대": {
+        "voice_id": "iP95p4xoKVk53GoZ742B",
+        "name": "Chris - Charming, Down-to-Earth",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "age": "middle_aged",
+          "language": "en",
+          "use_case": "conversational",
+          "accent": "american",
+          "descriptive": "casual",
+          "gender": "male"
+        },
+        "source_description": "Natural and real, this down-to-earth voice is great across many use-cases.",
+        "age_match": "approximate: provider age=middle_aged only; exact decade not verified",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1,
+        "fine_tuning_v4": null,
+        "original_library_voice_id": "iP95p4xoKVk53GoZ742B"
+      },
+      "customer|남 50대": {
+        "voice_id": "PRtU1xRJyweXsHty029T",
+        "name": "John",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "accent": "american",
+          "language": "en",
+          "age": "middle_aged",
+          "gender": "male",
+          "use_case": "narrative_story",
+          "descriptive": "upbeat",
+          "locale": "en-US"
+        },
+        "source_description": "Warm, upbeat American male in his late 50s. Approachable and reassuring with a natural, conversational cadence. Great for audiobook narration, e-learning, explainer videos, wellness content, and friendly brand or IVR voiceover.",
+        "age_match": "provider_description_decade_specific",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "PRtU1xRJyweXsHty029T"
+      },
+      "customer|여 20대": {
+        "voice_id": "cgSgspJ2msm6clMCkdW9",
+        "name": "Jessica - Playful, Bright, Warm",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "age": "young",
+          "language": "en",
+          "use_case": "conversational",
+          "accent": "american",
+          "descriptive": "cute",
+          "gender": "female"
+        },
+        "source_description": "Young and popular, this playful American female voice is perfect for trendy content.",
+        "fine_tuning_v4": null,
+        "voice_credit_rate": 1,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "customer|여 30대": {
+        "voice_id": "xYa75LlayhWHCRl1yJSH",
+        "name": "Mid-30s Female, Intimate, Calming, Light Rasp",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "use_case": "conversational",
+          "accent": "american",
+          "gender": "female",
+          "descriptive": "confident",
+          "language": "en",
+          "age": "young",
+          "locale": "en-US"
+        },
+        "source_description": "Intimate, calming, slightly husky. More “quiet confidence” than commanding. Feels authentic, grounded, and a bit vulnerable rather than polished. The tone is warm but slightly airy, with a crisp and clear articulation. Consonants are well-defined, giving the voice a “clean” or “crisp” edge despite its softness.",
+        "age_match": "provider_description_decade_specific",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "xYa75LlayhWHCRl1yJSH"
+      },
+      "customer|여 40대": {
+        "voice_id": "NMbEhOPNJop9OLjdn7UU",
+        "name": "TJ - Calm, Friendly",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "accent": "american",
+          "age": "middle_aged",
+          "language": "en",
+          "descriptive": "casual",
+          "use_case": "conversational",
+          "gender": "female",
+          "locale": "en-US"
+        },
+        "source_description": "40s Conversational, Calm, Friendly Podcast.",
+        "age_match": "provider_description_decade_specific",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "NMbEhOPNJop9OLjdn7UU"
+      },
+      "customer|여 50대": {
+        "voice_id": "wl4qCEBSvGS3CGdqxvLa",
+        "name": "Rike Fischer - Quiet, Calm and Smooth",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "language": "en",
+          "age": "middle_aged",
+          "use_case": "narrative_story",
+          "descriptive": "calm",
+          "gender": "female",
+          "accent": "american",
+          "locale": "en-US"
+        },
+        "source_description": "A female in her 50s with an energetic but calm voice has a vibrant and lively tone that radiates warmth and enthusiasm while maintaining a smooth and steady cadence. Her voice is both engaging and soothing, with a dynamic expressiveness that captivates listeners without overwhelming them. ",
+        "age_match": "provider_description_decade_specific",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 고객 질문에 적합한 자연스러운 대화 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "wl4qCEBSvGS3CGdqxvLa"
+      },
+      "staff|남 20대": {
+        "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+        "name": "Liam - Energetic, Social Media Creator",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "age": "young",
+          "language": "en",
+          "use_case": "social_media",
+          "accent": "american",
+          "descriptive": "confident",
+          "gender": "male"
+        },
+        "source_description": "A young adult with energy and warmth - suitable for reels and shorts.",
+        "age_match": "approximate: provider age=young only; exact decade not verified",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1,
+        "fine_tuning_v4": null,
+        "original_library_voice_id": "TX3LPaxmHKxFdv7VOQHJ"
+      },
+      "staff|남 30대": {
+        "voice_id": "bIHbv24MWmeRgasZH58o",
+        "name": "Will - Relaxed Optimist",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "age": "young",
+          "language": "en",
+          "use_case": "conversational",
+          "accent": "american",
+          "descriptive": "chill",
+          "gender": "male"
+        },
+        "source_description": "Conversational and laid back.",
+        "fine_tuning_v4": null,
+        "voice_credit_rate": 1,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 40대": {
+        "voice_id": "cjVigY5qzO86Huf0OWal",
+        "name": "Eric - Smooth, Trustworthy",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "age": "middle_aged",
+          "language": "en",
+          "use_case": "conversational",
+          "accent": "american",
+          "descriptive": "classy",
+          "gender": "male"
+        },
+        "source_description": "A smooth tenor pitch from a man in his 40s - perfect for agentic use cases.",
+        "fine_tuning_v4": null,
+        "voice_credit_rate": 1,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 50대": {
+        "voice_id": "TN1kP6pZcw9FN1fZzGwC",
+        "name": "Brandon - Warm, Calm American Narrator",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "descriptive": "casual",
+          "gender": "male",
+          "use_case": "informative_educational",
+          "accent": "american",
+          "language": "en",
+          "age": "middle_aged",
+          "locale": "en-US"
+        },
+        "source_description": "A warm, grounded American male voice in his 50s with a calm, trustworthy delivery. Clear and unhurried, well suited to documentary narration, corporate and training videos, explainers, audiobooks and thoughtful long-form storytelling. Recorded by a narrator with decades of experience in film and video production.",
+        "age_match": "provider_description_decade_specific",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "TN1kP6pZcw9FN1fZzGwC"
+      },
+      "staff|여 20대": {
+        "voice_id": "acCWxmzPBgXdHwA63uzP",
+        "name": "Mary - Sweet, Warm, Direct, Neutral American",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "use_case": "informative_educational",
+          "age": "young",
+          "language": "en",
+          "accent": "american",
+          "descriptive": "gentle",
+          "gender": "female"
+        },
+        "source_description": "Nichalia Schwartz - Gentle, Kind, Sweet GenAm - A sweet, gentle young adult, neutral American female voice. Professionally recorded and mastered, and perfect for anything that needs a kind, polite, gentle young lady to narrate. Almost no vocal fry, easy-to-understand pace, clear pronunciation, General American (GenAm). This would be perfect for narrating religious texts, non-fiction, and video narration.",
+        "age_match": "approximate: provider age=young only; exact decade not verified",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "acCWxmzPBgXdHwA63uzP"
+      },
+      "staff|여 30대": {
+        "voice_id": "nDLCa8dgpluumuIvnoS2",
+        "name": "Leslie - Confident & Friendly",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "age": "middle_aged",
+          "accent": "american",
+          "use_case": "conversational",
+          "gender": "female",
+          "language": "en",
+          "descriptive": "confident",
+          "locale": "en-US"
+        },
+        "source_description": "A natural female speaking style reflecting the vocal qualities of a woman in her 30s, with a mature, clear, and relatable tone.",
+        "age_match": "provider_description_decade_specific",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "nDLCa8dgpluumuIvnoS2"
+      },
+      "staff|여 40대": {
+        "voice_id": "KR3F14pDaNmDXXRLUgx3",
+        "name": "Dr Jackie Demko - Conversational",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "gender": "female",
+          "use_case": "conversational",
+          "descriptive": "casual",
+          "age": "middle_aged",
+          "language": "en",
+          "accent": "american",
+          "locale": "en-US"
+        },
+        "source_description": "A  40s American woman with a neutral Midwestern accent and a warm, medium-low / bright pitch. She speaks like a trusted doctor and expert educator: confident, clear, and conversational rather than salesy. Her pacing is measured and deliberate/brisk and energetic, with natural emphasis when she explains why something matters. She sounds caring but direct, like someone who tells you the truth because she's on your side. Studio-quality recording, close mic, no background noise.",
+        "age_match": "provider_description_decade_specific",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "KR3F14pDaNmDXXRLUgx3"
+      },
+      "staff|여 50대": {
+        "voice_id": "zARxM4O2BK7OKMuYBV5T",
+        "name": "Delmecia - Narrator",
+        "verified": true,
+        "verification_scope": "Provider metadata and API availability; listening/ASR not performed",
+        "source_labels": {
+          "accent": "american",
+          "language": "en",
+          "descriptive": "calm",
+          "use_case": "narrative_story",
+          "age": "middle_aged",
+          "gender": "female",
+          "locale": "en-US"
+        },
+        "source_description": "50-year black female, with a husky type voice. educated, professional in the healthcare industry. Soft but powerful leadership voice.",
+        "age_match": "provider_description_decade_specific",
+        "selection_reason": "미국 영어·성별을 제공자 metadata로 확인. 직원 설명에 적합한 차분하고 명료한 톤. 실제 청취는 미실시.",
+        "voice_credit_rate": 1.0,
+        "fine_tuning_v4": "fine_tuned",
+        "original_library_voice_id": "zARxM4O2BK7OKMuYBV5T"
+      }
+    },
+    "th": {
+      "customer|남 20대": {
+        "voice_id": "CX4GZyM0eZ1jqiA0aVDD",
+        "name": "MHEE POOH - Smiley, Warm, Cheeky",
+        "verified": true,
+        "source_labels": {
+          "age": "young",
+          "gender": "male",
+          "accent": "standard",
+          "language": "th",
+          "descriptive": "cute",
+          "use_case": "social_media"
+        },
+        "source_description": "A Thai male voice you can hear smiling. Warm, friendly and a little cheeky, with a soft, relaxed tone that feels like talking to a close friend. Best for vlogs, lifestyle and food content, friendly product reviews, and casual social media storytelling.",
+        "age_match": "approximate: provider age band matches young/middle-aged; exact decade unverified",
+        "selection_reason": "고객 배역용 원어민 태국어 목소리. 남성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 정확한 나이대가 명시되지 않은 경우에는 근사 배정입니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "customer|남 30대": {
+        "voice_id": "A67W0PZx18wQRMcPcMI0",
+        "name": "Dream – Warm Thai Narrator",
+        "verified": true,
+        "source_labels": {
+          "language": "th",
+          "accent": "standard",
+          "gender": "male",
+          "age": "middle_aged",
+          "use_case": "conversational",
+          "descriptive": "calm"
+        },
+        "source_description": "A soft, warm Thai male voice in his mid-30s. Medium pitch, not too deep, with a calm, clear and trustworthy delivery. Natural and easy to listen to. Perfect for storytelling, narration, documentaries, audiobooks, e-learning and friendly advertisements.",
+        "age_match": "explicit mid-30s in provider description",
+        "selection_reason": "고객 배역용 원어민 태국어 목소리. 남성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 정확한 나이대가 명시되지 않은 경우에는 근사 배정입니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "customer|남 40대": {
+        "voice_id": "uI1epevl1X6hqrxEciKt",
+        "name": "Kirin - Natural Thai Male",
+        "verified": true,
+        "source_labels": {
+          "language": "th",
+          "gender": "male",
+          "accent": "standard",
+          "age": "young",
+          "descriptive": "relaxed",
+          "use_case": "conversational"
+        },
+        "source_description": "A natural Thai male voice with a casual, relaxed, and everyday speaking style. Friendly, authentic, and conversational, with a normal speaking pace and no exaggerated emotions or dramatic delivery.\n\nSuitable for casual conversations, videos, social media content, everyday storytelling, and informal narration.\n\nLanguage: Native Thai.",
+        "age_match": "approximate: provider age band matches young/middle-aged; exact decade unverified",
+        "selection_reason": "고객 배역용 원어민 태국어 목소리. 남성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 정확한 나이대가 명시되지 않은 경우에는 근사 배정입니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "customer|남 50대": {
+        "voice_id": "weRAVUYgqjjfUEEu5BsB",
+        "name": "Patinya – Calm Thai Narrator & Explainer",
+        "verified": true,
+        "source_labels": {
+          "accent": "standard",
+          "age": "middle_aged",
+          "gender": "male",
+          "language": "th",
+          "descriptive": "confident",
+          "use_case": "narrative_story"
+        },
+        "source_description": "Confident, warm Thai male voice, middle-aged, with a natural Central Thai accent. Clear, steady and easy to follow, ideal for explainers, documentaries, storytelling, business and finance content, e-learning and audiobooks.",
+        "age_match": "approximate/WARN: provider says middle-aged/mature; no explicit 50s evidence",
+        "selection_reason": "고객 배역용 원어민 태국어 목소리. 남성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 50대는 middle-aged/mature에서 근사 배정하며 청취 검토가 필요합니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "customer|여 20대": {
+        "voice_id": "UjBxWv1V7fV0cO58n675",
+        "name": "Beam - Thai Social Media",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "accent": "th-standard",
+          "language": "th"
+        },
+        "source_description": "Beam is a pretty young Thai woman in her early 20s with a fresh, natural, and engaging Thai voice. Her youthful, expressive, and conversational tone is perfect for TikTok, Instagram Reels, YouTube Shorts, social media ads, product reviews, and AI voiceovers. Her versatile voice also works for storytelling, audiobooks, podcasts, e-learning, educational videos, documentaries, commercials, presentations, character voices, and conversations. Clear, friendly, and relatable.",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "customer|여 30대": {
+        "voice_id": "0DvLL27RgqOF54UAnhGx",
+        "name": "Mira - Natural Young Thai Female",
+        "verified": true,
+        "source_labels": {
+          "accent": "standard",
+          "age": "young",
+          "language": "th",
+          "gender": "female",
+          "descriptive": "neutral",
+          "use_case": "social_media"
+        },
+        "source_description": "A natural young Thai female voice with a friendly, casual, and relaxed speaking style. Her voice has a youthful and approachable tone, with a smooth conversational flow and natural pacing.\r\n\r\nShe sounds like a real young Thai woman having an everyday conversation, without exaggerated sweetness or dramatic delivery.\r\n\r\nIdeal for casual conversations, social media videos, YouTube content, lifestyle storytelling, podcasts, and everyday narration.\r\n\r\nLanguage: Native Thai.",
+        "age_match": "approximate: provider age band matches young/middle-aged; exact decade unverified",
+        "selection_reason": "고객 배역용 원어민 태국어 목소리. 여성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 정확한 나이대가 명시되지 않은 경우에는 근사 배정입니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "customer|여 40대": {
+        "voice_id": "YxiiCYXeYiHk51qIs59P",
+        "name": "Nora – Calm Thai Female",
+        "verified": true,
+        "source_labels": {
+          "age": "middle_aged",
+          "gender": "female",
+          "language": "th",
+          "accent": "standard",
+          "use_case": "narrative_story",
+          "descriptive": "calm"
+        },
+        "source_description": "A warm, calm and gentle Thai female voice with a soft, intimate tone. Speaks slowly and kindly, like a close friend talking to your heart. Perfect for healing self-talk, meditation, affirmations, dharma stories, sleep content and relaxing narration.",
+        "age_match": "approximate: provider age band matches young/middle-aged; exact decade unverified",
+        "selection_reason": "고객 배역용 원어민 태국어 목소리. 여성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 정확한 나이대가 명시되지 않은 경우에는 근사 배정입니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "customer|여 50대": {
+        "voice_id": "vDe1dgDhSZQY1KRKvdd8",
+        "name": "Anotai",
+        "verified": true,
+        "source_labels": {
+          "language": "th",
+          "gender": "female",
+          "age": "middle_aged",
+          "accent": "standard",
+          "use_case": "narrative_story",
+          "descriptive": "crisp"
+        },
+        "source_description": "A voice well-suited for storytelling.\n",
+        "age_match": "approximate/WARN: provider says middle-aged/mature; no explicit 50s evidence",
+        "selection_reason": "고객 배역용 원어민 태국어 목소리. 여성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 50대는 middle-aged/mature에서 근사 배정하며 청취 검토가 필요합니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "staff|남 20대": {
+        "voice_id": "1dbs5kmDt33IDpCyrIck",
+        "name": "Pycarrot - Warm Thai Podcast Host",
+        "verified": true,
+        "source_labels": {
+          "language": "th",
+          "age": "young",
+          "accent": "standard",
+          "gender": "male",
+          "use_case": "conversational",
+          "descriptive": "casual"
+        },
+        "source_description": "Warm, friendly Thai voice with clear diction and a natural conversational pace. Great for podcasts, narration, storytelling, explainers, product reviews and social media clips.",
+        "age_match": "approximate: provider age band matches young/middle-aged; exact decade unverified",
+        "selection_reason": "직원 배역용 원어민 태국어 목소리. 남성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 정확한 나이대가 명시되지 않은 경우에는 근사 배정입니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "staff|남 30대": {
+        "voice_id": "RLUXW5BRMcIIs6aWEnJ9",
+        "name": "Krit",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "language": "th",
+          "age": "young",
+          "accent": "th-standard",
+          "gender": "male"
+        },
+        "source_description": "A native Thai male narrator in his early 30s",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 40대": {
+        "voice_id": "WC2mLA3JUeu3JY9S1J9O",
+        "name": "Varungarn - Calm & Friendly",
+        "verified": true,
+        "verification_scope": "API availability and provider metadata only; listening pending",
+        "source_labels": {
+          "language": "th",
+          "gender": "male",
+          "accent": "th-standard",
+          "age": "middle-aged"
+        },
+        "source_description": "Thai Male Voice 25-45 Years old",
+        "fine_tuning_v4": "fine_tuned",
+        "voice_credit_rate": 1.0,
+        "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+        "age_match": "provider decade-specific description where present; otherwise approximate, listening pending"
+      },
+      "staff|남 50대": {
+        "voice_id": "jucSqawHKM1rUNf78oZQ",
+        "name": "Duang - Deep, Engaging Storyteller",
+        "verified": true,
+        "source_labels": {
+          "gender": "male",
+          "accent": "standard",
+          "age": "middle_aged",
+          "language": "th",
+          "descriptive": "confident",
+          "use_case": "narrative_story"
+        },
+        "source_description": "A deep, warm, and naturally resonant Thai male voice with a mature, grounded character. Calm, confident, and conversational, with rich vocal texture and natural emotional expression. Ideal for cinematic documentaries, storytelling, educational videos, audiobooks, podcasts, and thoughtful brand narration. Authentic Thai delivery with clear articulation, engaging pacing, and a reassuring presence that feels genuine and human.",
+        "age_match": "approximate/WARN: provider says middle-aged/mature; no explicit 50s evidence",
+        "selection_reason": "직원 배역용 원어민 태국어 목소리. 남성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 50대는 middle-aged/mature에서 근사 배정하며 청취 검토가 필요합니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "staff|여 20대": {
+        "voice_id": "xhsefKjqHWkDAyYpmYXF",
+        "name": "Nara - Professional Educational Voice",
+        "verified": true,
+        "source_labels": {
+          "language": "th",
+          "gender": "female",
+          "age": "young",
+          "accent": "standard",
+          "use_case": "informative_educational",
+          "descriptive": "professional"
+        },
+        "source_description": "Professional young Thai female voice with clear native pronunciation, warm tone, natural pacing and studio-quality audio. Perfect for educational videos, e-learning, online courses, lectures, language learning, tutorials, explainer videos, teacher narration, corporate training, instructional videos, academic content, presentations, education, documentaries, educational apps, audio lessons, informative narration, professional voiceovers and Thai text-to-speech.",
+        "age_match": "approximate: provider age band matches young/middle-aged; exact decade unverified",
+        "selection_reason": "직원 배역용 원어민 태국어 목소리. 여성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 정확한 나이대가 명시되지 않은 경우에는 근사 배정입니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "staff|여 30대": {
+        "voice_id": "WSrFXLNqqWiHEmjFIAR7",
+        "name": "Alisa – Warm, Natural & Professional",
+        "verified": true,
+        "source_labels": {
+          "age": "young",
+          "language": "th",
+          "gender": "female",
+          "accent": "standard",
+          "use_case": "narrative_story",
+          "descriptive": "calm"
+        },
+        "source_description": "Alisa is a warm, natural and professional Thai female voice with a friendly, conversational tone and clear, confident delivery. Her smooth, approachable style brings authenticity to storytelling, documentaries, educational videos and explainers, while remaining polished for corporate narration, brand content, podcasts and social media. Ideal for creators and businesses looking for engaging, natural-sounding Thai narration that feels personal, trustworthy and easy to listen to.",
+        "age_match": "approximate: provider age band matches young/middle-aged; exact decade unverified",
+        "selection_reason": "직원 배역용 원어민 태국어 목소리. 여성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 정확한 나이대가 명시되지 않은 경우에는 근사 배정입니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "staff|여 40대": {
+        "voice_id": "8NwLQzLG93MiNxGxKyvC",
+        "name": "Nikita - Polished Thai Broadcaster",
+        "verified": true,
+        "source_labels": {
+          "gender": "female",
+          "accent": "standard",
+          "age": "middle-aged",
+          "language": "th",
+          "descriptive": "professional",
+          "use_case": "narrative_story"
+        },
+        "source_description": "Professional Thai female voice from a former TV news reporter and radio broadcaster. Clear, polished and confident, with a warm, authoritative tone and natural broadcast-quality pacing. Ideal for corporate presentations, business and finance explainers, product and brand videos, documentaries, news-style reads, narration, e-learning, training courses, and podcasts. Perfect for companies, agencies and creators who need a trustworthy, professional female Thai voice.",
+        "age_match": "approximate: provider age band matches young/middle-aged; exact decade unverified",
+        "selection_reason": "직원 배역용 원어민 태국어 목소리. 여성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 정확한 나이대가 명시되지 않은 경우에는 근사 배정입니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      },
+      "staff|여 50대": {
+        "voice_id": "kaCz8AzxvIHdlX86sst4",
+        "name": "Nareerat - Warm Thai Storyteller",
+        "verified": true,
+        "source_labels": {
+          "age": "middle_aged",
+          "accent": "standard",
+          "gender": "female",
+          "language": "th",
+          "descriptive": "casual",
+          "use_case": "narrative_story"
+        },
+        "source_description": "Warm, natural Thai female voice for storytelling, narration, cooking and home tips, and friendly explainers.",
+        "age_match": "approximate/WARN: provider says middle-aged/mature; no explicit 50s evidence",
+        "selection_reason": "직원 배역용 원어민 태국어 목소리. 여성 metadata와 th-standard 억양을 확인했고 반대 역할의 목소리와 분리했습니다. 50대는 middle-aged/mature에서 근사 배정하며 청취 검토가 필요합니다.",
+        "voice_credit_rate": 1.0,
+        "verification_scope": "Read-only API metadata/accessibility verified; user-approved pilot retained; exact decade approximate where noted; no new listening.",
+        "fine_tuning_v4": "fine_tuned"
+      }
+    }
+  },
+  "selection_reason": [
+    "공식 문서에서 ko/zh/yue/ja/en/th를 지원하는 모델. zh-Hant는 대만 억양 목소리로 구분한다.",
+    "목소리는 언어+역할+성별/나이대로 고정한다. 동일 성별/나이대라도 직원과 고객은 별도 voice_id를 사용한다.",
+    "v4에 수치 speed/style을 보내지 않는다. 말투/속도는 오디오 태그로 표현하고 시범 청취로 확인한다.",
+    "stability/seed는 완전한 결정성을 보장하지 않는다. 생성 완료 파일의 SHA256을 고정하고 재사용한다.",
+    "영문 브랜드 발음 보정은 언어/문장별 pronunciation_overrides로 기록하며 data는 고치지 않는다."
+  ],
+  "documentation": [
+    "https://elevenlabs.io/docs/overview/models",
+    "https://elevenlabs.io/docs/help-center/other/what-languages-do-you-support",
+    "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+    "https://elevenlabs.io/docs/api-reference/voices/voice-library/share",
+    "https://elevenlabs.io/docs/help-center/account/general/how-many-voice-slots-do-i-get-per-tier-and-how-can-i-increase-it",
+    "https://elevenlabs.io/docs/eleven-creative/voices/voice-cloning/professional-voice-cloning"
+  ],
+  "mcp_capabilities_checked": {
+    "creative_generate_speech": "목소리 ID와 모델을 지정해 생성하고 결과 URL을 내려받을 수 있음. 간단 생성 도구에는 seed/stability 인자가 없어 로컬 일괄 생성은 REST runner 사용.",
+    "creative_get_model_schema": "eleven_v4에서 voice_id/language_code/stability/similarity 확인. REST는 similarity_boost 필드 사용.",
+    "creative_get_model_guide": "오디오 태그는 지시이며 TTS prompt에 포함됨. tts_text에 태그까지 기록하되 reference_text에는 포함하지 않음."
+  },
+  "remaining_before_generation": [],
+  "casting_scope": "all_seven_languages",
+  "model_api_checked_at": "2026-12-09T04:55:00.941086+00:00",
+  "pilot_casting_checked_at": "2026-12-09T04:55:00.941113+00:00",
+  "pilot_listening_checks": [
+    "대만 보통화 억양",
+    "홍콩 광둥어 발음/억양",
+    "브랜드 Elravie Re2O/Re2O Fine 발음",
+    "성별과 태국어 종결어",
+    "말투/속도",
+    "말 누락/추가/태그 낭독 여부",
+    "근사치로 배정된 나이대의 청감"
+  ],
+  "pilot_approval_note": "2026-12-09 사용자: 응 괜찮다 이걸로 가자. 전체 생성 승인. 음성 생성·검수는 내장 서브에이전트로 진행.",
+  "generation_credit_caps": {
+    "ko": 17182,
+    "zh": 14914,
+    "zh-Hant": 14758,
+    "yue": 14488,
+    "ja": 18106,
+    "en": 32782,
+    "th": 26634
+  },
+  "generation_account_snapshot": {
+    "tier": "creator",
+    "remaining": 144575,
+    "checked_at": "2026-12-09T05:20:04.806313+00:00"
+  },
+  "generation_complete": true,
+  "generation_completed_at": "2026-12-09T05:45:06.646492+00:00"
+}
