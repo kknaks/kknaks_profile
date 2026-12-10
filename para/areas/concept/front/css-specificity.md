@@ -57,7 +57,12 @@ tags:
 
 `box-sizing: border-box` 에서 `flex: 1 1 0` 은 남는 공간만 똑같이 나눈다 — 칸마다 패딩 · 테두리가 다르면(입력 상자 패딩 16+16 vs 콤보 바깥 상자 0) 그만큼 넓어져 두 칸 줄의 오른쪽 칸 시작선이 줄마다 달라진다. 진짜 반반은 grid `minmax(0,1fr) minmax(0,1fr)`.
 
+## 덧칠한 상태 클래스가 원래 부품 규칙에 짐
+
+부품 CSS 가 `.grid button[aria-pressed="true"]`(클래스 1 + 요소 1 + 속성 1)로 칸을 칠하면, 덧붙인 `.hc-band-start` 한 클래스로는 못 이긴다 — 기간 띠가 시작 · 끝 칸에서 비고 hover 때 사라졌다. 같은 선택자 꼴(`button.hc-band-start` · `button:is(.cc-in-range, .hc-preview)`)로 맞춰 올린다. 띠를 끊김 없이 이으려면 칸 사이 `column-gap: 0` 에 칸 폭을 늘리고 동그라미는 `::before` 로 안쪽에 그린다.
+
 ## 출처
 
 - [[2026-10-03-strong-hajin-polish2]] §2 — Strong Hajin WORK-009 E2E-3(`fe-survey-report.md` §3 상태 × 규칙 표 · `review-fe-p2a2-report.md` · 커밋 `d1bb87d`), DS 결함은 OQ-901
 - [[2026-12-10-day-status-fix1]] §2 — DAY 예약 카드 모달 두 칸 줄(오른쪽 칸 34px 어긋남 → grid 1fr 1fr)
+- [[2026-12-10-day-chatting]] §2 — DAY 해피콜 시안 기간 달력 띠(`happycall.css`)

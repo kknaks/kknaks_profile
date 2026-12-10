@@ -16,7 +16,7 @@
 | [[orchestration/work/_archive/day/day-app-re1/README\|day-app-re1]] | 아카이브 | [[para/projects/company/day/log/2026-11-26-day-app-re1\|회고]] |
 | [[orchestration/work/_archive/day/day-cc-mig/README\|day-cc-mig]] | 아카이브 | [[para/projects/company/day/log/2026-11-20-day-cc-mig\|회고]] |
 | [[orchestration/work/_archive/day/day-chart-photo/README\|day-chart-photo]] | 아카이브 | [[para/projects/company/day/log/2026-11-24-day-chart-photo\|회고]] |
-| [[orchestration/work/day-chatting/README\|day-chatting]] | 진행 폴더 | 회고 미확인 |
+| [[orchestration/work/_archive/day/day-chatting/README\|day-chatting]] | 아카이브 | [[para/projects/company/day/log/2026-12-10-day-chatting\|회고]] |
 | [[orchestration/work/_archive/day/day-data-architecture/README\|day-data-architecture]] | 아카이브 | 회고 미확인 |
 | [[orchestration/work/_archive/day/day-db-lock-spec/README\|day-db-lock-spec]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-db-lock-survey\|회고]] |
 | [[orchestration/work/_archive/day/day-db-lock-survey/README\|day-db-lock-survey]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-db-lock-survey\|회고]] |
