@@ -1,0 +1,41 @@
+{
+  "_doc": "2차 튜닝 공통 프롬프트 — 운영 통키 프롬프트를 글자 그대로 옮김. 고치지 않는다. 테스트 때 실행기가 엔진 형식으로 뽑는다(Soniox context.general · context.text / DeepL ③ context · custom_instructions).",
+  "source": {
+    "repo": "interpret-pwa",
+    "path": "back/app/service/glossary.py",
+    "ref": "origin/main",
+    "sha": "56e43a0762b1b9dfb5b97b02d677cf2e096d05db",
+    "date": "2026-11-16",
+    "names": [
+      "GENERAL",
+      "CONTEXT_TEXT"
+    ]
+  },
+  "general": [
+    {
+      "key": "domain",
+      "value": "Dermatology clinic"
+    },
+    {
+      "key": "topic",
+      "value": "Consultation about skin and aesthetic procedures"
+    },
+    {
+      "key": "setting",
+      "value": "Face-to-face interpretation between a Korean clinic staff member and a foreign patient"
+    }
+  ],
+  "text": [
+    "The Korean speaker is a staff member of a dermatology clinic. The speaker of the other language is a customer of the clinic.",
+    "Korean into the other language: these are words the customer hears. Translate them politely and respectfully, as staff speaking to a customer.",
+    "The other language into Korean: these are words the customer said to the staff.",
+    "Procedures discussed here are non-surgical cosmetic treatments, not surgery."
+  ],
+  "text_joiner": "\n",
+  "tuning_additions": {
+    "_doc": "2차 튜닝에서 운영 원문(general · text) 뒤에 덧붙이는 줄 — 운영 칸은 그대로 둔다. 사용자 결정(eval-tuning 발주서): 숫자 지시 1줄 · 영어 · 운영 text 와 같은 문체. 실행기가 text 끝(text_joiner)에 잇는다(Soniox context.text · DeepL ③ custom_instructions).",
+    "text": [
+      "Keep numbers, units, counts, and durations exactly as spoken, without changing or omitting them."
+    ]
+  }
+}

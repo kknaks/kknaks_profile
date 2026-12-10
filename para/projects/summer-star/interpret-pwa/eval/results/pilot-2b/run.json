@@ -1,0 +1,174 @@
+{
+  "run_id": "pilot-2b",
+  "created_at": "2026-12-10T01:59:18+00:00",
+  "dry_run": false,
+  "design": "orchestration/work/tongky/eval-plan.html §p3 (평가 계획)",
+  "manifest_sha256": "17d75d127233f99356326d5c2bd421fbfac1c810ede2a129d2b6b82b7e0e44a1",
+  "input_sha256": {
+    "data/ko-sentences.json": "90affce87c463e4a21025f3dcdc02e96b87e5c438455cadab53e2fbf6aa121dc",
+    "data/ko-translations.json": "3224a70ecf790ab79b82c09624e532633e126d3461dc6e09a692ee8918bcb0af",
+    "data/ko-directions.json": "e076a28ccb7473b69a2d6b0b9ab1486ae0021be05a9aa0f767c2f5771b3eb1b5",
+    "audio/manifest.json": "17d75d127233f99356326d5c2bd421fbfac1c810ede2a129d2b6b82b7e0e44a1",
+    "check/decisions.json": "db12f8b552998dbc7b64c2ec7dcd63bc0af507e36f7bde5b3e407095be82df57"
+  },
+  "engines": {
+    "soniox-3": {
+      "model": "stt-rt-v6",
+      "audio": "mp3",
+      "settings": {
+        "label": "Soniox",
+        "model": "stt-rt-v6",
+        "url": "wss://stt-rt.soniox.com/transcribe-websocket",
+        "usage_url": "https://api.soniox.com/v1/usage-logs",
+        "audio": "mp3",
+        "concurrency": 10,
+        "price_per_min_usd": 0.002,
+        "price_note": "실시간 STT $0.12/시간(soniox.com/pricing). 토큰 과금(오디오 입력 · 출력 텍스트)은 예상 비용에 넣지 않음 — 사전 끔이라 context 없음",
+        "endpoint": {
+          "enable_endpoint_detection": true,
+          "max_endpoint_delay_ms": 2000,
+          "endpoint_sensitivity": -0.3
+        },
+        "language_hints_strict": true,
+        "lang_map": {
+          "zh-Hant": "zh",
+          "yue": "zh"
+        },
+        "display": {
+          "zh-Hant": {
+            "opencc": "s2tw",
+            "replace": {
+              "激光": "雷射"
+            }
+          },
+          "yue": {
+            "opencc": "s2tw",
+            "replace": {}
+          }
+        },
+        "display_note": "운영(interpret-pwa langs.py TRADITIONAL_CONFIG · DISPLAY_REPLACE)과 같은 변환. 원본 간체는 translation_raw 에 남김",
+        "usage_wait_sec": 90,
+        "usage_wait_note": "2차 — 쌍이 끝난 뒤 usage logs 가 문장 수만큼 올라올 때까지 기다리는 상한(초). 못 채우면 note 를 남기고 --refresh-usage 로 다시"
+      },
+      "engine_module": "soniox",
+      "vendor": "soniox",
+      "condition": {
+        "name": "soniox-3",
+        "engine": "soniox",
+        "label": "Soniox ③ 프롬프트 + 인식 · 번역 단어집",
+        "candidates": "candidates/soniox-{pair}.json",
+        "context": {
+          "general": "prompt.general",
+          "text": "prompt.text + tuning_additions.text (text_joiner)",
+          "terms": "후보 rows[].terms 전부(후보 순서 · 원문 언어 표기 · ko→X 는 ko 이름 · X→ko 는 현지 표기 + aliases · zh-Hant · yue 는 간체)",
+          "translation_terms": "후보 rows[].translation_terms 전부(그 방향만 · 압축 규칙 R5 — ① 줄만 자기 매핑 · 번역 칸 별칭 없음)",
+          "json_separators": "compact"
+        },
+        "on_invalid_request": "stop",
+        "max_chars": {
+          "th-ko": 19000,
+          "_doc": "pilot-2 실물: th-ko 20,174자 = 8,177 토큰 > 8,000 거절(글자/토큰 ≈ 2.47) → 19,000자(≈7.7천 토큰)에서 자름. 넘는 첫 줄에서 멈춤 = 뒤쪽 ③(나머지 시술명)부터 빠짐. 코디 결정 2026-12-10"
+        }
+      }
+    }
+  },
+  "language_settings": {
+    "th-ko": {
+      "soniox-3": {
+        "language_hints": [
+          "th"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "ko"
+        },
+        "display_conversion": null
+      }
+    }
+  },
+  "invocations": [
+    {
+      "started_at": "2026-12-10T01:59:18+00:00",
+      "argv": [
+        "--run-id",
+        "pilot-2b",
+        "--condition",
+        "soniox-3",
+        "--pairs",
+        "th-ko",
+        "--sentences",
+        "1",
+        "--parallel",
+        "1"
+      ],
+      "engines": [
+        "soniox-3"
+      ],
+      "pairs": [
+        "th-ko"
+      ],
+      "finished_at": "2026-12-10T01:59:29+00:00"
+    }
+  ],
+  "conditions": {
+    "th-ko": {
+      "soniox-3": {
+        "context_chars": 18931,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 5986,
+          "translation_terms": 12131
+        },
+        "terms": 413,
+        "translation_terms": 273,
+        "hash": "90ac54bc4500136e",
+        "candidates": {
+          "file": "tuning/candidates/soniox-th-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/th-ko.json"
+      }
+    }
+  },
+  "tuning": {
+    "conditions_version": "conditions-1",
+    "lexicon": "lexicon-2",
+    "split": "split-1",
+    "input_sha256": {
+      "tuning/conditions.json": "88183e16df46e3ed5ba2c4beb2295d6414e8cec6ea2cff27aa742cac87ccabc5",
+      "tuning/prompt.json": "c110b035097dc4471d295dcd307a596b1a1ef817337112152a2446745696f035",
+      "tuning/lexicon.json": "b75920a6d346c950ba4e3ab3d798359a5060ecea029f08bb983421e2d12b23b7",
+      "tuning/split-1.json": "66bf3ce4fba7d63d710b17b01bcc725bc1414446050bb4869b78a1726e9c8e84"
+    }
+  },
+  "run_settings": {
+    "_doc": "평가 실행 설정 한 곳. 단가 · 동시 한도 · 모델 · 언어 지정 값. 근거는 eval/engine/*.md. assumption=true 인 값은 문서에 없어 가정한 것 — 실물 1회 시험에서 확인한다.",
+    "chunk_sec": 0.1,
+    "tail_silence_sec": 2.0,
+    "receive_timeout_sec": 30,
+    "connect_timeout_sec": 15,
+    "retry": {
+      "max_attempts": 5,
+      "base_wait_sec": 5,
+      "max_wait_sec": 120
+    },
+    "names_table": {
+      "path": "check/names-by-lang.json",
+      "_doc": "언어별 시술명 정답 표기 표(eval/ 기준 상대 경로). 없으면 decisions.json 에 기준 없는 이름은 「기준 없음」. 형식은 scripts/README.md 「시술명 표」."
+    },
+    "fake": {
+      "first_result_delay_sec": 0.6,
+      "final_delay_sec": 0.4,
+      "variants": {
+        "soniox": "exact",
+        "gpt": "drop_tail",
+        "deepl": "swap_number",
+        "soniox-3": "exact",
+        "deepl-2": "swap_number",
+        "deepl-3": "drop_tail"
+      }
+    }
+  }
+}

@@ -38,6 +38,7 @@ status: active
 | 10-decision | [결정](10-decision/README.md) |
 | 20-spec | [스펙](20-spec/README.md) |
 | 30-work | [구현 계획](30-work/README.md) |
+| eval | [번역 평가 원본·국가별 검수 결과](eval/README.md) |
 
 ## 최근 로그
 

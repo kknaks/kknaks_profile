@@ -1,0 +1,1620 @@
+{
+  "run_id": "full-2",
+  "created_at": "2026-12-10T01:59:33+00:00",
+  "dry_run": false,
+  "design": "orchestration/work/tongky/eval-plan.html §p3 (평가 계획)",
+  "manifest_sha256": "17d75d127233f99356326d5c2bd421fbfac1c810ede2a129d2b6b82b7e0e44a1",
+  "input_sha256": {
+    "data/ko-sentences.json": "90affce87c463e4a21025f3dcdc02e96b87e5c438455cadab53e2fbf6aa121dc",
+    "data/ko-translations.json": "3224a70ecf790ab79b82c09624e532633e126d3461dc6e09a692ee8918bcb0af",
+    "data/ko-directions.json": "e076a28ccb7473b69a2d6b0b9ab1486ae0021be05a9aa0f767c2f5771b3eb1b5",
+    "audio/manifest.json": "17d75d127233f99356326d5c2bd421fbfac1c810ede2a129d2b6b82b7e0e44a1",
+    "check/decisions.json": "db12f8b552998dbc7b64c2ec7dcd63bc0af507e36f7bde5b3e407095be82df57"
+  },
+  "engines": {
+    "soniox-3": {
+      "model": "stt-rt-v6",
+      "audio": "mp3",
+      "settings": {
+        "label": "Soniox",
+        "model": "stt-rt-v6",
+        "url": "wss://stt-rt.soniox.com/transcribe-websocket",
+        "usage_url": "https://api.soniox.com/v1/usage-logs",
+        "audio": "mp3",
+        "concurrency": 10,
+        "price_per_min_usd": 0.002,
+        "price_note": "실시간 STT $0.12/시간(soniox.com/pricing). 토큰 과금(오디오 입력 · 출력 텍스트)은 예상 비용에 넣지 않음 — 사전 끔이라 context 없음",
+        "endpoint": {
+          "enable_endpoint_detection": true,
+          "max_endpoint_delay_ms": 2000,
+          "endpoint_sensitivity": -0.3
+        },
+        "language_hints_strict": true,
+        "lang_map": {
+          "zh-Hant": "zh",
+          "yue": "zh"
+        },
+        "display": {
+          "zh-Hant": {
+            "opencc": "s2tw",
+            "replace": {
+              "激光": "雷射"
+            }
+          },
+          "yue": {
+            "opencc": "s2tw",
+            "replace": {}
+          }
+        },
+        "display_note": "운영(interpret-pwa langs.py TRADITIONAL_CONFIG · DISPLAY_REPLACE)과 같은 변환. 원본 간체는 translation_raw 에 남김",
+        "usage_wait_sec": 90,
+        "usage_wait_note": "2차 — 쌍이 끝난 뒤 usage logs 가 문장 수만큼 올라올 때까지 기다리는 상한(초). 못 채우면 note 를 남기고 --refresh-usage 로 다시"
+      },
+      "engine_module": "soniox",
+      "vendor": "soniox",
+      "condition": {
+        "name": "soniox-3",
+        "engine": "soniox",
+        "label": "Soniox ③ 프롬프트 + 인식 · 번역 단어집",
+        "candidates": "candidates/soniox-{pair}.json",
+        "context": {
+          "general": "prompt.general",
+          "text": "prompt.text + tuning_additions.text (text_joiner)",
+          "terms": "후보 rows[].terms 전부(후보 순서 · 원문 언어 표기 · ko→X 는 ko 이름 · X→ko 는 현지 표기 + aliases · zh-Hant · yue 는 간체)",
+          "translation_terms": "후보 rows[].translation_terms 전부(그 방향만 · 압축 규칙 R5 — ① 줄만 자기 매핑 · 번역 칸 별칭 없음)",
+          "json_separators": "compact"
+        },
+        "on_invalid_request": "stop",
+        "max_chars": {
+          "th-ko": 19000,
+          "_doc": "pilot-2 실물: th-ko 20,174자 = 8,177 토큰 > 8,000 거절(글자/토큰 ≈ 2.47) → 19,000자(≈7.7천 토큰)에서 자름. 넘는 첫 줄에서 멈춤 = 뒤쪽 ③(나머지 시술명)부터 빠짐. 코디 결정 2026-12-10"
+        }
+      }
+    },
+    "deepl-2": {
+      "model": "DeepL",
+      "audio": "mp3",
+      "settings": {
+        "label": "DeepL",
+        "session_url": "https://api.deepl.com/v3/voice/realtime",
+        "usage_url": "https://api.deepl.com/v2/usage",
+        "audio": "mp3",
+        "content_type": "audio/mpeg",
+        "concurrency": 10,
+        "concurrency_assumption": true,
+        "concurrency_note": "동시 세션 한도 문서에 없음 — 10 으로 가정",
+        "price_per_min_usd": null,
+        "price_note": "분당 단가 문서에 없음 → 예상 비용 null. 실제는 /v2/usage 의 speechToText 분 수로",
+        "source_language_mode": "fixed",
+        "source_map": {
+          "zh-Hant": "zh"
+        },
+        "target_map": {
+          "zh-Hant": "zh-HANT"
+        },
+        "unsupported": [
+          "yue"
+        ],
+        "translate_url": "https://api.deepl.com/v2/translate",
+        "spoken_terms_url": "https://api.deepl.com/v3/spoken-terms",
+        "glossary_url": "https://api.deepl.com/v3/glossaries",
+        "translate_source_map": {
+          "zh-Hant": "ZH"
+        },
+        "translate_target_map": {
+          "zh": "ZH-HANS",
+          "zh-Hant": "ZH-HANT",
+          "yue": "YUE",
+          "en": "EN-US"
+        },
+        "translate_note": "2차 deepl-3 두 단계 /v2/translate 언어 값(문서 supported-languages · EN 은 옛 값이라 EN-US) · 자원 API(spoken terms · glossary v3) 근거는 run/deepl_resources.py"
+      },
+      "engine_module": "deepl",
+      "vendor": "deepl",
+      "condition": {
+        "name": "deepl-2",
+        "engine": "deepl",
+        "label": "DeepL ② Voice + spoken terms + glossary",
+        "candidates": "candidates/deepl-{pair}.json",
+        "spoken_terms": {
+          "from": "rows[].spoken_terms",
+          "limit_chars": 300,
+          "cut": "후보 순서대로 넣다가 300자(줄바꿈 포함)를 넘는 첫 낱말에서 멈춤"
+        },
+        "glossary": {
+          "from": "rows[].glossary",
+          "unsupported_langs": [
+            "th",
+            "yue"
+          ],
+          "lang_map": {
+            "zh-Hant": "zh"
+          },
+          "lang_map_note": "문서 /docs/customize/customizations-for-variants: glossary 는 뿌리 코드(zh)로 만들고 변종(ZH-HANT) 번역에 적용. API 참조는 zh-Hant 도 허용 — 실물 시범에서 확인"
+        },
+        "unsupported_pairs": [
+          "ko-yue",
+          "yue-ko"
+        ]
+      }
+    },
+    "deepl-3": {
+      "model": "DeepL",
+      "audio": "mp3",
+      "settings": {
+        "label": "DeepL",
+        "session_url": "https://api.deepl.com/v3/voice/realtime",
+        "usage_url": "https://api.deepl.com/v2/usage",
+        "audio": "mp3",
+        "content_type": "audio/mpeg",
+        "concurrency": 10,
+        "concurrency_assumption": true,
+        "concurrency_note": "동시 세션 한도 문서에 없음 — 10 으로 가정",
+        "price_per_min_usd": null,
+        "price_note": "분당 단가 문서에 없음 → 예상 비용 null. 실제는 /v2/usage 의 speechToText 분 수로",
+        "source_language_mode": "fixed",
+        "source_map": {
+          "zh-Hant": "zh"
+        },
+        "target_map": {
+          "zh-Hant": "zh-HANT"
+        },
+        "unsupported": [
+          "yue"
+        ],
+        "translate_url": "https://api.deepl.com/v2/translate",
+        "spoken_terms_url": "https://api.deepl.com/v3/spoken-terms",
+        "glossary_url": "https://api.deepl.com/v3/glossaries",
+        "translate_source_map": {
+          "zh-Hant": "ZH"
+        },
+        "translate_target_map": {
+          "zh": "ZH-HANS",
+          "zh-Hant": "ZH-HANT",
+          "yue": "YUE",
+          "en": "EN-US"
+        },
+        "translate_note": "2차 deepl-3 두 단계 /v2/translate 언어 값(문서 supported-languages · EN 은 옛 값이라 EN-US) · 자원 API(spoken terms · glossary v3) 근거는 run/deepl_resources.py"
+      },
+      "engine_module": "deepl3",
+      "vendor": "deepl",
+      "condition": {
+        "name": "deepl-3",
+        "engine": "deepl3",
+        "label": "DeepL ③ Voice 받아쓰기(spoken terms) → /v2/translate(glossary · custom_instructions · context · quality_optimized)",
+        "candidates": "candidates/deepl-{pair}.json",
+        "spoken_terms": {
+          "from": "rows[].spoken_terms",
+          "limit_chars": 300,
+          "cut": "deepl-2 와 같음"
+        },
+        "glossary": {
+          "from": "rows[].glossary",
+          "unsupported_langs": [
+            "th",
+            "yue"
+          ],
+          "lang_map": {
+            "zh-Hant": "zh"
+          }
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": "prompt.text + tuning_additions.text — 문장 하나 = 지시 하나(각 300자 이하)",
+          "custom_instructions_unsupported_targets": [
+            "yue",
+            "th"
+          ],
+          "custom_instructions_note": "yue: 문서 /docs/customize/custom-instructions(대상 style_rules 키 — 언어 표 yue ✗) · th: 문서 언어 표는 ✓ 인데 실물 /v2/translate 가 400 「Target language doesn't support custom_instructions.」(pilot-2 ko-th 2026-12-10) → ko-yue · ko-th 는 지시 없이(context · model_type 은 그대로)",
+          "context": "prompt.general 3쌍을 「key: value」 줄로",
+          "per": "sentence",
+          "per_note": "원문 확정 조각(source_transcript_update.concluded)을 모아 문장부호(. ? ! 。 ？ ！)로 끝나는 조각에서 한 번 · 끝에 남은 것 한 번 /v2/translate. 번역문 = 순서대로 이음. pilot-2 첫 회(ko-zh F-001)에서 조각이 낱말 단위라 조각마다 번역(segment)하면 뜻이 깨져 바꿈 — segment 도 값으로 남겨 둠"
+        },
+        "voice_targets": "none",
+        "voice_targets_note": "Voice 를 대상 없이(받아쓰기만) 연다. 400 이면 voice_fallback_target 하나를 받고 번역은 무시",
+        "voice_fallback_target": "en",
+        "unsupported_pairs": [
+          "yue-ko"
+        ]
+      }
+    }
+  },
+  "language_settings": {
+    "ko-zh": {
+      "soniox-3": {
+        "language_hints": [
+          "ko"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "zh"
+        },
+        "display_conversion": null
+      },
+      "deepl-2": {
+        "source_language": "ko",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "zh"
+        ]
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "ko",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "KO",
+          "target_lang": "ZH-HANS",
+          "model_type": null
+        }
+      }
+    },
+    "ko-zh-Hant": {
+      "soniox-3": {
+        "language_hints": [
+          "ko"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "zh"
+        },
+        "display_conversion": {
+          "opencc": "s2tw",
+          "replace": {
+            "激光": "雷射"
+          }
+        }
+      },
+      "deepl-2": {
+        "source_language": "ko",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "zh-HANT"
+        ]
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "ko",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "KO",
+          "target_lang": "ZH-HANT",
+          "model_type": null
+        }
+      }
+    },
+    "ko-yue": {
+      "soniox-3": {
+        "language_hints": [
+          "ko"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "zh"
+        },
+        "display_conversion": {
+          "opencc": "s2tw",
+          "replace": {}
+        }
+      },
+      "deepl-2": {
+        "unsupported": "조건 deepl-2: 쌍 ko-yue 불가(conditions.json unsupported_pairs — 문서)"
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "ko",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "KO",
+          "target_lang": "YUE",
+          "model_type": null
+        }
+      }
+    },
+    "ko-ja": {
+      "soniox-3": {
+        "language_hints": [
+          "ko"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "ja"
+        },
+        "display_conversion": null
+      },
+      "deepl-2": {
+        "source_language": "ko",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "ja"
+        ]
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "ko",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "KO",
+          "target_lang": "JA",
+          "model_type": null
+        }
+      }
+    },
+    "ko-en": {
+      "soniox-3": {
+        "language_hints": [
+          "ko"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "en"
+        },
+        "display_conversion": null
+      },
+      "deepl-2": {
+        "source_language": "ko",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "en"
+        ]
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "ko",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "KO",
+          "target_lang": "EN-US",
+          "model_type": null
+        }
+      }
+    },
+    "ko-th": {
+      "soniox-3": {
+        "language_hints": [
+          "ko"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "th"
+        },
+        "display_conversion": null
+      },
+      "deepl-2": {
+        "source_language": "ko",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "th"
+        ]
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "ko",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "KO",
+          "target_lang": "TH",
+          "model_type": null
+        }
+      }
+    },
+    "zh-ko": {
+      "soniox-3": {
+        "language_hints": [
+          "zh"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "ko"
+        },
+        "display_conversion": null
+      },
+      "deepl-2": {
+        "source_language": "zh",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "ko"
+        ]
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "zh",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "ZH",
+          "target_lang": "KO",
+          "model_type": null
+        }
+      }
+    },
+    "zh-Hant-ko": {
+      "soniox-3": {
+        "language_hints": [
+          "zh"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "ko"
+        },
+        "display_conversion": null
+      },
+      "deepl-2": {
+        "source_language": "zh",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "ko"
+        ]
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "zh",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "ZH",
+          "target_lang": "KO",
+          "model_type": null
+        }
+      }
+    },
+    "yue-ko": {
+      "soniox-3": {
+        "language_hints": [
+          "zh"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "ko"
+        },
+        "display_conversion": null
+      },
+      "deepl-2": {
+        "unsupported": "조건 deepl-2: 쌍 yue-ko 불가(conditions.json unsupported_pairs — 문서)"
+      },
+      "deepl-3": {
+        "unsupported": "조건 deepl-3: 쌍 yue-ko 불가(conditions.json unsupported_pairs — 문서)"
+      }
+    },
+    "ja-ko": {
+      "soniox-3": {
+        "language_hints": [
+          "ja"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "ko"
+        },
+        "display_conversion": null
+      },
+      "deepl-2": {
+        "source_language": "ja",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "ko"
+        ]
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "ja",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "JA",
+          "target_lang": "KO",
+          "model_type": null
+        }
+      }
+    },
+    "en-ko": {
+      "soniox-3": {
+        "language_hints": [
+          "en"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "ko"
+        },
+        "display_conversion": null
+      },
+      "deepl-2": {
+        "source_language": "en",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "ko"
+        ]
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "en",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "EN",
+          "target_lang": "KO",
+          "model_type": null
+        }
+      }
+    },
+    "th-ko": {
+      "soniox-3": {
+        "language_hints": [
+          "th"
+        ],
+        "language_hints_strict": true,
+        "translation": {
+          "type": "one_way",
+          "target_language": "ko"
+        },
+        "display_conversion": null
+      },
+      "deepl-2": {
+        "source_language": "th",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "ko"
+        ]
+      },
+      "deepl-3": {
+        "voice": {
+          "source_language": "th",
+          "source_language_mode": "fixed",
+          "target_languages": []
+        },
+        "translate": {
+          "source_lang": "TH",
+          "target_lang": "KO",
+          "model_type": null
+        }
+      }
+    }
+  },
+  "invocations": [
+    {
+      "started_at": "2026-12-10T01:59:33+00:00",
+      "argv": [
+        "--run-id",
+        "full-2",
+        "--condition",
+        "soniox-3,deepl-2,deepl-3",
+        "--parallel",
+        "5"
+      ],
+      "engines": [
+        "soniox-3",
+        "deepl-2",
+        "deepl-3"
+      ],
+      "pairs": [
+        "ko-zh",
+        "ko-zh-Hant",
+        "ko-yue",
+        "ko-ja",
+        "ko-en",
+        "ko-th",
+        "zh-ko",
+        "zh-Hant-ko",
+        "yue-ko",
+        "ja-ko",
+        "en-ko",
+        "th-ko"
+      ],
+      "finished_at": "2026-12-10T03:40:07+00:00"
+    }
+  ],
+  "conditions": {
+    "ko-zh": {
+      "soniox-3": {
+        "context_chars": 14927,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 2104,
+          "translation_terms": 12009
+        },
+        "terms": 245,
+        "translation_terms": 322,
+        "hash": "a4016af693e99020",
+        "candidates": {
+          "file": "tuning/candidates/soniox-ko-zh.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/ko-zh.json"
+      },
+      "deepl-2": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 52,
+          "chars": 299,
+          "cut_at_rank": 123,
+          "id": "068bedec-53b5-42e8-8276-167f9c0ab5ce",
+          "hash": "ce922710bb2262f4"
+        },
+        "glossary": {
+          "source_lang": "ko",
+          "target_lang": "zh",
+          "entries": 300,
+          "id": "9abb3103-eacc-46ff-80e0-60fcefddb8d3",
+          "hash": "52d32146a9510234"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-zh.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/deepl-2/ko-zh.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "068bedec-53b5-42e8-8276-167f9c0ab5ce",
+            "reused": true
+          },
+          "glossary": {
+            "id": "9abb3103-eacc-46ff-80e0-60fcefddb8d3",
+            "reused": true
+          }
+        }
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 52,
+          "chars": 299,
+          "cut_at_rank": 123,
+          "id": "068bedec-53b5-42e8-8276-167f9c0ab5ce",
+          "hash": "ce922710bb2262f4"
+        },
+        "glossary": {
+          "source_lang": "ko",
+          "target_lang": "zh",
+          "entries": 300,
+          "id": "9abb3103-eacc-46ff-80e0-60fcefddb8d3",
+          "hash": "52d32146a9510234"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-zh.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 5,
+          "custom_instructions_note": null,
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/ko-zh.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "068bedec-53b5-42e8-8276-167f9c0ab5ce",
+            "reused": true
+          },
+          "glossary": {
+            "id": "9abb3103-eacc-46ff-80e0-60fcefddb8d3",
+            "reused": true
+          }
+        }
+      }
+    },
+    "ko-zh-Hant": {
+      "soniox-3": {
+        "context_chars": 14898,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 2136,
+          "translation_terms": 11948
+        },
+        "terms": 248,
+        "translation_terms": 322,
+        "hash": "c2ca13df53566906",
+        "candidates": {
+          "file": "tuning/candidates/soniox-ko-zh-Hant.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/ko-zh-Hant.json"
+      },
+      "deepl-2": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 54,
+          "chars": 299,
+          "cut_at_rank": 119,
+          "id": "61f215a7-5998-4215-a074-35c7034e5a47",
+          "hash": "d09b1df35e8c9c64"
+        },
+        "glossary": {
+          "source_lang": "ko",
+          "target_lang": "zh",
+          "entries": 298,
+          "id": "3d0c4f73-3d91-4aee-92e5-56e964b08315",
+          "hash": "b6cb5c0e9fb95ccd"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-zh-Hant.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/deepl-2/ko-zh-Hant.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "61f215a7-5998-4215-a074-35c7034e5a47",
+            "reused": true
+          },
+          "glossary": {
+            "id": "3d0c4f73-3d91-4aee-92e5-56e964b08315",
+            "reused": true
+          }
+        }
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 54,
+          "chars": 299,
+          "cut_at_rank": 119,
+          "id": "61f215a7-5998-4215-a074-35c7034e5a47",
+          "hash": "d09b1df35e8c9c64"
+        },
+        "glossary": {
+          "source_lang": "ko",
+          "target_lang": "zh",
+          "entries": 298,
+          "id": "3d0c4f73-3d91-4aee-92e5-56e964b08315",
+          "hash": "b6cb5c0e9fb95ccd"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-zh-Hant.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 5,
+          "custom_instructions_note": null,
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/ko-zh-Hant.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "61f215a7-5998-4215-a074-35c7034e5a47",
+            "reused": true
+          },
+          "glossary": {
+            "id": "3d0c4f73-3d91-4aee-92e5-56e964b08315",
+            "reused": true
+          }
+        }
+      }
+    },
+    "ko-yue": {
+      "soniox-3": {
+        "context_chars": 14818,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 2123,
+          "translation_terms": 11881
+        },
+        "terms": 246,
+        "translation_terms": 320,
+        "hash": "c188b253050db4aa",
+        "candidates": {
+          "file": "tuning/candidates/soniox-ko-yue.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/ko-yue.json"
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 58,
+          "chars": 296,
+          "cut_at_rank": 59,
+          "id": "d46beec3-15e5-4357-9c32-3401f4b35676",
+          "hash": "bf525c235c282b9c"
+        },
+        "glossary": null,
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-yue.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 0,
+          "custom_instructions_note": "yue: 문서 /docs/customize/custom-instructions(대상 style_rules 키 — 언어 표 yue ✗) · th: 문서 언어 표는 ✓ 인데 실물 /v2/translate 가 400 「Target language doesn't support custom_instructions.」(pilot-2 ko-th 2026-12-10) → ko-yue · ko-th 는 지시 없이(context · model_type 은 그대로)",
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/ko-yue.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "d46beec3-15e5-4357-9c32-3401f4b35676",
+            "reused": true
+          },
+          "glossary": {
+            "id": null,
+            "note": "glossary 불가(th · yue — 문서) — 없이"
+          }
+        }
+      }
+    },
+    "ko-ja": {
+      "soniox-3": {
+        "context_chars": 15367,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 2171,
+          "translation_terms": 12382
+        },
+        "terms": 255,
+        "translation_terms": 320,
+        "hash": "549ee8bb8806908f",
+        "candidates": {
+          "file": "tuning/candidates/soniox-ko-ja.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/ko-ja.json"
+      },
+      "deepl-2": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 56,
+          "chars": 297,
+          "cut_at_rank": 139,
+          "id": "e3cd3b21-0131-4d38-941f-ec5f0101d3c7",
+          "hash": "723863f398e38f12"
+        },
+        "glossary": {
+          "source_lang": "ko",
+          "target_lang": "ja",
+          "entries": 313,
+          "id": "3d17b54d-37ef-419b-8f13-7407db2dd67d",
+          "hash": "845513a1a2d9ad58"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-ja.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/deepl-2/ko-ja.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "e3cd3b21-0131-4d38-941f-ec5f0101d3c7",
+            "reused": true
+          },
+          "glossary": {
+            "id": "3d17b54d-37ef-419b-8f13-7407db2dd67d",
+            "reused": true
+          }
+        }
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 56,
+          "chars": 297,
+          "cut_at_rank": 139,
+          "id": "e3cd3b21-0131-4d38-941f-ec5f0101d3c7",
+          "hash": "723863f398e38f12"
+        },
+        "glossary": {
+          "source_lang": "ko",
+          "target_lang": "ja",
+          "entries": 313,
+          "id": "3d17b54d-37ef-419b-8f13-7407db2dd67d",
+          "hash": "845513a1a2d9ad58"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-ja.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 5,
+          "custom_instructions_note": null,
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/ko-ja.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "e3cd3b21-0131-4d38-941f-ec5f0101d3c7",
+            "reused": true
+          },
+          "glossary": {
+            "id": "3d17b54d-37ef-419b-8f13-7407db2dd67d",
+            "reused": true
+          }
+        }
+      }
+    },
+    "ko-en": {
+      "soniox-3": {
+        "context_chars": 17525,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 2461,
+          "translation_terms": 14250
+        },
+        "terms": 287,
+        "translation_terms": 319,
+        "hash": "4d0ba3f94920e406",
+        "candidates": {
+          "file": "tuning/candidates/soniox-ko-en.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/ko-en.json"
+      },
+      "deepl-2": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 58,
+          "chars": 294,
+          "cut_at_rank": 109,
+          "id": "61ec192e-7929-4f52-8a22-631f761fbf94",
+          "hash": "494a5b94ffb173d8"
+        },
+        "glossary": {
+          "source_lang": "ko",
+          "target_lang": "en",
+          "entries": 307,
+          "id": "86287585-3a65-40a1-8c65-923217225266",
+          "hash": "f2279debd5c7ea13"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-en.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/deepl-2/ko-en.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "61ec192e-7929-4f52-8a22-631f761fbf94",
+            "reused": true
+          },
+          "glossary": {
+            "id": "86287585-3a65-40a1-8c65-923217225266",
+            "reused": true
+          }
+        }
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 58,
+          "chars": 294,
+          "cut_at_rank": 109,
+          "id": "61ec192e-7929-4f52-8a22-631f761fbf94",
+          "hash": "494a5b94ffb173d8"
+        },
+        "glossary": {
+          "source_lang": "ko",
+          "target_lang": "en",
+          "entries": 307,
+          "id": "86287585-3a65-40a1-8c65-923217225266",
+          "hash": "f2279debd5c7ea13"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-en.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 5,
+          "custom_instructions_note": null,
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/ko-en.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "61ec192e-7929-4f52-8a22-631f761fbf94",
+            "reused": true
+          },
+          "glossary": {
+            "id": "86287585-3a65-40a1-8c65-923217225266",
+            "reused": true
+          }
+        }
+      }
+    },
+    "ko-th": {
+      "soniox-3": {
+        "context_chars": 17306,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 2222,
+          "translation_terms": 14270
+        },
+        "terms": 259,
+        "translation_terms": 324,
+        "hash": "b28904591bb7ace8",
+        "candidates": {
+          "file": "tuning/candidates/soniox-ko-th.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/ko-th.json"
+      },
+      "deepl-2": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 55,
+          "chars": 296,
+          "cut_at_rank": 116,
+          "id": "3c8cc652-61b1-4b2b-85fa-59642f753ed6",
+          "hash": "ee39d3ea6cef3c4b"
+        },
+        "glossary": null,
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-th.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/deepl-2/ko-th.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "3c8cc652-61b1-4b2b-85fa-59642f753ed6",
+            "reused": true
+          },
+          "glossary": {
+            "id": null,
+            "note": "glossary 불가(th · yue — 문서) — 없이"
+          }
+        }
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "ko",
+          "entries": 55,
+          "chars": 296,
+          "cut_at_rank": 116,
+          "id": "3c8cc652-61b1-4b2b-85fa-59642f753ed6",
+          "hash": "ee39d3ea6cef3c4b"
+        },
+        "glossary": null,
+        "candidates": {
+          "file": "tuning/candidates/deepl-ko-th.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 0,
+          "custom_instructions_note": "yue: 문서 /docs/customize/custom-instructions(대상 style_rules 키 — 언어 표 yue ✗) · th: 문서 언어 표는 ✓ 인데 실물 /v2/translate 가 400 「Target language doesn't support custom_instructions.」(pilot-2 ko-th 2026-12-10) → ko-yue · ko-th 는 지시 없이(context · model_type 은 그대로)",
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/ko-th.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "3c8cc652-61b1-4b2b-85fa-59642f753ed6",
+            "reused": true
+          },
+          "glossary": {
+            "id": null,
+            "note": "glossary 불가(th · yue — 문서) — 없이"
+          }
+        }
+      }
+    },
+    "zh-ko": {
+      "soniox-3": {
+        "context_chars": 14947,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 3529,
+          "translation_terms": 10604
+        },
+        "terms": 402,
+        "translation_terms": 286,
+        "hash": "2bb36bd4e29f6df8",
+        "candidates": {
+          "file": "tuning/candidates/soniox-zh-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/zh-ko.json"
+      },
+      "deepl-2": {
+        "spoken_terms": {
+          "lang": "zh",
+          "entries": 40,
+          "chars": 295,
+          "cut_at_rank": 46,
+          "id": "f49ce2e1-3e9a-4bb8-af98-56f1c9489ea4",
+          "hash": "3527316c071aaa6b"
+        },
+        "glossary": {
+          "source_lang": "zh",
+          "target_lang": "ko",
+          "entries": 265,
+          "id": "44ccda24-ac90-46ba-b65a-6f61444c236e",
+          "hash": "6bbdada0ceb7fba9"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-zh-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/deepl-2/zh-ko.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "f49ce2e1-3e9a-4bb8-af98-56f1c9489ea4",
+            "reused": true
+          },
+          "glossary": {
+            "id": "44ccda24-ac90-46ba-b65a-6f61444c236e",
+            "reused": true
+          }
+        }
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "zh",
+          "entries": 40,
+          "chars": 295,
+          "cut_at_rank": 46,
+          "id": "f49ce2e1-3e9a-4bb8-af98-56f1c9489ea4",
+          "hash": "3527316c071aaa6b"
+        },
+        "glossary": {
+          "source_lang": "zh",
+          "target_lang": "ko",
+          "entries": 265,
+          "id": "44ccda24-ac90-46ba-b65a-6f61444c236e",
+          "hash": "6bbdada0ceb7fba9"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-zh-ko.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 5,
+          "custom_instructions_note": null,
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/zh-ko.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "f49ce2e1-3e9a-4bb8-af98-56f1c9489ea4",
+            "reused": true
+          },
+          "glossary": {
+            "id": "44ccda24-ac90-46ba-b65a-6f61444c236e",
+            "reused": true
+          }
+        }
+      }
+    },
+    "zh-Hant-ko": {
+      "soniox-3": {
+        "context_chars": 15274,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 3997,
+          "translation_terms": 10463
+        },
+        "terms": 464,
+        "translation_terms": 282,
+        "hash": "05f35c3c548875d6",
+        "candidates": {
+          "file": "tuning/candidates/soniox-zh-Hant-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/zh-Hant-ko.json"
+      },
+      "deepl-2": {
+        "spoken_terms": {
+          "lang": "zh",
+          "entries": 42,
+          "chars": 278,
+          "cut_at_rank": 39,
+          "id": "c87ded17-4578-481e-b356-b2351988e1e1",
+          "hash": "995bbea50a500c90"
+        },
+        "glossary": {
+          "source_lang": "zh",
+          "target_lang": "ko",
+          "entries": 269,
+          "id": "af4ac9a3-fc38-477f-a560-e7ac91fc7962",
+          "hash": "0808ee2cf3a24a3c"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-zh-Hant-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/deepl-2/zh-Hant-ko.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "c87ded17-4578-481e-b356-b2351988e1e1",
+            "reused": true
+          },
+          "glossary": {
+            "id": "af4ac9a3-fc38-477f-a560-e7ac91fc7962",
+            "reused": true
+          }
+        }
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "zh",
+          "entries": 42,
+          "chars": 278,
+          "cut_at_rank": 39,
+          "id": "c87ded17-4578-481e-b356-b2351988e1e1",
+          "hash": "995bbea50a500c90"
+        },
+        "glossary": {
+          "source_lang": "zh",
+          "target_lang": "ko",
+          "entries": 269,
+          "id": "af4ac9a3-fc38-477f-a560-e7ac91fc7962",
+          "hash": "0808ee2cf3a24a3c"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-zh-Hant-ko.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 5,
+          "custom_instructions_note": null,
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/zh-Hant-ko.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "c87ded17-4578-481e-b356-b2351988e1e1",
+            "reused": true
+          },
+          "glossary": {
+            "id": "af4ac9a3-fc38-477f-a560-e7ac91fc7962",
+            "reused": true
+          }
+        }
+      }
+    },
+    "yue-ko": {
+      "soniox-3": {
+        "context_chars": 15058,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 3484,
+          "translation_terms": 10760
+        },
+        "terms": 388,
+        "translation_terms": 292,
+        "hash": "59f72e1e8e47bd7c",
+        "candidates": {
+          "file": "tuning/candidates/soniox-yue-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/yue-ko.json"
+      }
+    },
+    "ja-ko": {
+      "soniox-3": {
+        "context_chars": 16422,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 4406,
+          "translation_terms": 11202
+        },
+        "terms": 438,
+        "translation_terms": 289,
+        "hash": "22677f09075ad3a5",
+        "candidates": {
+          "file": "tuning/candidates/soniox-ja-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/ja-ko.json"
+      },
+      "deepl-2": {
+        "spoken_terms": {
+          "lang": "ja",
+          "entries": 35,
+          "chars": 300,
+          "cut_at_rank": 48,
+          "id": "df3e8e1e-621e-414a-9efd-6f90c4e2607e",
+          "hash": "2b94cc2a6d9de739"
+        },
+        "glossary": {
+          "source_lang": "ja",
+          "target_lang": "ko",
+          "entries": 291,
+          "id": "8192f8b5-d3f0-409e-8d3c-71145f595a3c",
+          "hash": "c92598a1b0d79e44"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-ja-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/deepl-2/ja-ko.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "df3e8e1e-621e-414a-9efd-6f90c4e2607e",
+            "reused": true
+          },
+          "glossary": {
+            "id": "8192f8b5-d3f0-409e-8d3c-71145f595a3c",
+            "reused": true
+          }
+        }
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "ja",
+          "entries": 35,
+          "chars": 300,
+          "cut_at_rank": 48,
+          "id": "df3e8e1e-621e-414a-9efd-6f90c4e2607e",
+          "hash": "2b94cc2a6d9de739"
+        },
+        "glossary": {
+          "source_lang": "ja",
+          "target_lang": "ko",
+          "entries": 291,
+          "id": "8192f8b5-d3f0-409e-8d3c-71145f595a3c",
+          "hash": "c92598a1b0d79e44"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-ja-ko.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 5,
+          "custom_instructions_note": null,
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/ja-ko.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "df3e8e1e-621e-414a-9efd-6f90c4e2607e",
+            "reused": true
+          },
+          "glossary": {
+            "id": "8192f8b5-d3f0-409e-8d3c-71145f595a3c",
+            "reused": true
+          }
+        }
+      }
+    },
+    "en-ko": {
+      "soniox-3": {
+        "context_chars": 19650,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 5625,
+          "translation_terms": 13211
+        },
+        "terms": 363,
+        "translation_terms": 295,
+        "hash": "482d721e2876cb99",
+        "candidates": {
+          "file": "tuning/candidates/soniox-en-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/en-ko.json"
+      },
+      "deepl-2": {
+        "spoken_terms": {
+          "lang": "en",
+          "entries": 19,
+          "chars": 278,
+          "cut_at_rank": 25,
+          "id": "913d72ae-aee9-4093-bd9f-4462c4549d69",
+          "hash": "d063003430e9119e"
+        },
+        "glossary": {
+          "source_lang": "en",
+          "target_lang": "ko",
+          "entries": 292,
+          "id": "3da04d42-c1e8-47ed-be8a-feb2bad414d3",
+          "hash": "a35579cf1050f9e8"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-en-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/deepl-2/en-ko.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "913d72ae-aee9-4093-bd9f-4462c4549d69",
+            "reused": true
+          },
+          "glossary": {
+            "id": "3da04d42-c1e8-47ed-be8a-feb2bad414d3",
+            "reused": true
+          }
+        }
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "en",
+          "entries": 19,
+          "chars": 278,
+          "cut_at_rank": 25,
+          "id": "913d72ae-aee9-4093-bd9f-4462c4549d69",
+          "hash": "d063003430e9119e"
+        },
+        "glossary": {
+          "source_lang": "en",
+          "target_lang": "ko",
+          "entries": 292,
+          "id": "3da04d42-c1e8-47ed-be8a-feb2bad414d3",
+          "hash": "a35579cf1050f9e8"
+        },
+        "candidates": {
+          "file": "tuning/candidates/deepl-en-ko.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 5,
+          "custom_instructions_note": null,
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/en-ko.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "913d72ae-aee9-4093-bd9f-4462c4549d69",
+            "reused": true
+          },
+          "glossary": {
+            "id": "3da04d42-c1e8-47ed-be8a-feb2bad414d3",
+            "reused": true
+          }
+        }
+      }
+    },
+    "th-ko": {
+      "soniox-3": {
+        "context_chars": 18931,
+        "context_chars_by_field": {
+          "general": 237,
+          "text": 527,
+          "terms": 5986,
+          "translation_terms": 12131
+        },
+        "terms": 413,
+        "translation_terms": 273,
+        "hash": "90ac54bc4500136e",
+        "candidates": {
+          "file": "tuning/candidates/soniox-th-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/soniox-3/th-ko.json"
+      },
+      "deepl-2": {
+        "spoken_terms": {
+          "lang": "th",
+          "entries": 24,
+          "chars": 290,
+          "cut_at_rank": 20,
+          "id": "923e645d-d9d0-4603-a0f9-471cb79d3a7c",
+          "hash": "8c942c5627992777"
+        },
+        "glossary": null,
+        "candidates": {
+          "file": "tuning/candidates/deepl-th-ko.json",
+          "rank_from": "select"
+        },
+        "values_file": "conditions/deepl-2/th-ko.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "923e645d-d9d0-4603-a0f9-471cb79d3a7c",
+            "reused": true
+          },
+          "glossary": {
+            "id": null,
+            "note": "glossary 불가(th · yue — 문서) — 없이"
+          }
+        }
+      },
+      "deepl-3": {
+        "spoken_terms": {
+          "lang": "th",
+          "entries": 24,
+          "chars": 290,
+          "cut_at_rank": 20,
+          "id": "923e645d-d9d0-4603-a0f9-471cb79d3a7c",
+          "hash": "8c942c5627992777"
+        },
+        "glossary": null,
+        "candidates": {
+          "file": "tuning/candidates/deepl-th-ko.json",
+          "rank_from": "select"
+        },
+        "translate": {
+          "model_type": "quality_optimized",
+          "custom_instructions": 5,
+          "custom_instructions_note": null,
+          "context_chars": 178,
+          "per": "sentence"
+        },
+        "values_file": "conditions/deepl-3/th-ko.json",
+        "resources": {
+          "spoken_terms": {
+            "id": "923e645d-d9d0-4603-a0f9-471cb79d3a7c",
+            "reused": true
+          },
+          "glossary": {
+            "id": null,
+            "note": "glossary 불가(th · yue — 문서) — 없이"
+          }
+        }
+      }
+    }
+  },
+  "tuning": {
+    "conditions_version": "conditions-1",
+    "lexicon": "lexicon-2",
+    "split": "split-1",
+    "input_sha256": {
+      "tuning/conditions.json": "88183e16df46e3ed5ba2c4beb2295d6414e8cec6ea2cff27aa742cac87ccabc5",
+      "tuning/prompt.json": "c110b035097dc4471d295dcd307a596b1a1ef817337112152a2446745696f035",
+      "tuning/lexicon.json": "b75920a6d346c950ba4e3ab3d798359a5060ecea029f08bb983421e2d12b23b7",
+      "tuning/split-1.json": "66bf3ce4fba7d63d710b17b01bcc725bc1414446050bb4869b78a1726e9c8e84"
+    }
+  },
+  "run_settings": {
+    "_doc": "평가 실행 설정 한 곳. 단가 · 동시 한도 · 모델 · 언어 지정 값. 근거는 eval/engine/*.md. assumption=true 인 값은 문서에 없어 가정한 것 — 실물 1회 시험에서 확인한다.",
+    "chunk_sec": 0.1,
+    "tail_silence_sec": 2.0,
+    "receive_timeout_sec": 30,
+    "connect_timeout_sec": 15,
+    "retry": {
+      "max_attempts": 5,
+      "base_wait_sec": 5,
+      "max_wait_sec": 120
+    },
+    "names_table": {
+      "path": "check/names-by-lang.json",
+      "_doc": "언어별 시술명 정답 표기 표(eval/ 기준 상대 경로). 없으면 decisions.json 에 기준 없는 이름은 「기준 없음」. 형식은 scripts/README.md 「시술명 표」."
+    },
+    "fake": {
+      "first_result_delay_sec": 0.6,
+      "final_delay_sec": 0.4,
+      "variants": {
+        "soniox": "exact",
+        "gpt": "drop_tail",
+        "deepl": "swap_number",
+        "soniox-3": "exact",
+        "deepl-2": "swap_number",
+        "deepl-3": "drop_tail"
+      }
+    }
+  }
+}

@@ -1,0 +1,3143 @@
+{
+  "run_id": "full-2",
+  "split": "select",
+  "summarized_at": "2026-12-10T03:55:07+00:00",
+  "from": [
+    "scores.json",
+    "usage.json"
+  ],
+  "cells": [
+    {
+      "engine": "deepl-2",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "lang": "en",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 103,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.7687
+      },
+      "numbers": {
+        "correct": 19,
+        "total": 21,
+        "rate": 0.9048
+      },
+      "meaning": {
+        "맞음": 75,
+        "부분": 11,
+        "틀림": 1,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8621
+      },
+      "negation": 0,
+      "omission": 10,
+      "addition": 12,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 5784.5,
+        "p90": 6301.2
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 1544.8,
+        "p90": 1786.5
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 93,
+          "total": 108,
+          "rate": 0.8611
+        },
+        "out": {
+          "correct": 10,
+          "total": 26,
+          "rate": 0.3846
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "lang": "ja",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 101,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.7537
+      },
+      "numbers": {
+        "correct": 20,
+        "total": 21,
+        "rate": 0.9524
+      },
+      "meaning": {
+        "맞음": 69,
+        "부분": 17,
+        "틀림": 1,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7931
+      },
+      "negation": 0,
+      "omission": 15,
+      "addition": 18,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 5796.1,
+        "p90": 6434.3
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 1383.1,
+        "p90": 1684.2
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 99,
+          "total": 124,
+          "rate": 0.7984
+        },
+        "out": {
+          "correct": 2,
+          "total": 10,
+          "rate": 0.2
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "lang": "en",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 95,
+        "total": 120,
+        "excluded_no_basis": 31,
+        "rate": 0.7917
+      },
+      "numbers": {
+        "correct": 19,
+        "total": 23,
+        "rate": 0.8261
+      },
+      "meaning": {
+        "맞음": 66,
+        "부분": 17,
+        "틀림": 4,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7586
+      },
+      "negation": 0,
+      "omission": 18,
+      "addition": 21,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 5841.0,
+        "p90": 6378.4
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 1489.6,
+        "p90": 1723.6
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 93,
+          "total": 117,
+          "rate": 0.7949
+        },
+        "out": {
+          "correct": 2,
+          "total": 3,
+          "rate": 0.6667
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "lang": "ja",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 81,
+        "total": 130,
+        "excluded_no_basis": 21,
+        "rate": 0.6231
+      },
+      "numbers": {
+        "correct": 17,
+        "total": 24,
+        "rate": 0.7083
+      },
+      "meaning": {
+        "맞음": 70,
+        "부분": 12,
+        "틀림": 5,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8046
+      },
+      "negation": 0,
+      "omission": 16,
+      "addition": 13,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 5850.6,
+        "p90": 6439.1
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 1473.9,
+        "p90": 1722.1
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 1,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 79,
+          "total": 128,
+          "rate": 0.6172
+        },
+        "out": {
+          "correct": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "lang": "th",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 41,
+        "total": 117,
+        "excluded_no_basis": 34,
+        "rate": 0.3504
+      },
+      "numbers": {
+        "correct": 13,
+        "total": 21,
+        "rate": 0.619
+      },
+      "meaning": {
+        "맞음": 62,
+        "부분": 22,
+        "틀림": 3,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7126
+      },
+      "negation": 0,
+      "omission": 24,
+      "addition": 20,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 5877.0,
+        "p90": 6345.3
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 1528.9,
+        "p90": 1820.4
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 17,
+          "total": 39,
+          "rate": 0.4359
+        },
+        "out": {
+          "correct": 24,
+          "total": 78,
+          "rate": 0.3077
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "lang": "yue",
+      "lines": 87,
+      "ok": 0,
+      "unsupported": 87,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 0,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "latency_final_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "cost": {
+        "runs": 0,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "lang": "zh",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 117,
+        "total": 136,
+        "excluded_no_basis": 15,
+        "rate": 0.8603
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 21,
+        "rate": 0.7619
+      },
+      "meaning": {
+        "맞음": 71,
+        "부분": 16,
+        "틀림": 0,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8161
+      },
+      "negation": 0,
+      "omission": 13,
+      "addition": 16,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 5867.4,
+        "p90": 6332.0
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 1513.7,
+        "p90": 1741.7
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 115,
+          "total": 134,
+          "rate": 0.8582
+        },
+        "out": {
+          "correct": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "lang": "zh-Hant",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 104,
+        "total": 133,
+        "excluded_no_basis": 18,
+        "rate": 0.782
+      },
+      "numbers": {
+        "correct": 15,
+        "total": 22,
+        "rate": 0.6818
+      },
+      "meaning": {
+        "맞음": 70,
+        "부분": 16,
+        "틀림": 1,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8046
+      },
+      "negation": 0,
+      "omission": 13,
+      "addition": 15,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 5807.0,
+        "p90": 6357.0
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 1492.4,
+        "p90": 1751.5
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 102,
+          "total": 130,
+          "rate": 0.7846
+        },
+        "out": {
+          "correct": 2,
+          "total": 3,
+          "rate": 0.6667
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "lang": "th",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 36,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.2687
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 21,
+        "rate": 0.7619
+      },
+      "meaning": {
+        "맞음": 58,
+        "부분": 22,
+        "틀림": 7,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.6667
+      },
+      "negation": 0,
+      "omission": 27,
+      "addition": 21,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 6565.8,
+        "p90": 7718.9
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 2842.4,
+        "p90": 3033.3
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 1,
+          "total": 16,
+          "rate": 0.0625
+        },
+        "out": {
+          "correct": 35,
+          "total": 118,
+          "rate": 0.2966
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "lang": "yue",
+      "lines": 87,
+      "ok": 0,
+      "unsupported": 87,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 0,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "latency_final_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "cost": {
+        "runs": 0,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "lang": "zh-Hant",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 80,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.597
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 21,
+        "rate": 0.7619
+      },
+      "meaning": {
+        "맞음": 53,
+        "부분": 23,
+        "틀림": 11,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.6092
+      },
+      "negation": 0,
+      "omission": 31,
+      "addition": 15,
+      "latency_first_ms": {
+        "n": 81,
+        "median": 5750.6,
+        "p90": 6741.1
+      },
+      "latency_final_ms": {
+        "n": 81,
+        "median": 1506.9,
+        "p90": 1653.1
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 19,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 67,
+          "total": 93,
+          "rate": 0.7204
+        },
+        "out": {
+          "correct": 13,
+          "total": 41,
+          "rate": 0.3171
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "lang": "zh",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 93,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.694
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 21,
+        "rate": 0.7619
+      },
+      "meaning": {
+        "맞음": 65,
+        "부분": 19,
+        "틀림": 3,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7471
+      },
+      "negation": 0,
+      "omission": 18,
+      "addition": 14,
+      "latency_first_ms": {
+        "n": 84,
+        "median": 5817.1,
+        "p90": 6916.7
+      },
+      "latency_final_ms": {
+        "n": 84,
+        "median": 1480.5,
+        "p90": 1687.7
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 15,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 79,
+          "total": 97,
+          "rate": 0.8144
+        },
+        "out": {
+          "correct": 14,
+          "total": 37,
+          "rate": 0.3784
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "lang": "en",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 102,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.7612
+      },
+      "numbers": {
+        "correct": 19,
+        "total": 21,
+        "rate": 0.9048
+      },
+      "meaning": {
+        "맞음": 76,
+        "부분": 10,
+        "틀림": 1,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8736
+      },
+      "negation": 0,
+      "omission": 10,
+      "addition": 10,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 7002.0,
+        "p90": 10448.1
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 2666.4,
+        "p90": 2983.0
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 92,
+          "total": 108,
+          "rate": 0.8519
+        },
+        "out": {
+          "correct": 10,
+          "total": 26,
+          "rate": 0.3846
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 87,
+          "median": 1335.4,
+          "p90": 1487.9
+        },
+        "translate_ms": {
+          "n": 87,
+          "median": 1310.9,
+          "p90": 1595.1
+        },
+        "translate_roundtrip_ms": {
+          "n": 109,
+          "median": 1296.1,
+          "p90": 1562.8
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "lang": "ja",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 100,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.7463
+      },
+      "numbers": {
+        "correct": 20,
+        "total": 21,
+        "rate": 0.9524
+      },
+      "meaning": {
+        "맞음": 68,
+        "부분": 18,
+        "틀림": 1,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7816
+      },
+      "negation": 0,
+      "omission": 17,
+      "addition": 15,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 7421.3,
+        "p90": 10407.6
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 2521.1,
+        "p90": 3100.7
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 98,
+          "total": 124,
+          "rate": 0.7903
+        },
+        "out": {
+          "correct": 2,
+          "total": 10,
+          "rate": 0.2
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 87,
+          "median": 1191.6,
+          "p90": 1442.5
+        },
+        "translate_ms": {
+          "n": 87,
+          "median": 1335.5,
+          "p90": 1674.0
+        },
+        "translate_roundtrip_ms": {
+          "n": 99,
+          "median": 1325.7,
+          "p90": 1658.3
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "lang": "en",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 98,
+        "total": 120,
+        "excluded_no_basis": 31,
+        "rate": 0.8167
+      },
+      "numbers": {
+        "correct": 19,
+        "total": 23,
+        "rate": 0.8261
+      },
+      "meaning": {
+        "맞음": 71,
+        "부분": 14,
+        "틀림": 2,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8161
+      },
+      "negation": 0,
+      "omission": 15,
+      "addition": 15,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 7111.1,
+        "p90": 9597.2
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 2555.2,
+        "p90": 2880.8
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 97,
+          "total": 117,
+          "rate": 0.8291
+        },
+        "out": {
+          "correct": 1,
+          "total": 3,
+          "rate": 0.3333
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 87,
+          "median": 1201.5,
+          "p90": 1392.8
+        },
+        "translate_ms": {
+          "n": 87,
+          "median": 1355.8,
+          "p90": 1574.8
+        },
+        "translate_roundtrip_ms": {
+          "n": 96,
+          "median": 1333.0,
+          "p90": 1527.1
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "lang": "ja",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 87,
+        "total": 130,
+        "excluded_no_basis": 21,
+        "rate": 0.6692
+      },
+      "numbers": {
+        "correct": 18,
+        "total": 24,
+        "rate": 0.75
+      },
+      "meaning": {
+        "맞음": 73,
+        "부분": 14,
+        "틀림": 0,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8391
+      },
+      "negation": 0,
+      "omission": 13,
+      "addition": 11,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 7117.6,
+        "p90": 9507.1
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 2576.4,
+        "p90": 2868.9
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 85,
+          "total": 128,
+          "rate": 0.6641
+        },
+        "out": {
+          "correct": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 87,
+          "median": 1226.8,
+          "p90": 1424.0
+        },
+        "translate_ms": {
+          "n": 87,
+          "median": 1361.9,
+          "p90": 1561.4
+        },
+        "translate_roundtrip_ms": {
+          "n": 97,
+          "median": 1341.0,
+          "p90": 1512.6
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "lang": "th",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 49,
+        "total": 117,
+        "excluded_no_basis": 34,
+        "rate": 0.4188
+      },
+      "numbers": {
+        "correct": 15,
+        "total": 21,
+        "rate": 0.7143
+      },
+      "meaning": {
+        "맞음": 70,
+        "부분": 15,
+        "틀림": 2,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8046
+      },
+      "negation": 0,
+      "omission": 14,
+      "addition": 14,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 6999.6,
+        "p90": 9421.6
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 2416.4,
+        "p90": 2714.0
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 22,
+          "total": 39,
+          "rate": 0.5641
+        },
+        "out": {
+          "correct": 27,
+          "total": 78,
+          "rate": 0.3462
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 87,
+          "median": 1216.6,
+          "p90": 1411.9
+        },
+        "translate_ms": {
+          "n": 87,
+          "median": 1173.8,
+          "p90": 1311.4
+        },
+        "translate_roundtrip_ms": {
+          "n": 97,
+          "median": 1171.4,
+          "p90": 1308.2
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "lang": "yue",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 40,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.2985
+      },
+      "numbers": {
+        "correct": 14,
+        "total": 21,
+        "rate": 0.6667
+      },
+      "meaning": {
+        "맞음": 61,
+        "부분": 23,
+        "틀림": 3,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7011
+      },
+      "negation": 0,
+      "omission": 23,
+      "addition": 25,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 6927.0,
+        "p90": 9254.1
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 2424.2,
+        "p90": 2625.4
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 18,
+          "total": 36,
+          "rate": 0.5
+        },
+        "out": {
+          "correct": 22,
+          "total": 98,
+          "rate": 0.2245
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 87,
+          "median": 1236.5,
+          "p90": 1386.1
+        },
+        "translate_ms": {
+          "n": 87,
+          "median": 1193.8,
+          "p90": 1296.1
+        },
+        "translate_roundtrip_ms": {
+          "n": 97,
+          "median": 1193.4,
+          "p90": 1279.5
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "lang": "zh",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 115,
+        "total": 136,
+        "excluded_no_basis": 15,
+        "rate": 0.8456
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 21,
+        "rate": 0.7619
+      },
+      "meaning": {
+        "맞음": 73,
+        "부분": 14,
+        "틀림": 0,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8391
+      },
+      "negation": 0,
+      "omission": 10,
+      "addition": 15,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 7176.3,
+        "p90": 9631.8
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 2607.4,
+        "p90": 2938.0
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 1,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 113,
+          "total": 134,
+          "rate": 0.8433
+        },
+        "out": {
+          "correct": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 87,
+          "median": 1251.4,
+          "p90": 1473.7
+        },
+        "translate_ms": {
+          "n": 87,
+          "median": 1358.0,
+          "p90": 1564.4
+        },
+        "translate_roundtrip_ms": {
+          "n": 97,
+          "median": 1343.0,
+          "p90": 1538.3
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "lang": "zh-Hant",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 93,
+        "total": 133,
+        "excluded_no_basis": 18,
+        "rate": 0.6992
+      },
+      "numbers": {
+        "correct": 15,
+        "total": 22,
+        "rate": 0.6818
+      },
+      "meaning": {
+        "맞음": 74,
+        "부분": 13,
+        "틀림": 0,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8506
+      },
+      "negation": 0,
+      "omission": 11,
+      "addition": 12,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 7221.7,
+        "p90": 10000.9
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 2681.1,
+        "p90": 3407.8
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 90,
+          "total": 130,
+          "rate": 0.6923
+        },
+        "out": {
+          "correct": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 87,
+          "median": 1220.9,
+          "p90": 1391.8
+        },
+        "translate_ms": {
+          "n": 87,
+          "median": 1438.0,
+          "p90": 2029.1
+        },
+        "translate_roundtrip_ms": {
+          "n": 96,
+          "median": 1411.1,
+          "p90": 1954.6
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "lang": "th",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 35,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.2612
+      },
+      "numbers": {
+        "correct": 15,
+        "total": 21,
+        "rate": 0.7143
+      },
+      "meaning": {
+        "맞음": 61,
+        "부분": 19,
+        "틀림": 7,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7011
+      },
+      "negation": 0,
+      "omission": 26,
+      "addition": 21,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 8314.8,
+        "p90": 11508.4
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 4007.3,
+        "p90": 4322.8
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 1,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 1,
+          "total": 16,
+          "rate": 0.0625
+        },
+        "out": {
+          "correct": 34,
+          "total": 118,
+          "rate": 0.2881
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 87,
+          "median": 2562.6,
+          "p90": 2603.7
+        },
+        "translate_ms": {
+          "n": 87,
+          "median": 1442.0,
+          "p90": 1722.2
+        },
+        "translate_roundtrip_ms": {
+          "n": 101,
+          "median": 1436.8,
+          "p90": 1676.4
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "lang": "yue",
+      "lines": 87,
+      "ok": 0,
+      "unsupported": 87,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 0,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "latency_final_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "cost": {
+        "runs": 0,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "lang": "zh-Hant",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 77,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.5746
+      },
+      "numbers": {
+        "correct": 17,
+        "total": 21,
+        "rate": 0.8095
+      },
+      "meaning": {
+        "맞음": 55,
+        "부분": 22,
+        "틀림": 10,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.6322
+      },
+      "negation": 0,
+      "omission": 30,
+      "addition": 13,
+      "latency_first_ms": {
+        "n": 82,
+        "median": 7050.9,
+        "p90": 12900.2
+      },
+      "latency_final_ms": {
+        "n": 82,
+        "median": 2655.9,
+        "p90": 8671.2
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 19,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 66,
+          "total": 93,
+          "rate": 0.7097
+        },
+        "out": {
+          "correct": 11,
+          "total": 41,
+          "rate": 0.2683
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 82,
+          "median": 1229.1,
+          "p90": 1418.8
+        },
+        "translate_ms": {
+          "n": 82,
+          "median": 1407.2,
+          "p90": 7620.9
+        },
+        "translate_roundtrip_ms": {
+          "n": 95,
+          "median": 1321.9,
+          "p90": 1734.1
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "lang": "zh",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 95,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.709
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 21,
+        "rate": 0.7619
+      },
+      "meaning": {
+        "맞음": 71,
+        "부분": 12,
+        "틀림": 4,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8161
+      },
+      "negation": 0,
+      "omission": 14,
+      "addition": 8,
+      "latency_first_ms": {
+        "n": 83,
+        "median": 7064.7,
+        "p90": 12113.0
+      },
+      "latency_final_ms": {
+        "n": 83,
+        "median": 2643.3,
+        "p90": 3605.0
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 87,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 14,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 80,
+          "total": 97,
+          "rate": 0.8247
+        },
+        "out": {
+          "correct": 15,
+          "total": 37,
+          "rate": 0.4054
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 83,
+          "median": 1256.9,
+          "p90": 1377.5
+        },
+        "translate_ms": {
+          "n": 83,
+          "median": 1379.6,
+          "p90": 2332.6
+        },
+        "translate_roundtrip_ms": {
+          "n": 91,
+          "median": 1347.2,
+          "p90": 1843.7
+        }
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "lang": "en",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 85,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.6343
+      },
+      "numbers": {
+        "correct": 17,
+        "total": 21,
+        "rate": 0.8095
+      },
+      "meaning": {
+        "맞음": 68,
+        "부분": 17,
+        "틀림": 2,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7816
+      },
+      "negation": 0,
+      "omission": 18,
+      "addition": 19,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 3618.6,
+        "p90": 5221.5
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 497.0,
+        "p90": 938.4
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000248,
+        "estimated_total_usd": 0.02157,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.468274,
+        "actual_per_run_usd": 0.028371,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.02837097
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 85,
+          "total": 133,
+          "rate": 0.6391
+        },
+        "out": {
+          "correct": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "lang": "ja",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 98,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.7313
+      },
+      "numbers": {
+        "correct": 21,
+        "total": 21,
+        "rate": 1.0
+      },
+      "meaning": {
+        "맞음": 70,
+        "부분": 15,
+        "틀림": 2,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8046
+      },
+      "negation": 0,
+      "omission": 16,
+      "addition": 14,
+      "latency_first_ms": {
+        "n": 86,
+        "median": 4035.2,
+        "p90": 6614.2
+      },
+      "latency_final_ms": {
+        "n": 86,
+        "median": 453.6,
+        "p90": 897.0
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000251,
+        "estimated_total_usd": 0.021809,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.55602,
+        "actual_per_run_usd": 0.02938,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.02937954
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 98,
+          "total": 134,
+          "rate": 0.7313
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "lang": "en",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 90,
+        "total": 120,
+        "excluded_no_basis": 31,
+        "rate": 0.75
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 23,
+        "rate": 0.6957
+      },
+      "meaning": {
+        "맞음": 65,
+        "부분": 21,
+        "틀림": 1,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7471
+      },
+      "negation": 0,
+      "omission": 21,
+      "addition": 19,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 4384.4,
+        "p90": 6451.6
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 734.1,
+        "p90": 906.4
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000233,
+        "estimated_total_usd": 0.020277,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.313628,
+        "actual_per_run_usd": 0.026593,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.02659343
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 90,
+          "total": 120,
+          "rate": 0.75
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "lang": "ja",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 77,
+        "total": 130,
+        "excluded_no_basis": 21,
+        "rate": 0.5923
+      },
+      "numbers": {
+        "correct": 12,
+        "total": 24,
+        "rate": 0.5
+      },
+      "meaning": {
+        "맞음": 71,
+        "부분": 13,
+        "틀림": 3,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8161
+      },
+      "negation": 0,
+      "omission": 15,
+      "addition": 15,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 4509.4,
+        "p90": 6581.6
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 745.4,
+        "p90": 922.6
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000233,
+        "estimated_total_usd": 0.020277,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.338006,
+        "actual_per_run_usd": 0.026874,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.02687363
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 77,
+          "total": 130,
+          "rate": 0.5923
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "lang": "th",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 65,
+        "total": 117,
+        "excluded_no_basis": 34,
+        "rate": 0.5556
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 21,
+        "rate": 0.7619
+      },
+      "meaning": {
+        "맞음": 53,
+        "부분": 31,
+        "틀림": 3,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.6092
+      },
+      "negation": 0,
+      "omission": 32,
+      "addition": 30,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 4402.5,
+        "p90": 6459.6
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 752.6,
+        "p90": 929.7
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000233,
+        "estimated_total_usd": 0.020277,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.467174,
+        "actual_per_run_usd": 0.028358,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.02835832
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 65,
+          "total": 117,
+          "rate": 0.5556
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "lang": "yue",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 84,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.6269
+      },
+      "numbers": {
+        "correct": 14,
+        "total": 21,
+        "rate": 0.6667
+      },
+      "meaning": {
+        "맞음": 71,
+        "부분": 16,
+        "틀림": 0,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.8161
+      },
+      "negation": 0,
+      "omission": 16,
+      "addition": 15,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 4344.2,
+        "p90": 6255.8
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 725.3,
+        "p90": 857.2
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000233,
+        "estimated_total_usd": 0.020277,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.207682,
+        "actual_per_run_usd": 0.025376,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.02537566
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 84,
+          "total": 134,
+          "rate": 0.6269
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "lang": "zh",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 90,
+        "total": 136,
+        "excluded_no_basis": 15,
+        "rate": 0.6618
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 21,
+        "rate": 0.7619
+      },
+      "meaning": {
+        "맞음": 68,
+        "부분": 19,
+        "틀림": 0,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7816
+      },
+      "negation": 0,
+      "omission": 18,
+      "addition": 19,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 4331.4,
+        "p90": 6268.7
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 721.6,
+        "p90": 867.4
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000233,
+        "estimated_total_usd": 0.020277,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.228314,
+        "actual_per_run_usd": 0.025613,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.0256128
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 90,
+          "total": 136,
+          "rate": 0.6618
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "lang": "zh-Hant",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 92,
+        "total": 133,
+        "excluded_no_basis": 18,
+        "rate": 0.6917
+      },
+      "numbers": {
+        "correct": 15,
+        "total": 22,
+        "rate": 0.6818
+      },
+      "meaning": {
+        "맞음": 67,
+        "부분": 19,
+        "틀림": 1,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7701
+      },
+      "negation": 0,
+      "omission": 18,
+      "addition": 21,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 4348.3,
+        "p90": 6272.5
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 723.8,
+        "p90": 861.7
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000233,
+        "estimated_total_usd": 0.020277,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.224826,
+        "actual_per_run_usd": 0.025573,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.02557271
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 92,
+          "total": 133,
+          "rate": 0.6917
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "lang": "th",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 75,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.5597
+      },
+      "numbers": {
+        "correct": 18,
+        "total": 21,
+        "rate": 0.8571
+      },
+      "meaning": {
+        "맞음": 62,
+        "부분": 22,
+        "틀림": 3,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7126
+      },
+      "negation": 0,
+      "omission": 25,
+      "addition": 21,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 3841.6,
+        "p90": 6534.7
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 710.1,
+        "p90": 926.9
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000242,
+        "estimated_total_usd": 0.021028,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.709298,
+        "actual_per_run_usd": 0.031141,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.03114136
+        }
+      },
+      "source_script_mismatch": 4,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 75,
+          "total": 134,
+          "rate": 0.5597
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "lang": "yue",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 78,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.5821
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 21,
+        "rate": 0.7619
+      },
+      "meaning": {
+        "맞음": 60,
+        "부분": 21,
+        "틀림": 6,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.6897
+      },
+      "negation": 0,
+      "omission": 16,
+      "addition": 11,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 3650.9,
+        "p90": 5834.0
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 552.1,
+        "p90": 960.1
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000233,
+        "estimated_total_usd": 0.02026,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.250422,
+        "actual_per_run_usd": 0.025867,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.02586692
+        }
+      },
+      "source_script_mismatch": 15,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 78,
+          "total": 134,
+          "rate": 0.5821
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "lang": "zh-Hant",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 87,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.6493
+      },
+      "numbers": {
+        "correct": 16,
+        "total": 21,
+        "rate": 0.7619
+      },
+      "meaning": {
+        "맞음": 63,
+        "부분": 23,
+        "틀림": 1,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7241
+      },
+      "negation": 0,
+      "omission": 24,
+      "addition": 21,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 3839.2,
+        "p90": 6068.3
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 574.1,
+        "p90": 844.8
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000235,
+        "estimated_total_usd": 0.020479,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.355062,
+        "actual_per_run_usd": 0.02707,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.02706968
+        }
+      },
+      "source_script_mismatch": 15,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 87,
+          "total": 134,
+          "rate": 0.6493
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "lang": "zh",
+      "lines": 87,
+      "ok": 87,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 81,
+        "total": 134,
+        "excluded_no_basis": 17,
+        "rate": 0.6045
+      },
+      "numbers": {
+        "correct": 17,
+        "total": 21,
+        "rate": 0.8095
+      },
+      "meaning": {
+        "맞음": 67,
+        "부분": 20,
+        "틀림": 0,
+        "judged": 87,
+        "not_judged": 0,
+        "rate": 0.7701
+      },
+      "negation": 0,
+      "omission": 16,
+      "addition": 16,
+      "latency_first_ms": {
+        "n": 87,
+        "median": 3839.0,
+        "p90": 6154.0
+      },
+      "latency_final_ms": {
+        "n": 87,
+        "median": 624.9,
+        "p90": 873.3
+      },
+      "cost": {
+        "runs": 87,
+        "estimated_per_run_usd": 0.000236,
+        "estimated_total_usd": 0.020551,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 2.276268,
+        "actual_per_run_usd": 0.026164,
+        "actual_rows": {
+          "known": 87,
+          "runs": 87,
+          "per_run_usd": 0.026164
+        }
+      },
+      "source_script_mismatch": 13,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 81,
+          "total": 134,
+          "rate": 0.6045
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    }
+  ],
+  "by_engine_direction": [
+    {
+      "engine": "deepl-2",
+      "direction": "X→ko",
+      "lines": 522,
+      "ok": 435,
+      "unsupported": 87,
+      "errors": 0,
+      "names": {
+        "correct": 413,
+        "total": 670,
+        "excluded_no_basis": 85,
+        "rate": 0.6164
+      },
+      "numbers": {
+        "correct": 87,
+        "total": 105,
+        "rate": 0.8286
+      },
+      "meaning": {
+        "맞음": 320,
+        "부분": 92,
+        "틀림": 23,
+        "judged": 435,
+        "not_judged": 0,
+        "rate": 0.7356
+      },
+      "negation": 0,
+      "omission": 101,
+      "addition": 80,
+      "latency_first_ms": {
+        "n": 426,
+        "median": 5874.6,
+        "p90": 6934.9
+      },
+      "latency_final_ms": {
+        "n": 426,
+        "median": 1544.6,
+        "p90": 2844.4
+      },
+      "cost": {
+        "runs": 435,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 435,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 34,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 339,
+          "total": 438,
+          "rate": 0.774
+        },
+        "out": {
+          "correct": 74,
+          "total": 232,
+          "rate": 0.319
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-2",
+      "direction": "ko→X",
+      "lines": 522,
+      "ok": 435,
+      "unsupported": 87,
+      "errors": 0,
+      "names": {
+        "correct": 438,
+        "total": 636,
+        "excluded_no_basis": 119,
+        "rate": 0.6887
+      },
+      "numbers": {
+        "correct": 80,
+        "total": 111,
+        "rate": 0.7207
+      },
+      "meaning": {
+        "맞음": 339,
+        "부분": 83,
+        "틀림": 13,
+        "judged": 435,
+        "not_judged": 0,
+        "rate": 0.7793
+      },
+      "negation": 0,
+      "omission": 84,
+      "addition": 85,
+      "latency_first_ms": {
+        "n": 435,
+        "median": 5849.3,
+        "p90": 6372.5
+      },
+      "latency_final_ms": {
+        "n": 435,
+        "median": 1500.9,
+        "p90": 1738.6
+      },
+      "cost": {
+        "runs": 435,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 435,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 1,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 406,
+          "total": 548,
+          "rate": 0.7409
+        },
+        "out": {
+          "correct": 32,
+          "total": 88,
+          "rate": 0.3636
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "direction": "X→ko",
+      "lines": 522,
+      "ok": 435,
+      "unsupported": 87,
+      "errors": 0,
+      "names": {
+        "correct": 409,
+        "total": 670,
+        "excluded_no_basis": 85,
+        "rate": 0.6104
+      },
+      "numbers": {
+        "correct": 87,
+        "total": 105,
+        "rate": 0.8286
+      },
+      "meaning": {
+        "맞음": 331,
+        "부분": 81,
+        "틀림": 23,
+        "judged": 435,
+        "not_judged": 0,
+        "rate": 0.7609
+      },
+      "negation": 0,
+      "omission": 97,
+      "addition": 67,
+      "latency_first_ms": {
+        "n": 426,
+        "median": 7392.8,
+        "p90": 11326.0
+      },
+      "latency_final_ms": {
+        "n": 426,
+        "median": 2706.6,
+        "p90": 4098.5
+      },
+      "cost": {
+        "runs": 435,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 435,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 34,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 337,
+          "total": 438,
+          "rate": 0.7694
+        },
+        "out": {
+          "correct": 72,
+          "total": 232,
+          "rate": 0.3103
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 426,
+          "median": 1292.2,
+          "p90": 2562.8
+        },
+        "translate_ms": {
+          "n": 426,
+          "median": 1388.1,
+          "p90": 1854.9
+        },
+        "translate_roundtrip_ms": {
+          "n": 495,
+          "median": 1364.7,
+          "p90": 1666.1
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "direction": "ko→X",
+      "lines": 522,
+      "ok": 522,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 482,
+        "total": 770,
+        "excluded_no_basis": 136,
+        "rate": 0.626
+      },
+      "numbers": {
+        "correct": 97,
+        "total": 132,
+        "rate": 0.7348
+      },
+      "meaning": {
+        "맞음": 422,
+        "부분": 93,
+        "틀림": 7,
+        "judged": 522,
+        "not_judged": 0,
+        "rate": 0.8084
+      },
+      "negation": 0,
+      "omission": 86,
+      "addition": 92,
+      "latency_first_ms": {
+        "n": 522,
+        "median": 7079.8,
+        "p90": 9597.2
+      },
+      "latency_final_ms": {
+        "n": 522,
+        "median": 2522.6,
+        "p90": 2922.3
+      },
+      "cost": {
+        "runs": 522,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 522,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 1,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 425,
+          "total": 584,
+          "rate": 0.7277
+        },
+        "out": {
+          "correct": 57,
+          "total": 186,
+          "rate": 0.3065
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      },
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 522,
+          "median": 1228.3,
+          "p90": 1405.9
+        },
+        "translate_ms": {
+          "n": 522,
+          "median": 1296.3,
+          "p90": 1608.6
+        },
+        "translate_roundtrip_ms": {
+          "n": 580,
+          "median": 1277.1,
+          "p90": 1553.3
+        }
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "direction": "X→ko",
+      "lines": 522,
+      "ok": 522,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 504,
+        "total": 804,
+        "excluded_no_basis": 102,
+        "rate": 0.6269
+      },
+      "numbers": {
+        "correct": 105,
+        "total": 126,
+        "rate": 0.8333
+      },
+      "meaning": {
+        "맞음": 390,
+        "부분": 118,
+        "틀림": 14,
+        "judged": 522,
+        "not_judged": 0,
+        "rate": 0.7471
+      },
+      "negation": 0,
+      "omission": 115,
+      "addition": 102,
+      "latency_first_ms": {
+        "n": 521,
+        "median": 3839.0,
+        "p90": 6194.2
+      },
+      "latency_final_ms": {
+        "n": 521,
+        "median": 568.3,
+        "p90": 920.2
+      },
+      "cost": {
+        "runs": 522,
+        "estimated_per_run_usd": 0.000241,
+        "estimated_total_usd": 0.125697,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 29.22923,
+        "actual_per_run_usd": 0.055995,
+        "actual_rows": {
+          "known": 522,
+          "runs": 522,
+          "per_run_usd": 0.02799874
+        }
+      },
+      "source_script_mismatch": 47,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 504,
+          "total": 803,
+          "rate": 0.6276
+        },
+        "out": {
+          "correct": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "direction": "ko→X",
+      "lines": 522,
+      "ok": 522,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 498,
+        "total": 770,
+        "excluded_no_basis": 136,
+        "rate": 0.6468
+      },
+      "numbers": {
+        "correct": 89,
+        "total": 132,
+        "rate": 0.6742
+      },
+      "meaning": {
+        "맞음": 395,
+        "부분": 119,
+        "틀림": 8,
+        "judged": 522,
+        "not_judged": 0,
+        "rate": 0.7567
+      },
+      "negation": 0,
+      "omission": 120,
+      "addition": 119,
+      "latency_first_ms": {
+        "n": 522,
+        "median": 4375.5,
+        "p90": 6382.6
+      },
+      "latency_final_ms": {
+        "n": 522,
+        "median": 732.5,
+        "p90": 895.9
+      },
+      "cost": {
+        "runs": 522,
+        "estimated_per_run_usd": 0.000233,
+        "estimated_total_usd": 0.121662,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 27.558328,
+        "actual_per_run_usd": 0.052794,
+        "actual_rows": {
+          "known": 522,
+          "runs": 522,
+          "per_run_usd": 0.02639776
+        }
+      },
+      "source_script_mismatch": 0,
+      "names_in_lexicon": {
+        "in": {
+          "correct": 498,
+          "total": 770,
+          "rate": 0.6468
+        },
+        "out": {
+          "correct": 0,
+          "total": 0,
+          "rate": null
+        },
+        "note": "이름 자리 기준(기계 채점 items) · 사람 확인으로 바뀐 행 판정은 행 단위라 여기엔 안 들어감"
+      }
+    }
+  ],
+  "notes": {
+    "names": "rate = 맞음 ÷ 채점 이름(기준 없음 제외 — excluded_no_basis)",
+    "latency": "p90 = 최근접 순위법",
+    "cost": "actual 은 usage.json 실제 금액(자동 또는 수동 입력)이 있을 때만"
+  }
+}

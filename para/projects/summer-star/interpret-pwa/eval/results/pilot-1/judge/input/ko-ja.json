@@ -1,0 +1,105 @@
+{
+  "batch": "ko-ja",
+  "pair": "ko-ja",
+  "run_id": "pilot-1",
+  "items": [
+    {
+      "sentence_id": "F-012",
+      "pair": "ko→ja",
+      "source_text": "사각턱 보톡스는 50유닛으로 하고, 제오민이랑 국산 중에 고르실 수 있어요.",
+      "answer": "エラボトックスは50単位で、ゼオミンか韓国製の中からお選びいただけます。",
+      "engines": {
+        "deepl": {
+          "translation": "四角顎のボトックスは50単位で、ジェウミンと国産のどちらかをお選びいただけます。",
+          "recognized_source": " 사각턱 보톡스는 50 유닛으로 하고 제우민이랑 국산 중에 고르실 수 있어요."
+        },
+        "gpt": {
+          "translation": "ジェオミンと国産から選べます。",
+          "recognized_source": " 사각톡 보톡스는 50유닛으로 하고 제오민이랑 국산 중에 고르실 수 있어요."
+        },
+        "soniox": {
+          "translation": "四角い顎のボトックスは50ユニットで、 ジェホミンと一緒に、国産の中から選べます。",
+          "recognized_source": "사각턱 보톡스는 50유닛으로 하고, 재호민이랑 국산 중에 고르실 수 있어요."
+        }
+      }
+    },
+    {
+      "sentence_id": "F-037",
+      "pair": "ko→ja",
+      "source_text": "처음이라 좀 무서워요. 많이 아파요?",
+      "answer": "初めてなので少し怖いです。すごく痛いですか？",
+      "engines": {
+        "deepl": {
+          "translation": "初めてなので、少し怖いです。すごく痛いですか？",
+          "recognized_source": "처음이라 좀 무서워요. 많이 아파요?"
+        },
+        "gpt": {
+          "translation": "",
+          "recognized_source": " 처음이라 좀 무서워요. 많이 아파요?"
+        },
+        "soniox": {
+          "translation": "初めてなので、ちょっと怖いです。 とても痛いですか？",
+          "recognized_source": "처음이라 좀 무서워요. 많이 아파요?"
+        }
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "pair": "ko→ja",
+      "source_text": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "answer": "Elravie Re2Oは顔全体に、Elravie Re2O Fineは目の下のような薄いところに使います。",
+      "engines": {
+        "deepl": {
+          "translation": "エラヴィエ・リトゥオは顔全体です。エラヴィエ・リトゥオのファインは、目の下のように薄くなりました。",
+          "recognized_source": "엘라비에 리투오는 얼굴 전체. 엘라비에 리투어 파인은 눈밑처럼 얇은 됐어요."
+        },
+        "gpt": {
+          "translation": "",
+          "recognized_source": " 엘라비어 리투어는 얼굴 전체에, 엘라비에 리투어 파인은 눈 밑처럼 얇은 데 써요."
+        },
+        "soniox": {
+          "translation": "エラヴィエ・リトゥオは顔全体に、エラヴィエ・リトゥオ・ファインは目の下のように薄く使います。",
+          "recognized_source": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은데 써요."
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "sentence_id": "F-012",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "soniox"
+    }
+  ]
+}

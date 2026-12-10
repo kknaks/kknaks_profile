@@ -1,0 +1,85 @@
+{
+  "id": "4c20b12c-14c5-46c7-aa5e-8f2b566b5cea",
+  "ok": true,
+  "result": {
+    "runId": "run_cfdb1ba81c73",
+    "taskId": "task_d9439e480720",
+    "dispatchId": "ctx_024c8e76ff82",
+    "state": "ready",
+    "stage": "input_accepted",
+    "turnStart": "observed",
+    "setup": {
+      "requested": "not_applicable",
+      "effective": "not_applicable",
+      "source": "existing_worktree",
+      "hookFound": false,
+      "startupPolicy": "start-immediately",
+      "state": "not_applicable"
+    },
+    "launch": {
+      "requested": {
+        "agent": null,
+        "model": null,
+        "effort": null
+      },
+      "effective": {
+        "agent": null,
+        "model": null,
+        "effort": null
+      }
+    },
+    "mode": {
+      "mode": "terminal",
+      "preferred": "terminal",
+      "reason": "user_default",
+      "detail": "Started a terminal agent worker, the default for new agent tabs in your settings."
+    },
+    "timeoutMs": 60000,
+    "effects": [
+      {
+        "kind": "worktree",
+        "action": "reused",
+        "id": "8ac05be4-d9cd-475f-80bd-ff87179510b3::/Users/kknaks/orca/workspaces/kknaks_profile/tongky"
+      },
+      {
+        "kind": "setup",
+        "action": "not_applicable",
+        "state": "not_applicable"
+      },
+      {
+        "kind": "terminal",
+        "role": "agent",
+        "action": "reused",
+        "id": "term_aeae71d1-a382-4bff-8f98-d99dc74da30b"
+      },
+      {
+        "kind": "dispatch_input",
+        "role": "agent",
+        "id": "term_aeae71d1-a382-4bff-8f98-d99dc74da30b",
+        "state": "accepted"
+      }
+    ],
+    "prompt": {
+      "requestId": "8efb4071-cde7-4d74-902a-534ee3a15a01",
+      "stages": [
+        "input_accepted",
+        "turn_started"
+      ],
+      "provider": "claude",
+      "observation": "supported",
+      "processIncarnation": "2cd0d617-edae-4d21-8249-a406609b4375",
+      "generation": 4111,
+      "baselineWorkingSequence": 0,
+      "baselineExplicitWorkingStartedAt": null,
+      "baselinePermissionSequence": 0
+    },
+    "residualResources": [],
+    "mutation": {
+      "requestId": "8efb4071-cde7-4d74-902a-534ee3a15a01",
+      "replayed": false
+    }
+  },
+  "_meta": {
+    "runtimeId": "715c10ec-e945-482e-9871-0550195e23f1"
+  }
+}

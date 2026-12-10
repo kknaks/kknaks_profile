@@ -1,0 +1,91 @@
+{
+ "_doc": "2차 튜닝 조건 정의 한 곳 — 실행기 `python -m run --condition soniox-3,deepl-2,deepl-3`. 조건 이름 = 기록지 · scores 의 칸 이름(엔진 이름 자리). 엔진 형식 값(context · spoken terms · glossary · custom_instructions)은 실행 때 prompt.json(+ tuning_additions) + candidates/<후보>-<쌍>.json 에서 뽑는다 — 엔진별 사전 파일을 손으로 두지 않는다. 결정 근거: orchestration/work/tongky/eval-tuning-brief.md 「정해진 것」. · 경로는 eval/ 기준(prompt · split · lexicon = data/, 후보 = tuning/candidates/).",
+ "version": "conditions-1",
+ "lexicon": "lexicon-2",
+ "prompt": "data/tuning-prompt.json",
+ "split": "data/split-1.json",
+ "conditions": {
+  "soniox-3": {
+   "engine": "soniox",
+   "label": "Soniox ③ 프롬프트 + 인식 · 번역 단어집",
+   "candidates": "candidates/soniox-{pair}.json",
+   "context": {
+    "general": "prompt.general",
+    "text": "prompt.text + tuning_additions.text (text_joiner)",
+    "terms": "후보 rows[].terms 전부(후보 순서 · 원문 언어 표기 · ko→X 는 ko 이름 · X→ko 는 현지 표기 + aliases · zh-Hant · yue 는 간체)",
+    "translation_terms": "후보 rows[].translation_terms 전부(그 방향만 · 압축 규칙 R5 — ① 줄만 자기 매핑 · 번역 칸 별칭 없음)",
+    "json_separators": "compact"
+   },
+   "on_invalid_request": "stop",
+   "max_chars": {
+    "th-ko": 19000,
+    "_doc": "pilot-2 실물: th-ko 20,174자 = 8,177 토큰 > 8,000 거절(글자/토큰 ≈ 2.47) → 19,000자(≈7.7천 토큰)에서 자름. 넘는 첫 줄에서 멈춤 = 뒤쪽 ③(나머지 시술명)부터 빠짐. 코디 결정 2026-12-10"
+   }
+  },
+  "deepl-2": {
+   "engine": "deepl",
+   "label": "DeepL ② Voice + spoken terms + glossary",
+   "candidates": "candidates/deepl-{pair}.json",
+   "spoken_terms": {
+    "from": "rows[].spoken_terms",
+    "limit_chars": 300,
+    "cut": "후보 순서대로 넣다가 300자(줄바꿈 포함)를 넘는 첫 낱말에서 멈춤"
+   },
+   "glossary": {
+    "from": "rows[].glossary",
+    "unsupported_langs": [
+     "th",
+     "yue"
+    ],
+    "lang_map": {
+     "zh-Hant": "zh"
+    },
+    "lang_map_note": "문서 /docs/customize/customizations-for-variants: glossary 는 뿌리 코드(zh)로 만들고 변종(ZH-HANT) 번역에 적용. API 참조는 zh-Hant 도 허용 — 실물 시범에서 확인"
+   },
+   "unsupported_pairs": [
+    "ko-yue",
+    "yue-ko"
+   ]
+  },
+  "deepl-3": {
+   "engine": "deepl3",
+   "label": "DeepL ③ Voice 받아쓰기(spoken terms) → /v2/translate(glossary · custom_instructions · context · quality_optimized)",
+   "candidates": "candidates/deepl-{pair}.json",
+   "spoken_terms": {
+    "from": "rows[].spoken_terms",
+    "limit_chars": 300,
+    "cut": "deepl-2 와 같음"
+   },
+   "glossary": {
+    "from": "rows[].glossary",
+    "unsupported_langs": [
+     "th",
+     "yue"
+    ],
+    "lang_map": {
+     "zh-Hant": "zh"
+    }
+   },
+   "translate": {
+    "model_type": "quality_optimized",
+    "custom_instructions": "prompt.text + tuning_additions.text — 문장 하나 = 지시 하나(각 300자 이하)",
+    "custom_instructions_unsupported_targets": [
+     "yue",
+     "th"
+    ],
+    "custom_instructions_note": "yue: 문서 /docs/customize/custom-instructions(대상 style_rules 키 — 언어 표 yue ✗) · th: 문서 언어 표는 ✓ 인데 실물 /v2/translate 가 400 「Target language doesn't support custom_instructions.」(pilot-2 ko-th 2026-12-10) → ko-yue · ko-th 는 지시 없이(context · model_type 은 그대로)",
+    "context": "prompt.general 3쌍을 「key: value」 줄로",
+    "per": "sentence",
+    "per_note": "원문 확정 조각(source_transcript_update.concluded)을 모아 문장부호(. ? ! 。 ？ ！)로 끝나는 조각에서 한 번 · 끝에 남은 것 한 번 /v2/translate. 번역문 = 순서대로 이음. pilot-2 첫 회(ko-zh F-001)에서 조각이 낱말 단위라 조각마다 번역(segment)하면 뜻이 깨져 바꿈 — segment 도 값으로 남겨 둠"
+   },
+   "voice_targets": "none",
+   "voice_targets_note": "Voice 를 대상 없이(받아쓰기만) 연다. 400 이면 voice_fallback_target 하나를 받고 번역은 무시",
+   "voice_fallback_target": "en",
+   "unsupported_pairs": [
+    "yue-ko"
+   ]
+  }
+ },
+ "lexicon_file": "data/tuning-lexicon.json",
+ "candidates_root": "tuning"
+}

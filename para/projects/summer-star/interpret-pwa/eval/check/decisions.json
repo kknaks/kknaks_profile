@@ -1,0 +1,1566 @@
+{
+  "version": "decisions-1",
+  "date": "2026-12-09",
+  "source": "check/unverified.json 의 decision(사용자가 확인 불가 아티팩트에 입력)",
+  "rules": [
+    "확인 불가 226칸의 처리는 이 파일이 정본이다. 검수 권장안과 다르면 이 파일을 따른다.",
+    "fixed_names 의 notation 은 6개 언어 모두 같은 영문 표기로 쓴다. memo 에 「사용 가능」으로 적은 현지명(레티보 乐提葆/保提拉, 쥬비덤 乔雅登)만 예외.",
+    "memo 에 「사용 안 함」으로 적은 별칭·음역은 쓰지 않는다.",
+    "meaning_names 는 브랜드로 고정하지 않고 뜻으로 번역한다. memo 의 언어별 예시를 따른다.",
+    "수액 별명 다섯(백옥·신데렐라·마늘·감초·태반)은 뜻 번역 + 대표 성분 괄호 병기.",
+    "raw/ 는 고치지 않는다. 결과는 revised/ 에 쓴다."
+  ],
+  "source_changes": [
+    {
+      "sentence_id": "F-007",
+      "before": "팔자랑 심부볼 쪽이 꺼져 보이는 게 고민이신 거죠?",
+      "after": "팔자랑 앞볼 쪽이 꺼져 보이는 게 고민이신 거죠?",
+      "note": "디렉션 spoken_text·reading 도 새 문장에 맞춰 고친다. 6개 언어 번역은 새 문장 기준으로 다시 쓴다."
+    },
+    {
+      "sentence_id": "P-005",
+      "before": "더채움은 채움보다 볼륨감이 조금 더 있는 제품이에요.",
+      "after": "더채움은 번호가 높을수록 볼륨감이 더 있는 제품이에요.",
+      "note": "디렉션 spoken_text·reading 도 새 문장에 맞춰 고친다. 6개 언어 번역은 새 문장 기준으로 다시 쓴다."
+    },
+    {
+      "sentence_id": "P-032",
+      "before": "울쎄라는 정식 이름이 울쎄라피 프라임이고, 깊은 근막층까지 잡아 줘요.",
+      "after": "저희 울쎄라는 최신 모델인 울쎄라피 프라임이에요. 깊은 근막층까지 잡아 줘요.",
+      "note": "디렉션 spoken_text·reading 도 새 문장에 맞춰 고친다. 6개 언어 번역은 새 문장 기준으로 다시 쓴다."
+    }
+  ],
+  "fixed_names": [
+    {
+      "name": "엘라비에",
+      "origin": "사전",
+      "dict_id": "ph-008",
+      "sentences": [
+        "P-003",
+        "P-068"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Elravie (공식. Ellavie·음역 사용 안 함)",
+      "notation": "Elravie"
+    },
+    {
+      "name": "채움",
+      "origin": "사전",
+      "dict_id": "ph-002",
+      "sentences": [
+        "P-004",
+        "P-005"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: THE CHAEUM (휴젤 공식)",
+      "notation": "THE CHAEUM"
+    },
+    {
+      "name": "리투오",
+      "origin": "사전",
+      "dict_id": "kr-015",
+      "sentences": [
+        "P-068",
+        "P-069"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Re2O (Elravie Re2O 공식)",
+      "notation": "Re2O"
+    },
+    {
+      "name": "오투덤",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "F-018",
+        "P-094"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: O2Derm",
+      "notation": "O2Derm"
+    },
+    {
+      "name": "신펄",
+      "origin": "사전",
+      "dict_id": "ph-001",
+      "sentences": [
+        "P-004"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Synpurl (공식 표기 없음 → 고정 원칙)",
+      "notation": "Synpurl"
+    },
+    {
+      "name": "더채움",
+      "origin": "사전",
+      "dict_id": "ph-004",
+      "sentences": [
+        "P-005"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: THE CHAEUM (채움과 같은 브랜드, 라인업 번호로 구분)",
+      "notation": "THE CHAEUM"
+    },
+    {
+      "name": "플래티넘PTT",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-045"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Platinum PTT",
+      "notation": "Platinum PTT"
+    },
+    {
+      "name": "미라클",
+      "origin": "사전",
+      "dict_id": "ph-060",
+      "sentences": [
+        "P-047"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Miracle Thread",
+      "notation": "Miracle Thread"
+    },
+    {
+      "name": "에버라인",
+      "origin": "사전",
+      "dict_id": "ph-062",
+      "sentences": [
+        "P-047"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Everline",
+      "notation": "Everline"
+    },
+    {
+      "name": "민트리프트",
+      "origin": "사전",
+      "dict_id": "ph-063",
+      "sentences": [
+        "P-047"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: MINT Lift (秘特线·薄荷線 사용 안 함)",
+      "notation": "MINT Lift"
+    },
+    {
+      "name": "테스리프트",
+      "origin": "사전",
+      "dict_id": "ph-064",
+      "sentences": [
+        "P-047"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: TESSLIFT",
+      "notation": "TESSLIFT"
+    },
+    {
+      "name": "실루엣소프트",
+      "origin": "사전",
+      "dict_id": "ph-065",
+      "sentences": [
+        "P-047"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Silhouette Soft (鈴鐺線 사용 안 함)",
+      "notation": "Silhouette Soft"
+    },
+    {
+      "name": "피코라이트블랙",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-049"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: PicoLight Black",
+      "notation": "PicoLight Black"
+    },
+    {
+      "name": "크라이오셀",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-064"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Cryocell",
+      "notation": "Cryocell"
+    },
+    {
+      "name": "아발란체",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-065"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Avalanche",
+      "notation": "Avalanche"
+    },
+    {
+      "name": "엘라비에 리투오",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-068"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Elravie Re2O",
+      "notation": "Elravie Re2O"
+    },
+    {
+      "name": "엘라비에 리투오 파인",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-068"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Elravie Re2O Fine",
+      "notation": "Elravie Re2O Fine"
+    },
+    {
+      "name": "셀코어",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-073"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Cellcore",
+      "notation": "Cellcore"
+    },
+    {
+      "name": "힐로웨이브",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-075"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: HILO WAVE (공식 확인, 이중 HA 스킨부스터)",
+      "notation": "HILO WAVE"
+    },
+    {
+      "name": "하프셀라인",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-077"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Halfcelline",
+      "notation": "Halfcelline"
+    },
+    {
+      "name": "올리디아120",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-080"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Olidia 120 (숫자는 제품명, 일수 아님)",
+      "notation": "Olidia 120"
+    },
+    {
+      "name": "올리디아365",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-080"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Olidia 365 (PLLA 365mg, 일수 아님)",
+      "notation": "Olidia 365"
+    },
+    {
+      "name": "글로벨라",
+      "origin": "사전",
+      "dict_id": "ph-110",
+      "sentences": [
+        "P-082"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Glovella",
+      "notation": "Glovella"
+    },
+    {
+      "name": "에스테필",
+      "origin": "사전",
+      "dict_id": "kr-010",
+      "sentences": [
+        "P-082"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: AestheFill (艾塑菲·精靈針 사용 안 함)",
+      "notation": "AestheFill"
+    },
+    {
+      "name": "벨라콜린",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-083"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Belacolin",
+      "notation": "Belacolin"
+    },
+    {
+      "name": "에스에프",
+      "origin": "사전",
+      "dict_id": "ph-083",
+      "sentences": [
+        "P-086"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: SF Injection",
+      "notation": "SF Injection"
+    },
+    {
+      "name": "큐어스킨",
+      "origin": "사전",
+      "dict_id": "ph-084",
+      "sentences": [
+        "P-086"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: CureSkin",
+      "notation": "CureSkin"
+    },
+    {
+      "name": "MCT (메타셀)",
+      "origin": "사전",
+      "dict_id": "ph-155",
+      "sentences": [
+        "P-086"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: MetaCell (MCT) — MCT 단독 표기 안 함",
+      "notation": "MetaCell (MCT)"
+    },
+    {
+      "name": "라쥬니스 줄기세포",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-088"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Lajuness",
+      "notation": "Lajuness"
+    },
+    {
+      "name": "이온자임",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-095"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Ionzyme",
+      "notation": "Ionzyme"
+    },
+    {
+      "name": "소노케어",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-096"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: SonoCare",
+      "notation": "SonoCare"
+    },
+    {
+      "name": "하이주",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-106"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Hiju (수액 제품으로 확정)",
+      "notation": "Hiju"
+    },
+    {
+      "name": "레티보",
+      "origin": "사전",
+      "dict_id": "ph-031",
+      "sentences": [
+        "P-019"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Letybo (중국 乐提葆·대만 保提拉은 확인된 현지명이라 사용 가능)",
+      "notation": "Letybo"
+    },
+    {
+      "name": "타임버스",
+      "origin": "사전",
+      "dict_id": "ph-044",
+      "sentences": [
+        "P-019"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Tyemvers (Timbus 아님)",
+      "notation": "Tyemvers"
+    },
+    {
+      "name": "슈링크유니버스",
+      "origin": "사전",
+      "dict_id": "ph-126",
+      "sentences": [
+        "P-036",
+        "P-038"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Shurink Universe",
+      "notation": "Shurink Universe"
+    },
+    {
+      "name": "LDM",
+      "origin": "사전",
+      "dict_id": "ph-132",
+      "sentences": [
+        "P-046"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: LDM. 원문 그대로 둠(공용 문장, 울킨과 구분 불필요 — 사용자 확인)",
+      "notation": "LDM"
+    },
+    {
+      "name": "울킨",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-046"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: ULKIN",
+      "notation": "ULKIN"
+    },
+    {
+      "name": "벨피엔",
+      "origin": "사전",
+      "dict_id": "ph-070",
+      "sentences": [
+        "P-072"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: BelPN (휴메딕스 PN·HA 필러, 공식 영문 미공개)",
+      "notation": "BelPN"
+    },
+    {
+      "name": "엑소제",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-074"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Exoje",
+      "notation": "Exoje"
+    },
+    {
+      "name": "릴리이드",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-076"
+      ],
+      "choice": "권장안 채택",
+      "memo": "고정 표기: Lilied (BMI Korea 공식, Lilyde는 오류)",
+      "notation": "Lilied"
+    },
+    {
+      "name": "셀레스텔라",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-076"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Celestella",
+      "notation": "Celestella"
+    },
+    {
+      "name": "에피티크",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-076"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Epitique",
+      "notation": "Epitique"
+    },
+    {
+      "name": "인주셀",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-076"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Injucell",
+      "notation": "Injucell"
+    },
+    {
+      "name": "마이셀",
+      "origin": "사전",
+      "dict_id": "ph-149",
+      "sentences": [
+        "P-085"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Mycell",
+      "notation": "Mycell"
+    },
+    {
+      "name": "셀피아",
+      "origin": "사전",
+      "dict_id": "ph-150",
+      "sentences": [
+        "P-085"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Cellpia",
+      "notation": "Cellpia"
+    },
+    {
+      "name": "리젠ACR",
+      "origin": "사전",
+      "dict_id": "ph-151",
+      "sentences": [
+        "P-085"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: RegenACR (Regen Lab)",
+      "notation": "RegenACR"
+    },
+    {
+      "name": "라라필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-089"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Lala Peel",
+      "notation": "Lala Peel"
+    },
+    {
+      "name": "블랙필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-089"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Black Peel",
+      "notation": "Black Peel"
+    },
+    {
+      "name": "예스필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-089"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Yes Peel",
+      "notation": "Yes Peel"
+    },
+    {
+      "name": "핑크필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-089"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Pink Peel",
+      "notation": "Pink Peel"
+    },
+    {
+      "name": "플라필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-092"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Plapeel",
+      "notation": "Plapeel"
+    },
+    {
+      "name": "슈링크유니버스더마",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-036"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Shurink Universe Derma",
+      "notation": "Shurink Universe Derma"
+    },
+    {
+      "name": "슈링크유니버스아이",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-036"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Shurink Universe Eye",
+      "notation": "Shurink Universe Eye"
+    },
+    {
+      "name": "소프라노티타늄",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-040"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Soprano Titanium (Alma)",
+      "notation": "Soprano Titanium"
+    },
+    {
+      "name": "엠페이스",
+      "origin": "사전",
+      "dict_id": "kr-005",
+      "sentences": [
+        "P-043"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: EMFACE",
+      "notation": "EMFACE"
+    },
+    {
+      "name": "텐서(테슬라포머)",
+      "origin": "사전",
+      "dict_id": "kr-013",
+      "sentences": [
+        "P-043"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: TeslaFormer",
+      "notation": "TeslaFormer"
+    },
+    {
+      "name": "뉴럭스",
+      "origin": "사전",
+      "dict_id": "ph-028",
+      "sentences": [
+        "P-018"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: NEWLUX (휴젤 공식)",
+      "notation": "NEWLUX"
+    },
+    {
+      "name": "더톡신",
+      "origin": "사전",
+      "dict_id": "ph-030",
+      "sentences": [
+        "P-018"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: The Toxin (제테마)",
+      "notation": "The Toxin"
+    },
+    {
+      "name": "엑시온",
+      "origin": "사전",
+      "dict_id": "kr-003",
+      "sentences": [
+        "P-042"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: EXION",
+      "notation": "EXION"
+    },
+    {
+      "name": "덴서티",
+      "origin": "사전",
+      "dict_id": "kr-004",
+      "sentences": [
+        "P-042"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: DENSITY",
+      "notation": "DENSITY"
+    },
+    {
+      "name": "쥬베룩",
+      "origin": "사전",
+      "dict_id": "ph-108",
+      "sentences": [
+        "P-079"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Juvelook",
+      "notation": "Juvelook"
+    },
+    {
+      "name": "쥬베룩볼륨",
+      "origin": "사전",
+      "dict_id": "ph-113",
+      "sentences": [
+        "P-079"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Juvelook Volume (Lenisna 별칭 사용 안 함)",
+      "notation": "Juvelook Volume"
+    },
+    {
+      "name": "쥬베룩 스킨",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-079"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Juvelook Skin",
+      "notation": "Juvelook Skin"
+    },
+    {
+      "name": "울쎄라",
+      "origin": "사전",
+      "dict_id": "ph-121",
+      "sentences": [
+        "P-032"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Ultherapy (명동점 장비는 Ultherapy PRIME)",
+      "notation": "Ultherapy"
+    },
+    {
+      "name": "울쎄라피 프라임",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-032"
+      ],
+      "choice": "원문 수정",
+      "memo": "고정 표기: Ultherapy PRIME. 명동점 보유 확인 → P-032 원문 '저희 울쎄라는 최신 모델인 울쎄라피 프라임'으로 수정",
+      "notation": "Ultherapy PRIME"
+    },
+    {
+      "name": "레블라이트",
+      "origin": "사전",
+      "dict_id": "ph-019",
+      "sentences": [
+        "P-051"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: RevLite",
+      "notation": "RevLite"
+    },
+    {
+      "name": "클라리티2",
+      "origin": "사전",
+      "dict_id": "ph-020",
+      "sentences": [
+        "P-051"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Clarity II",
+      "notation": "Clarity II"
+    },
+    {
+      "name": "엑셀V",
+      "origin": "사전",
+      "dict_id": "ph-023",
+      "sentences": [
+        "P-051"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Excel V",
+      "notation": "Excel V"
+    },
+    {
+      "name": "포텐자",
+      "origin": "사전",
+      "dict_id": "ph-135",
+      "sentences": [
+        "P-060"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Potenza",
+      "notation": "Potenza"
+    },
+    {
+      "name": "포텐자펌핑팁",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-060"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Potenza pumping tip",
+      "notation": "Potenza pumping tip"
+    },
+    {
+      "name": "시크릿",
+      "origin": "사전",
+      "dict_id": "ph-134",
+      "sentences": [
+        "P-061"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Secret RF",
+      "notation": "Secret RF"
+    },
+    {
+      "name": "인트라셀",
+      "origin": "사전",
+      "dict_id": "ph-137",
+      "sentences": [
+        "P-061"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: INTRAcel (標靶電波 사용 안 함)",
+      "notation": "INTRAcel"
+    },
+    {
+      "name": "아그네스",
+      "origin": "사전",
+      "dict_id": "ph-136",
+      "sentences": [
+        "P-062"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: AGNES",
+      "notation": "AGNES"
+    },
+    {
+      "name": "미라드라이",
+      "origin": "사전",
+      "dict_id": "kr-012",
+      "sentences": [
+        "P-063"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: miraDry (清新微波 사용 안 함)",
+      "notation": "miraDry"
+    },
+    {
+      "name": "리쥬란 힐러",
+      "origin": "사전",
+      "dict_id": "ph-075",
+      "sentences": [
+        "P-066",
+        "P-067"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: REJURAN Healer",
+      "notation": "REJURAN Healer"
+    },
+    {
+      "name": "리쥬란 HB",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-066",
+        "P-067"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: REJURAN HB (원문대로, HB plus로 바꾸지 않음)",
+      "notation": "REJURAN HB"
+    },
+    {
+      "name": "더마샤인",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-078"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Dermashine",
+      "notation": "Dermashine"
+    },
+    {
+      "name": "ASCEplus",
+      "origin": "사전",
+      "dict_id": "ph-153",
+      "sentences": [
+        "P-087"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: ASCEplus",
+      "notation": "ASCEplus"
+    },
+    {
+      "name": "EXOSOME SKIN",
+      "origin": "사전",
+      "dict_id": "ph-154",
+      "sentences": [
+        "P-087"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: EXOSOME SKIN (ASCEplus와 합치지 않음)",
+      "notation": "EXOSOME SKIN"
+    },
+    {
+      "name": "더블로골드",
+      "origin": "사전",
+      "dict_id": "ph-124",
+      "sentences": [
+        "P-038"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Doublo Gold",
+      "notation": "Doublo Gold"
+    },
+    {
+      "name": "클리어앤브릴리언트",
+      "origin": "사전",
+      "dict_id": "kr-006",
+      "sentences": [
+        "P-053"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: Clear + Brilliant (素颜光 사용 안 함)",
+      "notation": "Clear + Brilliant"
+    },
+    {
+      "name": "리쥬란아이",
+      "origin": "사전",
+      "dict_id": "ph-072",
+      "sentences": [
+        "P-066"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: REJURAN i",
+      "notation": "REJURAN i"
+    },
+    {
+      "name": "리쥬란 HB+",
+      "origin": "사전",
+      "dict_id": "ph-079",
+      "sentences": [
+        "P-066"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: REJURAN HB plus",
+      "notation": "REJURAN HB plus"
+    },
+    {
+      "name": "쥬비덤",
+      "origin": "사전",
+      "dict_id": "ph-005",
+      "sentences": [
+        "P-071"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: JUVÉDERM (중국 乔雅登은 공식 현지명이라 사용 가능)",
+      "notation": "JUVÉDERM"
+    },
+    {
+      "name": "쥬비덤 스킨바이브",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-071"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: SKINVIVE by JUVÉDERM",
+      "notation": "SKINVIVE by JUVÉDERM"
+    },
+    {
+      "name": "하이드라페이셜",
+      "origin": "사전",
+      "dict_id": "kr-011",
+      "sentences": [
+        "P-099"
+      ],
+      "choice": "영문 브랜드 유지",
+      "memo": "고정 표기: HydraFacial",
+      "notation": "HydraFacial"
+    }
+  ],
+  "meaning_names": [
+    {
+      "name": "수액",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-101",
+        "P-104",
+        "P-106"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "일반어. 뜻 그대로: IV drip / 点滴 / 點滴 / 吊藥水 / 点滴 / ดริป"
+    },
+    {
+      "name": "엑소좀",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-060",
+        "P-074",
+        "P-087"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "일반 성분어. 뜻 그대로: exosome / 外泌体 / 外泌體 / エクソソーム / เอ็กโซโซม"
+    },
+    {
+      "name": "크라이오",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-064"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "시술명, 뜻 그대로 냉각 관리(cooling care/冷冻护理). 냉동지방분해와 구분"
+    },
+    {
+      "name": "혈액 줄기세포 시술",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-088"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "시술명, 뜻 그대로: blood stem cell treatment / 血液干细胞项目"
+    },
+    {
+      "name": "미백관리",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-095"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "일반어, 뜻 그대로: brightening care / 美白护理"
+    },
+    {
+      "name": "이온토",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-095"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "이온 도입(iontophoresis) 일반어로 확정. 뜻 그대로: 离子导入 / イオン導入"
+    },
+    {
+      "name": "소노초음파관리",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-096"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "시술명, 뜻 그대로: Sono ultrasound care"
+    },
+    {
+      "name": "호박필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-089"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "일반어, 뜻 그대로: Pumpkin Peel / 南瓜換膚 / パンプキンピール"
+    },
+    {
+      "name": "고농도산소관리",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-094"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "시술명, 뜻 그대로: high-concentration oxygen treatment / 高浓度氧气护理"
+    },
+    {
+      "name": "머미마스크",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-097"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "뜻 그대로: mummy mask / 木乃伊面膜 / マミーマスク / มัมมี่มาสก์"
+    },
+    {
+      "name": "티타늄리프팅",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-040"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "시술명, 뜻 그대로: Titanium lifting / 钛提升 / ไทเทเนียมลิฟติ้ง (장비명 Soprano Titanium 병기)"
+    },
+    {
+      "name": "감초주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-101"
+      ],
+      "choice": "기타(메모)",
+      "memo": "뜻 그대로 + 성분 병기: Licorice shot (glycyrrhizin) / 甘草针（甘草酸）"
+    },
+    {
+      "name": "마늘주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-101"
+      ],
+      "choice": "기타(메모)",
+      "memo": "뜻 그대로 + 성분 병기: Garlic shot (vitamin B1 derivative) / 大蒜针（维生素B1衍生物）"
+    },
+    {
+      "name": "백옥주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-101"
+      ],
+      "choice": "기타(메모)",
+      "memo": "뜻 그대로 + 성분 병기: White Jade shot (glutathione) / 白玉针（谷胱甘肽）"
+    },
+    {
+      "name": "신데렐라주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-101"
+      ],
+      "choice": "기타(메모)",
+      "memo": "뜻 그대로 + 성분 병기: Cinderella shot (alpha-lipoic acid) / 灰姑娘针（硫辛酸）"
+    },
+    {
+      "name": "태반주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-101"
+      ],
+      "choice": "기타(메모)",
+      "memo": "뜻 그대로 + 성분 병기: Placenta shot (placenta extract) / 胎盘针（胎盘提取物）"
+    },
+    {
+      "name": "물광주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-071",
+        "P-078"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "일반어, 뜻 그대로: 水光针 / 水光注射 / skin-hydrating injection"
+    },
+    {
+      "name": "피코토닝",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "F-018"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "일반 시술어, 뜻 그대로: pico toning / ピコトーニング / พิโคโทนนิ่ง"
+    },
+    {
+      "name": "스킨부스터",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-066"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "일반어, 뜻 그대로: skin booster"
+    },
+    {
+      "name": "아쿠아필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-099"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "일반 시술어, 뜻 그대로: Aqua Peel"
+    },
+    {
+      "name": "아쿠아필링기",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-099"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "뜻 그대로: Aqua Peel machine"
+    },
+    {
+      "name": "다이어트수액",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-104"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "뜻 그대로: diet IV drip / 減肥點滴"
+    },
+    {
+      "name": "멀티비타주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "sentences": [
+        "P-104"
+      ],
+      "choice": "지금 번역 유지",
+      "memo": "뜻 그대로: multivitamin shot / 綜合維他命針"
+    }
+  ],
+  "other_names": [],
+  "sentence_decisions": [
+    {
+      "sentence_id": "F-007",
+      "text": "팔자랑 심부볼 쪽이 꺼져 보이는 게 고민이신 거죠?",
+      "choice": "원문 수정",
+      "memo": "확정: 심부볼 = 앞볼(중안면). 원문 → '팔자랑 앞볼 쪽이 꺼져 보이는 게 고민이신 거죠?' 광둥어 → '法令紋同面頰前面（中面部）凹咗'."
+    },
+    {
+      "sentence_id": "F-018",
+      "text": "피코토닝은 기미 있는 쪽 위주로 하고, 오투덤도 같이 받으시면 좋아요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 오투덤 = 'O2Derm' 고정(6개 언어 동일). 피코토닝은 일반 시술어라 각 언어 번역 유지. 태국어 현행 번역 그대로 OK."
+    },
+    {
+      "sentence_id": "P-003",
+      "text": "엘라비에는 입자가 부드러워서 눈밑처럼 얇은 부위에 많이 써요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Elravie' 고정. 艾莉薇·艾麗微·エラヴィエ·เอลราวี → Elravie. 대만 권장안의 'Ellavie'는 철자 오류라 쓰지 않음. 효능 설명은 원문 그대로 번역."
+    },
+    {
+      "sentence_id": "P-004",
+      "text": "친구가 신펄보다 채움이 더 오래간다던데 맞아요?",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 채움 = 'THE CHAEUM'(휴젤 공식). 신펄 = 'Synpurl' 고정(웹에 공식 표기 없음 → 영문 하나로 고정 원칙). シンパール·チャウム·แชอึม → 영문. 유지기간 비교는 고객 질문이라 그대로 번역."
+    },
+    {
+      "sentence_id": "P-005",
+      "text": "더채움은 채움보다 볼륨감이 조금 더 있는 제품이에요.",
+      "choice": "원문 수정",
+      "memo": "확정: 채움·더채움은 같은 THE CHAEUM 브랜드, 비교 대상은 라인업 번호. 원문 → '더채움은 번호가 높을수록 볼륨감이 더 있는 제품이에요.' (THE CHAEUM Premium 1~4) 제품명 'THE CHAEUM' 고정."
+    },
+    {
+      "sentence_id": "P-018",
+      "text": "뉴럭스나 더톡신도 있어요?",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'NEWLUX', 'The Toxin' 고정. 대만 권장안(NEWLUX) 채택, 德妥欣·紐樂適 같은 음역 안 씀."
+    },
+    {
+      "sentence_id": "P-019",
+      "text": "레티보랑 타임버스는 원장님께 여쭤보고 알려 드릴게요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Letybo', 'Tyemvers' 고정(중국·대만은 확인된 현지명 乐提葆/保提拉 유지 가능). タイムバース → Tyemvers. 'Timbus'로 바꾸지 않음."
+    },
+    {
+      "sentence_id": "P-032",
+      "text": "울쎄라는 정식 이름이 울쎄라피 프라임이고, 깊은 근막층까지 잡아 줘요.",
+      "choice": "원문 수정",
+      "memo": "확정: 명동점은 울쎄라피 프라임 보유. 원문 → '저희 울쎄라는 최신 모델인 울쎄라피 프라임이에요. 깊은 근막층까지 잡아 줘요.' 표기 'Ultherapy PRIME'."
+    },
+    {
+      "sentence_id": "P-036",
+      "text": "슈링크유니버스는 얼굴 전체, 슈링크유니버스아이는 눈가, 슈링크유니버스더마는 피부 얕은 층용이에요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Shurink Universe', 'Shurink Universe Eye', 'Shurink Universe Derma' 고정(병원 메뉴명 그대로). 일본어·태국어 음역 → 영문."
+    },
+    {
+      "sentence_id": "P-038",
+      "text": "더블로골드랑 슈링크 유니버스는 뭐가 달라요?",
+      "choice": "지금 번역 유지",
+      "memo": "확정: Doublo Gold / Shurink Universe 영문 표기 맞음. 현행 번역 그대로."
+    },
+    {
+      "sentence_id": "P-040",
+      "text": "티타늄 리프팅은 소프라노 티타늄 장비로 30킬로줄 기준이고, 통증이 적어서 처음 하시는 분들이 많이 해요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 장비 'Soprano Titanium' 고정. 시술명은 뜻 그대로(Titanium lifting/钛提升/ไทเทเนียมลิฟติ้ง) 유지. 태국어 โซปราโนไทเทเนียม → Soprano Titanium. 30kJ 유지."
+    },
+    {
+      "sentence_id": "P-042",
+      "text": "엑시온이랑 덴서티도 여기서 받을 수 있어요?",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'EXION', 'DENSITY' 고정. 대만어 時空E電波·無雙電波, 일본어 エクシオン·デンシティ → 영문."
+    },
+    {
+      "sentence_id": "P-043",
+      "text": "엠페이스는 근육을 같이 자극해서 리프팅 느낌이 나는 시술이고, 테슬라포머도 비슷한 방식이에요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'EMFACE', 'TeslaFormer' 고정. 美菲斯·菲斯波·易力肌塑·エムフェイス·เอ็มเฟซ·เทสล่า ฟอร์เมอร์ → 영문. '비슷한 방식'은 원문 그대로 번역."
+    },
+    {
+      "sentence_id": "P-045",
+      "text": "플래티넘 PTT는 처음이시면 짧게 먼저 받아 보세요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Platinum PTT' 고정. プラチナPTT·แพลทินัม PTT → Platinum PTT."
+    },
+    {
+      "sentence_id": "P-046",
+      "text": "LDM은 물방울 리프팅이라고도 하는데, 울킨이라는 장비로 6분 정도 해요.",
+      "choice": "지금 번역 유지",
+      "memo": "확정: 여러 병원이 같이 쓰는 문장이라 LDM/울킨 구분은 상관없음(사용자 확인). 원문 그대로 뜻대로 번역. 표기 'LDM', 'ULKIN' 고정, 6분 유지. 현행 번역 OK."
+    },
+    {
+      "sentence_id": "P-047",
+      "text": "실 리프팅은 미라클 실, 에버라인, 민트리프트, 테스리프트, 실루엣소프트 중에 원장님이 피부 보고 고르세요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Miracle Thread', 'Everline', 'MINT Lift', 'TESSLIFT', 'Silhouette Soft' 고정. 대만 권장안 채택. 秘特线·特斯线·铃铛线·提美拉·ミラクルスレッド 등 별칭·음역 안 씀."
+    },
+    {
+      "sentence_id": "P-049",
+      "text": "저희는 피코라이트 블랙 장비로 토닝을 해요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'PicoLight Black' 고정. ピコライト ブラック·พิโคไลท์แบล็ก → PicoLight Black."
+    },
+    {
+      "sentence_id": "P-051",
+      "text": "레블라이트, 클라리티 2, 엑셀V는 색소나 혈관 쪽에 쓰는 레이저예요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'RevLite', 'Clarity II', 'Excel V' 고정. 태국어 음역 → 영문."
+    },
+    {
+      "sentence_id": "P-053",
+      "text": "클리어앤브릴리언트는 다운타임이 거의 없어서 출국 전에 받으셔도 돼요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Clear + Brilliant' 고정. 중국어 素颜光 → Clear + Brilliant."
+    },
+    {
+      "sentence_id": "P-060",
+      "text": "포텐자는 포텐자 펌핑팁으로 하면 엑소좀을 같이 넣을 수 있어요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Potenza', 'Potenza pumping tip' 고정. 엑소좀은 일반 성분어라 뜻 그대로(外泌体/エクソソーム/เอ็กโซโซม). 태국어 โพเทนซ่า → Potenza."
+    },
+    {
+      "sentence_id": "P-061",
+      "text": "시크릿 고주파랑 인트라셀은 니들 고주파라서 모공이랑 흉터에 좋아요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Secret RF', 'INTRAcel' 고정. 대만어 標靶電波 → INTRAcel."
+    },
+    {
+      "sentence_id": "P-062",
+      "text": "아그네스는 여드름이 자꾸 나는 피지선을 줄이는 시술이에요.",
+      "choice": "지금 번역 유지",
+      "memo": "확정: 'AGNES' 영문 맞음. 현행 번역 그대로."
+    },
+    {
+      "sentence_id": "P-063",
+      "text": "겨드랑이 땀 때문에 왔는데 미라드라이 받을 수 있어요?",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'miraDry' 고정. 중국어·대만어 清新微波 → miraDry."
+    },
+    {
+      "sentence_id": "P-064",
+      "text": "크라이오는 크라이오셀 장비로 시술 뒤에 차갑게 진정시켜 드려요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 장비 'Cryocell' 고정. '크라이오'는 뜻 그대로 냉각 관리(冷冻护理/cooling care)로 번역, 냉동지방분해와 섞지 않음. クライオセル·ไครโอเซลล์ → Cryocell."
+    },
+    {
+      "sentence_id": "P-065",
+      "text": "마무리 관리는 아발란체 장비로 해 드릴게요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Avalanche' 고정. アバランチ·อวาแลนช์ → Avalanche."
+    },
+    {
+      "sentence_id": "P-066",
+      "text": "스킨부스터는 리쥬란 힐러, 리쥬란 HB플러스, 리쥬란아이 중에 부위에 맞게 골라요.",
+      "choice": "지금 번역 유지",
+      "memo": "확정: REJURAN Healer / REJURAN HB plus / REJURAN i 공식 표기 맞음."
+    },
+    {
+      "sentence_id": "P-067",
+      "text": "리쥬란 HB는 리쥬란 힐러랑 뭐가 달라요?",
+      "choice": "지금 번역 유지",
+      "memo": "확정: 원문이 'HB'라고 했으니 뜻 그대로 'REJURAN HB'. HB plus로 바꾸지 않음."
+    },
+    {
+      "sentence_id": "P-068",
+      "text": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Elravie Re2O', 'Elravie Re2O Fine' 고정(Re2O 공식 표기 웹 확인). 艾莉薇·艾麗微·エラヴィエ リトゥオ·เอลราวี → 영문."
+    },
+    {
+      "sentence_id": "P-069",
+      "text": "리투오는 몇 번 맞아야 돼요?",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Re2O' 고정. 일본어 リトゥオ → Re2O."
+    },
+    {
+      "sentence_id": "P-071",
+      "text": "쥬비덤 스킨바이브는 물광주사처럼 피부 속 수분을 채워 줘요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'SKINVIVE by JUVÉDERM' 고정. 물광주사는 뜻 그대로(水光针). 중국어 '乔雅登Skinvive' → 'SKINVIVE'."
+    },
+    {
+      "sentence_id": "P-072",
+      "text": "벨피엔은 리쥬란이랑 비슷한 계열이에요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'BelPN' 고정(휴메딕스 PN·HA 필러, 공식 영문 미공개 → 영문 하나로 고정 원칙). 광둥어 Belpien·일본어 ベルピエン → BelPN. '리쥬란이랑 비슷한 계열'(둘 다 PN)은 원문 그대로."
+    },
+    {
+      "sentence_id": "P-073",
+      "text": "셀코어는 5cc로 얼굴 전체에 맞으시면 돼요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Cellcore' 고정. セルコア·เซลคอร์ → Cellcore. 5cc 유지."
+    },
+    {
+      "sentence_id": "P-074",
+      "text": "엑소좀이랑 엑소제는 재생을 돕는 성분이라 레이저 뒤에 같이 넣어요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Exoje' 고정. '넣어요'는 뜻 그대로 중립 동사(导入/導入/入れます/infuse/ใส่) — 현행 번역 OK. エクソジェ·เอ็กโซเจ → Exoje."
+    },
+    {
+      "sentence_id": "P-075",
+      "text": "힐로웨이브는 리쥬란이랑 뭐가 달라요?",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'HILO WAVE' 고정(공식 확인, 이중 HA 스킨부스터). ヒロウェーブ·ไฮโลเวฟ·Hilo Wave → HILO WAVE."
+    },
+    {
+      "sentence_id": "P-076",
+      "text": "릴리이드, 셀레스텔라, 인주셀, 에피티크는 피부 상태 보고 원장님이 골라 주세요.",
+      "choice": "권장안 채택",
+      "memo": "확정: 릴리이드 = 'Lilied'(BMI Korea 공식) → 중국·대만·광둥 권장안 채택. 나머지 'Celestella', 'Injucell', 'Epitique' 고정. 일본어·태국어도 네 개 모두 영문(태국 권장안의 e.p.t.q.는 근거 없어 Epitique로)."
+    },
+    {
+      "sentence_id": "P-077",
+      "text": "하프셀라인은 오늘 다른 시술이랑 같이 넣어 드릴게요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Halfcelline' 고정. '넣어 드릴게요'는 뜻 그대로 중립 동사 — 영어 'inject' → 'We'll add Halfcelline today along with your other treatment.' ハーフセライン·ฮาล์ฟเซลไลน์ → Halfcelline."
+    },
+    {
+      "sentence_id": "P-078",
+      "text": "더마샤인은 물광주사를 기계로 촘촘하게 넣는 거예요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Dermashine' 고정. 물광주사는 뜻 그대로. เดอร์มาไชน์ → Dermashine."
+    },
+    {
+      "sentence_id": "P-079",
+      "text": "쥬베룩은 피부결, 쥬베룩볼륨은 꺼진 데 볼륨용이에요. 피부결만 보시면 쥬베룩 스킨도 있어요.",
+      "choice": "지금 번역 유지",
+      "memo": "확정: 'Juvelook', 'Juvelook Volume', 'Juvelook Skin' 원문 이름 그대로(Lenisna 별칭 안 씀). 태국어 จูวีลุค·จูวีลุคสกิน → 영문."
+    },
+    {
+      "sentence_id": "P-080",
+      "text": "올리디아120이랑 올리디아365는 유지 기간이 달라요.",
+      "choice": "지금 번역 유지",
+      "memo": "확정: 원문 뜻 그대로('유지 기간이 달라요'). 'Olidia 120', 'Olidia 365' 고정(숫자는 제품명, 일수로 풀지 않음). オリディア·โอลิเดีย → Olidia."
+    },
+    {
+      "sentence_id": "P-082",
+      "text": "글로벨라랑 에스테필도 같은 콜라겐 부스터 계열이에요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Glovella', 'AestheFill' 고정. 艾塑菲·艾麗斯·精靈針·グロベラ·エステフィル·เอสเทอฟิล → 영문."
+    },
+    {
+      "sentence_id": "P-083",
+      "text": "오늘 벨라콜린도 같이 하시는 걸로 적어 둘게요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Belacolin' 고정. ベラコリン·เบลลาโคลีน → Belacolin."
+    },
+    {
+      "sentence_id": "P-085",
+      "text": "자가혈 키트는 마이셀, 셀피아, 리젠ACR 중에 하나로 해요.",
+      "choice": "지금 번역 유지",
+      "memo": "확정: 'Mycell', 'Cellpia', 'RegenACR' 영문 그대로. 현행 번역 OK."
+    },
+    {
+      "sentence_id": "P-086",
+      "text": "줄기세포 쪽은 에스에프 주사, 큐어스킨, 메타셀이 있어요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 원문 뜻 그대로('줄기세포 쪽은…'). 'SF Injection', 'CureSkin', 'MetaCell (MCT)' 고정 — 영어 'MCT' 단독 → 'MetaCell (MCT)'. เมตาเซลล์·キュアスキン·メタセル → 영문."
+    },
+    {
+      "sentence_id": "P-087",
+      "text": "ASCE플러스랑 엑소좀 스킨은 시술 뒤 재생용으로 발라 드려요.",
+      "choice": "권장안 채택",
+      "memo": "확정: 대만 권장안 채택 'ASCEplus跟Exosome Skin…'. 'ASCEplus', 'EXOSOME SKIN' 고정, 둘을 합치지 않음. 일본어 エクソソームスキン → EXOSOME SKIN."
+    },
+    {
+      "sentence_id": "P-088",
+      "text": "혈액 줄기세포 시술은 라쥬니스 줄기세포로 진행해요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 원문 뜻 그대로('혈액 줄기세포 시술' = blood stem cell treatment). 'Lajuness' 고정. ラジュネス·ลาจูเนส → Lajuness."
+    },
+    {
+      "sentence_id": "P-089",
+      "text": "필링은 라라필, 블랙필, 핑크필, 예스필, 호박필 중에 피부 상태 보고 정해요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Lala Peel', 'Black Peel', 'Pink Peel', 'Yes Peel' 고정. 호박필은 뜻 그대로(Pumpkin Peel/南瓜換膚/パンプキンピール). ララピール 등 → 영문."
+    },
+    {
+      "sentence_id": "P-092",
+      "text": "플라필은 피부 상태 보고 원장님이 권해 드릴 거예요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'Plapeel' 고정. พลาพีล → Plapeel."
+    },
+    {
+      "sentence_id": "P-094",
+      "text": "고농도산소관리는 오투덤 장비로 하는데, 예민한 피부에 좋아요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'O2Derm' 고정. 고농도산소관리는 뜻 그대로. 현행 번역 OK."
+    },
+    {
+      "sentence_id": "P-095",
+      "text": "미백관리는 이온자임이랑 이온토로 비타민을 흡수시켜요.",
+      "choice": "지금 번역 유지",
+      "memo": "확정: 이온토 = 이온 도입(iontophoresis) 일반어로 뜻 그대로(离子导入/イオン導入/iontophoresis). 'Ionzyme' 고정. 태국어 ไอออนไซม์·ไอออนโต → 'Ionzyme' + 'การนำวิตามินเข้าผิวด้วยไอออน'."
+    },
+    {
+      "sentence_id": "P-096",
+      "text": "소노초음파관리는 소노케어 장비로 붓기 빠지게 해 드려요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 'SonoCare' 고정. 소노초음파관리는 뜻 그대로. ソノケア·โซโนแคร์ → SonoCare."
+    },
+    {
+      "sentence_id": "P-097",
+      "text": "머미마스크는 시술 끝나고 얼굴에 덮어 드리는 진정 마스크예요.",
+      "choice": "지금 번역 유지",
+      "memo": "확정: 뜻 그대로(mummy mask/木乃伊面膜/マミーマスク/มัมมี่มาสก์) — 문장 안에 '진정 마스크' 설명이 있어 이해됨. 현행 번역 OK."
+    },
+    {
+      "sentence_id": "P-099",
+      "text": "하이드라페이셜이랑 아쿠아필은 모공 속 각질을 빼는 관리예요. 저희는 아쿠아필링기로 해요.",
+      "choice": "지금 번역 유지",
+      "memo": "확정: 원문 뜻 그대로. 원문이 이미 '저희는 아쿠아필링기로 해요'라고 구분해 하이드라페이셜 장비를 쓴다는 뜻으로 읽히지 않음. 'HydraFacial', 'Aqua Peel' 영문 OK."
+    },
+    {
+      "sentence_id": "P-101",
+      "text": "수액은 백옥주사, 신데렐라주사, 마늘주사, 감초주사, 태반주사 중에 고르실 수 있어요.",
+      "choice": "기타(메모)",
+      "memo": "확정: 별명은 뜻 그대로 번역 + 대표 성분 괄호 병기. 영어: 'For IV drips, you can choose from the White Jade (glutathione), Cinderella (alpha-lipoic acid), Garlic (vitamin B1 derivative), Licorice (glycyrrhizin), or Placenta (placenta extract) shot.' 중국어: 白玉针（谷胱甘肽）、灰姑娘针（硫辛酸）、大蒜针（维生素B1衍生物）、甘草针（甘草酸）、胎盘针（胎盘提取物）. 태국어: 'กลูต้า' → 'ไวต์เจด (กลูตาไธโอน)' 등 같은 방식. 일본어·대만·광둥도 동일."
+    },
+    {
+      "sentence_id": "P-104",
+      "text": "다이어트수액이랑 멀티비타주사는 한 시간 정도 걸려요.",
+      "choice": "지금 번역 유지",
+      "memo": "확정: 뜻 그대로(減肥點滴·綜合維他命針). 1시간 유지. 현행 번역 OK."
+    },
+    {
+      "sentence_id": "P-106",
+      "text": "하이주도 수액으로 같이 맞으실 수 있어요.",
+      "choice": "영문 브랜드 유지",
+      "memo": "확정: 하이주는 수액(정맥) 제품 — 문장 뜻 그대로. 'Hiju' 고정. 일본어 ハイジュ(피부용 High Inj.과 혼동)·태국어 ไฮจู → Hiju. 대만 권장안(확인 문구)은 쓰지 않고 현행 번역 구조 유지."
+    }
+  ],
+  "open": [
+    {
+      "id": "OPEN-1",
+      "question": "확인 불가가 아니었던 11문장(F-008·F-009·F-010·F-011·F-014·F-017·F-043·F-044·F-045·F-047·P-001)에 같은 이름이 현지명으로 들어가 있다(예: 海芙音波媚必提·鋼筋索·美版超声刀·麗珠蘭·無限電波·ポテンツァ). 고정 영문 표기를 여기에도 적용할지 사용자 결정 필요.",
+      "default": "결정 전까지 그대로 둔다",
+      "resolved": "현지명 그대로 두고 확정(2026-12-09)"
+    }
+  ]
+}

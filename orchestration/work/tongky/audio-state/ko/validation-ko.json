@@ -1,0 +1,89 @@
+{
+  "stage": "full",
+  "langs": [
+    "ko"
+  ],
+  "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/ko",
+  "created_at": "2026-12-09T05:28:42.749371+00:00",
+  "input_sha256": {
+    "ko-sentences.json": "90affce87c463e4a21025f3dcdc02e96b87e5c438455cadab53e2fbf6aa121dc",
+    "ko-directions.json": "e076a28ccb7473b69a2d6b0b9ab1486ae0021be05a9aa0f767c2f5771b3eb1b5",
+    "ko-translations.json": "3224a70ecf790ab79b82c09624e532633e126d3461dc6e09a692ee8918bcb0af"
+  },
+  "expected_stage_files": 174,
+  "expected_full_files": 174,
+  "verified_files": 174,
+  "by_language": {
+    "ko": 174
+  },
+  "missing": [],
+  "issues": [],
+  "unexpected_files": [],
+  "failures": [],
+  "passed": true,
+  "tts_characters_completed": 8749,
+  "credits_reported_by_history": 3848,
+  "files_with_history_usage": 174,
+  "usage_runs": [
+    {
+      "stage": "pilot",
+      "started_at": "2026-12-09T04:55:17.928034+00:00",
+      "characters_before": 5895,
+      "planned_jobs": 21,
+      "estimated_credits": 2542,
+      "characters_after": 6096,
+      "account_usage_delta": 201,
+      "finished_at": "2026-12-09T04:56:08.422406+00:00",
+      "characters_after_reconciled": 6425,
+      "account_usage_delta_reconciled": 530,
+      "credits_reported_by_history": 530,
+      "usage_reconciled_at": "2026-12-09T04:56:56.988966+00:00",
+      "usage_note": "Immediate account snapshot lagged behind generation. Request-linked history deltas and a later subscription snapshot are recorded separately; concurrent account usage can affect account deltas."
+    },
+    {
+      "run_id": "acdd70267c33b21d",
+      "stage": "full",
+      "langs": [
+        "ko"
+      ],
+      "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/ko",
+      "started_at": "2026-12-09T05:20:50.563490+00:00",
+      "characters_before": 0,
+      "planned_jobs": 171,
+      "estimated_credits": 8591,
+      "legacy_flat_estimate": 17182,
+      "credit_cap": 17182,
+      "credits_reported_by_history": 629,
+      "files_without_history_usage": 0,
+      "usage_reconciled_at": "2026-12-09T05:28:06.721702+00:00"
+    },
+    {
+      "run_id": "70dcb7d7154dfc9f",
+      "stage": "full",
+      "langs": [
+        "ko"
+      ],
+      "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/ko",
+      "started_at": "2026-12-09T05:23:53.203961+00:00",
+      "characters_before": 3843,
+      "planned_jobs": 143,
+      "estimated_credits": 7159,
+      "legacy_flat_estimate": 14318,
+      "credit_cap": 17182,
+      "characters_after": 16882,
+      "account_usage_delta": 13039,
+      "credits_reported_by_history": 3155,
+      "files_without_history_usage": 0,
+      "usage_reconciled_at": "2026-12-09T05:28:06.721803+00:00",
+      "history_missing_after_retries": 0,
+      "usage_note": "account_usage_delta is an immediate account-wide snapshot and may lag or include concurrent use; credits_reported_by_history is request-linked.",
+      "finished_at": "2026-12-09T05:28:06.722265+00:00"
+    }
+  ],
+  "limitations": [
+    "Duration screening flags <0.8s or >60s; it does not detect all omitted words or long silences.",
+    "Native accent, brand pronunciation, perceived age, style and pacing require listening.",
+    "Provider age labels (young/middle_aged) are not exact 10-year age bands.",
+    "Account usage deltas may include concurrent usage or a billing-period reset."
+  ]
+}

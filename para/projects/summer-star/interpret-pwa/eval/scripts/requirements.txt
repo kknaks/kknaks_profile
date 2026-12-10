@@ -1,0 +1,4 @@
+# 평가 스크립트 의존성(최소). 설치: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+websockets==17.4                     # 엔진 웹소켓(run/engines)
+opencc-python-reimplemented==0.1.7   # 간체↔번체(Soniox 번체 출력 변환 · 채점 정규화)
+pytest==9.2.0                        # 단위 시험

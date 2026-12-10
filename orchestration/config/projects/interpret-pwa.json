@@ -134,6 +134,18 @@
         "Claude Design(claude.ai/design) — 브리프가 지정한 interpret-pwa 전용 프로젝트만 (DesignSync)"
       ],
       "verify": "Claude Design 프로젝트에 브리프의 화면 목록이 전부 있다(화면별 이름 표) · 로컬 design/ 사본이 프로젝트와 같다 · medikit + ceramique 테마 토큰만 쓴다 · 가짜 값만(실명·키 0) · 기존 ccc 프로젝트는 읽기만"
+    },
+    "audio_runner": {
+      "repo": "app",
+      "agent": "claude",
+      "brief_suffix": "audio-runner",
+      "roles_dir": "roles/interpret-pwa/audio-runner",
+      "workspace": "coordinator",
+      "allowed_paths": [
+        "para/projects/summer-star/interpret-pwa/eval/audio/generate.py",
+        "orchestration/work/tongky/audio-runner-report.md"
+      ],
+      "verify": "입력/기존 MP3 해시 보존; 언어별 선택·shard·merge·quota 검사 모의 테스트. 유료 생성 금지, 키 출력 금지, commit/push 금지."
     }
   },
   "default_workers": [
@@ -145,5 +157,23 @@
     "spec_and_app_use_separate_prs": true,
     "workers_commit_or_push": false,
     "coordinator_verifies_before_pr": true
+  },
+  "audio_eval": {
+    "delegation": "internal_subagents",
+    "languages": [
+      "ko",
+      "zh",
+      "zh-Hant",
+      "yue",
+      "ja",
+      "en",
+      "th"
+    ],
+    "source": "para/projects/summer-star/interpret-pwa/eval",
+    "state_root": "orchestration/work/tongky/audio-state",
+    "max_active_language_agents": 3,
+    "shared_files_owner": "coordinator",
+    "pilot_approved_by_user": true,
+    "paid_generation_requires_budget_check": true
   }
 }

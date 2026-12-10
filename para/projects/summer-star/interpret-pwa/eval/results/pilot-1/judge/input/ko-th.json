@@ -1,0 +1,105 @@
+{
+  "batch": "ko-th",
+  "pair": "ko-th",
+  "run_id": "pilot-1",
+  "items": [
+    {
+      "sentence_id": "F-012",
+      "pair": "ko→th",
+      "source_text": "사각턱 보톡스는 50유닛으로 하고, 제오민이랑 국산 중에 고르실 수 있어요.",
+      "answer": "โบท็อกซ์กรามฉีด 50 ยูนิต เลือกได้ระหว่างซีโอมินกับยี่ห้อเกาหลีครับ",
+      "engines": {
+        "deepl": {
+          "translation": "สำหรับการรักษาด้วยโบโตซ์ ‘Sagak Tok’ เรามีให้บริการ 50 หน่วย คุณสามารถเลือกระหว่าง JeoMin และผลิตภัณฑ์ที่ผลิตในเกาหลีได้",
+          "recognized_source": " 사각톡 보톡스는 50유닛으로 하고 제오민이랑 국산 중에 고르실 수 있어요."
+        },
+        "gpt": {
+          "translation": "โบท็อกซ์ลดกราม 50 ยูนิตเลือกระหว่างเกโอมินกับผลิตภัณฑ์ในประเทศ",
+          "recognized_source": " 사각톡 보톡스는 50유닛으로 하고 제오민이랑 국산 중에 고르실 수 있어요."
+        },
+        "soniox": {
+          "translation": "โบท็อกซ์คางกลมใช้ 50 ยูนิต คุณสามารถเลือกใช้ได้ระหว่างของแท้และของจีน ผมแจโฮมินครับ",
+          "recognized_source": "사각턱 보톡스는 50유닛으로 하고, 재호민이랑 국산 중에 고르실 수 있어요."
+        }
+      }
+    },
+    {
+      "sentence_id": "F-037",
+      "pair": "ko→th",
+      "source_text": "처음이라 좀 무서워요. 많이 아파요?",
+      "answer": "มาครั้งแรกเลยกลัวนิดหน่อยค่ะ เจ็บมากไหมคะ",
+      "engines": {
+        "deepl": {
+          "translation": "นี่เป็นครั้งแรกของฉัน จึงรู้สึกกังวลเล็กน้อยมันเจ็บมากไหมครับ?",
+          "recognized_source": " 처음이라 좀 무서워요. 많이 아파요?"
+        },
+        "gpt": {
+          "translation": "เป็นครั้งแรกเลยค่อนข้างกลัวเจ็บมากไหม?ไม่ต้องก",
+          "recognized_source": " 처음이라 좀 무서워요. 많이 아파요?"
+        },
+        "soniox": {
+          "translation": "เป็นครั้งแรกเลยก็กลัวนิดหน่อยค่ะ เจ็บมากไหมคะ?",
+          "recognized_source": "처음이라 좀 무서워요. 많이 아파요?"
+        }
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "pair": "ko→th",
+      "source_text": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "answer": "Elravie Re2O ใช้ทั้งหน้า ส่วน Elravie Re2O Fine ใช้กับจุดที่บางอย่างใต้ตาครับ",
+      "engines": {
+        "deepl": {
+          "translation": "EllaBee’s Retour ใช้ได้สำหรับใบหน้าทั้งหมด ส่วน EllaBee’s Retour Pie ใช้สำหรับบริเวณผิวบาง เช่น ใต้ตา",
+          "recognized_source": " 엘라비의 리투어는 얼굴 전체에, 엘라비의 리투어파이는 눈 밑처럼 얇은 데 써요."
+        },
+        "gpt": {
+          "translation": "",
+          "recognized_source": " 엘라비어 리투어는 얼굴 전체에, 엘라비에 리투어 파인은 눈 밑처럼 얇은 데 써요."
+        },
+        "soniox": {
+          "translation": "เอลลาเวีย ริทัวร์ ใช้ได้ทั้งใบหน้า ส่วนเอลลาเวีย ริทัวร์ ไฟน์ ใช้ได้บางเหมือนใต้ตา",
+          "recognized_source": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은데 써요."
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "sentence_id": "F-012",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "soniox"
+    }
+  ]
+}

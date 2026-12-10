@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+# 평가 실행기(scripts/) — 이벤트 원본 · 변환 캐시 · 가상환경 · dry-run(가짜 엔진) 결과는 추적하지 않는다
+results/**/raw/
+results/dry-*/
+.cache/
+scripts/.venv/
+__pycache__/
+*.tmp
+.pytest_cache/
+# 보고서 · 아티팩트 데이터(파생 — scripts/build_r*.py 로 다시 만듦)
+report/scripts/r1data.json
+report/scripts/r2data.json

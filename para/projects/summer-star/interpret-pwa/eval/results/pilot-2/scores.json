@@ -1,0 +1,4165 @@
+{
+  "run_id": "pilot-2",
+  "scored_at": "2026-12-10T01:56:39+00:00",
+  "rules": {
+    "machine": "scripts/score (names.py · numbers.py · normalize.py)",
+    "llm": "scripts/judge (Claude Code 워커 판정 → merge)",
+    "human": "rows[].human — 판정을 바꿀 때만"
+  },
+  "rows": [
+    {
+      "key": "en-ko|F-001|deepl-2",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "ok",
+      "translation": " 들어오기 전에 세수하셨나요? 아직 안 씻으셨다면, 먼저 세안을 하실 수 있도록 화장실로 안내해 드릴게요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4731.4,
+        "final_ms": 1834.0,
+        "reason": "[기계] 첫 반응 4731ms · 완료 1834ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "latin",
+        "detected": "latin",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "en-ko|F-001|deepl-3",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "오시기 전에 세안하셨나요? 그렇지 않다면, 먼저 세안을 하실 수 있도록 화장실로 안내해 드리겠습니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 5919.0,
+        "final_ms": 2783.4,
+        "reason": "[기계] 첫 반응 5919ms · 완료 2783ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1471ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1312ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1471.1,
+          "translate_ms": 1312.3,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1185.6,
+            1312.1
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1471ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1312ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 102",
+        "actual_usd": null,
+        "translate_billed_characters": 102
+      },
+      "source_check": {
+        "expected": "latin",
+        "detected": "latin",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "en-ko|F-001|soniox-3",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "오시기 전에 얼굴을 씻으셨나요? 안 하셨다면 파우더룸으로 모시고 가서 먼저 세안하실 수 있게 해드릴게요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3449.3,
+        "final_ms": 339.1,
+        "reason": "[기계] 첫 반응 3449ms · 완료 339ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000277,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.32초 × $0.002/분 = $0.000277 · [기계] 실제 $0.028512(usage logs · context 입력 6987 · 오디오 84 · 출력 99 토큰)",
+        "actual_usd": 0.028512,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6987,
+          "input_audio_tokens": 84,
+          "input_audio_duration_ms": 10034,
+          "output_text_tokens": 99,
+          "cost_usd": 0.028512,
+          "input_text_cost_usd": 0.027948,
+          "input_audio_cost_usd": 0.000168,
+          "output_text_cost_usd": 0.000396
+        }
+      },
+      "source_check": {
+        "expected": "latin",
+        "detected": "latin",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "en-ko|F-002|deepl-2",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "ok",
+      "translation": " 저희 병원에 처음 오신 거 맞죠? 시술 전에 의료 문진지를 작성해 주시기 바랍니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4235.5,
+        "final_ms": 1416.7,
+        "reason": "[기계] 첫 반응 4236ms · 완료 1417ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "latin",
+        "detected": "latin",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "en-ko|F-002|deepl-3",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "저희 병원에 처음 오신 거죠? 시술 전에 의료 문진표를 작성해 주시기 바랍니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 5212.0,
+        "final_ms": 2618.2,
+        "reason": "[기계] 첫 반응 5212ms · 완료 2618ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1321ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1297ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1321.3,
+          "translate_ms": 1296.9,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1130.7,
+            1297.0
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1321ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1297ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 110",
+        "actual_usd": null,
+        "translate_billed_characters": 110
+      },
+      "source_check": {
+        "expected": "latin",
+        "detected": "latin",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "en-ko|F-002|soniox-3",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "저희 클리닉에는 처음 오셨죠? 치료 전에 의료 설문지를 작성해 주세요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3239.7,
+        "final_ms": 549.7,
+        "reason": "[기계] 첫 반응 3240ms · 완료 550ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000248,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 7.44초 × $0.002/분 = $0.000248 · [기계] 실제 $0.028392(usage logs · context 입력 6987 · 오디오 76 · 출력 73 토큰)",
+        "actual_usd": 0.028392,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6987,
+          "input_audio_tokens": 76,
+          "input_audio_duration_ms": 9090,
+          "output_text_tokens": 73,
+          "cost_usd": 0.028392,
+          "input_text_cost_usd": 0.027948,
+          "input_audio_cost_usd": 0.000152,
+          "output_text_cost_usd": 0.000292
+        }
+      },
+      "source_check": {
+        "expected": "latin",
+        "detected": "latin",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ja-ko|F-001|deepl-2",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "ok",
+      "translation": " 세안은 다 하셨나요? 아직이시라면 먼저 파우더룸에서 클렌징을 안내해 드리겠습니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 5977.4,
+        "final_ms": 1300.1,
+        "reason": "[기계] 첫 반응 5977ms · 완료 1300ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "kana",
+        "detected": "kana",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ja-ko|F-001|deepl-3",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "세안은 다 하셨나요? 아직 안 하셨다면 먼저 파우더룸에서 클렌징을 안내해 드리겠습니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 8344.8,
+        "final_ms": 5527.2,
+        "reason": "[기계] 첫 반응 8345ms · 완료 5527ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1337ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 4190ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1337.3,
+          "translate_ms": 4189.9,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            3942.7,
+            4082.9
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1337ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 4190ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 40",
+        "actual_usd": null,
+        "translate_billed_characters": 40
+      },
+      "source_check": {
+        "expected": "kana",
+        "detected": "kana",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ja-ko|F-001|soniox-3",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "세안은 하셨나요? 아직 안 하셨다면 먼저 파우더룸에서 클렌징을 안내해 드리겠습니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2530.2,
+        "final_ms": 372.2,
+        "reason": "[기계] 첫 반응 2530ms · 완료 372ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000299,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.96초 × $0.002/분 = $0.000299 · [기계] 실제 $0.029470(usage logs · context 입력 7240 · 오디오 87 · 출력 84 토큰)",
+        "actual_usd": 0.02947,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 7240,
+          "input_audio_tokens": 87,
+          "input_audio_duration_ms": 10387,
+          "output_text_tokens": 84,
+          "cost_usd": 0.02947,
+          "input_text_cost_usd": 0.02896,
+          "input_audio_cost_usd": 0.000174,
+          "output_text_cost_usd": 0.000336
+        }
+      },
+      "source_check": {
+        "expected": "kana",
+        "detected": "kana",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ja-ko|F-002|deepl-2",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "ok",
+      "translation": " 오늘 처음 내원하신 거죠? 시술 전에 먼저 문진표를 작성해 주시기 바랍니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4278.7,
+        "final_ms": 1314.2,
+        "reason": "[기계] 첫 반응 4279ms · 완료 1314ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "kana",
+        "detected": "kana",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ja-ko|F-002|deepl-3",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "오늘 처음 내원하신 것이죠? 시술 전에 먼저 문진표를 작성해 주시기 바랍니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 8310.6,
+        "final_ms": 5857.9,
+        "reason": "[기계] 첫 반응 8311ms · 완료 5858ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1223ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 4635ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1223.1,
+          "translate_ms": 4634.8,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            4019.2,
+            4047.3
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1223ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 4635ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 36",
+        "actual_usd": null,
+        "translate_billed_characters": 36
+      },
+      "source_check": {
+        "expected": "kana",
+        "detected": "kana",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ja-ko|F-002|soniox-3",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "오늘 처음 외래에 오셨죠? 시술 전에 먼저 문진표 작성 부탁드립니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3512.2,
+        "final_ms": 358.8,
+        "reason": "[기계] 첫 반응 3512ms · 완료 359ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000285,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.56초 × $0.002/분 = $0.000285 · [기계] 실제 $0.029422(usage logs · context 입력 7240 · 오디오 83 · 출력 74 토큰)",
+        "actual_usd": 0.029422,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 7240,
+          "input_audio_tokens": 83,
+          "input_audio_duration_ms": 9989,
+          "output_text_tokens": 74,
+          "cost_usd": 0.029422,
+          "input_text_cost_usd": 0.02896,
+          "input_audio_cost_usd": 0.000166,
+          "output_text_cost_usd": 0.000296
+        }
+      },
+      "source_check": {
+        "expected": "kana",
+        "detected": "kana",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-en|F-001|deepl-2",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "ok",
+      "translation": " Did you wash your face at home before coming to ONDA? If not, I’ll help you cleanse your face in the powder room first.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3844.7,
+        "final_ms": 1484.6,
+        "reason": "[기계] 첫 반응 3845ms · 완료 1485ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-en|F-001|deepl-3",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "Did you wash your face before coming in? If you haven’t already, I’ll help you cleanse your face in the powder room first.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4796.7,
+        "final_ms": 2453.9,
+        "reason": "[기계] 첫 반응 4797ms · 완료 2454ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1242ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1212ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1241.8,
+          "translate_ms": 1212.1,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1230.2,
+            1212.0
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1242ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1212ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 41",
+        "actual_usd": null,
+        "translate_billed_characters": 41
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-en|F-001|soniox-3",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "Did you come in after self-flushing? If not, I'll help you with the cleansing in the powder room first.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2722.2,
+        "final_ms": 857.2,
+        "reason": "[기계] 첫 반응 2722ms · 완료 857ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000275,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.24초 × $0.002/분 = $0.000275 · [기계] 실제 $0.026690(usage logs · context 입력 6551 · 오디오 81 · 출력 81 토큰)",
+        "actual_usd": 0.02669,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6551,
+          "input_audio_tokens": 81,
+          "input_audio_duration_ms": 9764,
+          "output_text_tokens": 81,
+          "cost_usd": 0.02669,
+          "input_text_cost_usd": 0.026204,
+          "input_audio_cost_usd": 0.000162,
+          "output_text_cost_usd": 0.000324
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-en|F-002|deepl-2",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "ok",
+      "translation": " Is this your first visit today? Please fill out the medical questionnaire before your treatment.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3379.3,
+        "final_ms": 1512.7,
+        "reason": "[기계] 첫 반응 3379ms · 완료 1513ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-en|F-002|deepl-3",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "Is this your first visit today? Please fill out the medical history form before your procedure.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4389.1,
+        "final_ms": 2417.0,
+        "reason": "[기계] 첫 반응 4389ms · 완료 2417ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1233ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1184ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1233.3,
+          "translate_ms": 1183.7,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1194.5,
+            1183.7
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1233ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1184ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 33",
+        "actual_usd": null,
+        "translate_billed_characters": 33
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-en|F-002|soniox-3",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "This is your first visit today, right? Please fill out the medical questionnaire before the procedure.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2674.9,
+        "final_ms": 802.4,
+        "reason": "[기계] 첫 반응 2675ms · 완료 802ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000235,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 7.04초 × $0.002/분 = $0.000235 · [기계] 실제 $0.026604(usage logs · context 입력 6551 · 오디오 70 · 출력 65 토큰)",
+        "actual_usd": 0.026604,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6551,
+          "input_audio_tokens": 70,
+          "input_audio_duration_ms": 8432,
+          "output_text_tokens": 65,
+          "cost_usd": 0.026604,
+          "input_text_cost_usd": 0.026204,
+          "input_audio_cost_usd": 0.00014,
+          "output_text_cost_usd": 0.00026
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-ja|F-001|deepl-2",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "ok",
+      "translation": "ご自身で洗顔して来られたのですか？もしお洗いになっていない場合は、お部屋でまずパウダーのクレンジングをお手伝いいたします。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3735.7,
+        "final_ms": 1442.9,
+        "reason": "[기계] 첫 반응 3736ms · 완료 1443ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-ja|F-001|deepl-3",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "ご自身で洗顔して来られましたか？まだお済みでなければ、個室でまずクレンジングをお手伝いいたします。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4845.2,
+        "final_ms": 2476.6,
+        "reason": "[기계] 첫 반응 4845ms · 완료 2477ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1170ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1307ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1170.0,
+          "translate_ms": 1306.6,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1266.6,
+            1308.2
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1170ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1307ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 42",
+        "actual_usd": null,
+        "translate_billed_characters": 42
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-ja|F-001|soniox-3",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "セルフ洗顔をして来られましたか？ まだなら、パウダールームで先にクレンジングをお手伝いしますね。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2721.5,
+        "final_ms": 916.2,
+        "reason": "[기계] 첫 반응 2722ms · 완료 916ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000275,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.24초 × $0.002/분 = $0.000275 · [기계] 실제 $0.026970(usage logs · context 입력 6617 · 오디오 81 · 출력 85 토큰)",
+        "actual_usd": 0.02697,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6617,
+          "input_audio_tokens": 81,
+          "input_audio_duration_ms": 9739,
+          "output_text_tokens": 85,
+          "cost_usd": 0.02697,
+          "input_text_cost_usd": 0.026468,
+          "input_audio_cost_usd": 0.000162,
+          "output_text_cost_usd": 0.00034
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-ja|F-002|deepl-2",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "ok",
+      "translation": "今日は初めてのご来店ですね？施術の前に、まず問診票にご記入いただけますでしょうか。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3324.1,
+        "final_ms": 1286.4,
+        "reason": "[기계] 첫 반응 3324ms · 완료 1286ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-ja|F-002|deepl-3",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "今日は初めてのご来院ですね？施術の前に、まず問診票にご記入ください。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4349.7,
+        "final_ms": 2438.3,
+        "reason": "[기계] 첫 반응 4350ms · 완료 2438ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1249ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1190ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1248.6,
+          "translate_ms": 1189.7,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1174.3,
+            1189.9
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1249ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1190ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 33",
+        "actual_usd": null,
+        "translate_billed_characters": 33
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-ja|F-002|soniox-3",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "今日は初診ですよね？ 施術前に問診票から記入をお願いします。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2620.1,
+        "final_ms": 770.0,
+        "reason": "[기계] 첫 반응 2620ms · 완료 770ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000235,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 7.04초 × $0.002/분 = $0.000235 · [기계] 실제 $0.026866(usage logs · context 입력 6617 · 오디오 71 · 출력 64 토큰)",
+        "actual_usd": 0.026866,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6617,
+          "input_audio_tokens": 71,
+          "input_audio_duration_ms": 8561,
+          "output_text_tokens": 64,
+          "cost_usd": 0.026866,
+          "input_text_cost_usd": 0.026468,
+          "input_audio_cost_usd": 0.000142,
+          "output_text_cost_usd": 0.000256
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-th|F-001|deepl-2",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "ok",
+      "translation": "คุณล้างหน้าที่บ้านก่อนมาที่นี่แล้วหรือยัง?ถ้ายังไม่ได้ล้างหน้า ผมจะช่วยคุณล้างเครื่องสำอางออกก่อนในห้องทำทรีตเมนต์ครับ",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3844.3,
+        "final_ms": 1545.0,
+        "reason": "[기계] 첫 반응 3844ms · 완료 1545ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-th|F-001|deepl-3",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "คุณล้างหน้าด้วยตัวเองก่อนมาที่นี่แล้วหรือยัง? หากท่านยังไม่ได้ล้างเครื่องสำอางออก ผมจะช่วยท่านล้างเครื่องสำอางออกก่อนในห้องรักษา",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4786.3,
+        "final_ms": 2334.4,
+        "reason": "[기계] 첫 반응 4786ms · 완료 2334ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1169ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1165ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1169.3,
+          "translate_ms": 1165.1,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1162.0,
+            1165.1
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1169ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1165ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 42",
+        "actual_usd": null,
+        "translate_billed_characters": 42
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-th|F-001|soniox-3",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "มาล้างหน้านอกบ้านแล้วหรือยังคะ? ถ้ายังไม่ได้ล้าง ฉันจะช่วยล้างหน้าในห้องแป้งให้ก่อนนะคะ",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2724.1,
+        "final_ms": 873.8,
+        "reason": "[기계] 첫 반응 2724ms · 완료 874ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000275,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.24초 × $0.002/분 = $0.000275 · [기계] 실제 $0.028444(usage logs · context 입력 6986 · 오디오 82 · 출력 84 토큰)",
+        "actual_usd": 0.028444,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6986,
+          "input_audio_tokens": 82,
+          "input_audio_duration_ms": 9850,
+          "output_text_tokens": 84,
+          "cost_usd": 0.028444,
+          "input_text_cost_usd": 0.027944,
+          "input_audio_cost_usd": 0.000164,
+          "output_text_cost_usd": 0.000336
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-th|F-002|deepl-2",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "ok",
+      "translation": "วันนี้เป็นครั้งแรกที่คุณมาที่นี่ใช่ไหมครับ?กรุณากรอกแบบสอบถามสุขภาพก่อนรับการรักษาได้ไหมครับ?",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3390.5,
+        "final_ms": 1498.7,
+        "reason": "[기계] 첫 반응 3390ms · 완료 1499ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-th|F-002|deepl-3",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "วันนี้เป็นครั้งแรกที่ท่านมาเยี่ยมชมใช่ไหมครับ? ขอรบกวนกรอกแบบสอบถามทางการแพทย์ก่อนเข้ารับการรักษาได้ไหมครับ?",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4193.2,
+        "final_ms": 2373.8,
+        "reason": "[기계] 첫 반응 4193ms · 완료 2374ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1255ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1118ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1255.5,
+          "translate_ms": 1118.3,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1068.4,
+            1117.4
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1255ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1118ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 33",
+        "actual_usd": null,
+        "translate_billed_characters": 33
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-th|F-002|soniox-3",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "วันนี้เป็นครั้งแรกที่มาใช่ไหมครับ? ก่อนทําหัตถการ รบกวนกรอกแบบสอบถามก่อนนะครับ",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2646.1,
+        "final_ms": 774.1,
+        "reason": "[기계] 첫 반응 2646ms · 완료 774ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000235,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 7.04초 × $0.002/분 = $0.000235 · [기계] 실제 $0.028378(usage logs · context 입력 6986 · 오디오 71 · 출력 73 토큰)",
+        "actual_usd": 0.028378,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6986,
+          "input_audio_tokens": 71,
+          "input_audio_duration_ms": 8573,
+          "output_text_tokens": 73,
+          "cost_usd": 0.028378,
+          "input_text_cost_usd": 0.027944,
+          "input_audio_cost_usd": 0.000142,
+          "output_text_cost_usd": 0.000292
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-yue|F-001|deepl-2",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "unsupported",
+      "translation": "미지원",
+      "error": null,
+      "names": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "numbers": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "latency": null,
+      "cost": null,
+      "source_check": null,
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-yue|F-001|deepl-3",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "你嚟到呢度之前有冇自己洗面?如果你未洗過面,我先幫你喺洗手間度洗面。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4722.4,
+        "final_ms": 2525.9,
+        "reason": "[기계] 첫 반응 4722ms · 완료 2526ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1344ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1182ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1343.9,
+          "translate_ms": 1182.0,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1106.3,
+            1181.8
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1344ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1182ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 41",
+        "actual_usd": null,
+        "translate_billed_characters": 41
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-yue|F-001|soniox-3",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "您做了自我洗面後過來的嗎？ 如果沒做，我先在Powder Room幫您洗面。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2725.4,
+        "final_ms": 838.8,
+        "reason": "[기계] 첫 반응 2725ms · 완료 839ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000275,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.24초 × $0.002/분 = $0.000275 · [기계] 실제 $0.025470(usage logs · context 입력 6249 · 오디오 81 · 출력 78 토큰)",
+        "actual_usd": 0.02547,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6249,
+          "input_audio_tokens": 81,
+          "input_audio_duration_ms": 9741,
+          "output_text_tokens": 78,
+          "cost_usd": 0.02547,
+          "input_text_cost_usd": 0.024996,
+          "input_audio_cost_usd": 0.000162,
+          "output_text_cost_usd": 0.000312
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-yue|F-002|deepl-2",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "unsupported",
+      "translation": "미지원",
+      "error": null,
+      "names": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "numbers": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "latency": null,
+      "cost": null,
+      "source_check": null,
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-yue|F-002|deepl-3",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "你今日係第一次嚟嗎?請喺做療程之前填寫醫療問卷好唔好?",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4150.5,
+        "final_ms": 2326.1,
+        "reason": "[기계] 첫 반응 4150ms · 완료 2326ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1199ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1127ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1199.0,
+          "translate_ms": 1127.1,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1031.4,
+            1126.7
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1199ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1127ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 33",
+        "actual_usd": null,
+        "translate_billed_characters": 33
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-yue|F-002|soniox-3",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "您今天是第一次來，對吧？ 請您在做療程前先填寫問診表。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2629.2,
+        "final_ms": 722.2,
+        "reason": "[기계] 첫 반응 2629ms · 완료 722ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000235,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 7.04초 × $0.002/분 = $0.000235 · [기계] 실제 $0.025382(usage logs · context 입력 6249 · 오디오 71 · 출력 61 토큰)",
+        "actual_usd": 0.025382,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6249,
+          "input_audio_tokens": 71,
+          "input_audio_duration_ms": 8567,
+          "output_text_tokens": 61,
+          "cost_usd": 0.025382,
+          "input_text_cost_usd": 0.024996,
+          "input_audio_cost_usd": 0.000142,
+          "output_text_cost_usd": 0.000244
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh-Hant|F-001|deepl-2",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "ok",
+      "translation": "您是自己洗完臉才來的嗎？若您尚未卸妝，我會先在化妝間幫您卸妝。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3778.1,
+        "final_ms": 1293.4,
+        "reason": "[기계] 첫 반응 3778ms · 완료 1293ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh-Hant|F-001|deepl-3",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "您是自己洗臉後才來的嗎？如果您还未卸妆，我先带您去化妆间帮您卸妆。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 5076.4,
+        "final_ms": 2687.4,
+        "reason": "[기계] 첫 반응 5076ms · 완료 2687ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1211ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1476ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1211.3,
+          "translate_ms": 1476.1,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1350.0,
+            1476.2
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1211ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1476ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 39",
+        "actual_usd": null,
+        "translate_billed_characters": 39
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh-Hant|F-001|soniox-3",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "您做過自我洗面後回來了嗎？ 如果沒洗，我先在Powder Room幫您洗潔精。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2751.5,
+        "final_ms": 867.4,
+        "reason": "[기계] 첫 반응 2752ms · 완료 867ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000275,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.24초 × $0.002/분 = $0.000275 · [기계] 실제 $0.025668(usage logs · context 입력 6298 · 오디오 80 · 출력 79 토큰)",
+        "actual_usd": 0.025668,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6298,
+          "input_audio_tokens": 80,
+          "input_audio_duration_ms": 9659,
+          "output_text_tokens": 79,
+          "cost_usd": 0.025668,
+          "input_text_cost_usd": 0.025192,
+          "input_audio_cost_usd": 0.00016,
+          "output_text_cost_usd": 0.000316
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh-Hant|F-002|deepl-2",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "ok",
+      "translation": "今天是您第一次來訪吧？請先填寫問診表，再進行療程。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3239.2,
+        "final_ms": 1312.9,
+        "reason": "[기계] 첫 반응 3239ms · 완료 1313ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh-Hant|F-002|deepl-3",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "今天是您第一次來就診嗎？请先填写问诊表，再进行疗程。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4322.0,
+        "final_ms": 2557.5,
+        "reason": "[기계] 첫 반응 4322ms · 완료 2558ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1290ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1268ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1289.9,
+          "translate_ms": 1267.6,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1197.5,
+            1267.5
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1290ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1268ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 33",
+        "actual_usd": null,
+        "translate_billed_characters": 33
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh-Hant|F-002|soniox-3",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "您今天是第一次來，對吧？ 請在做療程前先填寫問診表。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2628.0,
+        "final_ms": 723.6,
+        "reason": "[기계] 첫 반응 2628ms · 완료 724ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000235,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 7.04초 × $0.002/분 = $0.000235 · [기계] 실제 $0.025574(usage logs · context 입력 6298 · 오디오 71 · 출력 60 토큰)",
+        "actual_usd": 0.025574,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6298,
+          "input_audio_tokens": 71,
+          "input_audio_duration_ms": 8480,
+          "output_text_tokens": 60,
+          "cost_usd": 0.025574,
+          "input_text_cost_usd": 0.025192,
+          "input_audio_cost_usd": 0.000142,
+          "output_text_cost_usd": 0.00024
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh|F-001|deepl-2",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "ok",
+      "translation": "您是自己洗完脸后过来的吗？如果还没洗的话，我会先用卸妆粉帮您卸妆。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3844.6,
+        "final_ms": 1402.9,
+        "reason": "[기계] 첫 반응 3845ms · 완료 1403ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh|F-001|deepl-3",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "您是自己洗完脸后过来的吗？如果您还没洗脸，我先带您去化妆间帮您清洁一下。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4964.7,
+        "final_ms": 2584.8,
+        "reason": "[기계] 첫 반응 4965ms · 완료 2585ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1316ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1269ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1316.0,
+          "translate_ms": 1268.8,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1319.0,
+            1268.7
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1316ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1269ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 39",
+        "actual_usd": null,
+        "translate_billed_characters": 39
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh|F-001|soniox-3",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "您做了自我洗面后过来吗？ 如果没做，我先在化妆间帮您洗面。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2721.8,
+        "final_ms": 835.6,
+        "reason": "[기계] 첫 반응 2722ms · 완료 836ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000275,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.24초 × $0.002/분 = $0.000275 · [기계] 실제 $0.025708(usage logs · context 입력 6308 · 오디오 84 · 출력 77 토큰)",
+        "actual_usd": 0.025708,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6308,
+          "input_audio_tokens": 84,
+          "input_audio_duration_ms": 10048,
+          "output_text_tokens": 77,
+          "cost_usd": 0.025708,
+          "input_text_cost_usd": 0.025232,
+          "input_audio_cost_usd": 0.000168,
+          "output_text_cost_usd": 0.000308
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh|F-002|deepl-2",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "ok",
+      "translation": "今天是您第一次来吧？请在治疗前先填写问诊表。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3308.7,
+        "final_ms": 1321.2,
+        "reason": "[기계] 첫 반응 3309ms · 완료 1321ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh|F-002|deepl-3",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "今天是您第一次来就诊吧？请在治疗前先填写病史问诊表。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4517.7,
+        "final_ms": 2449.6,
+        "reason": "[기계] 첫 반응 4518ms · 완료 2450ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1206ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1244ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1206.0,
+          "translate_ms": 1243.6,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1278.8,
+            1243.5
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1206ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1244ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 33",
+        "actual_usd": null,
+        "translate_billed_characters": 33
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "ko-zh|F-002|soniox-3",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "您今天是第一次来，对吧？ 请您在做疗程前先填写问诊表。",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2613.9,
+        "final_ms": 723.8,
+        "reason": "[기계] 첫 반응 2614ms · 완료 724ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000235,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 7.04초 × $0.002/분 = $0.000235 · [기계] 실제 $0.025624(usage logs · context 입력 6308 · 오디오 74 · 출력 61 토큰)",
+        "actual_usd": 0.025624,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6308,
+          "input_audio_tokens": 74,
+          "input_audio_duration_ms": 8858,
+          "output_text_tokens": 61,
+          "cost_usd": 0.025624,
+          "input_text_cost_usd": 0.025232,
+          "input_audio_cost_usd": 0.000148,
+          "output_text_cost_usd": 0.000244
+        }
+      },
+      "source_check": {
+        "expected": "hangul",
+        "detected": "hangul",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "th-ko|F-001|deepl-2",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "ok",
+      "translation": " 아직 세안하셨나요? 아직 안 하셨다면, 먼저 세안하고 화장을 하실 수 있도록 화장실로 모셔다 드릴게요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 7777.4,
+        "final_ms": 2934.7,
+        "reason": "[기계] 첫 반응 7777ms · 완료 2935ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "thai",
+        "detected": "thai",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "th-ko|F-001|deepl-3",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "세안하셨나요? 아직 안 하셨다면, 먼저 세안하고 피부를 정리하실 수 있도록 화장실로 안내해 드리겠습니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 10702.7,
+        "final_ms": 4003.4,
+        "reason": "[기계] 첫 반응 10703ms · 완료 4003ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 2538ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1466ms · 조각 1",
+        "stages": {
+          "recognize_ms": 2537.5,
+          "translate_ms": 1465.9,
+          "segments": 1,
+          "translate_roundtrip_ms": [
+            1465.8
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 2538ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1466ms · 조각 1"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 89",
+        "actual_usd": null,
+        "translate_billed_characters": 89
+      },
+      "source_check": {
+        "expected": "thai",
+        "detected": "thai",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "th-ko|F-001|soniox-3",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "error",
+      "translation": null,
+      "error": "EngineError: soniox 400 invalid_request: Context is too long: 8177 tokens, the maximum is 8000 tokens.",
+      "names": {
+        "verdict": "오류",
+        "reason": "[기계] 오류 — EngineError: soniox 400 invalid_request: Context is too long: 8177 tokens, the maximum is 8000 tokens."
+      },
+      "numbers": {
+        "verdict": "오류",
+        "reason": "[기계] 오류 — EngineError: soniox 400 invalid_request: Context is too long: 8177 tokens, the maximum is 8000 tokens."
+      },
+      "latency": null,
+      "cost": {
+        "estimated_usd": 0.000291,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.72초 × $0.002/분 = $0.000291 · [기계] 실제 $0.000000(usage logs · context 입력 0 · 오디오 0 · 출력 0 토큰)",
+        "actual_usd": 0.0,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 0,
+          "input_audio_tokens": 0,
+          "input_audio_duration_ms": 3,
+          "output_text_tokens": 0,
+          "cost_usd": 0.0,
+          "input_text_cost_usd": 0.0,
+          "input_audio_cost_usd": 0.0,
+          "output_text_cost_usd": 0.0
+        }
+      },
+      "source_check": null,
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "th-ko|F-002|deepl-2",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "ok",
+      "translation": " 오늘 처음 방문하신 건가요? 치료를 시작하기 전에 먼저 건강 설문지를 작성해 주시겠어요?",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 6157.8,
+        "final_ms": 3621.3,
+        "reason": "[기계] 첫 반응 6158ms · 완료 3621ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "thai",
+        "detected": "thai",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "th-ko|F-002|deepl-3",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "오늘 처음 방문하신 건가요? 시술을 시작하기 전에 먼저 건강 설문지를 작성해 주시겠어요?",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 9646.4,
+        "final_ms": 4146.9,
+        "reason": "[기계] 첫 반응 9646ms · 완료 4147ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 2542ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1605ms · 조각 1",
+        "stages": {
+          "recognize_ms": 2541.9,
+          "translate_ms": 1605.0,
+          "segments": 1,
+          "translate_roundtrip_ms": [
+            1605.1
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 2542ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1605ms · 조각 1"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 74",
+        "actual_usd": null,
+        "translate_billed_characters": 74
+      },
+      "source_check": {
+        "expected": "thai",
+        "detected": "thai",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "th-ko|F-002|soniox-3",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "error",
+      "translation": null,
+      "error": "EngineError: soniox 400 invalid_request: Context is too long: 8177 tokens, the maximum is 8000 tokens.",
+      "names": {
+        "verdict": "오류",
+        "reason": "[기계] 오류 — EngineError: soniox 400 invalid_request: Context is too long: 8177 tokens, the maximum is 8000 tokens."
+      },
+      "numbers": {
+        "verdict": "오류",
+        "reason": "[기계] 오류 — EngineError: soniox 400 invalid_request: Context is too long: 8177 tokens, the maximum is 8000 tokens."
+      },
+      "latency": null,
+      "cost": {
+        "estimated_usd": 0.000253,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 7.6초 × $0.002/분 = $0.000253 · [기계] 실제 $0.000000(usage logs · context 입력 0 · 오디오 0 · 출력 0 토큰)",
+        "actual_usd": 0.0,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 0,
+          "input_audio_tokens": 0,
+          "input_audio_duration_ms": 7,
+          "output_text_tokens": 0,
+          "cost_usd": 0.0,
+          "input_text_cost_usd": 0.0,
+          "input_audio_cost_usd": 0.0,
+          "output_text_cost_usd": 0.0
+        }
+      },
+      "source_check": null,
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "yue-ko|F-001|deepl-2",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "unsupported",
+      "translation": "미지원",
+      "error": null,
+      "names": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "numbers": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "latency": null,
+      "cost": null,
+      "source_check": null,
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "yue-ko|F-001|deepl-3",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "unsupported",
+      "translation": "미지원",
+      "error": null,
+      "names": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "numbers": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "latency": null,
+      "cost": null,
+      "source_check": null,
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "yue-ko|F-001|soniox-3",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "얼굴에 향을 씻었는데, 안 씻었다면 먼저 화장실에 데려가서 청소할게.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2647.7,
+        "final_ms": 598.3,
+        "reason": "[기계] 첫 반응 2648ms · 완료 598ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000224,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 6.72초 × $0.002/분 = $0.000224 · [기계] 실제 $0.025888(usage logs · context 입력 6373 · 오디오 58 · 출력 70 토큰)",
+        "actual_usd": 0.025888,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6373,
+          "input_audio_tokens": 58,
+          "input_audio_duration_ms": 6975,
+          "output_text_tokens": 70,
+          "cost_usd": 0.025888,
+          "input_text_cost_usd": 0.025492,
+          "input_audio_cost_usd": 0.000116,
+          "output_text_cost_usd": 0.00028
+        }
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "yue-ko|F-002|deepl-2",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "unsupported",
+      "translation": "미지원",
+      "error": null,
+      "names": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "numbers": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "latency": null,
+      "cost": null,
+      "source_check": null,
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "yue-ko|F-002|deepl-3",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "unsupported",
+      "translation": "미지원",
+      "error": null,
+      "names": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "numbers": {
+        "verdict": "미지원",
+        "reason": "[기계] 미지원 — 호출 안 함"
+      },
+      "latency": null,
+      "cost": null,
+      "source_check": null,
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "yue-ko|F-002|soniox-3",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "오늘 처음 오신 거죠? 치료를 받기 전에, 먼저 문진표를 작성해 주세요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3124.3,
+        "final_ms": 603.4,
+        "reason": "[기계] 첫 반응 3124ms · 완료 603ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000237,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 7.12초 × $0.002/분 = $0.000237 · [기계] 실제 $0.025906(usage logs · context 입력 6373 · 오디오 61 · 출력 73 토큰)",
+        "actual_usd": 0.025906,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6373,
+          "input_audio_tokens": 61,
+          "input_audio_duration_ms": 7365,
+          "output_text_tokens": 73,
+          "cost_usd": 0.025906,
+          "input_text_cost_usd": 0.025492,
+          "input_audio_cost_usd": 0.000122,
+          "output_text_cost_usd": 0.000292
+        }
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-Hant-ko|F-001|deepl-2",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "ok",
+      "translation": " 이미 세안을 하셨나요? 아직 안 하셨다면, 화장대 쪽으로 가셔서 메이크업을 지우고 세안을 해 주세요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 6767.3,
+        "final_ms": 1606.3,
+        "reason": "[기계] 첫 반응 6767ms · 완료 1606ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-Hant-ko|F-001|deepl-3",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "세안은 이미 하셨나요? 아직 세안을 하지 않으셨다면 화장실 쪽으로 가셔서 메이크업을 지우고 세안을 해 주세요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 5092.0,
+        "final_ms": 2716.4,
+        "reason": "[기계] 첫 반응 5092ms · 완료 2716ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1362ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1354ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1362.3,
+          "translate_ms": 1354.1,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1243.3,
+            1354.2
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1362ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1354ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 25",
+        "actual_usd": null,
+        "translate_billed_characters": 25
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-Hant-ko|F-001|soniox-3",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "얼굴을 씻으셨나요? 아직 안 씻으셨다면, 먼저 미용실에 모시고 가서 메이크업을 지우고 깨끗이 해드릴게요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2729.7,
+        "final_ms": 513.7,
+        "reason": "[기계] 첫 반응 2730ms · 완료 514ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000269,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.08초 × $0.002/분 = $0.000269 · [기계] 실제 $0.027254(usage logs · context 입력 6668 · 오디오 79 · 출력 106 토큰)",
+        "actual_usd": 0.027254,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6668,
+          "input_audio_tokens": 79,
+          "input_audio_duration_ms": 9447,
+          "output_text_tokens": 106,
+          "cost_usd": 0.027254,
+          "input_text_cost_usd": 0.026672,
+          "input_audio_cost_usd": 0.000158,
+          "output_text_cost_usd": 0.000424
+        }
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-Hant-ko|F-002|deepl-2",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "ok",
+      "translation": " 오늘 처음 오신 건가요? 시술을 받기 전에 먼저 문진표를 작성해 주시기 바랍니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 5836.2,
+        "final_ms": 1320.3,
+        "reason": "[기계] 첫 반응 5836ms · 완료 1320ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-Hant-ko|F-002|deepl-3",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "오늘 처음 오신 건가요? 시술을 받으시기 전에, 먼저 문진표를 작성해 주시기 바랍니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4990.9,
+        "final_ms": 2320.1,
+        "reason": "[기계] 첫 반응 4991ms · 완료 2320ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1110ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1210ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1110.5,
+          "translate_ms": 1209.6,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1176.0,
+            1209.6
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1110ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1210ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 27",
+        "actual_usd": null,
+        "translate_billed_characters": 27
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-Hant-ko|F-002|soniox-3",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "오늘 처음 오셨죠? 치료를 받기 전에, 먼저 문진표를 작성해 주세요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2947.9,
+        "final_ms": 582.2,
+        "reason": "[기계] 첫 반응 2948ms · 완료 582ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000245,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 7.36초 × $0.002/분 = $0.000245 · [기계] 실제 $0.027096(usage logs · context 입력 6668 · 오디오 72 · 출력 70 토큰)",
+        "actual_usd": 0.027096,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6668,
+          "input_audio_tokens": 72,
+          "input_audio_duration_ms": 8651,
+          "output_text_tokens": 70,
+          "cost_usd": 0.027096,
+          "input_text_cost_usd": 0.026672,
+          "input_audio_cost_usd": 0.000144,
+          "output_text_cost_usd": 0.00028
+        }
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-ko|F-001|deepl-2",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "select",
+      "status": "ok",
+      "translation": " 직접 세안을 하고 오셨나요? 아직 세안을 하지 않으셨다면, 메이크업실로 모셔다 드려 메이크업을 지우고 세안을 도와드리겠습니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 7202.6,
+        "final_ms": 1622.4,
+        "reason": "[기계] 첫 반응 7203ms · 완료 1622ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-ko|F-001|deepl-3",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "세안을 하고 오셨나요? 아직 세안을 하지 않으셨다면 화장실로 안내해 드려 메이크업을 지우고 세안을 도와드리겠습니다.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 5577.0,
+        "final_ms": 2577.7,
+        "reason": "[기계] 첫 반응 5577ms · 완료 2578ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1286ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1291ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1286.5,
+          "translate_ms": 1291.2,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1190.4,
+            1291.1
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1286ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1291ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 28",
+        "actual_usd": null,
+        "translate_billed_characters": 28
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-ko|F-001|soniox-3",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "sentence_id": "F-001",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "select",
+      "status": "ok",
+      "translation": "본인이 직접 세안하신 건가요? 아직 안 세안하셨다면, 먼저 화장실로 모시고 가서 메이크업을 지우고 깨끗이 해드릴게요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 3215.7,
+        "final_ms": 469.6,
+        "reason": "[기계] 첫 반응 3216ms · 완료 470ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000293,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 8.8초 × $0.002/분 = $0.000293 · [기계] 실제 $0.026342(usage logs · context 입력 6440 · 오디오 85 · 출력 103 토큰)",
+        "actual_usd": 0.026342,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6440,
+          "input_audio_tokens": 85,
+          "input_audio_duration_ms": 10204,
+          "output_text_tokens": 103,
+          "cost_usd": 0.026342,
+          "input_text_cost_usd": 0.02576,
+          "input_audio_cost_usd": 0.00017,
+          "output_text_cost_usd": 0.000412
+        }
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-ko|F-002|deepl-2",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-2",
+      "condition": "deepl-2",
+      "split": "check",
+      "status": "ok",
+      "translation": " 오늘 처음 오신 건가요? 시술을 받기 전에 먼저 문진표를 작성해 주세요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 6187.9,
+        "final_ms": 1288.5,
+        "reason": "[기계] 첫 반응 6188ms · 완료 1288ms"
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음)",
+        "actual_usd": null
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-ko|F-002|deepl-3",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "deepl-3",
+      "condition": "deepl-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "오늘 처음 오신 건가요? 시술을 받으시기 전에 먼저 문진표를 작성해 주세요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 4976.6,
+        "final_ms": 2300.1,
+        "reason": "[기계] 첫 반응 4977ms · 완료 2300ms · 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1110ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1190ms · 조각 2",
+        "stages": {
+          "recognize_ms": 1109.7,
+          "translate_ms": 1190.4,
+          "segments": 2,
+          "translate_roundtrip_ms": [
+            1201.4,
+            1190.4
+          ],
+          "reason": "[기계] 받아쓰기 확정(말 끝 → 마지막 원문 확정) 1110ms · 번역(마지막 원문 확정 → 마지막 번역 응답) 1190ms · 조각 2"
+        }
+      },
+      "cost": {
+        "estimated_usd": null,
+        "transcription_usd": null,
+        "reason": "[기계] 예상 비용 없음 — 단가 문서에 없음 · [기계] 실제 비용 단가 미정(DeepL Voice 분당 단가 문서에 없음) · 번역 글자 26",
+        "actual_usd": null,
+        "translate_billed_characters": 26
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    },
+    {
+      "key": "zh-ko|F-002|soniox-3",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "sentence_id": "F-002",
+      "engine": "soniox-3",
+      "condition": "soniox-3",
+      "split": "check",
+      "status": "ok",
+      "translation": "오늘 처음 오셨죠? 시술을 받기 전에 먼저 문진표를 작성해 주세요.",
+      "error": null,
+      "names": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "excluded": 0,
+        "wrong_names": [],
+        "items": [],
+        "reason": "[기계] 원문에 시술명 없음"
+      },
+      "numbers": {
+        "verdict": "해당 없음",
+        "correct": 0,
+        "total": 0,
+        "items": [],
+        "reason": "[기계] 정답에 수치 없음"
+      },
+      "latency": {
+        "first_ms": 2930.9,
+        "final_ms": 542.0,
+        "reason": "[기계] 첫 반응 2931ms · 완료 542ms"
+      },
+      "cost": {
+        "estimated_usd": 0.000232,
+        "transcription_usd": null,
+        "reason": "[기계] 보낸 오디오 6.96초 × $0.002/분 = $0.000232 · [기계] 실제 $0.026168(usage logs · context 입력 6440 · 오디오 70 · 출력 67 토큰)",
+        "actual_usd": 0.026168,
+        "actual": {
+          "requests": 1,
+          "input_text_tokens": 6440,
+          "input_audio_tokens": 70,
+          "input_audio_duration_ms": 8395,
+          "output_text_tokens": 67,
+          "cost_usd": 0.026168,
+          "input_text_cost_usd": 0.02576,
+          "input_audio_cost_usd": 0.00014,
+          "output_text_cost_usd": 0.000268
+        }
+      },
+      "source_check": {
+        "expected": "han",
+        "detected": "han",
+        "match": true,
+        "reason": "[기계] 원문 인식 글자 체계 맞음"
+      },
+      "meaning": null,
+      "negation": null,
+      "omission": null,
+      "addition": null,
+      "human": [],
+      "judged_translation": null
+    }
+  ]
+}
