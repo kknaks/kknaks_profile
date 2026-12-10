@@ -1,0 +1,2 @@
+- A4 서버 · B1 배지 · B2 시험 — 바꾼 파일: services/reservation_detail.py · services/reservation_customer.py · routers/reservation_customer.py(CUSTOMER_FIELDS) · schemas/reservation_detail.py · policies/hospital_board.py · dtos/hospital_board.py · 시험 3(새 2) — pure 23 passed · infra 4 passed · ruff/format/mypy 0
+- KOS DEMO 실물 A4 — 쓰기 2xx 일치 O · 지우기("") 2xx 빔 O · 끝 = 원래 값(빈 값) · 로그인 해제 1+1 — /private/tmp/day-status-fix1-be/

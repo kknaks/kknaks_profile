@@ -1,0 +1,74 @@
+{
+ "delivery_issue": 353,
+ "contract_digest": "sha256:6532c342252432e2e9385fa1fab44c5675d3c07253bc075da5836ac46756a7d1",
+ "contract_version": 2,
+ "spec_baseline_revision": "e6f7191ab65fc2e1788e9c6288c67f5cf0431023",
+ "code_pr": 354,
+ "code_pr_head_sha": "e9f469089f6bca5115d82d6dd36aa27e8310b30c",
+ "code_merge_sha": "62ae72a5947100416638b510495031d89c1c9470",
+ "acceptance": [
+  {
+   "id": "A1(B1 서버 · 화면)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_hospital_board_rules.py:373",
+    "backend/tests/day/test_hospital_board_rules.py:389",
+    "backend/tests/day/web/test_day_status_fix1_screen.py:232",
+    "backend/tests/day/web/test_day_status_fix1_screen.py:265",
+    "qa-1/qa-1-report.md #6 PASS(방 칸 배지 13/13 = DB 직무)"
+   ]
+  },
+  {
+   "id": "A2(B2)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/test_hospital_board_rules.py:405"
+   ]
+  },
+  {
+   "id": "A3(B3 · 완료 조건)",
+   "result": "pass",
+   "evidence": [
+    "scripts/frontend/tests/day-status-fix1.test.mjs:68",
+    "scripts/frontend/tests/day-status-fix1.test.mjs:94",
+    "scripts/frontend/tests/day-status-fix1.test.mjs:114",
+    "scripts/frontend/tests/day-status-fix1.test.mjs:125",
+    "scripts/frontend/tests/day-status-fix1.test.mjs:146",
+    "backend/tests/day/web/test_day_status_fix1_screen.py:279",
+    "backend/tests/day/web/test_day_status_fix1_screen.py:302",
+    "backend/tests/day/web/test_day_status_fix1_screen.py:338",
+    "qa-1/qa-1-report.md #8 PASS — 실물 6분 20초 신호 1(연결 직후) = 요청 취소 · 교체 0 · 한 방 변경 = 모사로 그 칸만 · 50ms 캡처 번쩍임 0 · qa-2/qa-2-report.md #8 1분 관찰 교체 0"
+   ]
+  },
+  {
+   "id": "A4(B4)",
+   "result": "pass",
+   "evidence": [
+    "scripts/frontend/tests/day-status-fix1.test.mjs:256",
+    "scripts/frontend/tests/day-status-fix1.test.mjs:285",
+    "scripts/frontend/tests/day-status-fix1.test.mjs:293",
+    "scripts/frontend/tests/day-status-fix1.test.mjs:306",
+    "qa-1/qa-1-report.md #9 PASS(plan · world 노드 `===` · 줌 같음 · 목록 스크롤 유지 · 구역 탭 번쩍임 없음)"
+   ]
+  },
+  {
+   "id": "A5",
+   "result": "pass",
+   "evidence": [
+    "로컬 ./scripts/check.sh 전체 exit 0 · 4304 passed(PR CI 는 프론트 300초 시간 초과 — 코디 기록)"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-011",
+   "result": "none"
+  },
+  {
+   "spec": "DAY-SPEC-010",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}

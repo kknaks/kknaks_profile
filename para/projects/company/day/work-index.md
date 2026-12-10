@@ -16,10 +16,12 @@
 | [[orchestration/work/_archive/day/day-app-re1/README\|day-app-re1]] | 아카이브 | [[para/projects/company/day/log/2026-11-26-day-app-re1\|회고]] |
 | [[orchestration/work/_archive/day/day-cc-mig/README\|day-cc-mig]] | 아카이브 | [[para/projects/company/day/log/2026-11-20-day-cc-mig\|회고]] |
 | [[orchestration/work/_archive/day/day-chart-photo/README\|day-chart-photo]] | 아카이브 | [[para/projects/company/day/log/2026-11-24-day-chart-photo\|회고]] |
+| [[orchestration/work/day-chatting/README\|day-chatting]] | 진행 폴더 | 회고 미확인 |
 | [[orchestration/work/_archive/day/day-data-architecture/README\|day-data-architecture]] | 아카이브 | 회고 미확인 |
 | [[orchestration/work/_archive/day/day-db-lock-spec/README\|day-db-lock-spec]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-db-lock-survey\|회고]] |
 | [[orchestration/work/_archive/day/day-db-lock-survey/README\|day-db-lock-survey]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-db-lock-survey\|회고]] |
 | [[orchestration/work/_archive/day/day-kos-call-notify/README\|day-kos-call-notify]] | 아카이브 | [[para/projects/company/day/log/2026-11-25-day-kos-call-notify\|회고]] |
+| [[orchestration/work/_archive/day/day-kos-socket/README\|day-kos-socket]] | 아카이브 | [[para/projects/company/day/log/2026-12-09-day-kos-socket\|회고]] |
 | [[orchestration/work/_archive/day/day-mobile-v2/README\|day-mobile-v2]] | 아카이브 | [[para/projects/company/day/log/2026-11-22-day-mobile-v2\|회고]] |
 | [[orchestration/work/_archive/day/day-procedure-board-2/README\|day-procedure-board-2]] | 아카이브 | [[para/projects/company/day/log/2026-11-11-day-procedure-board-2\|회고]] |
 | [[orchestration/work/_archive/day/day-prod-build-re1/README\|day-prod-build-re1]] | 아카이브 | [[para/projects/company/day/log/2026-12-01-day-prod-build-re1\|회고]] |
@@ -33,6 +35,7 @@
 | [[orchestration/work/_archive/day/day-room-hold-stg/README\|day-room-hold-stg]] | 아카이브 | [[para/projects/company/day/log/2026-12-07-day-room-hold-stg\|회고]] |
 | [[orchestration/work/_archive/day/day-room-settings/README\|day-room-settings]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-room-settings\|회고]] |
 | [[orchestration/work/_archive/day/day-staff-schedule/README\|day-staff-schedule]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-staff-schedule\|회고]] |
+| [[orchestration/work/_archive/day/day-status-fix1/README\|day-status-fix1]] | 아카이브 | [[para/projects/company/day/log/2026-12-10-day-status-fix1\|회고]] |
 | [[orchestration/work/_archive/day/day-write-transaction/README\|day-write-transaction]] | 아카이브 | [[para/projects/company/day/log/2026-12-02-day-write-transaction\|회고]] |
 | [[orchestration/work/_archive/day/fix/README\|fix]] | 아카이브 | [[para/projects/company/day/log/2026-11-11-fix\|회고]] |
 | [[orchestration/work/_archive/day/fix-feedback/README\|fix-feedback]] | 아카이브 | [[para/projects/company/day/log/2026-11-17-fix-feedback\|회고]] |

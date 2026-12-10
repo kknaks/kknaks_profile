@@ -66,3 +66,4 @@ DAY 공지(2026-11-23): KOS 공지 id 는 `notice` 칸이 아니라 `external_re
 - [[2026-11-19-customer-erd]] §2 — `erd-draft.md` · SPEC-000 §4 · `be-2-report.md` 실물 발견 1(`chargingId` 중복)
 - [[2026-11-09-day-data-architecture]] — `external_ref` 한 테이블 원칙(11-03 결정)
 - [[2026-11-24-day-reservation]] §2 — 공지 KOS id 대응표 · 대상 고르기
+- [[2026-12-10-day-status-fix1]] §2 — 근무표 넣기: 매핑 JSON 계정 id = get-accounts `data[].id` = `external_ref.external_id`(`userId` 아님) · `Refs.lookup` 재사용

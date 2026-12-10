@@ -1,0 +1,2 @@
+- A(웹) A1·A3·A4·A5·A6·A2 — reservations_detail.html · reservations_book.html · customer_info_editor.html · app.css · day.js(placePop) · 테스트 미실행
+- B(웹) B1·B3①~④·B4 — hospital_board_{plan,detail,main,side}.html · routers/hospital_board.py · routers/reservations_streams.py · day.js · 테스트 test_day_status_fix1_screen.py 20 + 기존 화면 · architecture 499 passed · node 209 pass
