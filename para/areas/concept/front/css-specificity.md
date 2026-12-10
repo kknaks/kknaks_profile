@@ -53,6 +53,11 @@ tags:
 
 - [[design-system]] · [[design-token]]
 
+## flex `1 1 0` 반반이 패딩에 따라 어긋남
+
+`box-sizing: border-box` 에서 `flex: 1 1 0` 은 남는 공간만 똑같이 나눈다 — 칸마다 패딩 · 테두리가 다르면(입력 상자 패딩 16+16 vs 콤보 바깥 상자 0) 그만큼 넓어져 두 칸 줄의 오른쪽 칸 시작선이 줄마다 달라진다. 진짜 반반은 grid `minmax(0,1fr) minmax(0,1fr)`.
+
 ## 출처
 
 - [[2026-10-03-strong-hajin-polish2]] §2 — Strong Hajin WORK-009 E2E-3(`fe-survey-report.md` §3 상태 × 규칙 표 · `review-fe-p2a2-report.md` · 커밋 `d1bb87d`), DS 결함은 OQ-901
+- [[2026-12-10-day-status-fix1]] §2 — DAY 예약 카드 모달 두 칸 줄(오른쪽 칸 34px 어긋남 → grid 1fr 1fr)
