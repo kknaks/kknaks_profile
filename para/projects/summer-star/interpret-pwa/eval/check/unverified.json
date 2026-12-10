@@ -1,0 +1,5783 @@
+{
+  "version": "unverified-2",
+  "source": "review/all-reviews.json (확인 불가 226칸)",
+  "made_at": "2026-12-09",
+  "how_to_fill": "sentence 마다 decision.choice 에 처리 방법, decision.memo 에 근거·지시를 적는다. 이름 단위로 정하면 names[] 쪽 decision 에 적어도 된다.",
+  "categories": {
+    "현지 이름 미확인": "번역 뜻은 맞음. 제품 이름의 그 나라 이름을 현지 자료로 확정 못 함",
+    "원제품 식별 필요": "철자·제조사·모델부터 불명 — 병원 명판·포장·상품표 확인",
+    "원문 확인 필요": "한국어 원문의 내용(제품 동일시·성분·투여 경로·효능 비교)부터 확인",
+    "현장 부위말": "한국 현장 부위말이라 자리 확정 필요",
+    "철자 수정 확인": "제조사 공식 철자가 확인되어 고칠 것이 있음 + 나머지는 미확인"
+  },
+  "summary": {
+    "cells": 226,
+    "sentences": 55,
+    "by_category": {
+      "현장 부위말": 1,
+      "현지 이름 미확인": 108,
+      "원제품 식별 필요": 74,
+      "원문 확인 필요": 38,
+      "철자 수정 확인": 5
+    }
+  },
+  "names": [
+    {
+      "name": "엘라비에",
+      "origin": "사전",
+      "dict_id": "ph-008",
+      "groups": [
+        "사전"
+      ],
+      "cells": 12,
+      "sentences": [
+        "P-003",
+        "P-068"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Elravie (공식. Ellavie·음역 사용 안 함)"
+      }
+    },
+    {
+      "name": "채움",
+      "origin": "사전",
+      "dict_id": "ph-002",
+      "groups": [
+        "사전"
+      ],
+      "cells": 12,
+      "sentences": [
+        "P-004",
+        "P-005"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: THE CHAEUM (휴젤 공식)"
+      }
+    },
+    {
+      "name": "리투오",
+      "origin": "사전",
+      "dict_id": "kr-015",
+      "groups": [
+        "사전"
+      ],
+      "cells": 12,
+      "sentences": [
+        "P-068",
+        "P-069"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Re2O (Elravie Re2O 공식)"
+      }
+    },
+    {
+      "name": "수액",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 11,
+      "sentences": [
+        "P-101",
+        "P-104",
+        "P-106"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "일반어. 뜻 그대로: IV drip / 点滴 / 點滴 / 吊藥水 / 点滴 / ดริป"
+      }
+    },
+    {
+      "name": "엑소좀",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 약품"
+      ],
+      "cells": 9,
+      "sentences": [
+        "P-060",
+        "P-074",
+        "P-087"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "일반 성분어. 뜻 그대로: exosome / 外泌体 / 外泌體 / エクソソーム / เอ็กโซโซม"
+      }
+    },
+    {
+      "name": "오투덤",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 6,
+      "sentences": [
+        "F-018",
+        "P-094"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: O2Derm"
+      }
+    },
+    {
+      "name": "신펄",
+      "origin": "사전",
+      "dict_id": "ph-001",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-004"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Synpurl (공식 표기 없음 → 고정 원칙)"
+      }
+    },
+    {
+      "name": "더채움",
+      "origin": "사전",
+      "dict_id": "ph-004",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-005"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: THE CHAEUM (채움과 같은 브랜드, 라인업 번호로 구분)"
+      }
+    },
+    {
+      "name": "플래티넘PTT",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 장비"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-045"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Platinum PTT"
+      }
+    },
+    {
+      "name": "미라클",
+      "origin": "사전",
+      "dict_id": "ph-060",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-047"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Miracle Thread"
+      }
+    },
+    {
+      "name": "에버라인",
+      "origin": "사전",
+      "dict_id": "ph-062",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-047"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Everline"
+      }
+    },
+    {
+      "name": "민트리프트",
+      "origin": "사전",
+      "dict_id": "ph-063",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-047"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: MINT Lift (秘特线·薄荷線 사용 안 함)"
+      }
+    },
+    {
+      "name": "테스리프트",
+      "origin": "사전",
+      "dict_id": "ph-064",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-047"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: TESSLIFT"
+      }
+    },
+    {
+      "name": "실루엣소프트",
+      "origin": "사전",
+      "dict_id": "ph-065",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-047"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Silhouette Soft (鈴鐺線 사용 안 함)"
+      }
+    },
+    {
+      "name": "피코라이트블랙",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-049"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: PicoLight Black"
+      }
+    },
+    {
+      "name": "크라이오",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-064"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "시술명, 뜻 그대로 냉각 관리(cooling care/冷冻护理). 냉동지방분해와 구분"
+      }
+    },
+    {
+      "name": "크라이오셀",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-064"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Cryocell"
+      }
+    },
+    {
+      "name": "아발란체",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-065"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Avalanche"
+      }
+    },
+    {
+      "name": "엘라비에 리투오",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-068"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Elravie Re2O"
+      }
+    },
+    {
+      "name": "엘라비에 리투오 파인",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-068"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Elravie Re2O Fine"
+      }
+    },
+    {
+      "name": "셀코어",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-073"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Cellcore"
+      }
+    },
+    {
+      "name": "힐로웨이브",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 약품"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-075"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: HILO WAVE (공식 확인, 이중 HA 스킨부스터)"
+      }
+    },
+    {
+      "name": "하프셀라인",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-077"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Halfcelline"
+      }
+    },
+    {
+      "name": "올리디아120",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 약품"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-080"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Olidia 120 (숫자는 제품명, 일수 아님)"
+      }
+    },
+    {
+      "name": "올리디아365",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 약품"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-080"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Olidia 365 (PLLA 365mg, 일수 아님)"
+      }
+    },
+    {
+      "name": "글로벨라",
+      "origin": "사전",
+      "dict_id": "ph-110",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-082"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Glovella"
+      }
+    },
+    {
+      "name": "에스테필",
+      "origin": "사전",
+      "dict_id": "kr-010",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-082"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: AestheFill (艾塑菲·精靈針 사용 안 함)"
+      }
+    },
+    {
+      "name": "벨라콜린",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-083"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Belacolin"
+      }
+    },
+    {
+      "name": "에스에프",
+      "origin": "사전",
+      "dict_id": "ph-083",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-086"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: SF Injection"
+      }
+    },
+    {
+      "name": "큐어스킨",
+      "origin": "사전",
+      "dict_id": "ph-084",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-086"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: CureSkin"
+      }
+    },
+    {
+      "name": "MCT (메타셀)",
+      "origin": "사전",
+      "dict_id": "ph-155",
+      "groups": [
+        "사전"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-086"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: MetaCell (MCT) — MCT 단독 표기 안 함"
+      }
+    },
+    {
+      "name": "혈액 줄기세포 시술",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-088"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "시술명, 뜻 그대로: blood stem cell treatment / 血液干细胞项目"
+      }
+    },
+    {
+      "name": "라쥬니스 줄기세포",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-088"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Lajuness"
+      }
+    },
+    {
+      "name": "미백관리",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-095"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "일반어, 뜻 그대로: brightening care / 美白护理"
+      }
+    },
+    {
+      "name": "이온자임",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-095"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Ionzyme"
+      }
+    },
+    {
+      "name": "이온토",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-095"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "이온 도입(iontophoresis) 일반어로 확정. 뜻 그대로: 离子导入 / イオン導入"
+      }
+    },
+    {
+      "name": "소노초음파관리",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-096"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "시술명, 뜻 그대로: Sono ultrasound care"
+      }
+    },
+    {
+      "name": "소노케어",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-096"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: SonoCare"
+      }
+    },
+    {
+      "name": "하이주",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 6,
+      "sentences": [
+        "P-106"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Hiju (수액 제품으로 확정)"
+      }
+    },
+    {
+      "name": "레티보",
+      "origin": "사전",
+      "dict_id": "ph-031",
+      "groups": [
+        "사전"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-019"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Letybo (중국 乐提葆·대만 保提拉은 확인된 현지명이라 사용 가능)"
+      }
+    },
+    {
+      "name": "타임버스",
+      "origin": "사전",
+      "dict_id": "ph-044",
+      "groups": [
+        "사전"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-019"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Tyemvers (Timbus 아님)"
+      }
+    },
+    {
+      "name": "슈링크유니버스",
+      "origin": "사전",
+      "dict_id": "ph-126",
+      "groups": [
+        "사전",
+        "명동점 시술",
+        "명동점 장비"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-036",
+        "P-038"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Shurink Universe"
+      }
+    },
+    {
+      "name": "LDM",
+      "origin": "사전",
+      "dict_id": "ph-132",
+      "groups": [
+        "사전",
+        "명동점 시술"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-046"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: LDM. 원문 그대로 둠(공용 문장, 울킨과 구분 불필요 — 사용자 확인)"
+      }
+    },
+    {
+      "name": "울킨",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-046"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: ULKIN"
+      }
+    },
+    {
+      "name": "벨피엔",
+      "origin": "사전",
+      "dict_id": "ph-070",
+      "groups": [
+        "사전"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-072"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: BelPN (휴메딕스 PN·HA 필러, 공식 영문 미공개)"
+      }
+    },
+    {
+      "name": "엑소제",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 약품"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-074"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Exoje"
+      }
+    },
+    {
+      "name": "릴리이드",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-076"
+      ],
+      "decision": {
+        "choice": "권장안 채택",
+        "memo": "고정 표기: Lilied (BMI Korea 공식, Lilyde는 오류)"
+      }
+    },
+    {
+      "name": "셀레스텔라",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-076"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Celestella"
+      }
+    },
+    {
+      "name": "에피티크",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-076"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Epitique"
+      }
+    },
+    {
+      "name": "인주셀",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-076"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Injucell"
+      }
+    },
+    {
+      "name": "마이셀",
+      "origin": "사전",
+      "dict_id": "ph-149",
+      "groups": [
+        "사전"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-085"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Mycell"
+      }
+    },
+    {
+      "name": "셀피아",
+      "origin": "사전",
+      "dict_id": "ph-150",
+      "groups": [
+        "사전"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-085"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Cellpia"
+      }
+    },
+    {
+      "name": "리젠ACR",
+      "origin": "사전",
+      "dict_id": "ph-151",
+      "groups": [
+        "사전"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-085"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: RegenACR (Regen Lab)"
+      }
+    },
+    {
+      "name": "라라필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 약품"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-089"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Lala Peel"
+      }
+    },
+    {
+      "name": "블랙필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 약품"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-089"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Black Peel"
+      }
+    },
+    {
+      "name": "예스필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 약품"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-089"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Yes Peel"
+      }
+    },
+    {
+      "name": "핑크필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 약품"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-089"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Pink Peel"
+      }
+    },
+    {
+      "name": "호박필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-089"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "일반어, 뜻 그대로: Pumpkin Peel / 南瓜換膚 / パンプキンピール"
+      }
+    },
+    {
+      "name": "플라필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-092"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Plapeel"
+      }
+    },
+    {
+      "name": "고농도산소관리",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-094"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "시술명, 뜻 그대로: high-concentration oxygen treatment / 高浓度氧气护理"
+      }
+    },
+    {
+      "name": "머미마스크",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 5,
+      "sentences": [
+        "P-097"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "뜻 그대로: mummy mask / 木乃伊面膜 / マミーマスク / มัมมี่มาสก์"
+      }
+    },
+    {
+      "name": "슈링크유니버스더마",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-036"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Shurink Universe Derma"
+      }
+    },
+    {
+      "name": "슈링크유니버스아이",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-036"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Shurink Universe Eye"
+      }
+    },
+    {
+      "name": "티타늄리프팅",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-040"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "시술명, 뜻 그대로: Titanium lifting / 钛提升 / ไทเทเนียมลิฟติ้ง (장비명 Soprano Titanium 병기)"
+      }
+    },
+    {
+      "name": "소프라노티타늄",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-040"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Soprano Titanium (Alma)"
+      }
+    },
+    {
+      "name": "엠페이스",
+      "origin": "사전",
+      "dict_id": "kr-005",
+      "groups": [
+        "사전"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-043"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: EMFACE"
+      }
+    },
+    {
+      "name": "텐서(테슬라포머)",
+      "origin": "사전",
+      "dict_id": "kr-013",
+      "groups": [
+        "사전"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-043"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: TeslaFormer"
+      }
+    },
+    {
+      "name": "감초주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-101"
+      ],
+      "decision": {
+        "choice": "기타(메모)",
+        "memo": "뜻 그대로 + 성분 병기: Licorice shot (glycyrrhizin) / 甘草针（甘草酸）"
+      }
+    },
+    {
+      "name": "마늘주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-101"
+      ],
+      "decision": {
+        "choice": "기타(메모)",
+        "memo": "뜻 그대로 + 성분 병기: Garlic shot (vitamin B1 derivative) / 大蒜针（维生素B1衍生物）"
+      }
+    },
+    {
+      "name": "백옥주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-101"
+      ],
+      "decision": {
+        "choice": "기타(메모)",
+        "memo": "뜻 그대로 + 성분 병기: White Jade shot (glutathione) / 白玉针（谷胱甘肽）"
+      }
+    },
+    {
+      "name": "신데렐라주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-101"
+      ],
+      "decision": {
+        "choice": "기타(메모)",
+        "memo": "뜻 그대로 + 성분 병기: Cinderella shot (alpha-lipoic acid) / 灰姑娘针（硫辛酸）"
+      }
+    },
+    {
+      "name": "태반주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 4,
+      "sentences": [
+        "P-101"
+      ],
+      "decision": {
+        "choice": "기타(메모)",
+        "memo": "뜻 그대로 + 성분 병기: Placenta shot (placenta extract) / 胎盘针（胎盘提取物）"
+      }
+    },
+    {
+      "name": "뉴럭스",
+      "origin": "사전",
+      "dict_id": "ph-028",
+      "groups": [
+        "사전"
+      ],
+      "cells": 3,
+      "sentences": [
+        "P-018"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: NEWLUX (휴젤 공식)"
+      }
+    },
+    {
+      "name": "더톡신",
+      "origin": "사전",
+      "dict_id": "ph-030",
+      "groups": [
+        "사전"
+      ],
+      "cells": 3,
+      "sentences": [
+        "P-018"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: The Toxin (제테마)"
+      }
+    },
+    {
+      "name": "엑시온",
+      "origin": "사전",
+      "dict_id": "kr-003",
+      "groups": [
+        "사전"
+      ],
+      "cells": 3,
+      "sentences": [
+        "P-042"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: EXION"
+      }
+    },
+    {
+      "name": "덴서티",
+      "origin": "사전",
+      "dict_id": "kr-004",
+      "groups": [
+        "사전"
+      ],
+      "cells": 3,
+      "sentences": [
+        "P-042"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: DENSITY"
+      }
+    },
+    {
+      "name": "물광주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 3,
+      "sentences": [
+        "P-071",
+        "P-078"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "일반어, 뜻 그대로: 水光针 / 水光注射 / skin-hydrating injection"
+      }
+    },
+    {
+      "name": "쥬베룩",
+      "origin": "사전",
+      "dict_id": "ph-108",
+      "groups": [
+        "사전",
+        "명동점 시술"
+      ],
+      "cells": 3,
+      "sentences": [
+        "P-079"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Juvelook"
+      }
+    },
+    {
+      "name": "쥬베룩볼륨",
+      "origin": "사전",
+      "dict_id": "ph-113",
+      "groups": [
+        "사전",
+        "명동점 시술",
+        "명동점 약품"
+      ],
+      "cells": 3,
+      "sentences": [
+        "P-079"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Juvelook Volume (Lenisna 별칭 사용 안 함)"
+      }
+    },
+    {
+      "name": "쥬베룩 스킨",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 3,
+      "sentences": [
+        "P-079"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Juvelook Skin"
+      }
+    },
+    {
+      "name": "울쎄라",
+      "origin": "사전",
+      "dict_id": "ph-121",
+      "groups": [
+        "사전"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-032"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Ultherapy (명동점 장비는 Ultherapy PRIME)"
+      }
+    },
+    {
+      "name": "울쎄라피 프라임",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 장비"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-032"
+      ],
+      "decision": {
+        "choice": "원문 수정",
+        "memo": "고정 표기: Ultherapy PRIME. 명동점 보유 확인 → P-032 원문 '저희 울쎄라는 최신 모델인 울쎄라피 프라임'으로 수정"
+      }
+    },
+    {
+      "name": "레블라이트",
+      "origin": "사전",
+      "dict_id": "ph-019",
+      "groups": [
+        "사전"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-051"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: RevLite"
+      }
+    },
+    {
+      "name": "클라리티2",
+      "origin": "사전",
+      "dict_id": "ph-020",
+      "groups": [
+        "사전"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-051"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Clarity II"
+      }
+    },
+    {
+      "name": "엑셀V",
+      "origin": "사전",
+      "dict_id": "ph-023",
+      "groups": [
+        "사전"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-051"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Excel V"
+      }
+    },
+    {
+      "name": "포텐자",
+      "origin": "사전",
+      "dict_id": "ph-135",
+      "groups": [
+        "사전",
+        "명동점 시술",
+        "명동점 장비"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-060"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Potenza"
+      }
+    },
+    {
+      "name": "포텐자펌핑팁",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-060"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Potenza pumping tip"
+      }
+    },
+    {
+      "name": "시크릿",
+      "origin": "사전",
+      "dict_id": "ph-134",
+      "groups": [
+        "사전"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-061"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Secret RF"
+      }
+    },
+    {
+      "name": "인트라셀",
+      "origin": "사전",
+      "dict_id": "ph-137",
+      "groups": [
+        "사전"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-061"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: INTRAcel (標靶電波 사용 안 함)"
+      }
+    },
+    {
+      "name": "아그네스",
+      "origin": "사전",
+      "dict_id": "ph-136",
+      "groups": [
+        "사전"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-062"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: AGNES"
+      }
+    },
+    {
+      "name": "미라드라이",
+      "origin": "사전",
+      "dict_id": "kr-012",
+      "groups": [
+        "사전"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-063"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: miraDry (清新微波 사용 안 함)"
+      }
+    },
+    {
+      "name": "리쥬란 힐러",
+      "origin": "사전",
+      "dict_id": "ph-075",
+      "groups": [
+        "사전",
+        "명동점 약품"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-066",
+        "P-067"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: REJURAN Healer"
+      }
+    },
+    {
+      "name": "리쥬란 HB",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-066",
+        "P-067"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: REJURAN HB (원문대로, HB plus로 바꾸지 않음)"
+      }
+    },
+    {
+      "name": "더마샤인",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술",
+        "명동점 장비"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-078"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Dermashine"
+      }
+    },
+    {
+      "name": "ASCEplus",
+      "origin": "사전",
+      "dict_id": "ph-153",
+      "groups": [
+        "사전"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-087"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: ASCEplus"
+      }
+    },
+    {
+      "name": "EXOSOME SKIN",
+      "origin": "사전",
+      "dict_id": "ph-154",
+      "groups": [
+        "사전"
+      ],
+      "cells": 2,
+      "sentences": [
+        "P-087"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: EXOSOME SKIN (ASCEplus와 합치지 않음)"
+      }
+    },
+    {
+      "name": "피코토닝",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 1,
+      "sentences": [
+        "F-018"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "일반 시술어, 뜻 그대로: pico toning / ピコトーニング / พิโคโทนนิ่ง"
+      }
+    },
+    {
+      "name": "더블로골드",
+      "origin": "사전",
+      "dict_id": "ph-124",
+      "groups": [
+        "사전"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-038"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Doublo Gold"
+      }
+    },
+    {
+      "name": "클리어앤브릴리언트",
+      "origin": "사전",
+      "dict_id": "kr-006",
+      "groups": [
+        "사전"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-053"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: Clear + Brilliant (素颜光 사용 안 함)"
+      }
+    },
+    {
+      "name": "리쥬란아이",
+      "origin": "사전",
+      "dict_id": "ph-072",
+      "groups": [
+        "사전",
+        "명동점 약품"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-066"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: REJURAN i"
+      }
+    },
+    {
+      "name": "리쥬란 HB+",
+      "origin": "사전",
+      "dict_id": "ph-079",
+      "groups": [
+        "사전"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-066"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: REJURAN HB plus"
+      }
+    },
+    {
+      "name": "스킨부스터",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-066"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "일반어, 뜻 그대로: skin booster"
+      }
+    },
+    {
+      "name": "쥬비덤",
+      "origin": "사전",
+      "dict_id": "ph-005",
+      "groups": [
+        "사전",
+        "명동점 약품"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-071"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: JUVÉDERM (중국 乔雅登은 공식 현지명이라 사용 가능)"
+      }
+    },
+    {
+      "name": "쥬비덤 스킨바이브",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-071"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: SKINVIVE by JUVÉDERM"
+      }
+    },
+    {
+      "name": "하이드라페이셜",
+      "origin": "사전",
+      "dict_id": "kr-011",
+      "groups": [
+        "사전"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-099"
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "고정 표기: HydraFacial"
+      }
+    },
+    {
+      "name": "아쿠아필",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 시술"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-099"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "일반 시술어, 뜻 그대로: Aqua Peel"
+      }
+    },
+    {
+      "name": "아쿠아필링기",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 장비"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-099"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "뜻 그대로: Aqua Peel machine"
+      }
+    },
+    {
+      "name": "다이어트수액",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-104"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "뜻 그대로: diet IV drip / 減肥點滴"
+      }
+    },
+    {
+      "name": "멀티비타주사",
+      "origin": "명동점 고유",
+      "dict_id": null,
+      "groups": [
+        "명동점 약품"
+      ],
+      "cells": 1,
+      "sentences": [
+        "P-104"
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "뜻 그대로: multivitamin shot / 綜合維他命針"
+      }
+    }
+  ],
+  "items": [
+    {
+      "sentence_id": "F-007",
+      "side": "staff",
+      "text": "팔자랑 심부볼 쪽이 꺼져 보이는 게 고민이신 거죠?",
+      "names": [],
+      "cells": [
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "현장 부위말",
+          "why_ko": "「심부볼」이 볼 지방 쪽인지 입가 아래쪽인지 자리가 불분명. 「深層面頰」은 풀어 쓴 말이라 확정 못 함",
+          "existing": "你係覺得法令紋同深層面頰嗰度睇落凹咗，係咪？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "原文심부볼係韓國現場部位詞，凹陷位置未清晰；深層面頰係解釋性譯法，應先核對係頰脂肪區、下頰定嘴邊肉，唔可自行當作同一解剖部位。"
+        }
+      ],
+      "decision": {
+        "choice": "원문 수정",
+        "memo": "확정: 심부볼 = 앞볼(중안면). 원문 → '팔자랑 앞볼 쪽이 꺼져 보이는 게 고민이신 거죠?' 광둥어 → '法令紋同面頰前面（中面部）凹咗'."
+      }
+    },
+    {
+      "sentence_id": "F-018",
+      "side": "staff",
+      "text": "피코토닝은 기미 있는 쪽 위주로 하고, 오투덤도 같이 받으시면 좋아요.",
+      "names": [
+        {
+          "name": "피코토닝",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "오투덤",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "พิโคโทนนิ่งจะเน้นตรงที่มีฝ้า แล้วทำ O2Derm ไปด้วยจะดีครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 오투덤 = 'O2Derm' 고정(6개 언어 동일). 피코토닝은 일반 시술어라 각 언어 번역 유지. 태국어 현행 번역 그대로 OK."
+      }
+    },
+    {
+      "sentence_id": "P-003",
+      "side": "staff",
+      "text": "엘라비에는 입자가 부드러워서 눈밑처럼 얇은 부위에 많이 써요.",
+      "names": [
+        {
+          "name": "엘라비에",
+          "origin": "사전",
+          "dict_id": "ph-008",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "엘라비에 중국 이름 「艾莉薇」는 흔히 쓰이지만 제조사·대리점 자료로 확인 못 함. 「입자가 부드럽다」도 제품 규격 확인 필요",
+          "existing": "艾莉薇颗粒比较柔软，所以常用在眼下这种薄的部位。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Elravie的艾莉薇大陆名称虽常见，本轮未取得厂家/代理一手页，且柔软颗粒的描述应对具体规格确认。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "대만에서 「艾麗微」 = 엘라비에라는 자료 없음. 포장 라벨로 확인 전까지 영문 유지",
+          "existing": "艾麗微的顆粒比較柔軟，所以很常用在眼下這種比較薄的部位。",
+          "recommended": "Ellavie的顆粒比較柔軟，所以很常用在眼下這種比較薄的部位。",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "未查到可信台灣本地來源證明艾麗微=Ellavie。暫保留英文待產品標籤確認；不以音近名稱當定稿。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "현지 이름 미확인",
+          "why_ko": "「艾莉薇」는 음역. 홍콩 제조사·병원 자료 없음 — Elravie 유지하고 실제 제품 확인",
+          "existing": "艾莉薇粒子比較軟，所以好多時用喺眼底呢啲薄嘅位。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "艾莉薇係Elravie嘅中文音譯用法，但今次未查到香港可靠廠商或醫療機構對應證據；建議保留Elravie並核對實際SKU。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "エラヴィエは粒子がやわらかいので、目の下のような薄い部位によく使います。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Elravie 철자와 필러 세부 제품을 확인 못 함. 「부드러운 입자·눈밑용」은 원문의 효능 설명이라 검증 대상 아님",
+          "existing": "Elravie has soft particles, so it's often used in thin areas like under the eyes.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Elravie spelling and exact filler subtype were not confirmed in reliable US/UK local sources; soft particles/eye use is a source clinical claim, not independently verified."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "เอลราวีเนื้อเจลนุ่ม เลยใช้บ่อยกับจุดที่ผิวบางอย่างใต้ตาค่ะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Elravie' 고정. 艾莉薇·艾麗微·エラヴィエ·เอลราวี → Elravie. 대만 권장안의 'Ellavie'는 철자 오류라 쓰지 않음. 효능 설명은 원문 그대로 번역."
+      }
+    },
+    {
+      "sentence_id": "P-004",
+      "side": "customer",
+      "text": "친구가 신펄보다 채움이 더 오래간다던데 맞아요?",
+      "names": [
+        {
+          "name": "신펄",
+          "origin": "사전",
+          "dict_id": "ph-001",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "채움",
+          "origin": "사전",
+          "dict_id": "ph-002",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "Synpurl이 신펄의 공식 영문인지, 채움이 어떤 제품인지 불명. 두 제품 유지기간 비교도 근거 없음",
+          "existing": "朋友说Chaeum比Synpurl维持得更久，是真的吗？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Synpurl是否为신펄官方英文名，以及Chaeum具体产品，未取得大陆本地身份依据；不确认两者维持时间比较。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Synpurl 철자 = 신펄인지 확인 못 함. 대만에서 두 제품을 쓰는 사례 없음",
+          "existing": "朋友說Chaeum比Synpurl維持更久，是真的嗎？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "保留品牌英文，不足以確認Synpurl拼字與신펄對應；未找到台灣本地兩品牌的可核對用例。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "현지 이름 미확인",
+          "why_ko": "Synpurl·Chaeum 홍콩 대응 이름 없음. 실제 포장으로 확인 필요",
+          "existing": "我朋友話Chaeum比Synpurl持久啲，係咪真㗎？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Synpurl／Chaeum今次未查到可靠香港本地對應；英文名或產品系列身份仍須核對實物包裝，唔應以音譯當正式標準。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "友達がシンパールよりチャウムのほうが長持ちするって言ってたんですけど、本当ですか？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Synpurl이 신펄의 정확한 영문인지 근거 없음. 채움과의 비교도 근거 없음",
+          "existing": "My friend said Chaeum lasts longer than Synpurl. Is that true?",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "No reliable native US/UK evidence identified Synpurl as the exact source 신펄 or established its comparison with Chaeum. Do not approve an English-looking provisional spelling."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "เพื่อนบอกว่าแชอึมอยู่นานกว่า Synpurl จริงไหมคะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 채움 = 'THE CHAEUM'(휴젤 공식). 신펄 = 'Synpurl' 고정(웹에 공식 표기 없음 → 영문 하나로 고정 원칙). シンパール·チャウム·แชอึม → 영문. 유지기간 비교는 고객 질문이라 그대로 번역."
+      }
+    },
+    {
+      "sentence_id": "P-005",
+      "side": "staff",
+      "text": "더채움은 채움보다 볼륨감이 조금 더 있는 제품이에요.",
+      "names": [
+        {
+          "name": "채움",
+          "origin": "사전",
+          "dict_id": "ph-002",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "더채움",
+          "origin": "사전",
+          "dict_id": "ph-004",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원문 확인 필요",
+          "why_ko": "더채움과 채움이 다른 제품인지 원문에도 분명하지 않음. 「볼륨감이 더 있다」를 이름만으로 단정 못 함",
+          "existing": "The Chaeum是比Chaeum更有体积感一点的产品。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "THE CHAEUM与Chaeum是否为两个产品/型号，原文也未明确，不能凭命名推出体积感差异。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "원문 확인 필요",
+          "why_ko": "더채움·채움의 대만 이름과 제품 차이 근거 없음. 성분·유지기간이 다르다고 말할 수 없음",
+          "existing": "The Chaeum是比Chaeum更有份量感一點的產品。",
+          "recommended": "The Chaeum是比Chaeum更有豐盈感一點的產品。",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "改善份量感為豐盈感，但The Chaeum/Chaeum本地名稱及產品差異無足夠台灣來源；不能據此宣稱為不同成分或維持期。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "현지 이름 미확인",
+          "why_ko": "더채움·채움 홍콩 대응 이름 없음. 실제 포장으로 확인 필요",
+          "existing": "The Chaeum係比Chaeum多少少份量感嘅產品。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "The Chaeum／Chaeum今次未查到可靠香港本地對應；英文名或產品系列身份仍須核對實物包裝，唔應以音譯當正式標準。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ザ チェウムはチャウムより少しボリューム感がある製品です。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "더채움과 채움이 메뉴 이름인지 다른 제품인지 불명",
+          "existing": "The Chaeum is a product with a bit more volume than Chaeum.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "The Chaeum versus Chaeum may be distinct menu or product labels; exact source products and native-market identity were not confirmed."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "The Chaeum เป็นตัวที่ให้วอลุ่มมากกว่าแชอึมนิดหน่อยครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "원문 수정",
+        "memo": "확정: 채움·더채움은 같은 THE CHAEUM 브랜드, 비교 대상은 라인업 번호. 원문 → '더채움은 번호가 높을수록 볼륨감이 더 있는 제품이에요.' (THE CHAEUM Premium 1~4) 제품명 'THE CHAEUM' 고정."
+      }
+    },
+    {
+      "sentence_id": "P-018",
+      "side": "customer",
+      "text": "뉴럭스나 더톡신도 있어요?",
+      "names": [
+        {
+          "name": "뉴럭스",
+          "origin": "사전",
+          "dict_id": "ph-028",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "더톡신",
+          "origin": "사전",
+          "dict_id": "ph-030",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "뉴럭스(NEWLUX)·더톡신(德妥欣) 중국 현지 근거 없음. 음역만으로 맞다고 못 함",
+          "existing": "有NEWLUX或者德妥欣吗？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "NEWLUX与더톡신→德妥欣的具体商品身份缺少本轮本地一手证据，不能只据音译判定正确。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "뉴럭스 영문 NEWLUX는 확인. 대만 이름 「紐樂適」은 근거 없음",
+          "existing": "有紐樂適或Jetema The Toxin嗎？",
+          "recommended": "有NEWLUX或Jetema The Toxin嗎？",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "뉴럭스原廠英文為NEWLUX；未查到足夠台灣本地來源證明紐樂適為固定中文名。保留英名並待核另一產品。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "NEWLUX 철자는 확인. 더톡신의 정확한 제품은 불명",
+          "existing": "Do you have NEWLUX or The Toxin?",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "NEWLUX official origin spelling is confirmed; The Toxin exact product/SKU and US/UK local identity were not independently confirmed."
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'NEWLUX', 'The Toxin' 고정. 대만 권장안(NEWLUX) 채택, 德妥欣·紐樂適 같은 음역 안 씀."
+      }
+    },
+    {
+      "sentence_id": "P-019",
+      "side": "staff",
+      "text": "레티보랑 타임버스는 원장님께 여쭤보고 알려 드릴게요.",
+      "names": [
+        {
+          "name": "레티보",
+          "origin": "사전",
+          "dict_id": "ph-031",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "타임버스",
+          "origin": "사전",
+          "dict_id": "ph-044",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "레티보 중국 이름은 근거 있음. 타임버스 영문 Tyemvers와 현지 이름은 미확인",
+          "existing": "乐提葆和Tyemvers我问一下院长再告诉您。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "乐提葆有大陆证据；Tyemvers是否为타임버스准确英文名及本地叫法尚未证实。保留现有拼写仅作待核对占位。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "레티보(保提拉)는 대만 이름 확인. 같은 줄의 Tyemvers 등은 근거 없음",
+          "existing": "保提拉跟Tyemvers我問一下院長再跟您說。",
+          "recommended": "",
+          "evidence_status": "현지 근거 확인",
+          "reason_original": "部分彩用台灣已知名（如Letybo保提拉），但同列Coretox/Hutox、Newlux/The Toxin、Tyemvers等本地對應或英文拼字未有完整證據；保留草稿供核對包裝。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "원제품 식별 필요",
+          "why_ko": "타임버스 영문 후보 TYEMVERS. 일본 이름 「タイムバース」와 병원 제품이 같은지 미확인 — 실물 확인",
+          "existing": "レティボとタイムバースは院長に確認してからお伝えしますね。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "타임버스の原メーカー英語名はTYEMVERSが候補。タイムバースという日本国内用名、原店でのSKU同一性は確認できず、現物のブランド・製造元を照合してから確定。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Tyemvers 철자는 유지 가능. 병원 제품과 영미권 이름은 미확인",
+          "existing": "I'll check with the doctor about Letybo and Tyemvers and let you know.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Tyemvers origin brand spelling can be retained; the actual clinic SKU and US/UK market naming of this pair were not established."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Tyemvers는 제조사 이름. 태국 이름 미확인. 비슷한 Timbus로 바꾸지 말 것",
+          "existing": "Letybo กับ Tyemvers ขอถามคุณหมอก่อนแล้วจะแจ้งนะครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Tyemversเป็นชื่อผู้ผลิตต้นทางตามหลักฐานที่ผู้ตรวจหลักให้มา แต่ชื่อไทยและรุ่นLetybo/Tyemversของร้านยังไม่ยืนยัน อย่าใช้ชื่อใกล้เคียงTimbus; ความหมายว่าจะถามแพทย์แล้วแจ้งคงไว้"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Letybo', 'Tyemvers' 고정(중국·대만은 확인된 현지명 乐提葆/保提拉 유지 가능). タイムバース → Tyemvers. 'Timbus'로 바꾸지 않음."
+      }
+    },
+    {
+      "sentence_id": "P-032",
+      "side": "staff",
+      "text": "울쎄라는 정식 이름이 울쎄라피 프라임이고, 깊은 근막층까지 잡아 줘요.",
+      "names": [
+        {
+          "name": "울쎄라",
+          "origin": "사전",
+          "dict_id": "ph-121",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "울쎄라피 프라임",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "원문 확인 필요",
+          "why_ko": "원문이 울쎄라 전체와 PRIME 모델을 같은 것으로 씀. 실제 장비가 PRIME인지 확인 후 원문부터 고쳐야 함",
+          "existing": "ウルセラは正式名がウルセラ プライムで、深いSMAS層まで引き締めます。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "原文がUltherapyブランド全体とPRIMEモデルを同一視している。実機がPRIMEか確認後に「当院のウルセラはウルセラプライムです」などへ原文から修正。翻訳のみで確定しない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "원문이 「울쎄라 = 울쎄라피 프라임」이라 함. PRIME은 특정 신형 모델 — 원문 수정 필요",
+          "existing": "Ultherapy's official name is Ultherapy Prime, and it works down to the deep SMAS layer.",
+          "recommended": "Please confirm the clinic uses Ultherapy PRIME before finalizing this sentence.",
+          "evidence_status": "현지 근거 확인",
+          "reason_original": "Source falsely treats PRIME as the official name for all Ultherapy. PRIME is a particular newer platform. Cannot fix the source claim silently."
+        }
+      ],
+      "decision": {
+        "choice": "원문 수정",
+        "memo": "확정: 명동점은 울쎄라피 프라임 보유. 원문 → '저희 울쎄라는 최신 모델인 울쎄라피 프라임이에요. 깊은 근막층까지 잡아 줘요.' 표기 'Ultherapy PRIME'."
+      }
+    },
+    {
+      "sentence_id": "P-036",
+      "side": "staff",
+      "text": "슈링크유니버스는 얼굴 전체, 슈링크유니버스아이는 눈가, 슈링크유니버스더마는 피부 얕은 층용이에요.",
+      "names": [
+        {
+          "name": "슈링크유니버스",
+          "origin": "사전",
+          "dict_id": "ph-126",
+          "groups": [
+            "사전",
+            "명동점 시술",
+            "명동점 장비"
+          ]
+        },
+        {
+          "name": "슈링크유니버스더마",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "슈링크유니버스아이",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "슈링크 유니버스 아이·더마가 별도 장비인지 팁·메뉴 이름인지 불명",
+          "existing": "Shurink Universe做全脸，Shurink Universe Eye做眼周，Shurink Universe Derma做皮肤浅层。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Shurink Universe原品牌及Eye/Derma耗材/套餐的本地对应未证实；不自动当作独立主机型号。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "シュリンク ユニバースは顔全体、シュリンク ユニバース アイは目元、シュリンク ユニバース ダーマは肌の浅い層用です。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "본체는 Ultraformer MPT에 대응. 아이·더마는 병원 메뉴·카트리지 이름으로 보임 — 실제 부속 확인",
+          "existing": "Shurink Universe is for the full face, Shurink Universe Eye is for the eye area, and Shurink Universe Derma is for the shallow skin layer.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Main system corresponds to Ultraformer MPT, but Eye/Derma are clinic labels/cartridge descriptions rather than verified independent English product model names. Confirm actual attachments."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "원제품 식별 필요",
+          "why_ko": "유니버스 아이·더마가 어떤 제품·팁인지 태국 근거 없음. 본체 MPT는 확인",
+          "existing": "ชูริงค์ยูนิเวิร์สทำทั้งหน้า ชูริงค์ยูนิเวิร์สอายทำรอบดวงตา ส่วนชูริงค์ยูนิเวิร์สเดอร์มาทำผิวชั้นตื้นค่ะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ยังไม่มีหลักฐานไทยว่าชื่อUniverse Eye/Dermaคือผลิตภัณฑ์หรือหัวทิปใด ไม่ควรเปลี่ยนเป็นเครื่องไทยสามรุ่นโดยเดา; ชื่อMPTของรุ่นหลักยืนยันได้"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Shurink Universe', 'Shurink Universe Eye', 'Shurink Universe Derma' 고정(병원 메뉴명 그대로). 일본어·태국어 음역 → 영문."
+      }
+    },
+    {
+      "sentence_id": "P-038",
+      "side": "customer",
+      "text": "더블로골드랑 슈링크 유니버스는 뭐가 달라요?",
+      "names": [
+        {
+          "name": "더블로골드",
+          "origin": "사전",
+          "dict_id": "ph-124",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "슈링크유니버스",
+          "origin": "사전",
+          "dict_id": "ph-126",
+          "groups": [
+            "사전",
+            "명동점 시술",
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "더블로 골드·슈링크 유니버스 중국 현지 근거 없음 — 영문 유지",
+          "existing": "Doublo Gold和Shurink Universe有什么区别？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Doublo Gold及Shurink Universe本地对应未获本轮一手证据，英文保留但不能声称已验证。"
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: Doublo Gold / Shurink Universe 영문 표기 맞음. 현행 번역 그대로."
+      }
+    },
+    {
+      "sentence_id": "P-040",
+      "side": "staff",
+      "text": "티타늄 리프팅은 소프라노 티타늄 장비로 30킬로줄 기준이고, 통증이 적어서 처음 하시는 분들이 많이 해요.",
+      "names": [
+        {
+          "name": "티타늄리프팅",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "소프라노티타늄",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "소프라노 티타늄 장비명과 「티타늄 리프팅」 시술명을 구분해야 함. 중국 근거 없음",
+          "existing": "钛提升用Soprano Titanium仪器，以30千焦为准，疼痛比较少，很多第一次做的人选择。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Soprano Titanium设备用于钛提升与其原厂设备名称须区分；本轮未取得大陆本地该疗程对应证据，不能把不同Alma项目混同。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "현지 이름 미확인",
+          "why_ko": "소프라노 티타늄 장비는 확인. 「티타늄 리프팅」 홍콩 통용어는 근거 없음. 30kJ 유지",
+          "existing": "鈦金提升用Soprano Titanium機，以30千焦為準，冇咁痛，好多第一次做嘅人都揀。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Soprano Titanium裝置身份明確，但鈦金提升今次未查到香港原廠或醫療機構穩定用名；可保留Titanium Lifting配合描述，原文30kJ須原樣保留。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "소프라노 티타늄은 장비 브랜드, 「티타늄 리프팅」은 한국 병원 시술명. 영미권 사용례 없음",
+          "existing": "Titanium lifting uses the Soprano Titanium device, based on 30 kilojoules, and since it's less painful, many first-timers choose it.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Soprano Titanium is a device brand, while Titanium lifting is a Korean clinic use label. Native UK/US usage for this exact facial indication/protocol was not established; do not silently substitute another device."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ไทเทเนียมลิฟติ้งใช้เครื่องโซปราโนไทเทเนียม 30 กิโลจูลเป็นเกณฑ์ เจ็บน้อย คนทำครั้งแรกเลยเลือกเยอะครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 장비 'Soprano Titanium' 고정. 시술명은 뜻 그대로(Titanium lifting/钛提升/ไทเทเนียมลิฟติ้ง) 유지. 태국어 โซปราโนไทเทเนียม → Soprano Titanium. 30kJ 유지."
+      }
+    },
+    {
+      "sentence_id": "P-042",
+      "side": "customer",
+      "text": "엑시온이랑 덴서티도 여기서 받을 수 있어요?",
+      "names": [
+        {
+          "name": "엑시온",
+          "origin": "사전",
+          "dict_id": "kr-003",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "덴서티",
+          "origin": "사전",
+          "dict_id": "kr-004",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "엑시온·덴서티 중국 현지 모델 자료 없음",
+          "existing": "EXION和DENSITY在这里也能做吗？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "EXION和DENSITY本地具体型号尚未取得一手中文页，原文不能推断同级产品。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "時空E電波跟無雙電波這裡也可以做嗎？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本列至少一項本地別名/原文產品識別尚缺充分證據（Exion/Density、Emface/Tesla Former、Potra、Platinum PTT）；英文可暫留，不認定完成現地驗證。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "エクシオンとデンシティもここで受けられますか？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'EXION', 'DENSITY' 고정. 대만어 時空E電波·無雙電波, 일본어 エクシオン·デンシティ → 영문."
+      }
+    },
+    {
+      "sentence_id": "P-043",
+      "side": "staff",
+      "text": "엠페이스는 근육을 같이 자극해서 리프팅 느낌이 나는 시술이고, 테슬라포머도 비슷한 방식이에요.",
+      "names": [
+        {
+          "name": "엠페이스",
+          "origin": "사전",
+          "dict_id": "kr-005",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "텐서(테슬라포머)",
+          "origin": "사전",
+          "dict_id": "kr-013",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "엠페이스 = 美菲斯 근거 없음. 테슬라포머 철자·제조사 미확인",
+          "existing": "美菲斯是同时刺激肌肉、有提升感的项目，TeslaFormer也是类似的方式。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "美菲斯对应EMFACE及TeslaFormer拼写/厂商未取得大陆本地直接依据；不将所有电磁肌肉刺激视为同一设备。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "菲斯波是同時刺激肌肉、有拉提感的療程，易力肌塑也是類似的方式。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本列至少一項本地別名/原文產品識別尚缺充分證據（Exion/Density、Emface/Tesla Former、Potra、Platinum PTT）；英文可暫留，不認定完成現地驗證。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "EMFACE는 확인. 테슬라포머의 정확한 모델과 「비슷한 방식」은 근거 없음",
+          "existing": "EMFACE stimulates the muscles at the same time for a lifting effect, and TeslaFormer works in a similar way.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "EMFACE name is recognizable, but the exact TeslaFormer source model and the asserted similar mechanism were not independently established."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "เอ็มเฟซกระตุ้นกล้ามเนื้อไปพร้อมกันให้ความรู้สึกยกกระชับ ส่วนเทสล่า ฟอร์เมอร์ก็เป็นแบบคล้ายกันครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'EMFACE', 'TeslaFormer' 고정. 美菲斯·菲斯波·易力肌塑·エムフェイス·เอ็มเฟซ·เทสล่า ฟอร์เมอร์ → 영문. '비슷한 방식'은 원문 그대로 번역."
+      }
+    },
+    {
+      "sentence_id": "P-045",
+      "side": "staff",
+      "text": "플래티넘 PTT는 처음이시면 짧게 먼저 받아 보세요.",
+      "names": [
+        {
+          "name": "플래티넘PTT",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "플래티넘 PTT는 시술·재료 이름으로 보이고 제품 모델이 없음",
+          "existing": "Platinum PTT如果是第一次，建议先短时间做一下试试。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Platinum PTT为项目/材料称呼，原文无产品型号，本地准确名称未证实。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Platinum PTT如果是第一次，建議先做短一點試試看。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本列至少一項本地別名/原文產品識別尚缺充分證據（Exion/Density、Emface/Tesla Former、Potra、Platinum PTT）；英文可暫留，不認定完成現地驗證。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "플래티넘 PTT 제조사·모델 정보가 원문에 없음",
+          "existing": "Platinum PTT第一次做嘅話，建議先做短啲試吓。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Platinum PTT可作描述性暫譯，原文冇提供製造商或型號；未查到香港能對應此門店產品嘅可靠證據。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "プラチナPTTは初めてでしたら、まず短めに受けてみてください。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "플래티넘 PTT의 실제 장비·제품 불명",
+          "existing": "If it's your first time with Platinum PTT, try a short session first.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Platinum PTT is a provisional treatment label; exact equipment/photosensitizer product and local US/UK name not identified."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "แพลทินัม PTT ถ้าเป็นครั้งแรก ลองทำสั้นๆ ก่อนนะครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Platinum PTT' 고정. プラチナPTT·แพลทินัม PTT → Platinum PTT."
+      }
+    },
+    {
+      "sentence_id": "P-046",
+      "side": "staff",
+      "text": "LDM은 물방울 리프팅이라고도 하는데, 울킨이라는 장비로 6분 정도 해요.",
+      "names": [
+        {
+          "name": "LDM",
+          "origin": "사전",
+          "dict_id": "ph-132",
+          "groups": [
+            "사전",
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "울킨",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원문 확인 필요",
+          "why_ko": "원문이 LDM과 울킨(ULKIN)을 같은 장비로 씀. 둘은 다른 제조사 — 병원 실제 장비 확인 후 원문 수정",
+          "existing": "LDM也叫水滴提升，用Ulkin仪器做6分钟左右。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "韩文把LDM与ULKIN直接等同，但厂家ULKIN有独立名称。不能由译员自行决定是德国LDM设备还是韩国ULKIN管理；需作者确认设备后重写。6分钟保持不变。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "원문 확인 필요",
+          "why_ko": "원문이 LDM과 울킨을 섞음. 어느 쪽인지 확인 필요",
+          "existing": "LDM水滴拉提用Ulkin機器做6分鐘左右。",
+          "recommended": "本療程也常被稱為水滴拉提，使用ULKIN設備施作約6分鐘。",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "原文把LDM品牌/技術通稱與ULKIN設備混用，須先確認原作者意指LDM原廠設備還是ULKIN。建議句暫以ULKIN服務描述，不宣稱兩品牌相同。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원문 확인 필요",
+          "why_ko": "LDM과 울킨은 다른 브랜드. 병원 원래 장비 확인 후 확정",
+          "existing": "LDM水滴提升用Ulkin部機做6分鐘左右。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "原文把LDM同ULKIN裝置混寫；兩者係唔同品牌身份，唔可單憑水滴護理就當相同。需先問院方原始設備再定稿，6分鐘保持不變。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "원문 확인 필요",
+          "why_ko": "LDM과 별도 브랜드 울킨을 합쳐 씀. 실기 확인 후 다시 번역",
+          "existing": "LDMは水玉リフティングとも言って、ウルキンという機械で6分ほど行います。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "原文がLDMと別ブランドULKINを結合している。実機確認後、ULKINの超音波ケアとLDMを区別して再翻訳する。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "LDM(Wellcomet)과 울킨(MEDICON)은 다른 장비. 병원이 실제로 하는 시술 확인",
+          "existing": "LDM is also called water-drop lifting, and it takes about 6 minutes with a device called Ulkin.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Source combines LDM (Wellcomet) and ULKIN (MEDICON), which cannot be assumed to be the same device. Confirm which treatment the clinic actually performs before finalizing."
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: 여러 병원이 같이 쓰는 문장이라 LDM/울킨 구분은 상관없음(사용자 확인). 원문 그대로 뜻대로 번역. 표기 'LDM', 'ULKIN' 고정, 6분 유지. 현행 번역 OK."
+      }
+    },
+    {
+      "sentence_id": "P-047",
+      "side": "staff",
+      "text": "실 리프팅은 미라클 실, 에버라인, 민트리프트, 테스리프트, 실루엣소프트 중에 원장님이 피부 보고 고르세요.",
+      "names": [
+        {
+          "name": "미라클",
+          "origin": "사전",
+          "dict_id": "ph-060",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "에버라인",
+          "origin": "사전",
+          "dict_id": "ph-062",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "민트리프트",
+          "origin": "사전",
+          "dict_id": "ph-063",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "테스리프트",
+          "origin": "사전",
+          "dict_id": "ph-064",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "실루엣소프트",
+          "origin": "사전",
+          "dict_id": "ph-065",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "실 브랜드마다 대조 필요. 秘特线·特斯线·铃铛线가 MINT·TESS·실루엣소프트와 같은지 근거 부족",
+          "existing": "线雕会由院长看皮肤，在Miracle Thread、Everline、秘特线、特斯线、铃铛线里面选。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "多品牌线材需逐项对照。秘特线/特斯线/铃铛线不能仅按俗称推定MINT/TESS/Silhouette Soft型号；本轮未取得全部本地证据。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "提美拉·鈴鐺線 같은 별칭이 한국 브랜드와 같은 제품인지 미확인 — 원 브랜드 유지",
+          "existing": "埋線會由院長看皮膚，在提美拉、Everline、Mint薄荷線、TESS線、鈴鐺線裡面選。",
+          "recommended": "埋線會由院長看皮膚，在Miracle、Everline、MINT Lift、TESSLIFT、Silhouette Soft裡面選。",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "提美拉、鈴鐺線等暱稱可能屬不同特定產品，未完整確認每一韓國品牌與台灣別名同一性；暫保留原品牌。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "현지 이름 미확인",
+          "why_ko": "鈴鐺線은 통용어지만 실루엣소프트 브랜드가 빠짐. 미라클·에버라인 홍콩 대응 없음 — 영문 브랜드 유지",
+          "existing": "埋線會由院長睇皮膚，喺Miracle Thread、Everline、MINT Lift、TESSLIFT、鈴鐺線入面揀。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "鈴鐺線係香港可理解通稱，但原文Silhouette Soft具體品牌未保留；Miracle Thread及Everline今次亦未核實香港產品對應。建議英文品牌全數保留待型號確認。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "糸リフトは、ミラクルスレッド、エバーライン、ミントリフト、テスリフト、シルエットソフトの中から院長が肌を見て選びます。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "현지 이름 미확인",
+          "why_ko": "일부 실 브랜드는 알려졌지만 미라클·에버라인 등은 확인 못 함",
+          "existing": "For thread lifting, the doctor will choose from Miracle Thread, Everline, MINT Lift, TESSLIFT, and Silhouette Soft after looking at your skin.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Some thread brands are recognizable, but Miracle Thread/Everline and exact SKU correspondences were not established. Do not treat every translated thread label as verified."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ร้อยไหม คุณหมอจะดูผิวแล้วเลือกระหว่างมิราเคิล Everline ไหมมิ้นท์ TESSLIFT และ Silhouette Soft ครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Miracle Thread', 'Everline', 'MINT Lift', 'TESSLIFT', 'Silhouette Soft' 고정. 대만 권장안 채택. 秘特线·特斯线·铃铛线·提美拉·ミラクルスレッド 등 별칭·음역 안 씀."
+      }
+    },
+    {
+      "sentence_id": "P-049",
+      "side": "staff",
+      "text": "저희는 피코라이트 블랙 장비로 토닝을 해요.",
+      "names": [
+        {
+          "name": "피코라이트블랙",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "피코라이트 블랙 공식 영문·모델 불명 — 장비 명판 필요",
+          "existing": "我们用PicoLight Black仪器做美白。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "피코라이트 블랙官方英文/型号未证实；PicoLight Black暂为占位，需设备铭牌。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "원제품 식별 필요",
+          "why_ko": "PicoLight Black 철자·대만 사용례 미확인",
+          "existing": "我們用PicoLight Black機器做淨膚。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "PicoLight Black本地台灣用例/原廠英文拼字未核實。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "PicoLight Black 철자·제조사 미확인 — 장비 명판 확인",
+          "existing": "我哋用PicoLight Black部機做淨膚。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "PicoLight Black拼法及具體廠牌今次未查到可靠香港對應，應先核對設備銘牌而非按韓語拼音確定。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "当院ではピコライト ブラックという機械でトーニングをしています。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "피코라이트 블랙 장비 정체·공식 철자 미확인",
+          "existing": "We use the PicoLight Black device for toning.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "PicoLight Black exact device identity/official spelling and native-market name remain unverified."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ที่นี่ใช้เครื่องพิโคไลท์แบล็กทำโทนนิ่งครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'PicoLight Black' 고정. ピコライト ブラック·พิโคไลท์แบล็ก → PicoLight Black."
+      }
+    },
+    {
+      "sentence_id": "P-051",
+      "side": "staff",
+      "text": "레블라이트, 클라리티 2, 엑셀V는 색소나 혈관 쪽에 쓰는 레이저예요.",
+      "names": [
+        {
+          "name": "레블라이트",
+          "origin": "사전",
+          "dict_id": "ph-019",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "클라리티2",
+          "origin": "사전",
+          "dict_id": "ph-020",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "엑셀V",
+          "origin": "사전",
+          "dict_id": "ph-023",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "레블라이트·클라리티 II·엑셀 V 각각의 중국 자료 없음 — 영문 유지",
+          "existing": "RevLite、Clarity II、Excel V是用来处理色素或血管的激光。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "保留RevLite/Clarity II/Excel V可区分品牌，但本轮未分别取得三个设备大陆一手页。"
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "เรฟไลท์ คลาริตี้ 2 และเอ็กเซลวี เป็นเลเซอร์สำหรับเม็ดสีหรือเส้นเลือดครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'RevLite', 'Clarity II', 'Excel V' 고정. 태국어 음역 → 영문."
+      }
+    },
+    {
+      "sentence_id": "P-053",
+      "side": "staff",
+      "text": "클리어앤브릴리언트는 다운타임이 거의 없어서 출국 전에 받으셔도 돼요.",
+      "names": [
+        {
+          "name": "클리어앤브릴리언트",
+          "origin": "사전",
+          "dict_id": "kr-006",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "素颜光이 클리어앤브릴리언트의 현지명일 수 있으나 중국 근거 없음",
+          "existing": "素颜光几乎没有恢复期，出国前做也可以。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "素颜光可能为Clear+Brilliant市场叫法，本轮未获大陆一手证据；不将恢复期承诺作为词汇验证结论。"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Clear + Brilliant' 고정. 중국어 素颜光 → Clear + Brilliant."
+      }
+    },
+    {
+      "sentence_id": "P-060",
+      "side": "staff",
+      "text": "포텐자는 포텐자 펌핑팁으로 하면 엑소좀을 같이 넣을 수 있어요.",
+      "names": [
+        {
+          "name": "포텐자",
+          "origin": "사전",
+          "dict_id": "ph-135",
+          "groups": [
+            "사전",
+            "명동점 시술",
+            "명동점 장비"
+          ]
+        },
+        {
+          "name": "엑소좀",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "포텐자펌핑팁",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "포텐자 펌핑팁·엑소좀의 구체 제제·투여 방식 불명",
+          "existing": "Potenza用Potenza泵式探头做的话，可以同时导入外泌体。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Potenza泵式探头以及外泌体具体制剂/给药方式未明确，本轮未取得大陆本地型号依据。"
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "โพเทนซ่าถ้าทำด้วยหัวปั๊มของโพเทนซ่า จะใส่เอ็กโซโซมไปพร้อมกันได้ครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Potenza', 'Potenza pumping tip' 고정. 엑소좀은 일반 성분어라 뜻 그대로(外泌体/エクソソーム/เอ็กโซโซม). 태국어 โพเทนซ่า → Potenza."
+      }
+    },
+    {
+      "sentence_id": "P-061",
+      "side": "staff",
+      "text": "시크릿 고주파랑 인트라셀은 니들 고주파라서 모공이랑 흉터에 좋아요.",
+      "names": [
+        {
+          "name": "시크릿",
+          "origin": "사전",
+          "dict_id": "ph-134",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "인트라셀",
+          "origin": "사전",
+          "dict_id": "ph-137",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Secret RF跟標靶電波都是微針電波，對毛孔跟痘疤很好。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "品牌英文或功能描述可讀，但本列台灣對應品名/具體產品未取得本輪可核查來源；不能當作已完成字典映射。"
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Secret RF กับ INTRAcel เป็นเข็มคลื่นวิทยุ ดีกับรูขุมขนและแผลเป็นค่ะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Secret RF', 'INTRAcel' 고정. 대만어 標靶電波 → INTRAcel."
+      }
+    },
+    {
+      "sentence_id": "P-062",
+      "side": "staff",
+      "text": "아그네스는 여드름이 자꾸 나는 피지선을 줄이는 시술이에요.",
+      "names": [
+        {
+          "name": "아그네스",
+          "origin": "사전",
+          "dict_id": "ph-136",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "AGNES 중국 현지 이름 근거 없음 — 영문 유지",
+          "existing": "AGNES是减少总是长痘的皮脂腺的项目。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "AGNES英文保留，具体大陆用名/型号未取得一手证据。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "AGNES是減少一直長痘痘的皮脂腺的療程。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "品牌英文或功能描述可讀，但本列台灣對應品名/具體產品未取得本輪可核查來源；不能當作已完成字典映射。"
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: 'AGNES' 영문 맞음. 현행 번역 그대로."
+      }
+    },
+    {
+      "sentence_id": "P-063",
+      "side": "customer",
+      "text": "겨드랑이 땀 때문에 왔는데 미라드라이 받을 수 있어요?",
+      "names": [
+        {
+          "name": "미라드라이",
+          "origin": "사전",
+          "dict_id": "kr-012",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "清新微波는 지역에 따라 쓰는 미라드라이 이름일 수 있으나 중국 근거 없음 — miraDry 유지 권장",
+          "existing": "我是因为腋下出汗来的，可以做清新微波吗？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "清新微波可能为跨地区miraDry叫法，本轮未取得大陆一手佐证；建议保留miraDry待补证。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "我是因為腋下流汗來的，可以做清新微波嗎？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "品牌英文或功能描述可讀，但本列台灣對應品名/具體產品未取得本輪可核查來源；不能當作已完成字典映射。"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'miraDry' 고정. 중국어·대만어 清新微波 → miraDry."
+      }
+    },
+    {
+      "sentence_id": "P-064",
+      "side": "staff",
+      "text": "크라이오는 크라이오셀 장비로 시술 뒤에 차갑게 진정시켜 드려요.",
+      "names": [
+        {
+          "name": "크라이오",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "크라이오셀",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "크라이오셀 제조사·중국 대응 불명. 냉각 관리 ≠ 냉동 지방분해",
+          "existing": "冷冻护理用Cryocell仪器，做完之后给您冰镇镇静。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Cryocell设备的厂家及大陆对应未证实，冷冻护理描述不等于冷冻溶脂。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "冷凍護理用Cryocell機器，療程後幫您冰鎮鎮靜。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "品牌英文或功能描述可讀，但本列台灣對應品名/具體產品未取得本輪可核查來源；不能當作已完成字典映射。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "크라이오셀 병원 제품 정체·홍콩 이름 미확인",
+          "existing": "冷凍護理用Cryocell部機，做完之後幫你凍敷鎮靜。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Cryocell今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "クライオはクライオセルという機械で、施術後に冷やして鎮静します。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "크라이오셀 모델 미확인. 냉각 진정을 냉동 지방분해와 헷갈리면 안 됨",
+          "existing": "For cryo, we use the Cryocell device to cool and soothe your skin after the treatment.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Cryocell exact source device model and US/UK local name not verified; cooling care must not be confused with cryolipolysis."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ไครโอใช้เครื่องไครโอเซลล์ ทำให้เย็นเพื่อลดการระคายเคืองหลังหัตถการค่ะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 장비 'Cryocell' 고정. '크라이오'는 뜻 그대로 냉각 관리(冷冻护理/cooling care)로 번역, 냉동지방분해와 섞지 않음. クライオセル·ไครโอเซลล์ → Cryocell."
+      }
+    },
+    {
+      "sentence_id": "P-065",
+      "side": "staff",
+      "text": "마무리 관리는 아발란체 장비로 해 드릴게요.",
+      "names": [
+        {
+          "name": "아발란체",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "아발란체 장비 정체 불명 — 흔한 영어 단어라 제조사 추정 불가",
+          "existing": "最后的护理用Avalanche仪器给您做。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Avalanche设备身份未证实，不能依据常用英语单词反推厂家型号。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "最後的護理會用Avalanche機器幫您做。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "品牌英文或功能描述可讀，但本列台灣對應品名/具體產品未取得本輪可核查來源；不能當作已完成字典映射。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "아발란체 병원 제품 정체·홍콩 이름 미확인",
+          "existing": "最後嘅護理會用Avalanche部機幫你做。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Avalanche今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "仕上げのケアはアバランチという機械で行いますね。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "아발란체는 모호한 장비 이름. 제조사·모델 불명",
+          "existing": "We'll do the finishing care with the Avalanche device.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Avalanche is an ambiguous device label; exact source manufacturer/model and local US/UK use not established."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "การดูแลขั้นสุดท้ายจะทำด้วยเครื่องอวาแลนช์ครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Avalanche' 고정. アバランチ·อวาแลนช์ → Avalanche."
+      }
+    },
+    {
+      "sentence_id": "P-066",
+      "side": "staff",
+      "text": "스킨부스터는 리쥬란 힐러, 리쥬란 HB플러스, 리쥬란아이 중에 부위에 맞게 골라요.",
+      "names": [
+        {
+          "name": "리쥬란아이",
+          "origin": "사전",
+          "dict_id": "ph-072",
+          "groups": [
+            "사전",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "리쥬란 힐러",
+          "origin": "사전",
+          "dict_id": "ph-075",
+          "groups": [
+            "사전",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "리쥬란 HB+",
+          "origin": "사전",
+          "dict_id": "ph-079",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "스킨부스터",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "리쥬란 HB",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "현지 이름 미확인",
+          "why_ko": "힐러·HB플러스·아이 구분은 맞음. 영미권 병원 이름은 미확인",
+          "existing": "For skin boosters, we choose between REJURAN Healer, REJURAN HB plus, and REJURAN i depending on the area.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Healer/HB plus/i are properly distinguished linguistically, but all exact products and native US/UK clinic names were not verified in this pass."
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: REJURAN Healer / REJURAN HB plus / REJURAN i 공식 표기 맞음."
+      }
+    },
+    {
+      "sentence_id": "P-067",
+      "side": "customer",
+      "text": "리쥬란 HB는 리쥬란 힐러랑 뭐가 달라요?",
+      "names": [
+        {
+          "name": "리쥬란 힐러",
+          "origin": "사전",
+          "dict_id": "ph-075",
+          "groups": [
+            "사전",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "리쥬란 HB",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "현지 이름 미확인",
+          "why_ko": "HB와 힐러 구분은 맞음. HB를 HB+로 자동 통일하지 말 것",
+          "existing": "What's the difference between REJURAN HB and REJURAN Healer?",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Preserves HB versus Healer distinction; native US/UK evidence for exact HB variant not obtained, so do not normalize HB to HB+ automatically."
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: 원문이 'HB'라고 했으니 뜻 그대로 'REJURAN HB'. HB plus로 바꾸지 않음."
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "side": "staff",
+      "text": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "names": [
+        {
+          "name": "엘라비에",
+          "origin": "사전",
+          "dict_id": "ph-008",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "리투오",
+          "origin": "사전",
+          "dict_id": "kr-015",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "엘라비에 리투오",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "엘라비에 리투오 파인",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "리투오·리투오 파인 중국 현지 자료 없음",
+          "existing": "艾莉薇Re2O打全脸，艾莉薇Re2O Fine用在眼下这种薄的地方。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Re2O/Re2O Fine英文和两个规格尚未取得大陆本地一手身份资料。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "艾麗微Re2O打全臉，艾麗微Re2O Fine用在眼下這種比較薄的地方。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本輪未取得足夠台灣本地來源核對此門市產品/英文拼字與韓文原品牌；保留草稿供產品包裝核實，不代表英文就是定稿。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "엘라비에 리투오·파인 병원 제품 정체·홍콩 이름 미확인",
+          "existing": "艾莉薇Re2O打全面，艾莉薇Re2O Fine用喺眼底呢啲薄嘅位。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Elravie Re2O／Fine今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "エラヴィエ リトゥオは顔全体に、エラヴィエ リトゥオ ファインは目の下のような薄いところに使います。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Re2O·Re2O Fine 제품 정체·표기 미확인. 두 규격 구분은 유지",
+          "existing": "Elravie Re2O is used on the whole face, and Elravie Re2O Fine is used on thin areas like under the eyes.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Re2O/Re2O Fine product identity, exact stylization, and local US/UK name unverified; preserve the subtype distinction pending package evidence."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "เอลราวี Re2O ใช้ทั้งหน้า ส่วนเอลราวี Re2O ไฟน์ใช้กับจุดที่บางอย่างใต้ตาครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Elravie Re2O', 'Elravie Re2O Fine' 고정(Re2O 공식 표기 웹 확인). 艾莉薇·艾麗微·エラヴィエ リトゥオ·เอลราวี → 영문."
+      }
+    },
+    {
+      "sentence_id": "P-069",
+      "side": "customer",
+      "text": "리투오는 몇 번 맞아야 돼요?",
+      "names": [
+        {
+          "name": "리투오",
+          "origin": "사전",
+          "dict_id": "kr-015",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "Re2O = 리투오 제조사 철자 대조 필요",
+          "existing": "Re2O要打几次？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Re2O需与리투오厂家拼写对应核验，本地名未证实。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Re2O要打幾次？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本輪未取得足夠台灣本地來源核對此門市產品/英文拼字與韓文原品牌；保留草稿供產品包裝核實，不代表英文就是定稿。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Re2O 병원 제품 정체·홍콩 이름 미확인",
+          "existing": "Re2O要打幾多次？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Re2O今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "リトゥオは何回打てばいいですか？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Re2O 원래 제품 표기 미확인",
+          "existing": "How many sessions of Re2O do I need?",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Re2O exact origin product labeling and native-market use were not independently checked."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Re2O ต้องฉีดกี่ครั้งคะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Re2O' 고정. 일본어 リトゥオ → Re2O."
+      }
+    },
+    {
+      "sentence_id": "P-071",
+      "side": "staff",
+      "text": "쥬비덤 스킨바이브는 물광주사처럼 피부 속 수분을 채워 줘요.",
+      "names": [
+        {
+          "name": "쥬비덤",
+          "origin": "사전",
+          "dict_id": "ph-005",
+          "groups": [
+            "사전",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "물광주사",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "쥬비덤 스킨바이브",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "스킨바이브는 쥬비덤 다른 제품과 구분 필요. 중국 자료 없음",
+          "existing": "乔雅登Skinvive像水光针一样，能补充皮肤里的水分。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Skinvive与其他乔雅登产品须区分，本轮未获得大陆一手该具体产品资料。"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'SKINVIVE by JUVÉDERM' 고정. 물광주사는 뜻 그대로(水光针). 중국어 '乔雅登Skinvive' → 'SKINVIVE'."
+      }
+    },
+    {
+      "sentence_id": "P-072",
+      "side": "staff",
+      "text": "벨피엔은 리쥬란이랑 비슷한 계열이에요.",
+      "names": [
+        {
+          "name": "벨피엔",
+          "origin": "사전",
+          "dict_id": "ph-070",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "BelPN이 벨피엔 공식 영문인지 불명. 같은 PN 계열이라고 리쥬란으로 바꾸면 안 됨",
+          "existing": "BelPN和丽驻兰是类似的类型。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "BelPN是否为벨피엔正确官方英文未证实；不能因同类PN就替换为Rejuran。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "BelPN跟麗珠蘭是類似的類型。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本輪未取得足夠台灣本地來源核對此門市產品/英文拼字與韓文原品牌；保留草稿供產品包裝核實，不代表英文就是定稿。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "벨피엔(Belpien) 병원 제품 정체·홍콩 이름 미확인",
+          "existing": "Belpien同麗珠蘭係差唔多嘅類型。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Belpien今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ベルピエンはリジュランと似た系統です。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "BelPN은 임시 철자. 제조사·제품과 「리쥬란 계열」 분류 미확인",
+          "existing": "BelPN is in a similar category to REJURAN.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "BelPN is a provisional spelling; exact source manufacturer/product and similar-to-REJURAN classification unconfirmed."
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'BelPN' 고정(휴메딕스 PN·HA 필러, 공식 영문 미공개 → 영문 하나로 고정 원칙). 광둥어 Belpien·일본어 ベルピエン → BelPN. '리쥬란이랑 비슷한 계열'(둘 다 PN)은 원문 그대로."
+      }
+    },
+    {
+      "sentence_id": "P-073",
+      "side": "staff",
+      "text": "셀코어는 5cc로 얼굴 전체에 맞으시면 돼요.",
+      "names": [
+        {
+          "name": "셀코어",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "Cellcore = 셀코어인지 불명. 5cc 유지",
+          "existing": "Cellcore打5cc全脸就可以。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Cellcore是否为셀코어具体产品未证实；5cc保留。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Cellcore打5cc全臉就可以。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本輪未取得足夠台灣本地來源核對此門市產品/英文拼字與韓文原品牌；保留草稿供產品包裝核實，不代表英文就是定稿。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "셀코어 병원 제품 정체·홍콩 이름 미확인",
+          "existing": "Cellcore打5cc全面就得。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Cellcore今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "セルコアは5ccで顔全体に打っていただければ大丈夫です。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Cellcore는 다른 제품과 이름이 겹칠 수 있음. 정확한 제품·철자 미확인",
+          "existing": "Cellcore is 5cc for the whole face.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Cellcore can match unrelated names; exact source product, spelling, and local US/UK use unconfirmed. 5cc preserved."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "เซลคอร์ฉีด 5 ซีซีทั้งหน้าได้เลยครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Cellcore' 고정. セルコア·เซลคอร์ → Cellcore. 5cc 유지."
+      }
+    },
+    {
+      "sentence_id": "P-074",
+      "side": "staff",
+      "text": "엑소좀이랑 엑소제는 재생을 돕는 성분이라 레이저 뒤에 같이 넣어요.",
+      "names": [
+        {
+          "name": "엑소제",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "엑소좀",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원문 확인 필요",
+          "why_ko": "엑소제 공식 철자·재료 불명. 「넣어요」가 주사인지 도포인지 원문만으로 알 수 없음",
+          "existing": "外泌体和Exoje是帮助修复的成分，所以会在激光之后一起导入。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Exoje是否为엑소제正式拼写及具体材料未证实；导入不能据原文自动解释为注射。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "外泌體跟Exoje是幫助修復的成分，所以會在雷射後一起導入。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本輪未取得足夠台灣本地來源核對此門市產品/英文拼字與韓文原品牌；保留草稿供產品包裝核實，不代表英文就是定稿。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "エクソソームとエクソジェは再生を助ける成分なので、レーザーの後に一緒に入れます。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "Exoje는 임시 철자. 「넣어요」가 바르는지 주사하는지 확인 필요",
+          "existing": "Exosomes and Exoje help with regeneration, so we infuse them after the laser.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Exoje is an unverified provisional spelling. Korean 넣어요 does not by itself resolve topical application versus injection/infusion; confirm delivery route."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "เอ็กโซโซมกับเอ็กโซเจเป็นสารช่วยฟื้นฟู เลยใส่ไปพร้อมกันหลังเลเซอร์ค่ะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Exoje' 고정. '넣어요'는 뜻 그대로 중립 동사(导入/導入/入れます/infuse/ใส่) — 현행 번역 OK. エクソジェ·เอ็กโซเจ → Exoje."
+      }
+    },
+    {
+      "sentence_id": "P-075",
+      "side": "customer",
+      "text": "힐로웨이브는 리쥬란이랑 뭐가 달라요?",
+      "names": [
+        {
+          "name": "힐로웨이브",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "Hilo Wave가 힐로웨이브 공식 영문인지 불명",
+          "existing": "Hilo Wave和丽驻兰有什么区别？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Hilo Wave是否为힐로웨이브官方英文未证实。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Hilo Wave跟麗珠蘭有什麼不一樣？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本輪未取得足夠台灣本地來源核對此門市產品/英文拼字與韓文原品牌；保留草稿供產品包裝核實，不代表英文就是定稿。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "힐로웨이브 병원 제품 정체·홍콩 이름 미확인",
+          "existing": "Hilo Wave同麗珠蘭有咩分別？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Hilo Wave今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ヒロウェーブはリジュランと何が違うんですか？",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "현지 이름 미확인",
+          "why_ko": "HILO WAVE 철자는 확인. 영미권 병원 사용 이름은 없음",
+          "existing": "What's the difference between Hilo Wave and REJURAN?",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "HILO WAVE origin spelling is verified, but no reliable native US/UK clinic term confirmed. Existing Hilo Wave is not a different product solely because of case."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ไฮโลเวฟกับรีจูรันต่างกันยังไงครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'HILO WAVE' 고정(공식 확인, 이중 HA 스킨부스터). ヒロウェーブ·ไฮโลเวฟ·Hilo Wave → HILO WAVE."
+      }
+    },
+    {
+      "sentence_id": "P-076",
+      "side": "staff",
+      "text": "릴리이드, 셀레스텔라, 인주셀, 에피티크는 피부 상태 보고 원장님이 골라 주세요.",
+      "names": [
+        {
+          "name": "릴리이드",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "셀레스텔라",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "에피티크",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "인주셀",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "철자 수정 확인",
+          "why_ko": "릴리이드 제조사 공식명은 Lilied(번역의 Lilyde는 수정). 셀레스텔라·인주셀·에피티크는 포장 확인 필요",
+          "existing": "Lilyde、Celestella、Injucell、Epitique会由院长看皮肤状态帮您选。",
+          "recommended": "Lilied、Celestella、Injucell、Epitique会由院长看皮肤状态帮您选。",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Lilyde/Celestella/Injucell/Epitique全部需厂家包装核对，未取得本轮本地身份证据。 | 주검수자 보강: 제조사 공식명은 Lilied이며 Lilyde는 수정. 나머지 제품의 미확인 상태는 유지."
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "철자 수정 확인",
+          "why_ko": "릴리이드 = Lilied로 수정. 나머지 셋은 대만 근거 없음",
+          "existing": "Lilyde、Celestella、Injucell、Epitique會由院長看皮膚狀況幫您挑。",
+          "recommended": "Lilied、Celestella、Injucell、Epitique會由院長看皮膚狀況幫您挑。",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本輪未取得足夠台灣本地來源核對此門市產品/英文拼字與韓文原品牌；保留草稿供產品包裝核實，不代表英文就是定稿。 | 주검수자 보강: 제조사 공식명은 Lilied이며 Lilyde는 수정. 나머지 제품의 미확인 상태는 유지."
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "철자 수정 확인",
+          "why_ko": "릴리이드 = Lilied로 수정. 셀레스텔라·인주셀·에피티크는 미확인",
+          "existing": "Lilyde、Celestella、Injucell、Epitique會由院長睇皮膚狀況幫你揀。",
+          "recommended": "Lilied、Celestella、Injucell、Epitique會由院長睇皮膚狀況幫你揀。",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "릴리이드原廠展商明列Lilied，初稿Lilyde須改。Celestella／Injucell／Epitique未取得足以確認原門店產品身份及香港名稱嘅本地證據，整句仍未能核實。 | 주검수자 보강: 제조사 공식명은 Lilied이며 Lilyde는 수정. 나머지 제품의 미확인 상태는 유지."
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "철자 수정 확인",
+          "why_ko": "릴리이드 = Lilied 확인. 일본 이름과 나머지 셋은 미확인 — 다른 브랜드로 바꾸지 말 것",
+          "existing": "リリーイド、セレステラ、インジュセル、エピティークは、肌の状態を見て院長が選びます。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "릴리이드の原メーカー英語名Liliedは確認できるが、リリーイドという国内通称と他のセルレステラ/インジュセル/エピティークの製品同一性は未確認。Liliedの英語併記を候補とし、別ブランドへ置換しない。"
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "철자 수정 확인",
+          "why_ko": "Lilied는 제조사 확인. 셀레스텔라·인주셀·에피티크(e.p.t.q.?) 태국 근거 없음",
+          "existing": "ลิลลี่อีด เซเลสเทลลา อินจูเซลล์ และเอพิทีค คุณหมอจะดูสภาพผิวแล้วเลือกให้ครับ",
+          "recommended": "คุณหมอจะดูสภาพผิวแล้วเลือกระหว่าง Lilied, Celestella, InjuCell และ e.p.t.q. ให้ครับ",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Liliedยืนยันจากผู้ผลิต; ตัวสะกด/ชื่อไทยและSKUของCelestella/InjuCell/e.p.t.q.ในรายการนี้ยังไม่มีหลักฐานไทยเพียงพอ ไม่รับรองคำทับศัพท์ชั่วคราว"
+        }
+      ],
+      "decision": {
+        "choice": "권장안 채택",
+        "memo": "확정: 릴리이드 = 'Lilied'(BMI Korea 공식) → 중국·대만·광둥 권장안 채택. 나머지 'Celestella', 'Injucell', 'Epitique' 고정. 일본어·태국어도 네 개 모두 영문(태국 권장안의 e.p.t.q.는 근거 없어 Epitique로)."
+      }
+    },
+    {
+      "sentence_id": "P-077",
+      "side": "staff",
+      "text": "하프셀라인은 오늘 다른 시술이랑 같이 넣어 드릴게요.",
+      "names": [
+        {
+          "name": "하프셀라인",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "Halfcelline은 임시 철자. 하프셀라인 제품 불명",
+          "existing": "Halfcelline今天会和其他项目一起给您打。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Halfcelline为临时转写，하프셀라인具体产品未证实。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Halfcelline今天會跟其他療程一起幫您打。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本輪未取得足夠台灣本地來源核對此門市產品/英文拼字與韓文原品牌；保留草稿供產品包裝核實，不代表英文就是定稿。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "하프셀라인 병원 제품 정체·홍콩 이름 미확인",
+          "existing": "Halfcelline今日會同其他療程一齊幫你打。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Halfcelline今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ハーフセラインは今日ほかの施術と一緒にお入れしますね。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "Halfcelline은 임시 철자. 원문 「넣어 드릴게요」로는 주사인지 알 수 없는데 번역이 inject로 정함",
+          "existing": "We'll inject Halfcelline today along with your other treatment.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Halfcelline is an unverified provisional romanization and inject fixes a route that the vague source 넣어 드릴게요 does not establish for an unidentified product."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ฮาล์ฟเซลไลน์วันนี้จะฉีดไปพร้อมกับหัตถการอื่นนะคะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Halfcelline' 고정. '넣어 드릴게요'는 뜻 그대로 중립 동사 — 영어 'inject' → 'We'll add Halfcelline today along with your other treatment.' ハーフセライン·ฮาล์ฟเซลไลน์ → Halfcelline."
+      }
+    },
+    {
+      "sentence_id": "P-078",
+      "side": "staff",
+      "text": "더마샤인은 물광주사를 기계로 촘촘하게 넣는 거예요.",
+      "names": [
+        {
+          "name": "더마샤인",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 장비"
+          ]
+        },
+        {
+          "name": "물광주사",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Dermashine是用機器把水光針打得很密。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "本輪未取得足夠台灣本地來源核對此門市產品/英文拼字與韓文原品牌；保留草稿供產品包裝核實，不代表英文就是定稿。"
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "더마샤인은 장비 이름. 태국 현지 근거 없음. 문장 뜻은 맞음",
+          "existing": "เดอร์มาไชน์คือการฉีดผิวฉ่ำน้ำด้วยเครื่องแบบถี่ๆ ครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Derma Shineเป็นชื่อเครื่อง แต่ยังไม่มีหลักฐานท้องถิ่นไทยเพียงพอสำหรับชื่อเดอร์มาไชน์ในบทนี้; ประโยคอธิบายการฉีดด้วยเครื่องได้ตามต้นฉบับ"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Dermashine' 고정. 물광주사는 뜻 그대로. เดอร์มาไชน์ → Dermashine."
+      }
+    },
+    {
+      "sentence_id": "P-079",
+      "side": "staff",
+      "text": "쥬베룩은 피부결, 쥬베룩볼륨은 꺼진 데 볼륨용이에요. 피부결만 보시면 쥬베룩 스킨도 있어요.",
+      "names": [
+        {
+          "name": "쥬베룩",
+          "origin": "사전",
+          "dict_id": "ph-108",
+          "groups": [
+            "사전",
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "쥬베룩볼륨",
+          "origin": "사전",
+          "dict_id": "ph-113",
+          "groups": [
+            "사전",
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "쥬베룩 스킨",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "쥬베룩·볼륨·스킨 구분은 유지. 근거 없이 볼륨을 레니스나로 바꾸지 말 것",
+          "existing": "Juvelook改善皮肤质地，Juvelook Volume用来填充凹陷的地方。只在意皮肤质地的话也有Juvelook Skin。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Juvelook/Volume/Skin命名区分保留，但本轮未取得全部本地具体SKU证据；不可未经证据将Volume自动替换Lenisna。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "현지 이름 미확인",
+          "why_ko": "쥬베룩 세 제품 구분은 맞음. 현지 별칭 레니스나는 제품 근거 필요 — 합치지 말 것",
+          "existing": "Juvelook is for skin texture, and Juvelook Volume is for adding volume to hollow areas. If you're only concerned about texture, there's also Juvelook Skin.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Juvelook/Juvelook Volume/Juvelook Skin are differentiated linguistically, but exact package relationships and a local Lenisna alias need product-level evidence. Do not merge variants automatically."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "원문 확인 필요",
+          "why_ko": "태국에 Juvelook은 있음. 볼륨(레니스나)·스킨은 실제 SKU로 구분. 원문의 쥬베룩/쥬베룩 스킨이 겹치는지 병원 메뉴 확인",
+          "existing": "จูวีลุคเพื่อเนื้อผิว Juvelook Volume เพื่อเติมวอลุ่มจุดที่ยุบ ถ้าเน้นเนื้อผิวอย่างเดียวมีจูวีลุคสกินด้วยค่ะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "พบJuvelookในไทย แต่ต้องแยกJuvelook Volume/LenisnaและJuvelook SkinตามSKUจริง ห้ามใช้ชื่อเดียวรวมทุกสูตร; ต้นฉบับเปรียบJuvelookกับJuvelook Skinอาจซ้ำสายผลิตภัณฑ์ ต้องตรวจรายการร้าน"
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: 'Juvelook', 'Juvelook Volume', 'Juvelook Skin' 원문 이름 그대로(Lenisna 별칭 안 씀). 태국어 จูวีลุค·จูวีลุคสกิน → 영문."
+      }
+    },
+    {
+      "sentence_id": "P-080",
+      "side": "staff",
+      "text": "올리디아120이랑 올리디아365는 유지 기간이 달라요.",
+      "names": [
+        {
+          "name": "올리디아120",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "올리디아365",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원문 확인 필요",
+          "why_ko": "올리디아 120/365는 제품 규격이지 일수가 아님. 「유지 기간이 다르다」는 원문 주장 근거 필요",
+          "existing": "Olidia 120和Olidia 365的维持时间不一样。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Olidia可确认厂家英文标识，但120/365对应的大陆本地中文名和保持期比较未证实；365不是365天。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "원문 확인 필요",
+          "why_ko": "120/365는 규격 이름. 「유지 기간이 다르다」는 원문 주장 확인 필요",
+          "existing": "Olidia 120跟Olidia 365的維持時間不一樣。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "未找到可信台灣本地Olidia120/365名稱。120/365應先作產品規格識別，不能當維持天數；維持期不同是原文待核實的療程宣稱，暫保留英文不可入正式已確認字典。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "올리디아 120/365 병원 제품·홍콩 이름 미확인",
+          "existing": "Olidia 120同Olidia 365維持嘅時間唔同。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Olidia 120／365今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "원문 확인 필요",
+          "why_ko": "120/365는 제품 규격(일수 아님). 원문의 유지기간 차이도 근거 확인 필요",
+          "existing": "オリディア120とオリディア365は持続期間が違います。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Olidia120/365の日本国内呼称は確認できない。120/365は製品規格であって日数ではない。原文の持続期間差も別途根拠確認が必要。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "숫자는 일수가 아님. 120/365 영미권 사용과 원문의 유지기간 비교 모두 근거 없음",
+          "existing": "Olidia 120 and Olidia 365 last for different lengths of time.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "English preserves source line names, but native US/UK use of exact 120/365 variants and the source duration comparison were not established. The numbers are not days."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "원문 확인 필요",
+          "why_ko": "태국 유통사에 Olidia는 있음. 120/365 차이·유지기간은 미확인. 성분 정보도 라벨 확인 필요",
+          "existing": "โอลิเดีย 120 กับโอลิเดีย 365 อยู่ได้นานไม่เท่ากันครับ",
+          "recommended": "Olidia 120 กับ Olidia 365 มีระยะเวลาคงผลต่างกันครับ",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "มีชื่อOlidiaบนเว็บผู้จัดจำหน่ายไทย แต่รุ่น120/365และความต่างของระยะเวลายังไม่ยืนยัน ตัวเลขคือรุ่น/น้ำหนักไม่ใช่120/365วัน และข้อมูลสูตรในหน้าMNBไม่สอดคล้องกับPLLAจึงต้องตรวจฉลาก"
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: 원문 뜻 그대로('유지 기간이 달라요'). 'Olidia 120', 'Olidia 365' 고정(숫자는 제품명, 일수로 풀지 않음). オリディア·โอลิเดีย → Olidia."
+      }
+    },
+    {
+      "sentence_id": "P-082",
+      "side": "staff",
+      "text": "글로벨라랑 에스테필도 같은 콜라겐 부스터 계열이에요.",
+      "names": [
+        {
+          "name": "글로벨라",
+          "origin": "사전",
+          "dict_id": "ph-110",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "에스테필",
+          "origin": "사전",
+          "dict_id": "kr-010",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "艾塑菲 = 에스테필 후보. 글로벨라 철자·제품 미확인",
+          "existing": "Glovella和艾塑菲也是同一类胶原蛋白刺激剂。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "艾塑菲为AestheFill大陆称呼候选，但Glovella拼写/产品身份未核实，不能全句放行。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Glovella跟艾麗斯也是同一類的膠原蛋白增生劑。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "至少一項原文門市/器材/品牌名稱未有足夠台灣本地對應證據；不能僅因英文讀得通就算現地名稱驗證完成。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "글로벨라·에스테필 병원 제품·홍콩 이름 미확인",
+          "existing": "Glovella同精靈針都係同一類嘅膠原蛋白增生劑。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Glovella／AestheFill今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "グロベラとエステフィルも同じコラーゲンブースター系です。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "글로벨라·에스테필 짝과 「같은 계열」 주장 미확인",
+          "existing": "Glovella and AestheFill are also in the same collagen-booster category.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Glovella and exact AestheFill pairing were not established from native US/UK sources; similar category assertion requires original product identification."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Glovella กับเอสเทอฟิลก็เป็นกลุ่มคอลลาเจนบูสเตอร์เหมือนกันครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Glovella', 'AestheFill' 고정. 艾塑菲·艾麗斯·精靈針·グロベラ·エステフィル·เอสเทอฟิล → 영문."
+      }
+    },
+    {
+      "sentence_id": "P-083",
+      "side": "staff",
+      "text": "오늘 벨라콜린도 같이 하시는 걸로 적어 둘게요.",
+      "names": [
+        {
+          "name": "벨라콜린",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "Belacolin이 벨라콜린 공식 영문인지 불명 — 포장·제조사 자료 필요",
+          "existing": "我帮您记上今天也一起做Belacolin。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Belacolin是否为벨라콜린官方英文未证实，需包装/厂家资料。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "我幫您記上今天也一起做Belacolin。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "至少一項原文門市/器材/品牌名稱未有足夠台灣本地對應證據；不能僅因英文讀得通就算現地名稱驗證完成。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "벨라콜린 병원 제품·홍콩 이름 미확인",
+          "existing": "我幫你記低今日都一齊做Belacolin。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Belacolin今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "今日ベラコリンも一緒にされるということで記入しておきますね。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Belacolin은 임시 이름. 실제 제품 확인 필요",
+          "existing": "I'll note that you're also doing Belacolin today.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Belacolin is an unverified provisional name; exact Korean 벨라콜린 product and native US/UK name need confirmation."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "จะจดไว้ว่าวันนี้ทำเบลลาโคลีนด้วยนะคะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Belacolin' 고정. ベラコリン·เบลลาโคลีน → Belacolin."
+      }
+    },
+    {
+      "sentence_id": "P-085",
+      "side": "staff",
+      "text": "자가혈 키트는 마이셀, 셀피아, 리젠ACR 중에 하나로 해요.",
+      "names": [
+        {
+          "name": "마이셀",
+          "origin": "사전",
+          "dict_id": "ph-149",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "셀피아",
+          "origin": "사전",
+          "dict_id": "ph-150",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "리젠ACR",
+          "origin": "사전",
+          "dict_id": "ph-151",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "마이셀·셀피아·리젠ACR 키트 규격 중국 근거 없음",
+          "existing": "自体血套装会用Mycell、Cellpia、RegenACR中的一种。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Mycell/Cellpia/RegenACR的具体试剂盒规格未取得本地一手对应依据，不能只按英文存在就判断全句产品正确。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "自體血套組會用Mycell、Cellpia、RegenACR其中一種。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "至少一項原文門市/器材/品牌名稱未有足夠台灣本地對應證據；不能僅因英文讀得通就算現地名稱驗證完成。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "마이셀·셀피아·리젠ACR 병원 제품·홍콩 이름 미확인",
+          "existing": "自體血套裝會用Mycell、Cellpia、RegenACR其中一款。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Mycell／Cellpia／RegenACR今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "세 키트의 정확한 제품 미확인",
+          "existing": "For the autologous blood kit, we use one of Mycell, Cellpia, or RegenACR.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Mycell/Cellpia/RegenACR exact source kit identities were not all verified; generic autologous blood kit translation alone is insufficient to validate the brands."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ชุดเลือดตัวเองใช้ Mycell, Cellpia หรือ RegenACR อย่างใดอย่างหนึ่งค่ะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: 'Mycell', 'Cellpia', 'RegenACR' 영문 그대로. 현행 번역 OK."
+      }
+    },
+    {
+      "sentence_id": "P-086",
+      "side": "staff",
+      "text": "줄기세포 쪽은 에스에프 주사, 큐어스킨, 메타셀이 있어요.",
+      "names": [
+        {
+          "name": "에스에프",
+          "origin": "사전",
+          "dict_id": "ph-083",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "큐어스킨",
+          "origin": "사전",
+          "dict_id": "ph-084",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "MCT (메타셀)",
+          "origin": "사전",
+          "dict_id": "ph-155",
+          "groups": [
+            "사전"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원문 확인 필요",
+          "why_ko": "SF·큐어스킨·MCT 제품과 「줄기세포」 분류의 관계가 원문에 없음",
+          "existing": "干细胞类的有SF Injection、CureSkin、MCT。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "SF/CureSkin/MCT具体产品及“干细胞”与所用材料的关系原文未给出，本地名称未证实。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "幹細胞類的有SF Injection、CureSkin、MCT。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "至少一項原文門市/器材/品牌名稱未有足夠台灣本地對應證據；不能僅因英文讀得通就算現地名稱驗證完成。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "SF·큐어스킨·MCT 병원 제품·홍콩 이름 미확인",
+          "existing": "幹細胞類有SF Injection、CureSkin、MCT。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "SF Injection／CureSkin／MCT今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "幹細胞系はSFインジェクション、キュアスキン、メタセルがあります。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "세 제품 정체와 「줄기세포」 분류 미확인. 번역의 MCT는 원문 「메타셀」을 빠뜨림",
+          "existing": "For stem cell options, there are SF Injection, CureSkin, and MCT.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "SF Injection/CureSkin/MCT exact identities and the source stem-cell category are unverified; MCT alone drops the source spoken brand MetaCell."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "원문 확인 필요",
+          "why_ko": "SF·큐어스킨·메타셀 이름과 줄기세포 분류가 불분명 — 이름만으로 세포 종류 확정 못 함",
+          "existing": "กลุ่มสเต็มเซลล์มี SF Injection, CureSkin และเมตาเซลล์ครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ชื่อชุดSF/CureSkin/Metacellและการจัดกลุ่มเป็นstem cellในต้นฉบับยังไม่ชัด; ไม่ยืนยันชนิดเซลล์จากชื่อการตลาด การแปลตรงไม่ได้พิสูจน์ข้อความต้นฉบับ"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 원문 뜻 그대로('줄기세포 쪽은…'). 'SF Injection', 'CureSkin', 'MetaCell (MCT)' 고정 — 영어 'MCT' 단독 → 'MetaCell (MCT)'. เมตาเซลล์·キュアスキン·メタセル → 영문."
+      }
+    },
+    {
+      "sentence_id": "P-087",
+      "side": "staff",
+      "text": "ASCE플러스랑 엑소좀 스킨은 시술 뒤 재생용으로 발라 드려요.",
+      "names": [
+        {
+          "name": "ASCEplus",
+          "origin": "사전",
+          "dict_id": "ph-153",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "EXOSOME SKIN",
+          "origin": "사전",
+          "dict_id": "ph-154",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "엑소좀",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "원문 확인 필요",
+          "why_ko": "ASCEplus는 대만에서 「魔泌」로 부르지만 한국판과 성분이 다를 수 있음. 엑소좀 스킨을 ASCEplus와 합치면 안 됨",
+          "existing": "ASCE+ 外泌體跟Exosome Skin會在療程後幫您擦上，用來修復。",
+          "recommended": "ASCEplus跟Exosome Skin會在療程後幫您擦上，用來修復。",
+          "evidence_status": "현지 근거 확인",
+          "reason_original": "ASCEplus台灣常稱魔泌，但台灣版植物EV與韓國版不一定同配方；EXOSOME SKIN無法證明等同ASCEplus，不可合併，須核包裝。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ASCEplusとエクソソームスキンは、施術後の再生用にお塗りします。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        }
+      ],
+      "decision": {
+        "choice": "권장안 채택",
+        "memo": "확정: 대만 권장안 채택 'ASCEplus跟Exosome Skin…'. 'ASCEplus', 'EXOSOME SKIN' 고정, 둘을 합치지 않음. 일본어 エクソソームスキン → EXOSOME SKIN."
+      }
+    },
+    {
+      "sentence_id": "P-088",
+      "side": "staff",
+      "text": "혈액 줄기세포 시술은 라쥬니스 줄기세포로 진행해요.",
+      "names": [
+        {
+          "name": "혈액 줄기세포 시술",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "라쥬니스 줄기세포",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원문 확인 필요",
+          "why_ko": "Lajuness 철자와 「혈액 줄기세포」의 실제 재료 미확인",
+          "existing": "血液干细胞项目用Lajuness干细胞来做。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Lajuness是否为라쥬니스正确厂家/项目名以及“血液干细胞”的实际材料未证实。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "血液幹細胞療程是用Lajuness幹細胞來做。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "至少一項原文門市/器材/品牌名稱未有足夠台灣本地對應證據；不能僅因英文讀得通就算現地名稱驗證完成。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "라쥬니스 병원 제품·홍콩 이름 미확인",
+          "existing": "血液幹細胞療程用Lajuness幹細胞嚟做。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Lajuness今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "血液幹細胞の施術は、ラジュネス幹細胞で行います。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "Lajuness는 임시 철자. 「혈액 줄기세포」 분류도 근거 없음",
+          "existing": "The blood stem cell treatment is done with Lajuness stem cells.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Lajuness is a provisional spelling and the source blood-stem-cell treatment classification is not established by branding."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "원문 확인 필요",
+          "why_ko": "Lajuness 임시 음역. 「blood stem cells」는 병원에 세포 종류·과정 확인 후 번역",
+          "existing": "หัตถการสเต็มเซลล์จากเลือดทำด้วยสเต็มเซลล์ลาจูเนสครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Lajunessเป็นคำทับศัพท์ที่ยังไม่ระบุตัวผลิตภัณฑ์ และคำblood stem cellsต้องตรวจชนิดเซลล์/กระบวนการจากร้านก่อนยืนยันคำแปล"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 원문 뜻 그대로('혈액 줄기세포 시술' = blood stem cell treatment). 'Lajuness' 고정. ラジュネス·ลาจูเนส → Lajuness."
+      }
+    },
+    {
+      "sentence_id": "P-089",
+      "side": "staff",
+      "text": "필링은 라라필, 블랙필, 핑크필, 예스필, 호박필 중에 피부 상태 보고 정해요.",
+      "names": [
+        {
+          "name": "라라필",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "블랙필",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "예스필",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "핑크필",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술",
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "호박필",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "라라·블랙·핑크·예스필이 서로 다른 제조사 제품일 수 있음. 색 이름만 번역해선 확정 못 함",
+          "existing": "换肤会看皮肤状态，在Lala Peel、Black Peel、Pink Peel、Yes Peel、南瓜换肤里面决定。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Lala/Black/Pink/Yes等名称可能对应不同厂家换肤产品，本轮未取得所有品牌的本地身份依据，不能仅译颜色确认产品。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "換膚會看皮膚狀況，在Lala Peel、Black Peel、Pink Peel、Yes Peel、南瓜換膚裡面決定。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "至少一項原文門市/器材/品牌名稱未有足夠台灣本地對應證據；不能僅因英文讀得通就算現地名稱驗證完成。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "네 필링 제품 병원 정체·홍콩 이름 미확인",
+          "existing": "換膚會睇皮膚狀況，喺Lala Peel、Black Peel、Pink Peel、Yes Peel、南瓜換膚入面決定。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Lala Peel／Black Peel／Pink Peel／Yes Peel今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ピーリングはララピール、ブラックピール、ピンクピール、イエスピール、パンプキンピールの中から肌の状態を見て決めます。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "호박필은 일반어. 라라·블랙·핑크·예스필은 별개 브랜드일 수 있음 — 미확인",
+          "existing": "For peels, we decide between Lala Peel, Black Peel, Pink Peel, Yes Peel, and Pumpkin Peel depending on your skin.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Pumpkin peel is generic English, but Lala/Black/Pink/Yes Peel may refer to distinct brands/formulas; exact original products and native US/UK names were not all verified."
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Lala Peel', 'Black Peel', 'Pink Peel', 'Yes Peel' 고정. 호박필은 뜻 그대로(Pumpkin Peel/南瓜換膚/パンプキンピール). ララピール 등 → 영문."
+      }
+    },
+    {
+      "sentence_id": "P-092",
+      "side": "staff",
+      "text": "플라필은 피부 상태 보고 원장님이 권해 드릴 거예요.",
+      "names": [
+        {
+          "name": "플라필",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "Plapeel이 플라필 공식 영문인지 불명",
+          "existing": "Plapeel会由院长看皮肤状态给您推荐。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Plapeel是否为플라필官方英文和具体项目未证实。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Plapeel會由院長看皮膚狀況幫您推薦。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "至少一項原文門市/器材/品牌名稱未有足夠台灣本地對應證據；不能僅因英文讀得通就算現地名稱驗證完成。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "플라필 병원 제품·홍콩 이름 미확인",
+          "existing": "Plapeel會由院長睇皮膚狀況推薦畀你。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Plapeel今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "Plapeel 임시 철자. 제조사 미확인",
+          "existing": "The doctor will recommend Plapeel depending on your skin condition.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Plapeel is a provisional spelling; actual manufacturer/PLAPEEL identity and local name not established."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "พลาพีลคุณหมอจะดูสภาพผิวแล้วแนะนำให้ครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'Plapeel' 고정. พลาพีล → Plapeel."
+      }
+    },
+    {
+      "sentence_id": "P-094",
+      "side": "staff",
+      "text": "고농도산소관리는 오투덤 장비로 하는데, 예민한 피부에 좋아요.",
+      "names": [
+        {
+          "name": "고농도산소관리",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "오투덤",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "현지 이름 미확인",
+          "why_ko": "O2Derm 영문 유지. 중국 브랜드명 근거 없음. 산소관리 설명은 이해됨",
+          "existing": "高浓度氧气护理是用O2Derm仪器做的，适合敏感肌肤。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "O2Derm设备保留英文，未取得大陆本地一手品牌名，氧护理描述可理解。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "高濃度氧氣護理是用O2Derm機器做的，適合敏感肌。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "至少一項原文門市/器材/品牌名稱未有足夠台灣本地對應證據；不能僅因英文讀得通就算現地名稱驗證完成。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "오투덤 병원 제품·홍콩 이름 미확인",
+          "existing": "高濃度氧氣護理係用O2Derm部機做，啱敏感肌。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "O2Derm今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "O2Derm 정체·영미권 장비명 미확인",
+          "existing": "The high-concentration oxygen treatment uses the O2Derm device, and it's good for sensitive skin.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "O2Derm source identity and exact native US/UK device name not independently verified; do not assert the English-looking spelling as established."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ทรีตเมนต์ออกซิเจนเข้มข้นใช้เครื่อง O2Derm เหมาะกับผิวแพ้ง่ายครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'O2Derm' 고정. 고농도산소관리는 뜻 그대로. 현행 번역 OK."
+      }
+    },
+    {
+      "sentence_id": "P-095",
+      "side": "staff",
+      "text": "미백관리는 이온자임이랑 이온토로 비타민을 흡수시켜요.",
+      "names": [
+        {
+          "name": "미백관리",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "이온자임",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        },
+        {
+          "name": "이온토",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원문 확인 필요",
+          "why_ko": "「이온토」가 이온 도입 일반어인지 별도 장비·브랜드인지 원문이 모호. 이온자임도 모델 확인 필요",
+          "existing": "美白护理是用Ionzyme和离子导入来吸收维生素。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Ionzyme及이온토是否泛指离子导入或独立品牌/设备，原文有歧义，需厂家型号核验。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "美白護理是用Ionzyme跟離子導入讓維他命吸收進去。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "至少一項原文門市/器材/品牌名稱未有足夠台灣本地對應證據；不能僅因英文讀得通就算現地名稱驗證完成。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "이온자임·이온토 병원 제품·홍콩 이름 미확인",
+          "existing": "美白護理係用Ionzyme同離子導入將維他命吸收入去。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Ionzyme／Ionto今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "美白ケアはイオンザイムとイオン導入でビタミンを浸透させます。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "이온자임은 장비 이름, 이온토포레시스는 방식. 원문 「이온토」가 다른 장비일 수 있음",
+          "existing": "The brightening treatment uses Ionzyme and iontophoresis to help vitamins absorb.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Ionzyme is a named device while iontophoresis is a modality; original 이온토 could be another device/menu label. Need actual model before approving the substitution."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ทรีตเมนต์ผิวขาวใช้ไอออนไซม์กับไอออนโตให้วิตามินซึมเข้าผิวค่ะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: 이온토 = 이온 도입(iontophoresis) 일반어로 뜻 그대로(离子导入/イオン導入/iontophoresis). 'Ionzyme' 고정. 태국어 ไอออนไซม์·ไอออนโต → 'Ionzyme' + 'การนำวิตามินเข้าผิวด้วยไอออน'."
+      }
+    },
+    {
+      "sentence_id": "P-096",
+      "side": "staff",
+      "text": "소노초음파관리는 소노케어 장비로 붓기 빠지게 해 드려요.",
+      "names": [
+        {
+          "name": "소노초음파관리",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "소노케어",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "SonoCare = 소노케어 브랜드·모델 미확인",
+          "existing": "Sono超声波护理用SonoCare仪器帮您消肿。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "SonoCare是否为소노케어准确品牌/型号未获本轮大陆本地证据。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "Sono超音波護理用SonoCare機器幫您消腫。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "至少一項原文門市/器材/品牌名稱未有足夠台灣本地對應證據；不能僅因英文讀得通就算現地名稱驗證完成。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "소노케어 병원 제품·홍콩 이름 미확인",
+          "existing": "Sono超聲波護理用SonoCare部機幫你消腫。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "SonoCare今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ソノ超音波ケアはソノケアという機械で、むくみを取っていきます。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "SonoCare 모델·제조사 미확인. 초음파 관리라는 뜻은 분명",
+          "existing": "The Sono ultrasound care uses the SonoCare device to bring down swelling.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "SonoCare exact model/manufacturer and native-market label were not verified; generic ultrasound care meaning is clear."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "ทรีตเมนต์อัลตราซาวด์โซโนใช้เครื่องโซโนแคร์ช่วยลดบวมครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 'SonoCare' 고정. 소노초음파관리는 뜻 그대로. ソノケア·โซโนแคร์ → SonoCare."
+      }
+    },
+    {
+      "sentence_id": "P-097",
+      "side": "staff",
+      "text": "머미마스크는 시술 끝나고 얼굴에 덮어 드리는 진정 마스크예요.",
+      "names": [
+        {
+          "name": "머미마스크",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원제품 식별 필요",
+          "why_ko": "「木乃伊面膜」은 직역. 머미마스크가 특정 제품이면 제조사 확인 필요",
+          "existing": "木乃伊面膜是做完项目之后盖在脸上的镇静面膜。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "木乃伊面膜是字面描述，머미마스크若为具体产品应核对厂家；本轮未取得本地对应。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "머미마스크 병원 제품·홍콩 이름 미확인",
+          "existing": "木乃伊面膜係做完療程之後敷喺面上嘅鎮靜面膜。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "머미마스크／木乃伊面膜今次未取得足以確認原門店產品身份及香港實際名稱嘅本地證據；唔代表產品唔存在，暫譯唔應當可直接發布嘅正式字典名。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "マミーマスクは施術後にお顔にかぶせる鎮静マスクです。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "文意の大きな相違は見られないが、含まれる独自ブランド・製品規格の日本国内名称と同一性を信頼できる現地資料で確定できていない。カタカナの暫定音写を確定した辞書名としない。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원제품 식별 필요",
+          "why_ko": "머미마스크가 병원 고유 마스크 이름일 수 있음. 직역은 임시",
+          "existing": "The mummy mask is a soothing mask we cover your face with after the treatment.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Mummy mask may be a clinic-specific mask name; exact branded product not identified. Literal descriptive term is only a provisional option."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "현지 이름 미확인",
+          "why_ko": "문장 뜻은 맞음. 이 문장의 제품·장비 이름을 그 나라 자료로 확정하지 못함 — 지금 이름은 임시 음역·영문",
+          "existing": "มัมมี่มาสก์คือมาสก์ลดการระคายเคืองที่คลุมหน้าให้หลังหัตถการค่ะ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ตรวจความหมาย ตำแหน่ง จำนวนและคำลงท้ายแล้ว แต่ยังไม่พบหลักฐานไทยเพียงพอสำหรับชื่อผลิตภัณฑ์/อุปกรณ์เฉพาะในประโยคนี้ คำทับศัพท์เป็นร่างชั่วคราว ไม่ควรนำเข้าพจนานุกรมเป็นชื่อยืนยัน"
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: 뜻 그대로(mummy mask/木乃伊面膜/マミーマスク/มัมมี่มาสก์) — 문장 안에 '진정 마스크' 설명이 있어 이해됨. 현행 번역 OK."
+      }
+    },
+    {
+      "sentence_id": "P-099",
+      "side": "staff",
+      "text": "하이드라페이셜이랑 아쿠아필은 모공 속 각질을 빼는 관리예요. 저희는 아쿠아필링기로 해요.",
+      "names": [
+        {
+          "name": "하이드라페이셜",
+          "origin": "사전",
+          "dict_id": "kr-011",
+          "groups": [
+            "사전"
+          ]
+        },
+        {
+          "name": "아쿠아필",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 시술"
+          ]
+        },
+        {
+          "name": "아쿠아필링기",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 장비"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "하이드라페이셜은 브랜드, 아쿠아필은 넓은 시술 이름. 병원이 하이드라페이셜 장비를 쓰는 것처럼 읽히지 않게 — 실제 장비 확인",
+          "existing": "HydraFacial and Aqua Peel are both treatments that clear dead skin from your pores. We use an Aqua Peel machine.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "HydraFacial is a brand, Aqua Peel a broad treatment/device term. Source clinic says it uses an Aqua Peel machine; do not imply it uses a branded Hydrafacial device without confirming."
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: 원문 뜻 그대로. 원문이 이미 '저희는 아쿠아필링기로 해요'라고 구분해 하이드라페이셜 장비를 쓴다는 뜻으로 읽히지 않음. 'HydraFacial', 'Aqua Peel' 영문 OK."
+      }
+    },
+    {
+      "sentence_id": "P-101",
+      "side": "staff",
+      "text": "수액은 백옥주사, 신데렐라주사, 마늘주사, 감초주사, 태반주사 중에 고르실 수 있어요.",
+      "names": [
+        {
+          "name": "감초주사",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "마늘주사",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "백옥주사",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "수액",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "신데렐라주사",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "태반주사",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원문 확인 필요",
+          "why_ko": "백옥·신데렐라·마늘·감초·태반주사는 한국 병원 별명. 성분이 정해져 있지 않음 — 병원 약품 확인 후 성분명 별칭",
+          "existing": "点滴可以在白玉针、灰姑娘针、大蒜针、甘草针、胎盘针里面选。",
+          "recommended": "输液项目有白玉针、灰姑娘针、大蒜针、甘草针和胎盘针，具体药品成分以本店使用的药品为准。",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "这些都是韩国门店俗称，大陆不能直接用美白针作精确同义词。韩国医院辅助资料将前三者分别解释为谷胱甘肽/硫辛酸/B1衍生物，但本门店具体药品未给出；须核对药品后添加成分名。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원문 확인 필요",
+          "why_ko": "한국 병원 별명이라 성분 보장 없음. 병원 약품 구성 확인 후 확정",
+          "existing": "點滴可以喺白玉針、灰姑娘針、大蒜針、甘草針、胎盤針入面揀。",
+          "recommended": "吊藥水可以揀白玉針、灰姑娘針、大蒜針、甘草針或者胎盤針；具體配方會由醫生同你確認。",
+          "evidence_status": "현지 근거 확인",
+          "reason_original": "白玉針／灰姑娘針等係韓國門店俗稱，香港可見美白劑注射及穀胱甘肽點滴，但呢啲名唔保證固定成分。先確認原門店藥物配方，先可用穀胱甘肽等成分名建立別名。此建議增加確認提示而非已驗證原文藥方。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "번역이 원문에 없는 성분(글루타치온)을 넣음. 주사와 수액도 섞음 — 병원 약품·투여 방식 확인",
+          "existing": "For IV drips, you can choose from the glutathione shot, Cinderella shot, garlic shot, licorice shot, or placenta shot.",
+          "recommended": "For IV drips, you can choose from our White Jade, Cinderella, Garlic, Licorice, or Placenta options. We need to confirm the exact ingredients for each.",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Glutathione IV is a real UK term, but the draft adds a precise ingredient absent from Korean 백옥주사 and mixes shot with IV infusion. Clinic menu nicknames do not prove composition or route. Conditional wording is for review, not ready-to-deploy patient dialogue."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "원문 확인 필요",
+          "why_ko": "백옥주사 = 글루타치온으로 번역했지만 병원 처방 모름. 마늘·감초·태반을 원료 직접 주사처럼 씀 — 실제 구성 필요",
+          "existing": "น้ำเกลือเลือกได้ระหว่างกลูต้า ซินเดอเรลล่า กระเทียม ชะเอม และรกค่ะ",
+          "recommended": "ดริปทางหลอดเลือดมีแพ็กเกจไวต์เจด ซินเดอเรลลา การ์ลิก ลิโคริซ และพลาเซนตาให้เลือกค่ะ",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "백옥주사เป็นชื่อเล่นเกาหลี ฉบับเดิมยืนยันว่าเป็นกลูต้าโดยไม่รู้สูตรร้าน และกระเทียม/ชะเอม/รกเดี่ยวๆเหมือนฉีดวัตถุดิบตรง ต้องมีชื่อแพ็กเกจพร้อมส่วนประกอบจริงก่อนทำคำแปลถาวร"
+        }
+      ],
+      "decision": {
+        "choice": "기타(메모)",
+        "memo": "확정: 별명은 뜻 그대로 번역 + 대표 성분 괄호 병기. 영어: 'For IV drips, you can choose from the White Jade (glutathione), Cinderella (alpha-lipoic acid), Garlic (vitamin B1 derivative), Licorice (glycyrrhizin), or Placenta (placenta extract) shot.' 중국어: 白玉针（谷胱甘肽）、灰姑娘针（硫辛酸）、大蒜针（维生素B1衍生物）、甘草针（甘草酸）、胎盘针（胎盘提取物）. 태국어: 'กลูต้า' → 'ไวต์เจด (กลูตาไธโอน)' 등 같은 방식. 일본어·대만·광둥도 동일."
+      }
+    },
+    {
+      "sentence_id": "P-104",
+      "side": "staff",
+      "text": "다이어트수액이랑 멀티비타주사는 한 시간 정도 걸려요.",
+      "names": [
+        {
+          "name": "다이어트수액",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "멀티비타주사",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "수액",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원제품 식별 필요",
+          "why_ko": "다이어트수액·멀티비타주사 구성 불명. 홍콩 근거 없음. 1시간 유지",
+          "existing": "減肥點滴同綜合維他命針大概要一個鐘。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "減肥點滴及綜合維他命針係療程描述，冇具體配方，今次無法從香港網站確認與原門店是否同一項。1小時有保留。"
+        }
+      ],
+      "decision": {
+        "choice": "지금 번역 유지",
+        "memo": "확정: 뜻 그대로(減肥點滴·綜合維他命針). 1시간 유지. 현행 번역 OK."
+      }
+    },
+    {
+      "sentence_id": "P-106",
+      "side": "staff",
+      "text": "하이주도 수액으로 같이 맞으실 수 있어요.",
+      "names": [
+        {
+          "name": "수액",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        },
+        {
+          "name": "하이주",
+          "origin": "명동점 고유",
+          "dict_id": null,
+          "groups": [
+            "명동점 약품"
+          ]
+        }
+      ],
+      "cells": [
+        {
+          "lang": "zh",
+          "lang_ko": "중국어 간체",
+          "category": "원문 확인 필요",
+          "why_ko": "하이주의 제조사·성분·제형 불명. 원문이 수액이라 함 — 약품 확인 필요. 발음 비슷한 약으로 채우지 말 것",
+          "existing": "Hiju也可以作为点滴一起打。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "하이주缺少厂家、成分和剂型，Hiju英文也未被证实；原文称其可输液尤其需要作者核对药品。不得按相似发音补成某已知注射药。"
+        },
+        {
+          "lang": "zh-Hant",
+          "lang_ko": "대만어",
+          "category": "원문 확인 필요",
+          "why_ko": "하이주 약품 정체 불명. Hiju는 임시 표기. 성분·브랜드·수액 가능 여부 확인 후 번역",
+          "existing": "Hiju也可以當點滴一起打。",
+          "recommended": "也可以搭配「하이주」療程，實際品項與施作方式需再確認。",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "原文藥品識別不明，Hiju為臨時羅馬字不能作已驗證商品名；未確認成分、品牌及是否能作點滴，建議先核門市藥單再翻譯。"
+        },
+        {
+          "lang": "yue",
+          "lang_ko": "광둥어",
+          "category": "원문 확인 필요",
+          "why_ko": "하이주 정체 불명. 원문은 수액이라 하지만 제조사·성분·제형·상품표 확인 필요",
+          "existing": "Hiju都可以當點滴一齊吊。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "하이주產品身份未明，Hiju只係未核實音譯；原文把佢歸作靜脈點滴，必須確認製造商、成分、劑型及原始商品表，唔能靠翻譯推定途徑。"
+        },
+        {
+          "lang": "ja",
+          "lang_ko": "일본어",
+          "category": "원문 확인 필요",
+          "why_ko": "일본에 High Inj.(하이주)라는 피부 주입용 히알루론산이 있음. 같은 제품인지, 수액과 맞는지 병원 확인",
+          "existing": "ハイジュも点滴として一緒に打っていただけます。",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "日本公式にHigh Inj.（ハイジュ）という皮膚注入用ヒアルロン酸名あり。原文하이주と同製品か未確認で、点滴という投与経路とも整合しない可能性がある。単なる音写一致でIV使用を断定せず製品・成分・経路を原店へ確認。"
+        },
+        {
+          "lang": "en",
+          "lang_ko": "영어",
+          "category": "원문 확인 필요",
+          "why_ko": "Hiju 임시 표기. 이름이 같은 한국 관절 주사와 동일시하지 말 것. 제품 라벨 필요",
+          "existing": "You can also get Hiju as an IV at the same time.",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "Hiju is an unverified ad hoc romanization; source identity, ingredient, and IV route need the actual clinic product label. Do not infer identity from a homonymous Korean joint injection."
+        },
+        {
+          "lang": "th",
+          "lang_ko": "태국어",
+          "category": "원문 확인 필요",
+          "why_ko": "하이주 제품 불명. 수액(IV) 투여 가능한지 확인 안 됨 — 약 이름·제조사·성분·경로 먼저",
+          "existing": "ไฮจูให้เป็นน้ำเกลือไปพร้อมกันได้ครับ",
+          "recommended": "",
+          "evidence_status": "현지 근거 미확인",
+          "reason_original": "ไม่สามารถระบุผลิตภัณฑ์하이주จากชื่อทับศัพท์ไฮจูได้ และยังยืนยันไม่ได้ว่าให้ทางIVได้ ต้องขอชื่อยา/ผู้ผลิต/สูตร/เส้นทางให้ยาจากต้นฉบับก่อน"
+        }
+      ],
+      "decision": {
+        "choice": "영문 브랜드 유지",
+        "memo": "확정: 하이주는 수액(정맥) 제품 — 문장 뜻 그대로. 'Hiju' 고정. 일본어 ハイジュ(피부용 High Inj.과 혼동)·태국어 ไฮจู → Hiju. 대만 권장안(확인 문구)은 쓰지 않고 현행 번역 구조 유지."
+      }
+    }
+  ],
+  "decided": {
+    "date": "2026-12-09",
+    "by": "사용자(아티팩트 입력)",
+    "names": 109,
+    "sentences": 55
+  }
+}

@@ -1,0 +1,1468 @@
+{
+  "lang": "yue",
+  "created_at": "2026-12-09T05:43:12.776522+00:00",
+  "status": "PASS_WITH_METADATA_WARNINGS",
+  "expected": 174,
+  "verified": 174,
+  "new_files": 171,
+  "reused_pilot": 3,
+  "missing_ids": [],
+  "unknown_ids": [],
+  "failed": [],
+  "full_decode_pass": 174,
+  "sha256_pass": 174,
+  "reference_tts_settings_voice_consistency_pass": 174,
+  "format_pass": 174,
+  "input_and_pilot_baseline_unchanged": true,
+  "git_ignored_mp3": 174,
+  "duration_sec": {
+    "min": 1.36,
+    "max": 12.24,
+    "total": 847.92
+  },
+  "duration_outliers": [],
+  "staff_customer_voice_overlap": [],
+  "cast_keys": 16,
+  "unique_voice_ids": 10,
+  "per_voice_counts": {
+    "pyCpQJNpFBywhVAwOzn6": 36,
+    "QNw2aG63CKdVZC6Tafu1": 36,
+    "zkYOlpu35Uz1kmuazAAC": 36,
+    "m3H5X5MHcHEGcMyb4GG1": 35,
+    "eVQGYWLFAYLvlBbvSyCs": 8,
+    "SPRXwABrRtJGzRFBpO1H": 4,
+    "pu1tF8vhX5qEx1v7a6UV": 4,
+    "xDISamJf8LV5rG5A2te1": 8,
+    "R5E9sH7cGUEbuu7YE7K7": 4,
+    "8aHKOFwU7r5OMcvyX2He": 3
+  },
+  "credits_new_history": 3189,
+  "credits_total_history": 3242,
+  "history_cost_records": 174,
+  "legacy_cantonese_warnings": [
+    {
+      "cast_key": "customer|남 30대",
+      "voice_id": "pu1tF8vhX5qEx1v7a6UV",
+      "reason": "Legacy zh/hong kong cantonese metadata; no independent yue-v4/listening validation"
+    },
+    {
+      "cast_key": "customer|남 40대",
+      "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+      "reason": "Legacy zh/hong kong cantonese metadata; no independent yue-v4/listening validation"
+    },
+    {
+      "cast_key": "customer|남 50대",
+      "voice_id": "8aHKOFwU7r5OMcvyX2He",
+      "reason": "Legacy zh/hong kong cantonese metadata; no independent yue-v4/listening validation"
+    },
+    {
+      "cast_key": "customer|여 40대",
+      "voice_id": "xDISamJf8LV5rG5A2te1",
+      "reason": "Legacy zh/hong kong cantonese metadata; no independent yue-v4/listening validation"
+    },
+    {
+      "cast_key": "customer|여 50대",
+      "voice_id": "xDISamJf8LV5rG5A2te1",
+      "reason": "Legacy zh/hong kong cantonese metadata; no independent yue-v4/listening validation"
+    }
+  ],
+  "limitations": [
+    "No direct listening or ASR was performed; technical PASS does not certify spoken-word completeness, native accent, perceived age or brand pronunciation.",
+    "Legacy zh/hong kong cantonese candidates have provider dialect evidence but lack independent yue-v4 verified-language/listening evidence.",
+    "Some requested decades remain approximate."
+  ],
+  "files": [
+    {
+      "sentence_id": "F-001",
+      "path": "audio/yue/F-001.mp3",
+      "duration_sec": 4.72,
+      "sha256": "77d76d87dcdcff08a701a070cf8ea1ef4b2a9f0c4b223c6eca350de194000b97",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "F-002",
+      "path": "audio/yue/F-002.mp3",
+      "duration_sec": 5.12,
+      "sha256": "8f78c778e9ab4e0c6fe8c4a5a134a6913a4c33cedf9f1a07462470a01cda1cfa",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "F-003",
+      "path": "audio/yue/F-003.mp3",
+      "duration_sec": 4.72,
+      "sha256": "9753566d9e283127238ddb86be32ee48ac3e6e612be149112f1f688749a73cdd",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "F-004",
+      "path": "audio/yue/F-004.mp3",
+      "duration_sec": 4.88,
+      "sha256": "e44d23275f3883875f2eacac2425a45d78841f5ca66a0ce74826993cf9d84d1b",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 13
+    },
+    {
+      "sentence_id": "F-005",
+      "path": "audio/yue/F-005.mp3",
+      "duration_sec": 3.04,
+      "sha256": "9a5e5b12f2b70aea4208985f4c16648533a611347290356abecc7f07b3890329",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "F-006",
+      "path": "audio/yue/F-006.mp3",
+      "duration_sec": 1.52,
+      "sha256": "741a5ee054e3ecd9657b8b1343b865fcac0ef0f9f74fb66d4f79c6a784d68a24",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 14
+    },
+    {
+      "sentence_id": "F-007",
+      "path": "audio/yue/F-007.mp3",
+      "duration_sec": 9.2,
+      "sha256": "6131e7fa6c58faf7d9cf0abdadc7ec272cbd9f08e3fc0f2af99b877fa1ffbe19",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "F-008",
+      "path": "audio/yue/F-008.mp3",
+      "duration_sec": 6.32,
+      "sha256": "318bdb421bee775e7457443927ac4583d6e27947678c19dd77e3c63a322016f9",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "F-009",
+      "path": "audio/yue/F-009.mp3",
+      "duration_sec": 8.64,
+      "sha256": "2044acc4440911647934ac148caea337aac730c7e10112713533f8ec832316df",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 23
+    },
+    {
+      "sentence_id": "F-010",
+      "path": "audio/yue/F-010.mp3",
+      "duration_sec": 6.56,
+      "sha256": "fc56d2c6286df1ef13c5434bc94a0eb9acdf61efc921d84bd4485dbf9d80c895",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "F-011",
+      "path": "audio/yue/F-011.mp3",
+      "duration_sec": 6.4,
+      "sha256": "eeab0e34d5cc35ba3ddb7d4b2bf94187ab367cb9bf1e1238ad5ffa817d51abb4",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 26
+    },
+    {
+      "sentence_id": "F-012",
+      "path": "audio/yue/F-012.mp3",
+      "duration_sec": 3.6,
+      "sha256": "eece5290236f74b7fcc2da648d10ead033930e3e84b7c1f5b9a5f6bb85fb8092",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "F-013",
+      "path": "audio/yue/F-013.mp3",
+      "duration_sec": 5.84,
+      "sha256": "59f3a62e1498f9d127cff68d5d74842b141989c46ed0bab41e17028d662803ea",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "F-014",
+      "path": "audio/yue/F-014.mp3",
+      "duration_sec": 6.08,
+      "sha256": "bc9bcf5c8b9875dfb5c8297962cefab40ff87361a986a517c480b1586cd37365",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "F-015",
+      "path": "audio/yue/F-015.mp3",
+      "duration_sec": 6.0,
+      "sha256": "ce877721d85b764eccb748ed5cdd43e4015b32989b53f23b7bc9a8582a657ae6",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 21
+    },
+    {
+      "sentence_id": "F-016",
+      "path": "audio/yue/F-016.mp3",
+      "duration_sec": 3.76,
+      "sha256": "7952dfe6ab59547bc64cc58ed13cce36790d1fa6f3780ab574aff49ceb5493de",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 12
+    },
+    {
+      "sentence_id": "F-017",
+      "path": "audio/yue/F-017.mp3",
+      "duration_sec": 4.72,
+      "sha256": "ed616bc92ce8004199cac3f286bb178d4f6743f3b38b365912fa68841b191b0d",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 22
+    },
+    {
+      "sentence_id": "F-018",
+      "path": "audio/yue/F-018.mp3",
+      "duration_sec": 4.56,
+      "sha256": "5e7b2e2b8c9f7005adf6402618f020ce172fac68d9f6b883048730c9d3162d58",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 23
+    },
+    {
+      "sentence_id": "F-019",
+      "path": "audio/yue/F-019.mp3",
+      "duration_sec": 3.6,
+      "sha256": "7674d2aa127bcafbf0ef7286a186424c9cba3c3fad98436e4e15c4a6b09fec9a",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "F-020",
+      "path": "audio/yue/F-020.mp3",
+      "duration_sec": 4.64,
+      "sha256": "0ed85c16d78d567626f6953856996258ae485e2923fd6e0f076e8236fb4735ac",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 13
+    },
+    {
+      "sentence_id": "F-021",
+      "path": "audio/yue/F-021.mp3",
+      "duration_sec": 6.48,
+      "sha256": "f749bcf8e4f12eba6adc2680e84e46117dc4b8d452f1b4bae8876a278ba0911e",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "F-022",
+      "path": "audio/yue/F-022.mp3",
+      "duration_sec": 4.08,
+      "sha256": "6526ef0233d0317b0eccf3c1be76d22c52828868ed8b8b39c4e7c40119357fa4",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 13
+    },
+    {
+      "sentence_id": "F-023",
+      "path": "audio/yue/F-023.mp3",
+      "duration_sec": 4.48,
+      "sha256": "4d9da7338e3a7c54956d060532582ba9633994d04f87b4ca5aa70e9725eda5ca",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "F-024",
+      "path": "audio/yue/F-024.mp3",
+      "duration_sec": 2.64,
+      "sha256": "8a62ecfa68cc95388da44fb9293181fa3828125a6ff245b18876d7c1da0025d1",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "F-025",
+      "path": "audio/yue/F-025.mp3",
+      "duration_sec": 4.32,
+      "sha256": "e626fedb0810f2cceae83ee62315a5a19a2dbd066c2e767ba7208e66ec27d9e3",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "F-026",
+      "path": "audio/yue/F-026.mp3",
+      "duration_sec": 3.6,
+      "sha256": "6d9b8a7ab520f55bfed1fc9cfea78349653c0ca94d810249c8338addd392dfac",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 11
+    },
+    {
+      "sentence_id": "F-027",
+      "path": "audio/yue/F-027.mp3",
+      "duration_sec": 4.96,
+      "sha256": "10b13200f8861f28c0f81b815472b15a24550df58ef9153c25fb67059b1e6360",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "F-028",
+      "path": "audio/yue/F-028.mp3",
+      "duration_sec": 4.64,
+      "sha256": "bba16e4f32967da1757326d6237fbfce6e0402724b5bff4b302eddb68e5f054a",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 14
+    },
+    {
+      "sentence_id": "F-029",
+      "path": "audio/yue/F-029.mp3",
+      "duration_sec": 2.32,
+      "sha256": "b7d431c096be66fb73ba1d9ef169b877d1555cad3c5008a93506230dd9455645",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "F-030",
+      "path": "audio/yue/F-030.mp3",
+      "duration_sec": 2.0,
+      "sha256": "bed476670f486adc07da93a262ecbcad0676bf15cd8c7ba355c67ac1e5562f1b",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "F-031",
+      "path": "audio/yue/F-031.mp3",
+      "duration_sec": 5.52,
+      "sha256": "b5c558d8c498a270a26eea735823b5f6d4103b497ce8801d28501032df3f7999",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "F-032",
+      "path": "audio/yue/F-032.mp3",
+      "duration_sec": 3.12,
+      "sha256": "3a004c477c2a359bf24cb8272d370506145bb54eea36b5b458ba5ad83464f790",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 11
+    },
+    {
+      "sentence_id": "F-033",
+      "path": "audio/yue/F-033.mp3",
+      "duration_sec": 4.64,
+      "sha256": "fc2eedb2b660bf6020f9fae6e9f5534ccffacb88673f013e0d772abe00808a9f",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "F-034",
+      "path": "audio/yue/F-034.mp3",
+      "duration_sec": 2.88,
+      "sha256": "b19cb0b117178f8e853f0157073bd675ab57758dc33e4183f1afcb51188730e6",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 9
+    },
+    {
+      "sentence_id": "F-035",
+      "path": "audio/yue/F-035.mp3",
+      "duration_sec": 3.6,
+      "sha256": "a9dd2f8c3f9f2621c5571c001147be36d96736d89717db349975d905aba5c971",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "F-036",
+      "path": "audio/yue/F-036.mp3",
+      "duration_sec": 4.32,
+      "sha256": "213167642422bac17aa4ca1e424766b751332726f84794518a44d106cc4b12db",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 25
+    },
+    {
+      "sentence_id": "F-037",
+      "path": "audio/yue/F-037.mp3",
+      "duration_sec": 5.12,
+      "sha256": "498798edc3b2f15f339d949a84ab4784106a6519aa1f68d70f767d854733edbb",
+      "voice_id": "eVQGYWLFAYLvlBbvSyCs",
+      "credits_reported_by_history": 14
+    },
+    {
+      "sentence_id": "F-038",
+      "path": "audio/yue/F-038.mp3",
+      "duration_sec": 3.68,
+      "sha256": "cb2fa864224b3e90a7b1a39940f2f9adcb8bfed65ca3f3202d448930b6e6c455",
+      "voice_id": "SPRXwABrRtJGzRFBpO1H",
+      "credits_reported_by_history": 12
+    },
+    {
+      "sentence_id": "F-039",
+      "path": "audio/yue/F-039.mp3",
+      "duration_sec": 2.0,
+      "sha256": "ceb6b6e7b59fad43a2ce29e78d1c32a1b524873e0f9883765c3d8bd0ecb4886e",
+      "voice_id": "eVQGYWLFAYLvlBbvSyCs",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "F-040",
+      "path": "audio/yue/F-040.mp3",
+      "duration_sec": 3.28,
+      "sha256": "89aa0bedcbb85d0eee7721060842ec6190fdca4a6eb280f0f7e645628dbb6a6a",
+      "voice_id": "pu1tF8vhX5qEx1v7a6UV",
+      "credits_reported_by_history": 13
+    },
+    {
+      "sentence_id": "F-041",
+      "path": "audio/yue/F-041.mp3",
+      "duration_sec": 4.72,
+      "sha256": "cd6370ba07a84d27e13b97b8f21f2107a9760d325dffa6fa4f7661e074498df3",
+      "voice_id": "xDISamJf8LV5rG5A2te1",
+      "credits_reported_by_history": 14
+    },
+    {
+      "sentence_id": "F-042",
+      "path": "audio/yue/F-042.mp3",
+      "duration_sec": 2.56,
+      "sha256": "027e67194fd5c1269f3dc8d4b39422c56a68019b05da5812f00d7d4a14b14205",
+      "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "F-043",
+      "path": "audio/yue/F-043.mp3",
+      "duration_sec": 4.96,
+      "sha256": "7fdfd1751efe3232c585de6c324d49dc5cc932b42410e4e01d3f056a25795d5f",
+      "voice_id": "xDISamJf8LV5rG5A2te1",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "F-044",
+      "path": "audio/yue/F-044.mp3",
+      "duration_sec": 3.44,
+      "sha256": "9295b5b4d56f7409ae8d34463e4372c58d96d2f83e967b6124f07dee9b4f7f79",
+      "voice_id": "8aHKOFwU7r5OMcvyX2He",
+      "credits_reported_by_history": 12
+    },
+    {
+      "sentence_id": "F-045",
+      "path": "audio/yue/F-045.mp3",
+      "duration_sec": 4.48,
+      "sha256": "29a8ae91cb7e7ade882a629a2e300ee5eb2f0221e526d9bffe4c492f118844a7",
+      "voice_id": "eVQGYWLFAYLvlBbvSyCs",
+      "credits_reported_by_history": 21
+    },
+    {
+      "sentence_id": "F-046",
+      "path": "audio/yue/F-046.mp3",
+      "duration_sec": 5.44,
+      "sha256": "e18f7b19fcfaf2edd73d153c2cfc0a19d6d57c6c14955936d8e7ee9dd9838830",
+      "voice_id": "SPRXwABrRtJGzRFBpO1H",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "F-047",
+      "path": "audio/yue/F-047.mp3",
+      "duration_sec": 2.72,
+      "sha256": "efa9dbb441a1ecf9baa56c49bc8775ba0e64075aa106f3fe48c09b45dd80fcb5",
+      "voice_id": "eVQGYWLFAYLvlBbvSyCs",
+      "credits_reported_by_history": 11
+    },
+    {
+      "sentence_id": "F-048",
+      "path": "audio/yue/F-048.mp3",
+      "duration_sec": 2.96,
+      "sha256": "df825420ae4b335f2cdd4a65c2e6ef6ea15b5753415a69f12b8e7bf34a931e0c",
+      "voice_id": "pu1tF8vhX5qEx1v7a6UV",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "F-049",
+      "path": "audio/yue/F-049.mp3",
+      "duration_sec": 3.6,
+      "sha256": "cadf8d4ec32dcaf2d047ff5b9e41c3593e1cd97362ceba3d0be78e0b0078fcbd",
+      "voice_id": "xDISamJf8LV5rG5A2te1",
+      "credits_reported_by_history": 14
+    },
+    {
+      "sentence_id": "F-050",
+      "path": "audio/yue/F-050.mp3",
+      "duration_sec": 2.4,
+      "sha256": "c706c83ed08900531ac864982ba96ee2e54c66949374ed4ae5dc1f2bc79e3d1d",
+      "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+      "credits_reported_by_history": 8
+    },
+    {
+      "sentence_id": "F-051",
+      "path": "audio/yue/F-051.mp3",
+      "duration_sec": 3.2,
+      "sha256": "8df3cdb2461d7fbcf23c3eb8f390477bd89a6137f1e6613c62797e0069ee3762",
+      "voice_id": "xDISamJf8LV5rG5A2te1",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "F-052",
+      "path": "audio/yue/F-052.mp3",
+      "duration_sec": 2.32,
+      "sha256": "920d4514a6be9a2210e53bbf17a7ef8912af5ec9176295d3eb8f186af83a5ce3",
+      "voice_id": "8aHKOFwU7r5OMcvyX2He",
+      "credits_reported_by_history": 14
+    },
+    {
+      "sentence_id": "F-053",
+      "path": "audio/yue/F-053.mp3",
+      "duration_sec": 4.88,
+      "sha256": "fddf3546c914f9bebb548c84afd0729ee67e21c51fed2ea7e66e79777bf59e99",
+      "voice_id": "eVQGYWLFAYLvlBbvSyCs",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "F-054",
+      "path": "audio/yue/F-054.mp3",
+      "duration_sec": 1.36,
+      "sha256": "f04ba25f71d3e0489baff0c6e497a6de76f2a849f65b76fba709a43a9ccdcc93",
+      "voice_id": "SPRXwABrRtJGzRFBpO1H",
+      "credits_reported_by_history": 12
+    },
+    {
+      "sentence_id": "P-001",
+      "path": "audio/yue/P-001.mp3",
+      "duration_sec": 5.36,
+      "sha256": "ac9a61b9e5614b40ea6123e23c20e819c22228900a18514b6cd62c567dede5d4",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "P-002",
+      "path": "audio/yue/P-002.mp3",
+      "duration_sec": 6.32,
+      "sha256": "9bdfeea92768e47dffb4062378a0dfb5ec72a00b8d03aa4505b4de3e4dd87bcb",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 21
+    },
+    {
+      "sentence_id": "P-003",
+      "path": "audio/yue/P-003.mp3",
+      "duration_sec": 6.0,
+      "sha256": "c72845692b7aa4878306044ef6659c115ee1d5d03fb35a7e6eabe2bc46f970b5",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 22
+    },
+    {
+      "sentence_id": "P-004",
+      "path": "audio/yue/P-004.mp3",
+      "duration_sec": 6.08,
+      "sha256": "fb7facd833df490919435fb9c9a2e8864642b0978310e8768e224df914a38ebc",
+      "voice_id": "eVQGYWLFAYLvlBbvSyCs",
+      "credits_reported_by_history": 24
+    },
+    {
+      "sentence_id": "P-005",
+      "path": "audio/yue/P-005.mp3",
+      "duration_sec": 3.68,
+      "sha256": "c9588b1d295b0782ad991f7b651de0742bd42e1d0e0f3140754dcf7b497e0797",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "P-006",
+      "path": "audio/yue/P-006.mp3",
+      "duration_sec": 5.12,
+      "sha256": "1547eca82d4af783d9e2339d843c5d29b4df428bd8216f55e28ae07e4505c600",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-007",
+      "path": "audio/yue/P-007.mp3",
+      "duration_sec": 3.44,
+      "sha256": "e4b2d65834f19c913357a0a1bf1dbd704d820762494661eae154a588efc0d700",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-008",
+      "path": "audio/yue/P-008.mp3",
+      "duration_sec": 5.12,
+      "sha256": "7768e1ba1827ee56e122683f1008c7204bb634b88dd5d6f7e4cf15ab99d63a64",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "P-009",
+      "path": "audio/yue/P-009.mp3",
+      "duration_sec": 3.68,
+      "sha256": "2d8c008aae8a0be39eed6aaa42d40e1b8f37978e651e1f9fbfca6bcd8e8cf157",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 11
+    },
+    {
+      "sentence_id": "P-010",
+      "path": "audio/yue/P-010.mp3",
+      "duration_sec": 7.04,
+      "sha256": "771d535e59ff1ff4a320712ebcf4e3c2096c60291e26dab75ba7a0c9aac3485d",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-011",
+      "path": "audio/yue/P-011.mp3",
+      "duration_sec": 5.76,
+      "sha256": "7c321ab0d6e04b611763ce272d509001cabffac5f3afa31e76de2429f74ded08",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "P-012",
+      "path": "audio/yue/P-012.mp3",
+      "duration_sec": 4.72,
+      "sha256": "8083a042909ac5f978ec75effc49ac6ffea826ca89b98f8ed8b72f7fe0e78de5",
+      "voice_id": "pu1tF8vhX5qEx1v7a6UV",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "P-013",
+      "path": "audio/yue/P-013.mp3",
+      "duration_sec": 7.28,
+      "sha256": "a9e0c690f24550871b46995ac9bc4d117e2146d15111dad6c027a877a48eb47c",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 25
+    },
+    {
+      "sentence_id": "P-014",
+      "path": "audio/yue/P-014.mp3",
+      "duration_sec": 4.0,
+      "sha256": "b8331d76ecb5f4c96621cda72879fbcb67f5993f4ca9c673e10f58d3bc6a97e4",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-015",
+      "path": "audio/yue/P-015.mp3",
+      "duration_sec": 4.8,
+      "sha256": "db1143badcc3031fc00128f3e2df3950478d7bfe1d1963aff32ec560094d6448",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "P-016",
+      "path": "audio/yue/P-016.mp3",
+      "duration_sec": 11.92,
+      "sha256": "eff1ab2e6be143b448d2387e7e14da363e7f6009624205003ff13fd9bf5b02fe",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 39
+    },
+    {
+      "sentence_id": "P-017",
+      "path": "audio/yue/P-017.mp3",
+      "duration_sec": 6.16,
+      "sha256": "6444aeaac5ce581aed0b51f189f706ca3c6003a3eda960276176f2dbe43de3e9",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 22
+    },
+    {
+      "sentence_id": "P-018",
+      "path": "audio/yue/P-018.mp3",
+      "duration_sec": 2.48,
+      "sha256": "983ef8483b65cc75db9ff17a13a0885c3f988bc750a75fbdcc74800324da41ee",
+      "voice_id": "xDISamJf8LV5rG5A2te1",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-019",
+      "path": "audio/yue/P-019.mp3",
+      "duration_sec": 3.52,
+      "sha256": "d4bd2138be06a4a2148e22f3b28c52fe6385ca0ede2e655b76947f1673b00c4e",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "P-020",
+      "path": "audio/yue/P-020.mp3",
+      "duration_sec": 4.88,
+      "sha256": "392917c591cdf47867312e8411f793ff278894e81860e99f5065318dd67875fb",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-021",
+      "path": "audio/yue/P-021.mp3",
+      "duration_sec": 3.2,
+      "sha256": "321f7508010a7b0f7c8ee6e0d6c3d9badc51f6de4806aec413890af70f89e394",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-022",
+      "path": "audio/yue/P-022.mp3",
+      "duration_sec": 9.28,
+      "sha256": "16bd574d81c0e4cb0498924a310504ee910e973294e911d8c0a4e1179cb9117d",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-023",
+      "path": "audio/yue/P-023.mp3",
+      "duration_sec": 6.08,
+      "sha256": "97d10ea7331fb281fb2de71ff92479c0e82ff689f1dd3b21b56facf096c800ce",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "P-024",
+      "path": "audio/yue/P-024.mp3",
+      "duration_sec": 5.44,
+      "sha256": "8d9bcd5ca22a366c4d09170989537a899f8a45f004bd4cdba0e2777554140edd",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-025",
+      "path": "audio/yue/P-025.mp3",
+      "duration_sec": 5.76,
+      "sha256": "c4933486bd8b9c76d87af21570cc9b8e0398090c6457c7424eb67085b7296666",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "P-026",
+      "path": "audio/yue/P-026.mp3",
+      "duration_sec": 4.56,
+      "sha256": "ab2cf820b33e742fe69e1d83eb4f1288796c8422156072059ce3332a66131f4a",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-027",
+      "path": "audio/yue/P-027.mp3",
+      "duration_sec": 4.24,
+      "sha256": "8f8fd2bbafa0c82c05c1ad2ce9e3da8743ec6c1893831b0aa487ccad151e3169",
+      "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "P-028",
+      "path": "audio/yue/P-028.mp3",
+      "duration_sec": 2.8,
+      "sha256": "6033b48e4f447887bfcd69b1c28a8f21fd5286bc602414ef3410f55caaa67c64",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-029",
+      "path": "audio/yue/P-029.mp3",
+      "duration_sec": 8.4,
+      "sha256": "0b34ebfed3f0e5a15977fb939710a61003f29744c78a1da9596b6bd438291412",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 22
+    },
+    {
+      "sentence_id": "P-030",
+      "path": "audio/yue/P-030.mp3",
+      "duration_sec": 5.36,
+      "sha256": "4b0e5b150abaf7b1bf93dce53df7b6027dba96b5510c168e7113e18d7f297462",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "P-031",
+      "path": "audio/yue/P-031.mp3",
+      "duration_sec": 4.24,
+      "sha256": "a0ec1851d9ba6081c30443ff107177bfc1dd3c3c7e31a2942bf2ef1fc7daac98",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "P-032",
+      "path": "audio/yue/P-032.mp3",
+      "duration_sec": 5.68,
+      "sha256": "2fd569c07f38de50196076c02ebd356b66b9e487c8f80c19a15933a4028f5724",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 23
+    },
+    {
+      "sentence_id": "P-033",
+      "path": "audio/yue/P-033.mp3",
+      "duration_sec": 4.88,
+      "sha256": "0e45f80231db2d318e9a902acab34fa82d0750acdeac9e2847eb16367b68ac6e",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 23
+    },
+    {
+      "sentence_id": "P-034",
+      "path": "audio/yue/P-034.mp3",
+      "duration_sec": 3.6,
+      "sha256": "b2d1e35a3fc5d7d4ba17beed3e435e7f670c8fcd1e34ff30f8ea51179c5ac666",
+      "voice_id": "xDISamJf8LV5rG5A2te1",
+      "credits_reported_by_history": 11
+    },
+    {
+      "sentence_id": "P-035",
+      "path": "audio/yue/P-035.mp3",
+      "duration_sec": 3.44,
+      "sha256": "329ef9d3cdeb3ea2d627dd8127390513caeb992982d0ec8a42f1f5a8e037dfdb",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-036",
+      "path": "audio/yue/P-036.mp3",
+      "duration_sec": 8.88,
+      "sha256": "49d2004f7822bcfcf70b02b8cd08ed0c38d31cefb39a74c75429dd1aa956cbc8",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 40
+    },
+    {
+      "sentence_id": "P-037",
+      "path": "audio/yue/P-037.mp3",
+      "duration_sec": 6.16,
+      "sha256": "21309ef3e59922febcee960e77c91f493481e1f41e31f154ccdb60978d9a7307",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-038",
+      "path": "audio/yue/P-038.mp3",
+      "duration_sec": 2.72,
+      "sha256": "cd64454769b6244c333c0e0fbfd15618e796623f31af75c8e3220b1c3696279a",
+      "voice_id": "8aHKOFwU7r5OMcvyX2He",
+      "credits_reported_by_history": 23
+    },
+    {
+      "sentence_id": "P-039",
+      "path": "audio/yue/P-039.mp3",
+      "duration_sec": 9.04,
+      "sha256": "66640d4bb85d6ef94b2212cf0d837cf0e7401bf94b98eaa792b51e7adf8dda24",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 24
+    },
+    {
+      "sentence_id": "P-040",
+      "path": "audio/yue/P-040.mp3",
+      "duration_sec": 7.36,
+      "sha256": "37c0c124475cacbaa3aa8a52362dbc8ae291c3aa4f649658e6373569e50b12f9",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 25
+    },
+    {
+      "sentence_id": "P-041",
+      "path": "audio/yue/P-041.mp3",
+      "duration_sec": 5.36,
+      "sha256": "e2694b69bb6f7970e51e5861f16bb37dec27485e56c65dce1aa2705d8c6edc67",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 25
+    },
+    {
+      "sentence_id": "P-042",
+      "path": "audio/yue/P-042.mp3",
+      "duration_sec": 4.16,
+      "sha256": "546961f8d343f94415ca6f574a13ca6e0bc23e2f2237c14fa66fea0b556c05c6",
+      "voice_id": "eVQGYWLFAYLvlBbvSyCs",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-043",
+      "path": "audio/yue/P-043.mp3",
+      "duration_sec": 5.28,
+      "sha256": "5b71b91b85253e8e6c83fcba8f9c46cf34390c723b2d6f093e1fa7436e765333",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 28
+    },
+    {
+      "sentence_id": "P-044",
+      "path": "audio/yue/P-044.mp3",
+      "duration_sec": 4.4,
+      "sha256": "bc8c98c7efc7002573b9f441c2e1e25f46f897af5536dfb1330e6a47c356727c",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "P-045",
+      "path": "audio/yue/P-045.mp3",
+      "duration_sec": 4.88,
+      "sha256": "c310b418b91fad6bdcbcb19deff139568aeb13909a36b4cd9b0fad40d8b881b5",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "P-046",
+      "path": "audio/yue/P-046.mp3",
+      "duration_sec": 7.28,
+      "sha256": "29ceef5a1f32b3dbe3df5f6b3bd9249d61d4cc95ea0432968bcf8145ad4528af",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-047",
+      "path": "audio/yue/P-047.mp3",
+      "duration_sec": 7.6,
+      "sha256": "ac1d5a3a44cfab66ac9ed443ce2d051510e581968727e50dd1435d799244f019",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 37
+    },
+    {
+      "sentence_id": "P-048",
+      "path": "audio/yue/P-048.mp3",
+      "duration_sec": 5.52,
+      "sha256": "0fa43d672ac33341e0613338576a9ea6d50fbea5072faeafbcd3cf7575f6f29b",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 25
+    },
+    {
+      "sentence_id": "P-049",
+      "path": "audio/yue/P-049.mp3",
+      "duration_sec": 2.24,
+      "sha256": "014dd183f4f31827a266d42d3912ddd0b1113dcf140a14fee1fe1546600db752",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-050",
+      "path": "audio/yue/P-050.mp3",
+      "duration_sec": 4.56,
+      "sha256": "ac902c43a5e4c2ccacef540dc475a0bbb1ce1ada9aaff5f79f8d253f79aaf497",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-051",
+      "path": "audio/yue/P-051.mp3",
+      "duration_sec": 5.92,
+      "sha256": "abd73357826f2f9f88c6f52ef2c7cf340a9a816c8241769038edd3edce21e91a",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 22
+    },
+    {
+      "sentence_id": "P-052",
+      "path": "audio/yue/P-052.mp3",
+      "duration_sec": 8.56,
+      "sha256": "b5cf7cf7c9cce385997c781801929903dac11d8cd81f680ce9de6ae954519efc",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 26
+    },
+    {
+      "sentence_id": "P-053",
+      "path": "audio/yue/P-053.mp3",
+      "duration_sec": 4.56,
+      "sha256": "55634925eca4bee959f8a4c9a69a18fa399c6bd524fedb2f5c5ca0cc0474ea68",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-054",
+      "path": "audio/yue/P-054.mp3",
+      "duration_sec": 3.6,
+      "sha256": "30e1e666e799cf65eab69c9453bb6e57e7511db0549c23f526c4732090117130",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-055",
+      "path": "audio/yue/P-055.mp3",
+      "duration_sec": 3.52,
+      "sha256": "9118d4cff7bab4108bc18c445b683a37f4e342af52b396cbb5d551512138da50",
+      "voice_id": "SPRXwABrRtJGzRFBpO1H",
+      "credits_reported_by_history": 11
+    },
+    {
+      "sentence_id": "P-056",
+      "path": "audio/yue/P-056.mp3",
+      "duration_sec": 2.88,
+      "sha256": "76a195646919f2399878976a21d6ba7f8c8b7bc72df7e1b1000316034c68e7bc",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "P-057",
+      "path": "audio/yue/P-057.mp3",
+      "duration_sec": 4.8,
+      "sha256": "ecfe1eb33fa2762342c7d3926f5d4fb1aa3d1d752f2ec55742fc3a4cf258d2b9",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "P-058",
+      "path": "audio/yue/P-058.mp3",
+      "duration_sec": 7.2,
+      "sha256": "d59dd3726318b2d819c896b3143c080a3d37421f0c21e4531815c1d6bb16b1db",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 22
+    },
+    {
+      "sentence_id": "P-059",
+      "path": "audio/yue/P-059.mp3",
+      "duration_sec": 5.84,
+      "sha256": "b774367bdb6d50bb65399411a8f03b46cc577cc7274475943d5cd4d371a2434e",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-060",
+      "path": "audio/yue/P-060.mp3",
+      "duration_sec": 5.36,
+      "sha256": "19d11473de85d3f8bf4b1fce53211e78f38e8cf759ea2f5c50c5aa134adb97cc",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 22
+    },
+    {
+      "sentence_id": "P-061",
+      "path": "audio/yue/P-061.mp3",
+      "duration_sec": 5.12,
+      "sha256": "d2ad09a0cf427b60e3993de0bccc6523ceb929f358d865ce5badac8d433f2d93",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 24
+    },
+    {
+      "sentence_id": "P-062",
+      "path": "audio/yue/P-062.mp3",
+      "duration_sec": 2.88,
+      "sha256": "800e6d94ed3318f07be3261868285915e933d68fe6932f51701e5aa49cb3907a",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-063",
+      "path": "audio/yue/P-063.mp3",
+      "duration_sec": 3.44,
+      "sha256": "fc16abacf3fc178658a2ba50b5f00ae46aedb6531cb0e910ea8de81b7fef69db",
+      "voice_id": "eVQGYWLFAYLvlBbvSyCs",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-064",
+      "path": "audio/yue/P-064.mp3",
+      "duration_sec": 5.2,
+      "sha256": "7c5107180204d25934c41a561e262e6f92c8f458f88371e4f6a00465c206168b",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-065",
+      "path": "audio/yue/P-065.mp3",
+      "duration_sec": 3.12,
+      "sha256": "75270ab83857414f88ae2d38c9a7728d6b2aa81168d87756d9f70a6f2a7088d5",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 14
+    },
+    {
+      "sentence_id": "P-066",
+      "path": "audio/yue/P-066.mp3",
+      "duration_sec": 8.16,
+      "sha256": "64fdcc691c498f0d96578e5dbf5183a43e5d9c2d122c96cbcea3ac10668e81ac",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 33
+    },
+    {
+      "sentence_id": "P-067",
+      "path": "audio/yue/P-067.mp3",
+      "duration_sec": 5.36,
+      "sha256": "dc21a63fa1e2191923bf799fff471525f833de159addc01a3dcc4b5ebfe80d72",
+      "voice_id": "pu1tF8vhX5qEx1v7a6UV",
+      "credits_reported_by_history": 23
+    },
+    {
+      "sentence_id": "P-068",
+      "path": "audio/yue/P-068.mp3",
+      "duration_sec": 6.64,
+      "sha256": "a1c9a3c3906b3ee4eb351c7fca5ae020f9d5f5a8c61612392f797177bf339d09",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 21
+    },
+    {
+      "sentence_id": "P-069",
+      "path": "audio/yue/P-069.mp3",
+      "duration_sec": 2.64,
+      "sha256": "7779b6d25b810b23fc02e1c536069fc08008171c4c83aa05175ee9b950f99ae8",
+      "voice_id": "xDISamJf8LV5rG5A2te1",
+      "credits_reported_by_history": 9
+    },
+    {
+      "sentence_id": "P-070",
+      "path": "audio/yue/P-070.mp3",
+      "duration_sec": 4.64,
+      "sha256": "9a7b328ea9441c11fbd0b2eb6a99668af1253c84c830216e4306d46cf646b4af",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-071",
+      "path": "audio/yue/P-071.mp3",
+      "duration_sec": 4.48,
+      "sha256": "a1e9d80bb24fdb01084aa17a66f672357af87a3b51b66b77675cd43219b3566e",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 27
+    },
+    {
+      "sentence_id": "P-072",
+      "path": "audio/yue/P-072.mp3",
+      "duration_sec": 3.84,
+      "sha256": "cdac1b6a730a2415119a203107170c52cf3c846f9bcac297e4e41f77150dd527",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "P-073",
+      "path": "audio/yue/P-073.mp3",
+      "duration_sec": 3.12,
+      "sha256": "f52b05b87a44575939e67c64de89921007a817ebf8b2e7c724c1d9837e3d35d2",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 11
+    },
+    {
+      "sentence_id": "P-074",
+      "path": "audio/yue/P-074.mp3",
+      "duration_sec": 7.68,
+      "sha256": "212eff9a694cc917dbe730f9f913c3010c71cf60b09f9c13a3dbadcdd56101fe",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 23
+    },
+    {
+      "sentence_id": "P-075",
+      "path": "audio/yue/P-075.mp3",
+      "duration_sec": 2.24,
+      "sha256": "4ef51a13bb133db4ca902bf42bf48cbc5833825124bca3df958d9b201b8aaff2",
+      "voice_id": "R5E9sH7cGUEbuu7YE7K7",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-076",
+      "path": "audio/yue/P-076.mp3",
+      "duration_sec": 6.0,
+      "sha256": "452742b6a367a9e110fd48cef8892ad42fbe58356b12b375b1ad4c7a1f4c394f",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 26
+    },
+    {
+      "sentence_id": "P-077",
+      "path": "audio/yue/P-077.mp3",
+      "duration_sec": 3.6,
+      "sha256": "b7cb5b6c8ecc8b6cf531ed2e410ccfceebf2e504dbe28eda78c0c04e5c57a91d",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-078",
+      "path": "audio/yue/P-078.mp3",
+      "duration_sec": 2.72,
+      "sha256": "2bab0a282b7404e2ef03f7cc2eb2d195088ec630715a8b2fa2b4ef173b89e7b1",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-079",
+      "path": "audio/yue/P-079.mp3",
+      "duration_sec": 8.8,
+      "sha256": "86933d995affae250a32db2b15b3ce84d5a3dec7420777fc6fb4e21724e606aa",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 33
+    },
+    {
+      "sentence_id": "P-080",
+      "path": "audio/yue/P-080.mp3",
+      "duration_sec": 5.04,
+      "sha256": "63da874460941f0b800781a37e2e8df20dc348934a6db3d2c443b28848ee671f",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 17
+    },
+    {
+      "sentence_id": "P-081",
+      "path": "audio/yue/P-081.mp3",
+      "duration_sec": 8.88,
+      "sha256": "baea86d56b0e19b3fcf2761e73828db875fd2245498957a0c5c66244d628e7d4",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 23
+    },
+    {
+      "sentence_id": "P-082",
+      "path": "audio/yue/P-082.mp3",
+      "duration_sec": 4.32,
+      "sha256": "30c4dc971d44f66a2ea0c8ccb97d3b21f3dc60765eb9108362de927bae50ce89",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-083",
+      "path": "audio/yue/P-083.mp3",
+      "duration_sec": 2.8,
+      "sha256": "1de6145ced977aeb4da26930f48d82c10d16581eddfdb5b9348d6d57cb07a575",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-084",
+      "path": "audio/yue/P-084.mp3",
+      "duration_sec": 3.76,
+      "sha256": "2cb65fe6c441cb9592417e26434e44fce2ed8fd90431782ffc86602c092f1d41",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 21
+    },
+    {
+      "sentence_id": "P-085",
+      "path": "audio/yue/P-085.mp3",
+      "duration_sec": 5.92,
+      "sha256": "b39c24edc90cd29a4776382743c3dbdebc891e3596881c037a53a87186885dab",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 23
+    },
+    {
+      "sentence_id": "P-086",
+      "path": "audio/yue/P-086.mp3",
+      "duration_sec": 5.44,
+      "sha256": "48c7fea0a89df4d143069d1d2af23aed2b8d7902586c9136cf51785e6d257d9b",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 22
+    },
+    {
+      "sentence_id": "P-087",
+      "path": "audio/yue/P-087.mp3",
+      "duration_sec": 6.64,
+      "sha256": "94bb18c0f668544aded8869ffcd8811d0d83f895c800665d14e2474f615ac5cf",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 25
+    },
+    {
+      "sentence_id": "P-088",
+      "path": "audio/yue/P-088.mp3",
+      "duration_sec": 3.6,
+      "sha256": "6fcef9aab178924c4dc90740f3a9e5d95af9561ebf49ead425d35797f3798ee2",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 14
+    },
+    {
+      "sentence_id": "P-089",
+      "path": "audio/yue/P-089.mp3",
+      "duration_sec": 6.8,
+      "sha256": "210b9ddd83cb8d43410577d302f7eebd19aa029dc1dc8ab41295a877a0615c13",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 35
+    },
+    {
+      "sentence_id": "P-090",
+      "path": "audio/yue/P-090.mp3",
+      "duration_sec": 2.32,
+      "sha256": "d9961a175939458dcb8fcff50ce9e19be96041bbadca0a8b97c1aa6422deb4fb",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-091",
+      "path": "audio/yue/P-091.mp3",
+      "duration_sec": 3.92,
+      "sha256": "7811d530c219a4d4c8574bddc55430fd02aaa8d199b8c9b33c730385b6ebb910",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "P-092",
+      "path": "audio/yue/P-092.mp3",
+      "duration_sec": 3.52,
+      "sha256": "f370e8d6b64bac293ac21b4be8d9d9d97acca29d282f1d0e3e737c8b3faa57dc",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 13
+    },
+    {
+      "sentence_id": "P-093",
+      "path": "audio/yue/P-093.mp3",
+      "duration_sec": 5.36,
+      "sha256": "4ed3209ae54c829485a48ae2896dca003223cab66b6fa5272874d065ad5dd036",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-094",
+      "path": "audio/yue/P-094.mp3",
+      "duration_sec": 4.64,
+      "sha256": "c831716d1fadbc6b034506b04cad8b075382c83f20e5162209eacdb1c413dd35",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "P-095",
+      "path": "audio/yue/P-095.mp3",
+      "duration_sec": 4.56,
+      "sha256": "2c2294396e76610995263a14b53539262262ad8e39f68a7b382c164750e6e299",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 21
+    },
+    {
+      "sentence_id": "P-096",
+      "path": "audio/yue/P-096.mp3",
+      "duration_sec": 3.12,
+      "sha256": "0aa4c8ed2c59db0136c628b37d21b70c506e464b1b96f7090cd35d8f61b101b6",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 21
+    },
+    {
+      "sentence_id": "P-097",
+      "path": "audio/yue/P-097.mp3",
+      "duration_sec": 5.12,
+      "sha256": "f6bfab3b609be285cc9d277ad9e6706ea5a2cc626e53cfbd9f436f0b1b2ae977",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-098",
+      "path": "audio/yue/P-098.mp3",
+      "duration_sec": 6.72,
+      "sha256": "0a9d51ef3f9c7a455174cfe3494c1ada358287be03c3fc70e76e3e5f06b61a4b",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-099",
+      "path": "audio/yue/P-099.mp3",
+      "duration_sec": 7.92,
+      "sha256": "8bc67a8476f1e6762f7021b6a9c8eee7e615fc0a183f776fa81b38a0f4bb76c2",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 31
+    },
+    {
+      "sentence_id": "P-100",
+      "path": "audio/yue/P-100.mp3",
+      "duration_sec": 4.48,
+      "sha256": "5b209a5a94c915fa82bfd0811c6b4eefeeab85c4f2376a1a41621261f89644d9",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 15
+    },
+    {
+      "sentence_id": "P-101",
+      "path": "audio/yue/P-101.mp3",
+      "duration_sec": 12.24,
+      "sha256": "7306846ddae9456d1bc6480e0949538ffc48e71d057cf2a1b83d5694a745487d",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 36
+    },
+    {
+      "sentence_id": "P-102",
+      "path": "audio/yue/P-102.mp3",
+      "duration_sec": 3.12,
+      "sha256": "efda07812e687b8bfa01ffea5aa9f4d53fbc1a09faff69c8016cf627ac7d7355",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-103",
+      "path": "audio/yue/P-103.mp3",
+      "duration_sec": 4.96,
+      "sha256": "fbf45c7bfbadf092dc0699916bb7aaacb9beb1765941167bbae0079ca30c82d2",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "P-104",
+      "path": "audio/yue/P-104.mp3",
+      "duration_sec": 3.84,
+      "sha256": "cef592bcab09de406fc95623261ce47b4201b5ab16824c5dcb0b28870c1a266f",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 12
+    },
+    {
+      "sentence_id": "P-105",
+      "path": "audio/yue/P-105.mp3",
+      "duration_sec": 5.2,
+      "sha256": "05f7d5fc18fb556805f6ca24942ad34cfd26c654765cba1b5b81f8bbcce2c072",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-106",
+      "path": "audio/yue/P-106.mp3",
+      "duration_sec": 2.56,
+      "sha256": "728307de3bdcfd91d81aaf08e94b5eb94be432284faab76b9e54dc00753b7854",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 11
+    },
+    {
+      "sentence_id": "P-107",
+      "path": "audio/yue/P-107.mp3",
+      "duration_sec": 4.72,
+      "sha256": "537cd37c09aaa673577312c791df7bf9efcdc648b96ce6a997d7e1bf3d2675b4",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-108",
+      "path": "audio/yue/P-108.mp3",
+      "duration_sec": 3.68,
+      "sha256": "9c47be17f95c786ed85c06cc7de1f815a10232e4731ef2d137b119b44d435c75",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 20
+    },
+    {
+      "sentence_id": "P-109",
+      "path": "audio/yue/P-109.mp3",
+      "duration_sec": 5.04,
+      "sha256": "a8afea59f693c6433caec7ec46c01fdff007c9822bb5c4544c40d96b1aaf7ddc",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "P-110",
+      "path": "audio/yue/P-110.mp3",
+      "duration_sec": 4.96,
+      "sha256": "81098e11c7299712571bd6fea27850055fa2c0ea07a3b20faddab65e5452909a",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 14
+    },
+    {
+      "sentence_id": "P-111",
+      "path": "audio/yue/P-111.mp3",
+      "duration_sec": 9.6,
+      "sha256": "56d00d173c8bc311e95bcbe50ea4d5aef0bb2f95dce2b6695343e54513e96244",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 25
+    },
+    {
+      "sentence_id": "P-112",
+      "path": "audio/yue/P-112.mp3",
+      "duration_sec": 4.88,
+      "sha256": "3ed51765187d80fa8ed9f60ed853bd32975535fcc07616483de29ff3dad39b04",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 14
+    },
+    {
+      "sentence_id": "P-113",
+      "path": "audio/yue/P-113.mp3",
+      "duration_sec": 5.76,
+      "sha256": "1f8b5fc3884569ce2d10fce14caf5bf122c0a074b472f6a653af6816142c744a",
+      "voice_id": "xDISamJf8LV5rG5A2te1",
+      "credits_reported_by_history": 18
+    },
+    {
+      "sentence_id": "P-114",
+      "path": "audio/yue/P-114.mp3",
+      "duration_sec": 3.12,
+      "sha256": "6ccd3bad049c64e68ce3e8a641d7e4eff7df787b125bb0ad6df375d63bd4e4c4",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 16
+    },
+    {
+      "sentence_id": "P-115",
+      "path": "audio/yue/P-115.mp3",
+      "duration_sec": 3.36,
+      "sha256": "c9744f06e5bbba3dd85af2d7cb966e0a7ae4b961063a6954c951dcd38b7e561e",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-116",
+      "path": "audio/yue/P-116.mp3",
+      "duration_sec": 6.64,
+      "sha256": "9b8b2b2463e252aae00c1e12884d55def201a37afd2b2a1a152ac3ec1b37a621",
+      "voice_id": "pyCpQJNpFBywhVAwOzn6",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-117",
+      "path": "audio/yue/P-117.mp3",
+      "duration_sec": 4.24,
+      "sha256": "56540b4e8b65c6f7a62e074e0f968688d06f833478931e4bcf5998e3f71f688a",
+      "voice_id": "QNw2aG63CKdVZC6Tafu1",
+      "credits_reported_by_history": 12
+    },
+    {
+      "sentence_id": "P-118",
+      "path": "audio/yue/P-118.mp3",
+      "duration_sec": 5.92,
+      "sha256": "9750062318809324ef6176dc6cda49b32b621217fe618e1b628801710200f199",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 19
+    },
+    {
+      "sentence_id": "P-119",
+      "path": "audio/yue/P-119.mp3",
+      "duration_sec": 3.84,
+      "sha256": "bb5151bf6fc4348babe7826fb73733cbe593a5b589e23030ebb34837535684ec",
+      "voice_id": "m3H5X5MHcHEGcMyb4GG1",
+      "credits_reported_by_history": 12
+    },
+    {
+      "sentence_id": "P-120",
+      "path": "audio/yue/P-120.mp3",
+      "duration_sec": 3.04,
+      "sha256": "a426319b317f7755c496bc36d1d7ac214d019673bc15513850a9011c9a3b68ea",
+      "voice_id": "zkYOlpu35Uz1kmuazAAC",
+      "credits_reported_by_history": 15
+    }
+  ]
+}

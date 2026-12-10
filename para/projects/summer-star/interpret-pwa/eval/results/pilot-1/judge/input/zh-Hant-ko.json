@@ -1,0 +1,105 @@
+{
+  "batch": "zh-Hant-ko",
+  "pair": "zh-Hant-ko",
+  "run_id": "pilot-1",
+  "items": [
+    {
+      "sentence_id": "F-012",
+      "pair": "zh-Hant→ko",
+      "source_text": "國字臉肉毒打50單位，可以選淨優明或韓國製品牌。",
+      "answer": "사각턱 보톡스는 50유닛으로 하고, 제오민이랑 국산 중에 고르실 수 있어요.",
+      "engines": {
+        "deepl": {
+          "translation": " 국자련 보톡스 50단위를 맞을 경우, ‘정유명’이나 한국산 브랜드 중에서 선택할 수 있습니다.",
+          "recognized_source": "国子联肉毒打50单位,可以选静幽鸣或韩国制品牌。"
+        },
+        "gpt": {
+          "translation": "자, 독 중화 공격이 50이라면, 엄두 명이나 한국산 브랜드를 고를 수 있어.",
+          "recognized_source": " 国中生年肉毒达五十单位,可以选靖优名或韩国制品牌。"
+        },
+        "soniox": {
+          "translation": "골수 속 독소가 50단위에 이르고, 긴유밍이나 한국 제품 브랜드를 선택할 수 있습니다.",
+          "recognized_source": "骨子里肉毒达50单位，可以选近幽冥或韩国制品牌。"
+        }
+      }
+    },
+    {
+      "sentence_id": "F-037",
+      "pair": "zh-Hant→ko",
+      "source_text": "我第一次做，有點怕。會很痛嗎？",
+      "answer": "처음이라 좀 무서워요. 많이 아파요?",
+      "engines": {
+        "deepl": {
+          "translation": " 처음 해보는 건데, 좀 무섭네요. 많이 아플까요?",
+          "recognized_source": "我第一次做,有点怕,会很痛吗?"
+        },
+        "gpt": {
+          "translation": "처음이라 좀 무서웠고, 아플까 봐 걱정했어요.",
+          "recognized_source": " 我第一次做有点怕。会很痛吗？"
+        },
+        "soniox": {
+          "translation": "처음 해 보는 거라 좀 무서워요. 많이 아플까요?",
+          "recognized_source": "我第一次做，有点怕，会很痛吗？"
+        }
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "pair": "zh-Hant→ko",
+      "source_text": "Elravie Re2O打全臉，Elravie Re2O Fine用在眼下這種比較薄的地方。",
+      "answer": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "engines": {
+        "deepl": {
+          "translation": " 눈 밑처럼 피부가 얇은 부위에 사용합니다.",
+          "recognized_source": "用在眼下这种比较薄的地方。"
+        },
+        "gpt": {
+          "translation": "엘는레드로 다크 풀 페이스예요. 엘레뷰 레드로는눈 밑에, 이렇게 비교적 얇은 부위에 쓰는 거고요.",
+          "recognized_source": " LRV Redrow打全脸。 LRV Redrow Fine用在眼下这种比较薄的地方。"
+        },
+        "soniox": {
+          "translation": "LRV RETRO가 전면 공격을 가합니다. LRV RETRO Fine은 눈 밑처럼 비교적 얇은 부위에 사용합니다.",
+          "recognized_source": "LRV RETRO打全脸，LRV RETRO Fine用在眼下这种比较薄的地方。"
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "sentence_id": "F-012",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "soniox"
+    }
+  ]
+}

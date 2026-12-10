@@ -1,0 +1,92 @@
+{
+  "type": "object",
+  "required": [
+    "batch",
+    "items"
+  ],
+  "properties": {
+    "batch": {
+      "type": "string",
+      "description": "입력 파일의 batch 값 그대로"
+    },
+    "items": {
+      "type": "array",
+      "description": "입력의 판정 대상(sentence_id × engine) 하나에 정확히 하나",
+      "items": {
+        "type": "object",
+        "required": [
+          "sentence_id",
+          "engine",
+          "meaning",
+          "negation",
+          "omission",
+          "addition"
+        ],
+        "properties": {
+          "sentence_id": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "object",
+            "required": [
+              "verdict",
+              "reason"
+            ],
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "맞음",
+                  "부분",
+                  "틀림"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          },
+          "negation": {
+            "$ref": "#/$defs/flag"
+          },
+          "omission": {
+            "$ref": "#/$defs/flag"
+          },
+          "addition": {
+            "$ref": "#/$defs/flag"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "flag": {
+      "type": "object",
+      "required": [
+        "verdict",
+        "where",
+        "reason"
+      ],
+      "properties": {
+        "verdict": {
+          "enum": [
+            "있음",
+            "없음"
+          ]
+        },
+        "where": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "있음이면 어느 부분(원문/정답 인용), 없음이면 null"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

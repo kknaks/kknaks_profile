@@ -1,0 +1,373 @@
+{
+  "stage": "full",
+  "langs": [
+    "ko",
+    "zh",
+    "zh-Hant",
+    "yue",
+    "ja",
+    "en",
+    "th"
+  ],
+  "state_dir": null,
+  "created_at": "2026-12-09T05:45:06.340763+00:00",
+  "input_sha256": {
+    "ko-sentences.json": "90affce87c463e4a21025f3dcdc02e96b87e5c438455cadab53e2fbf6aa121dc",
+    "ko-directions.json": "e076a28ccb7473b69a2d6b0b9ab1486ae0021be05a9aa0f767c2f5771b3eb1b5",
+    "ko-translations.json": "3224a70ecf790ab79b82c09624e532633e126d3461dc6e09a692ee8918bcb0af"
+  },
+  "expected_stage_files": 1218,
+  "expected_full_files": 1218,
+  "verified_files": 1218,
+  "by_language": {
+    "ko": 174,
+    "zh": 174,
+    "zh-Hant": 174,
+    "yue": 174,
+    "ja": 174,
+    "en": 174,
+    "th": 174
+  },
+  "missing": [],
+  "issues": [],
+  "unexpected_files": [],
+  "failures": [],
+  "passed": true,
+  "tts_characters_completed": 70703,
+  "credits_reported_by_history": 31181,
+  "files_with_history_usage": 1218,
+  "usage_runs": [
+    {
+      "stage": "pilot",
+      "started_at": "2026-12-09T04:55:17.928034+00:00",
+      "characters_before": 5895,
+      "planned_jobs": 21,
+      "estimated_credits": 2542,
+      "characters_after": 6096,
+      "account_usage_delta": 201,
+      "finished_at": "2026-12-09T04:56:08.422406+00:00",
+      "characters_after_reconciled": 6425,
+      "account_usage_delta_reconciled": 530,
+      "credits_reported_by_history": 530,
+      "usage_reconciled_at": "2026-12-09T04:56:56.988966+00:00",
+      "usage_note": "Immediate account snapshot lagged behind generation. Request-linked history deltas and a later subscription snapshot are recorded separately; concurrent account usage can affect account deltas."
+    },
+    {
+      "run_id": "acdd70267c33b21d",
+      "stage": "full",
+      "langs": [
+        "ko"
+      ],
+      "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/ko",
+      "started_at": "2026-12-09T05:20:50.563490+00:00",
+      "characters_before": 0,
+      "planned_jobs": 171,
+      "estimated_credits": 8591,
+      "legacy_flat_estimate": 17182,
+      "credit_cap": 17182,
+      "credits_reported_by_history": 629,
+      "files_without_history_usage": 0,
+      "usage_reconciled_at": "2026-12-09T05:28:06.721702+00:00",
+      "merged_from": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/ko",
+      "merged_at": "2026-12-09T05:44:29.900047+00:00"
+    },
+    {
+      "run_id": "70dcb7d7154dfc9f",
+      "stage": "full",
+      "langs": [
+        "ko"
+      ],
+      "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/ko",
+      "started_at": "2026-12-09T05:23:53.203961+00:00",
+      "characters_before": 3843,
+      "planned_jobs": 143,
+      "estimated_credits": 7159,
+      "legacy_flat_estimate": 14318,
+      "credit_cap": 17182,
+      "characters_after": 16882,
+      "account_usage_delta": 13039,
+      "credits_reported_by_history": 3155,
+      "files_without_history_usage": 0,
+      "usage_reconciled_at": "2026-12-09T05:28:06.721803+00:00",
+      "history_missing_after_retries": 0,
+      "usage_note": "account_usage_delta is an immediate account-wide snapshot and may lag or include concurrent use; credits_reported_by_history is request-linked.",
+      "finished_at": "2026-12-09T05:28:06.722265+00:00",
+      "merged_from": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/ko",
+      "merged_at": "2026-12-09T05:44:29.900474+00:00"
+    },
+    {
+      "run_id": "7bc6a1a85795b040",
+      "stage": "full",
+      "langs": [
+        "zh"
+      ],
+      "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/zh",
+      "started_at": "2026-12-09T05:29:55.268677+00:00",
+      "characters_before": 17421,
+      "planned_jobs": 171,
+      "estimated_credits": 7457,
+      "legacy_flat_estimate": 14914,
+      "credit_cap": 14914,
+      "characters_after": 26616,
+      "account_usage_delta": 9195,
+      "credits_reported_by_history": 3281,
+      "files_without_history_usage": 0,
+      "usage_reconciled_at": "2026-12-09T05:34:55.146353+00:00",
+      "history_missing_after_retries": 0,
+      "usage_note": "account_usage_delta is an immediate account-wide snapshot and may lag or include concurrent use; credits_reported_by_history is request-linked.",
+      "finished_at": "2026-12-09T05:34:55.146537+00:00",
+      "merged_from": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/zh",
+      "merged_at": "2026-12-09T05:44:32.658104+00:00"
+    },
+    {
+      "run_id": "c7a996590c4cfb0f",
+      "stage": "full",
+      "langs": [
+        "zh-Hant"
+      ],
+      "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/zh-Hant",
+      "started_at": "2026-12-09T05:30:16.409598+00:00",
+      "characters_before": 17421,
+      "planned_jobs": 171,
+      "estimated_credits": 7379,
+      "legacy_flat_estimate": 14758,
+      "credit_cap": 14758,
+      "characters_after": 26616,
+      "account_usage_delta": 9195,
+      "credits_reported_by_history": 3242,
+      "files_without_history_usage": 0,
+      "usage_reconciled_at": "2026-12-09T05:35:20.444685+00:00",
+      "history_missing_after_retries": 0,
+      "usage_note": "account_usage_delta is an immediate account-wide snapshot and may lag or include concurrent use; credits_reported_by_history is request-linked.",
+      "finished_at": "2026-12-09T05:35:20.444863+00:00",
+      "merged_from": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/zh-Hant",
+      "merged_at": "2026-12-09T05:44:35.383191+00:00"
+    },
+    {
+      "run_id": "8024922a7e8a8866",
+      "stage": "full",
+      "langs": [
+        "yue"
+      ],
+      "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/yue",
+      "started_at": "2026-12-09T05:37:17.654866+00:00",
+      "characters_before": 28233,
+      "planned_jobs": 171,
+      "estimated_credits": 7244,
+      "legacy_flat_estimate": 14488,
+      "credit_cap": 14488,
+      "characters_after": 31173,
+      "account_usage_delta": 2940,
+      "credits_reported_by_history": 3189,
+      "files_without_history_usage": 0,
+      "usage_reconciled_at": "2026-12-09T05:42:07.974489+00:00",
+      "history_missing_after_retries": 0,
+      "usage_note": "account_usage_delta is an immediate account-wide snapshot and may lag or include concurrent use; credits_reported_by_history is request-linked.",
+      "finished_at": "2026-12-09T05:42:07.974604+00:00",
+      "merged_from": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/yue",
+      "merged_at": "2026-12-09T05:44:38.113153+00:00"
+    },
+    {
+      "run_id": "7879f20e4f061ec1",
+      "stage": "full",
+      "langs": [
+        "ja"
+      ],
+      "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/ja",
+      "started_at": "2026-12-09T05:30:52.919205+00:00",
+      "characters_before": 17421,
+      "planned_jobs": 171,
+      "estimated_credits": 9208,
+      "legacy_flat_estimate": 18106,
+      "credit_cap": 18106,
+      "characters_after": 27983,
+      "account_usage_delta": 10562,
+      "credits_reported_by_history": 4080,
+      "files_without_history_usage": 0,
+      "usage_reconciled_at": "2026-12-09T05:36:17.825182+00:00",
+      "history_missing_after_retries": 0,
+      "usage_note": "account_usage_delta is an immediate account-wide snapshot and may lag or include concurrent use; credits_reported_by_history is request-linked.",
+      "finished_at": "2026-12-09T05:36:17.825276+00:00",
+      "merged_from": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/ja",
+      "merged_at": "2026-12-09T05:44:40.828334+00:00"
+    },
+    {
+      "run_id": "b6aec4092e67d11d",
+      "stage": "full",
+      "langs": [
+        "en"
+      ],
+      "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/en",
+      "started_at": "2026-12-09T05:22:34.769906+00:00",
+      "characters_before": 546,
+      "planned_jobs": 171,
+      "estimated_credits": 16391,
+      "legacy_flat_estimate": 32782,
+      "credit_cap": 32782,
+      "characters_after": 16882,
+      "account_usage_delta": 16336,
+      "credits_reported_by_history": 7211,
+      "files_without_history_usage": 0,
+      "usage_reconciled_at": "2026-12-09T05:27:55.238868+00:00",
+      "history_missing_after_retries": 0,
+      "usage_note": "account_usage_delta is an immediate account-wide snapshot and may lag or include concurrent use; credits_reported_by_history is request-linked.",
+      "finished_at": "2026-12-09T05:27:55.239549+00:00",
+      "merged_from": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/en",
+      "merged_at": "2026-12-09T05:44:43.545417+00:00"
+    },
+    {
+      "run_id": "5971f73885aee65b",
+      "stage": "full",
+      "langs": [
+        "th"
+      ],
+      "state_dir": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/th",
+      "started_at": "2026-12-09T05:22:10.971267+00:00",
+      "characters_before": 546,
+      "planned_jobs": 171,
+      "estimated_credits": 13317,
+      "legacy_flat_estimate": 26634,
+      "credit_cap": 26634,
+      "characters_after": 13908,
+      "account_usage_delta": 13362,
+      "credits_reported_by_history": 5864,
+      "files_without_history_usage": 0,
+      "usage_reconciled_at": "2026-12-09T05:27:24.232595+00:00",
+      "history_missing_after_retries": 0,
+      "usage_note": "account_usage_delta is an immediate account-wide snapshot and may lag or include concurrent use; credits_reported_by_history is request-linked.",
+      "finished_at": "2026-12-09T05:27:24.232692+00:00",
+      "merged_from": "/Users/kknaks/orca/workspaces/kknaks_profile/tongky/orchestration/work/tongky/audio-state/th",
+      "merged_at": "2026-12-09T05:44:46.400226+00:00"
+    }
+  ],
+  "limitations": [
+    "Duration screening flags <0.8s or >60s; it does not detect all omitted words or long silences.",
+    "Native accent, brand pronunciation, perceived age, style and pacing require listening.",
+    "Provider age labels (young/middle_aged) are not exact 10-year age bands.",
+    "Account usage deltas may include concurrent usage or a billing-period reset."
+  ],
+  "language_summary": {
+    "ko": {
+      "files": 174,
+      "credits": 3848,
+      "duration_sec": 857.04,
+      "min_sec": 1.52,
+      "max_sec": 10.0,
+      "cast_keys": 16,
+      "unique_voices": 16,
+      "cast_consistent": true,
+      "staff_customer_overlap": 0
+    },
+    "zh": {
+      "files": 174,
+      "credits": 3340,
+      "duration_sec": 862.4,
+      "min_sec": 1.92,
+      "max_sec": 12.24,
+      "cast_keys": 16,
+      "unique_voices": 16,
+      "cast_consistent": true,
+      "staff_customer_overlap": 0
+    },
+    "zh-Hant": {
+      "files": 174,
+      "credits": 3296,
+      "duration_sec": 872.72,
+      "min_sec": 2.0,
+      "max_sec": 14.72,
+      "cast_keys": 16,
+      "unique_voices": 16,
+      "cast_consistent": true,
+      "staff_customer_overlap": 0
+    },
+    "yue": {
+      "files": 174,
+      "credits": 3242,
+      "duration_sec": 847.92,
+      "min_sec": 1.36,
+      "max_sec": 12.24,
+      "cast_keys": 16,
+      "unique_voices": 10,
+      "cast_consistent": true,
+      "staff_customer_overlap": 0
+    },
+    "ja": {
+      "files": 174,
+      "credits": 4165,
+      "duration_sec": 948.08,
+      "min_sec": 2.16,
+      "max_sec": 13.84,
+      "cast_keys": 16,
+      "unique_voices": 16,
+      "cast_consistent": true,
+      "staff_customer_overlap": 0
+    },
+    "en": {
+      "files": 174,
+      "credits": 7332,
+      "duration_sec": 928.72,
+      "min_sec": 2.0,
+      "max_sec": 13.12,
+      "cast_keys": 16,
+      "unique_voices": 16,
+      "cast_consistent": true,
+      "staff_customer_overlap": 0
+    },
+    "th": {
+      "files": 174,
+      "credits": 5958,
+      "duration_sec": 887.6,
+      "min_sec": 1.84,
+      "max_sec": 13.36,
+      "cast_keys": 16,
+      "unique_voices": 16,
+      "cast_consistent": true,
+      "staff_customer_overlap": 0
+    }
+  },
+  "pilot_files_preserved": 21,
+  "input_sha256_unchanged": true,
+  "duplicate_request_ids": 0,
+  "all_mp3_git_ignored": true,
+  "env_git_ignored": true,
+  "secret_scan_passed": true,
+  "asr_performed": false,
+  "total_duration_sec": 6204.48,
+  "new_generation_files": 1197,
+  "pilot_reused_files": 21,
+  "total_credits_including_pilot": 31181,
+  "new_generation_credits": 30651,
+  "recovered_interrupted_requests": [
+    {
+      "sentence_id": "F-029",
+      "lang": "ko",
+      "method": "GET existing history audio; no second TTS POST"
+    }
+  ],
+  "validation_scope": "technical_and_text_mapping",
+  "agent_listening_performed": false,
+  "pilot_listening_approved_by_user": true,
+  "warnings": [
+    "Provider age metadata often supplies only young/middle-aged; exact decades are approximate where documented in voice-config and language reports.",
+    "Korean customer female 50s voice has a provider-described Gyeongsang accent; preserved as a documented casting variation.",
+    "Three legacy Hong Kong Cantonese voices have provider descriptions/accent evidence but no independent yue/eleven_v4 verified-language entry; generation and technical checks passed, pronunciation/accent listening remains pending.",
+    "All files passed technical and text-mapping checks; full-set human listening and ASR pronunciation checks were not performed.",
+    "Account-wide used credits exceed the sum of new task request history deltas by 771; cause unconfirmed. See billing_reconciliation."
+  ],
+  "account_after_generation": {
+    "tier": "creator",
+    "character_count": 31422,
+    "character_limit": 144575,
+    "remaining": 113153,
+    "checked_at": "2026-12-09T05:46:02.354909+00:00"
+  },
+  "billing_reconciliation": {
+    "new_task_requests_matched_in_provider_history": 1197,
+    "new_task_request_history_credits": 30651,
+    "account_used_after_upgrade": 31422,
+    "account_minus_new_task_history_credits": 771,
+    "extra_successful_history_requests_in_generation_window": 0,
+    "status": "WARN",
+    "note": "Request-linked history and the account-wide counter differ by 771 credits. All 1,197 new task requests matched, with no extra successful history records in the scanned generation window. Cause is not established; do not infer an extra TTS generation or an exact invoice amount from the account counter alone."
+  }
+}

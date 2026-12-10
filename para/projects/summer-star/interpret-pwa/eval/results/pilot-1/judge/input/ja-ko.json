@@ -1,0 +1,105 @@
+{
+  "batch": "ja-ko",
+  "pair": "ja-ko",
+  "run_id": "pilot-1",
+  "items": [
+    {
+      "sentence_id": "F-012",
+      "pair": "ja→ko",
+      "source_text": "エラボトックスは50単位で、ゼオミンか韓国製の中からお選びいただけます。",
+      "answer": "사각턱 보톡스는 50유닛으로 하고, 제오민이랑 국산 중에 고르실 수 있어요.",
+      "engines": {
+        "deepl": {
+          "translation": "엘라 보톡스는 50단위이며, 제오민이나 한국산 제품 중에서 선택하실 수 있습니다.",
+          "recognized_source": "エラボトックスは50単位でゼオミンか韓国製の中からお選びいただけます。"
+        },
+        "gpt": {
+          "translation": "보톡은 50단위로, 제오민이나 국내산 중에서 골라주시면 됩니다.",
+          "recognized_source": " エラボトックスは50単位で、ゼオミンか韓国製の中からお選びいただけます。"
+        },
+        "soniox": {
+          "translation": "에라보톡스는 50단위이고, 제오민이나 한국제 중에서 선택하실 수 있습니다.",
+          "recognized_source": "エラボトックスは50単位で、ゼオミンか韓国製の中からお選びいただけます。"
+        }
+      }
+    },
+    {
+      "sentence_id": "F-037",
+      "pair": "ja→ko",
+      "source_text": "初めてなので少し怖いです。すごく痛いですか？",
+      "answer": "처음이라 좀 무서워요. 많이 아파요?",
+      "engines": {
+        "deepl": {
+          "translation": "처음이라서 조금 무섭네요. 정말 아플까요?",
+          "recognized_source": "初めてなので、少し怖いです。すごく痛いですか?"
+        },
+        "gpt": {
+          "translation": "처음이라서요, 좀 무서워요. 정말 아프나요?",
+          "recognized_source": " 初めてなので少し怖いです。。すごく痛いですか?"
+        },
+        "soniox": {
+          "translation": "처음이라서, 조금 무서워요. 많이 아프세요?",
+          "recognized_source": "初めてなので、少し怖いです。 すごく痛いですか？"
+        }
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "pair": "ja→ko",
+      "source_text": "Elravie Re2Oは顔全体に、Elravie Re2O Fineは目の下のような薄いところに使います。",
+      "answer": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "engines": {
+        "deepl": {
+          "translation": "LR-BRE-2O는 얼굴 전체에, LR-BRE-2O 파인은 눈 아래 같은 얇은 부분에 사용합니다.",
+          "recognized_source": "LR-BRE-2Oは顔全体に、LR-BRE-2Oファインは目の下のような薄いところに使います。"
+        },
+        "gpt": {
+          "translation": "엘라 BRE 2호 크림은 얼굴 전체에, 엘라 BRE 2호 파인은 눈 밑처럼 얇은 부위에 사용합니다.",
+          "recognized_source": " エルラBREニオーは顔全体に、エルラBREニオファインは目の下のような薄いところに使います。"
+        },
+        "soniox": {
+          "translation": "엘라 BRE2O는 얼굴 전체에, 엘라 BRE2O 파인은 눈 아래처럼 얇은 부위에 사용합니다.",
+          "recognized_source": "エルラBRE2Oは顔全体に、エルラBRE2Oファインは目の下のような薄いところに使います。"
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "sentence_id": "F-012",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "soniox"
+    }
+  ]
+}

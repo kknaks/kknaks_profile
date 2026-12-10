@@ -1,0 +1,2636 @@
+{
+  "run_id": "pilot-2",
+  "split": null,
+  "summarized_at": "2026-12-10T01:56:39+00:00",
+  "from": [
+    "scores.json",
+    "usage.json"
+  ],
+  "cells": [
+    {
+      "engine": "deepl-2",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "lang": "en",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 4483.4,
+        "p90": 4731.4
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 1625.3,
+        "p90": 1834.0
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "lang": "ja",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 5128.0,
+        "p90": 5977.4
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 1307.2,
+        "p90": 1314.2
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "lang": "en",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 3612.0,
+        "p90": 3844.7
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 1498.7,
+        "p90": 1512.7
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "lang": "ja",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 3529.9,
+        "p90": 3735.7
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 1364.7,
+        "p90": 1442.9
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "lang": "th",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 3617.4,
+        "p90": 3844.3
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 1521.8,
+        "p90": 1545.0
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "lang": "yue",
+      "lines": 2,
+      "ok": 0,
+      "unsupported": 2,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 0,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "latency_final_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "cost": {
+        "runs": 0,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "lang": "zh",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 3576.6,
+        "p90": 3844.6
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 1362.1,
+        "p90": 1402.9
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "lang": "zh-Hant",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 3508.6,
+        "p90": 3778.1
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 1303.2,
+        "p90": 1312.9
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "lang": "th",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 6967.6,
+        "p90": 7777.4
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 3278.0,
+        "p90": 3621.3
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "lang": "yue",
+      "lines": 2,
+      "ok": 0,
+      "unsupported": 2,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 0,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "latency_final_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "cost": {
+        "runs": 0,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "lang": "zh-Hant",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 6301.8,
+        "p90": 6767.3
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 1463.3,
+        "p90": 1606.3
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "lang": "zh",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 6695.2,
+        "p90": 7202.6
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 1455.5,
+        "p90": 1622.4
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "lang": "en",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 5565.5,
+        "p90": 5919.0
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 2700.8,
+        "p90": 2783.4
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 1396.2,
+          "p90": 1471.1
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 1304.6,
+          "p90": 1312.3
+        },
+        "translate_roundtrip_ms": {
+          "n": 4,
+          "median": 1241.3,
+          "p90": 1312.1
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "lang": "ja",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 8327.7,
+        "p90": 8344.8
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 5692.5,
+        "p90": 5857.9
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 1280.2,
+          "p90": 1337.3
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 4412.4,
+          "p90": 4634.8
+        },
+        "translate_roundtrip_ms": {
+          "n": 4,
+          "median": 4033.2,
+          "p90": 4082.9
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "lang": "en",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 4592.9,
+        "p90": 4796.7
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 2435.4,
+        "p90": 2453.9
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 1237.5,
+          "p90": 1241.8
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 1197.9,
+          "p90": 1212.1
+        },
+        "translate_roundtrip_ms": {
+          "n": 4,
+          "median": 1203.2,
+          "p90": 1230.2
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "lang": "ja",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 4597.4,
+        "p90": 4845.2
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 2457.4,
+        "p90": 2476.6
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 1209.3,
+          "p90": 1248.6
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 1248.2,
+          "p90": 1306.6
+        },
+        "translate_roundtrip_ms": {
+          "n": 4,
+          "median": 1228.2,
+          "p90": 1308.2
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "lang": "th",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 4489.8,
+        "p90": 4786.3
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 2354.1,
+        "p90": 2373.8
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 1212.4,
+          "p90": 1255.5
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 1141.7,
+          "p90": 1165.1
+        },
+        "translate_roundtrip_ms": {
+          "n": 4,
+          "median": 1139.7,
+          "p90": 1165.1
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "lang": "yue",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 4436.4,
+        "p90": 4722.4
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 2426.0,
+        "p90": 2525.9
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 1271.5,
+          "p90": 1343.9
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 1154.5,
+          "p90": 1182.0
+        },
+        "translate_roundtrip_ms": {
+          "n": 4,
+          "median": 1116.5,
+          "p90": 1181.8
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "lang": "zh",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 4741.2,
+        "p90": 4964.7
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 2517.2,
+        "p90": 2584.8
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 1261.0,
+          "p90": 1316.0
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 1256.2,
+          "p90": 1268.8
+        },
+        "translate_roundtrip_ms": {
+          "n": 4,
+          "median": 1273.8,
+          "p90": 1319.0
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "lang": "zh-Hant",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 4699.2,
+        "p90": 5076.4
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 2622.4,
+        "p90": 2687.4
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 1250.6,
+          "p90": 1289.9
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 1371.8,
+          "p90": 1476.1
+        },
+        "translate_roundtrip_ms": {
+          "n": 4,
+          "median": 1308.8,
+          "p90": 1476.2
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "lang": "th",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 10174.5,
+        "p90": 10702.7
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 4075.1,
+        "p90": 4146.9
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 2539.7,
+          "p90": 2541.9
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 1535.5,
+          "p90": 1605.0
+        },
+        "translate_roundtrip_ms": {
+          "n": 2,
+          "median": 1535.4,
+          "p90": 1605.1
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "lang": "yue",
+      "lines": 2,
+      "ok": 0,
+      "unsupported": 2,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 0,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "latency_final_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "cost": {
+        "runs": 0,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "lang": "zh-Hant",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 5041.4,
+        "p90": 5092.0
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 2518.2,
+        "p90": 2716.4
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 1236.4,
+          "p90": 1362.3
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 1281.8,
+          "p90": 1354.1
+        },
+        "translate_roundtrip_ms": {
+          "n": 4,
+          "median": 1226.4,
+          "p90": 1354.2
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "lang": "zh",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 5276.8,
+        "p90": 5577.0
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 2438.9,
+        "p90": 2577.7
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 2,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 2,
+          "median": 1198.1,
+          "p90": 1286.5
+        },
+        "translate_ms": {
+          "n": 2,
+          "median": 1240.8,
+          "p90": 1291.2
+        },
+        "translate_roundtrip_ms": {
+          "n": 4,
+          "median": 1195.9,
+          "p90": 1291.1
+        }
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "en-ko",
+      "direction": "X→ko",
+      "src": "en",
+      "tgt": "ko",
+      "lang": "en",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 3344.5,
+        "p90": 3449.3
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 444.4,
+        "p90": 549.7
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000263,
+        "estimated_total_usd": 0.000525,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.056904,
+        "actual_per_run_usd": 0.028452,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.028452
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ja-ko",
+      "direction": "X→ko",
+      "src": "ja",
+      "tgt": "ko",
+      "lang": "ja",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 3021.2,
+        "p90": 3512.2
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 365.5,
+        "p90": 372.2
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000292,
+        "estimated_total_usd": 0.000584,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.058892,
+        "actual_per_run_usd": 0.029446,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.029446
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-en",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "en",
+      "lang": "en",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 2698.6,
+        "p90": 2722.2
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 829.8,
+        "p90": 857.2
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000255,
+        "estimated_total_usd": 0.00051,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.053294,
+        "actual_per_run_usd": 0.026647,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.026647
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-ja",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "ja",
+      "lang": "ja",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 2670.8,
+        "p90": 2721.5
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 843.1,
+        "p90": 916.2
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000255,
+        "estimated_total_usd": 0.00051,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.053836,
+        "actual_per_run_usd": 0.026918,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.026918
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-th",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "th",
+      "lang": "th",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 2685.1,
+        "p90": 2724.1
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 824.0,
+        "p90": 873.8
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000255,
+        "estimated_total_usd": 0.00051,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.056822,
+        "actual_per_run_usd": 0.028411,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.028411
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-yue",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "yue",
+      "lang": "yue",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 2677.3,
+        "p90": 2725.4
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 780.5,
+        "p90": 838.8
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000255,
+        "estimated_total_usd": 0.00051,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.050852,
+        "actual_per_run_usd": 0.025426,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.025426
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-zh",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh",
+      "lang": "zh",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 2667.9,
+        "p90": 2721.8
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 779.7,
+        "p90": 835.6
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000255,
+        "estimated_total_usd": 0.00051,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.051332,
+        "actual_per_run_usd": 0.025666,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.025666
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "ko-zh-Hant",
+      "direction": "ko→X",
+      "src": "ko",
+      "tgt": "zh-Hant",
+      "lang": "zh-Hant",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 2689.8,
+        "p90": 2751.5
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 795.5,
+        "p90": 867.4
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000255,
+        "estimated_total_usd": 0.00051,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.051242,
+        "actual_per_run_usd": 0.025621,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.025621
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "th-ko",
+      "direction": "X→ko",
+      "src": "th",
+      "tgt": "ko",
+      "lang": "th",
+      "lines": 2,
+      "ok": 0,
+      "unsupported": 0,
+      "errors": 2,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 0,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "latency_final_ms": {
+        "n": 0,
+        "median": null,
+        "p90": null
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000272,
+        "estimated_total_usd": 0.000544,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.0,
+        "actual_per_run_usd": 0.0,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.0
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "yue-ko",
+      "direction": "X→ko",
+      "src": "yue",
+      "tgt": "ko",
+      "lang": "yue",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 2886.0,
+        "p90": 3124.3
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 600.8,
+        "p90": 603.4
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.00023,
+        "estimated_total_usd": 0.000461,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.051794,
+        "actual_per_run_usd": 0.025897,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.025897
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "zh-Hant-ko",
+      "direction": "X→ko",
+      "src": "zh-Hant",
+      "tgt": "ko",
+      "lang": "zh-Hant",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 2838.8,
+        "p90": 2947.9
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 548.0,
+        "p90": 582.2
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000257,
+        "estimated_total_usd": 0.000514,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.05435,
+        "actual_per_run_usd": 0.027175,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.027175
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "pair": "zh-ko",
+      "direction": "X→ko",
+      "src": "zh",
+      "tgt": "ko",
+      "lang": "zh",
+      "lines": 2,
+      "ok": 2,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 2,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 2,
+        "median": 3073.3,
+        "p90": 3215.7
+      },
+      "latency_final_ms": {
+        "n": 2,
+        "median": 505.8,
+        "p90": 542.0
+      },
+      "cost": {
+        "runs": 2,
+        "estimated_per_run_usd": 0.000263,
+        "estimated_total_usd": 0.000525,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.05251,
+        "actual_per_run_usd": 0.026255,
+        "actual_rows": {
+          "known": 2,
+          "runs": 2,
+          "per_run_usd": 0.026255
+        }
+      },
+      "source_script_mismatch": 0
+    }
+  ],
+  "by_engine_direction": [
+    {
+      "engine": "deepl-2",
+      "direction": "X→ko",
+      "lines": 12,
+      "ok": 10,
+      "unsupported": 2,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 10,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 10,
+        "median": 6067.6,
+        "p90": 7202.6
+      },
+      "latency_final_ms": {
+        "n": 10,
+        "median": 1511.5,
+        "p90": 2934.7
+      },
+      "cost": {
+        "runs": 10,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 10,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-2",
+      "direction": "ko→X",
+      "lines": 12,
+      "ok": 10,
+      "unsupported": 2,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 10,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 10,
+        "median": 3563.1,
+        "p90": 3844.6
+      },
+      "latency_final_ms": {
+        "n": 10,
+        "median": 1422.9,
+        "p90": 1512.7
+      },
+      "cost": {
+        "runs": 10,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 10,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "deepl-3",
+      "direction": "X→ko",
+      "lines": 12,
+      "ok": 10,
+      "unsupported": 2,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 10,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 10,
+        "median": 5748.0,
+        "p90": 9646.4
+      },
+      "latency_final_ms": {
+        "n": 10,
+        "median": 2749.9,
+        "p90": 5527.2
+      },
+      "cost": {
+        "runs": 10,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 10,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 10,
+          "median": 1329.3,
+          "p90": 2537.5
+        },
+        "translate_ms": {
+          "n": 10,
+          "median": 1333.2,
+          "p90": 4189.9
+        },
+        "translate_roundtrip_ms": {
+          "n": 18,
+          "median": 1294.0,
+          "p90": 4047.3
+        }
+      }
+    },
+    {
+      "engine": "deepl-3",
+      "direction": "ko→X",
+      "lines": 12,
+      "ok": 12,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 12,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 12,
+        "median": 4620.0,
+        "p90": 4964.7
+      },
+      "latency_final_ms": {
+        "n": 12,
+        "median": 2451.8,
+        "p90": 2584.8
+      },
+      "cost": {
+        "runs": 12,
+        "estimated_per_run_usd": null,
+        "estimated_total_usd": null,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": null,
+        "actual_per_run_usd": null,
+        "actual_rows": {
+          "known": 0,
+          "runs": 12,
+          "per_run_usd": null
+        }
+      },
+      "source_script_mismatch": 0,
+      "latency_stages": {
+        "recognize_ms": {
+          "n": 12,
+          "median": 1237.5,
+          "p90": 1316.0
+        },
+        "translate_ms": {
+          "n": 12,
+          "median": 1200.9,
+          "p90": 1306.6
+        },
+        "translate_roundtrip_ms": {
+          "n": 24,
+          "median": 1196.0,
+          "p90": 1319.0
+        }
+      }
+    },
+    {
+      "engine": "soniox-3",
+      "direction": "X→ko",
+      "lines": 12,
+      "ok": 10,
+      "unsupported": 0,
+      "errors": 2,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 10,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 10,
+        "median": 3036.1,
+        "p90": 3449.3
+      },
+      "latency_final_ms": {
+        "n": 10,
+        "median": 527.9,
+        "p90": 598.3
+      },
+      "cost": {
+        "runs": 12,
+        "estimated_per_run_usd": 0.000263,
+        "estimated_total_usd": 0.003153,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.27445,
+        "actual_per_run_usd": 0.022871,
+        "actual_rows": {
+          "known": 12,
+          "runs": 12,
+          "per_run_usd": 0.02287083
+        }
+      },
+      "source_script_mismatch": 0
+    },
+    {
+      "engine": "soniox-3",
+      "direction": "ko→X",
+      "lines": 12,
+      "ok": 12,
+      "unsupported": 0,
+      "errors": 0,
+      "names": {
+        "correct": 0,
+        "total": 0,
+        "excluded_no_basis": 0,
+        "rate": null
+      },
+      "numbers": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "meaning": {
+        "맞음": 0,
+        "부분": 0,
+        "틀림": 0,
+        "judged": 0,
+        "not_judged": 12,
+        "rate": null
+      },
+      "negation": 0,
+      "omission": 0,
+      "addition": 0,
+      "latency_first_ms": {
+        "n": 12,
+        "median": 2698.2,
+        "p90": 2725.4
+      },
+      "latency_final_ms": {
+        "n": 12,
+        "median": 819.0,
+        "p90": 873.8
+      },
+      "cost": {
+        "runs": 12,
+        "estimated_per_run_usd": 0.000255,
+        "estimated_total_usd": 0.00306,
+        "transcription_per_run_usd": null,
+        "actual_total_usd": 0.317378,
+        "actual_per_run_usd": 0.026448,
+        "actual_rows": {
+          "known": 12,
+          "runs": 12,
+          "per_run_usd": 0.02644817
+        }
+      },
+      "source_script_mismatch": 0
+    }
+  ],
+  "notes": {
+    "names": "rate = 맞음 ÷ 채점 이름(기준 없음 제외 — excluded_no_basis)",
+    "latency": "p90 = 최근접 순위법",
+    "cost": "actual 은 usage.json 실제 금액(자동 또는 수동 입력)이 있을 때만"
+  }
+}

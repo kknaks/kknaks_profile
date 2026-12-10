@@ -1,0 +1,105 @@
+{
+  "batch": "en-ko",
+  "pair": "en-ko",
+  "run_id": "pilot-1",
+  "items": [
+    {
+      "sentence_id": "F-012",
+      "pair": "en→ko",
+      "source_text": "For masseter Botox, we will use 50 units. You can choose Xeomin or a Korean brand.",
+      "answer": "사각턱 보톡스는 50유닛으로 하고, 제오민이랑 국산 중에 고르실 수 있어요.",
+      "engines": {
+        "deepl": {
+          "translation": "마세터 보톡스 시술에는 50개의 단위를 사용합니다. Zeoman이나 한국 브랜드를 선택하실 수 있습니다.",
+          "recognized_source": "For Masseter Botox, we will use 50 units. You can choose Zeoman or a Korean brand."
+        },
+        "gpt": {
+          "translation": "마사터 보톡스는 50유닛을 쓸 거예요. 지오민이나 한국 브랜드 중에서 고를 수 있죠.",
+          "recognized_source": " From masseter Botox, we will use 50 units. You can choose Xeomin or a Korean brand."
+        },
+        "soniox": {
+          "translation": "측두골 Botox에는 50단위를 사용합니다. Xeomin이나 한국 브랜드 중에서 선택하실 수 있습니다.",
+          "recognized_source": "For masseter Botox, we will use 50 units. You can choose Xeomin or a Korean brand."
+        }
+      }
+    },
+    {
+      "sentence_id": "F-037",
+      "pair": "en→ko",
+      "source_text": "It's my first time, so I'm a little scared. Does it hurt a lot?",
+      "answer": "처음이라 좀 무서워요. 많이 아파요?",
+      "engines": {
+        "deepl": {
+          "translation": "처음 해보는 거라 좀 무서워요. 많이 아파요?",
+          "recognized_source": "It's my first time, so I'm a little scared. Does it hurt a lot?"
+        },
+        "gpt": {
+          "translation": "처음이라서 좀 무서워요. 많이 아플까요?",
+          "recognized_source": " It's my first time, so I'm a little scared. Does it hurt a lot?"
+        },
+        "soniox": {
+          "translation": "이번이 처음이라 조금 무서워요. 많이 아파요?",
+          "recognized_source": "It's my first time, so I'm a little scared. Does it hurt a lot?"
+        }
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "pair": "en→ko",
+      "source_text": "Elravie Re2O is used on the whole face, and Elravie Re2O Fine is used on thin areas like under the eyes.",
+      "answer": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "engines": {
+        "deepl": {
+          "translation": " LRV-RE20은 얼굴 전체에 사용되며, LRV-RE25는 눈 밑과 같은 얇은 부위에 사용됩니다.",
+          "recognized_source": " LRV-RE20 is used on the whole face, and LRV-RE25 is used on thin areas, like under the eyes."
+        },
+        "gpt": {
+          "translation": "엘 레비 RE20은전면에 쓰고, 엘 레비 RE20 파인은눈 아래 같은 얇은 부위에 씁니다.",
+          "recognized_source": " LRV RE two- O is used on the whole face, and LRV RE two- O Fine is used on thin areas, like under the eyes."
+        },
+        "soniox": {
+          "translation": "LRV RE2O는 전면에 사용하고, LRV RE2O Fine은 얇은 부위에 사용합니다. 예를 들어 눈 아래처럼요.",
+          "recognized_source": "LRV RE2O is used on the whole face, and LRV RE2O Fine is used on thin areas, like under the eyes."
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "sentence_id": "F-012",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "soniox"
+    }
+  ]
+}

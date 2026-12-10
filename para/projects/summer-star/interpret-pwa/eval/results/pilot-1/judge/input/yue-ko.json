@@ -1,0 +1,81 @@
+{
+  "batch": "yue-ko",
+  "pair": "yue-ko",
+  "run_id": "pilot-1",
+  "items": [
+    {
+      "sentence_id": "F-012",
+      "pair": "yue→ko",
+      "source_text": "瘦面針打50單位，可以喺淨優明同韓國貨入面揀。",
+      "answer": "사각턱 보톡스는 50유닛으로 하고, 제오민이랑 국산 중에 고르실 수 있어요.",
+      "engines": {
+        "gpt": {
+          "translation": "상하이를 압박하는 물량이 50 가구인데, 정요명과 한국화화 중에서 선택할 수 있습니다.",
+          "recognized_source": " 壽面偵探五十單位,可以喺正優名同韓國科入面揀。"
+        },
+        "soniox": {
+          "translation": "수명이 50단위까지 늘어나면, 정우명과 한국 상품 중에서 선택할 수 있습니다.",
+          "recognized_source": "寿命增达50单位，可以在郑优明和韩国货里面选。"
+        }
+      }
+    },
+    {
+      "sentence_id": "F-037",
+      "pair": "yue→ko",
+      "source_text": "我第一次做，有啲驚。會唔會好痛？",
+      "answer": "처음이라 좀 무서워요. 많이 아파요?",
+      "engines": {
+        "gpt": {
+          "translation": "저도 처음이라 좀 무서웠어요, 아플까 봐요.",
+          "recognized_source": " 我第一次做有啲驚，會唔會好痛"
+        },
+        "soniox": {
+          "translation": "처음 해 보는 거라 많이 아플까 봐 좀 무서워요.",
+          "recognized_source": "我第一次做，有点怕会不会很痛。"
+        }
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "pair": "yue→ko",
+      "source_text": "Elravie Re2O打全面，Elravie Re2O Fine用喺眼底呢啲薄嘅位。",
+      "answer": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "engines": {
+        "gpt": {
+          "translation": "그에 의해 완전히 망가진 엘 리베레, 엘 리베레 2.0 파인을 눈 아래처럼 얇은 부위에 써 봤어요.",
+          "recognized_source": " El raviray二澳打全面。 Elravireo fine 用喺眼底呢啲薄嘅位。"
+        },
+        "soniox": {
+          "translation": "엘라비 레이는 전면 면책을 받습니다. 엘라비 레이는 눈 밑의 얇은 부위에 Fine을 적용합니다.",
+          "recognized_source": "Elravi Ray 以殴打全免。Elravi Ray 以殴 Fine 用在眼底这些薄的位置。"
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "sentence_id": "F-012",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "soniox"
+    }
+  ]
+}

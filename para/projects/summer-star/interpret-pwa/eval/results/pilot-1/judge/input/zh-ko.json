@@ -1,0 +1,105 @@
+{
+  "batch": "zh-ko",
+  "pair": "zh-ko",
+  "run_id": "pilot-1",
+  "items": [
+    {
+      "sentence_id": "F-012",
+      "pair": "zh→ko",
+      "source_text": "咬肌肉毒素注射打50单位，您可以选择思奥美（XEOMIN）或韩国品牌。",
+      "answer": "사각턱 보톡스는 50유닛으로 하고, 제오민이랑 국산 중에 고르실 수 있어요.",
+      "engines": {
+        "deepl": {
+          "translation": " 보톡스 주사는 50단위를 투여하며, 4-Aomei, XUmin 또는 한국 브랜드 중에서 선택하실 수 있습니다.",
+          "recognized_source": "咬肌肉毒素注射打50单位,您可以选择4澳美,XUmin或韩国品牌。"
+        },
+        "gpt": {
+          "translation": "보톡 같은 근육 독소 주사를 50단위 맞는다면, 살라멧, 엑시오민, 혹은 한국 브랜드를고를 수 있어요.",
+          "recognized_source": " 咬紧肌肉毒素注射的打50单位。您可以选择丝奥美、Xiumin或韩国品牌。"
+        },
+        "soniox": {
+          "translation": "근육에 독소를 50단위까지 주사합니다. 4오메이크, XEOMIN 또는 한국 브랜드 중에서 선택하실 수 있습니다.",
+          "recognized_source": "咬肌肉毒素注射达50单位，您可以选择4奥美、XEOMIN或韩国品牌。"
+        }
+      }
+    },
+    {
+      "sentence_id": "F-037",
+      "pair": "zh→ko",
+      "source_text": "我是第一次，有点害怕。会很疼吗？",
+      "answer": "처음이라 좀 무서워요. 많이 아파요?",
+      "engines": {
+        "deepl": {
+          "translation": " 처음이라 좀 무섭네요. 많이 아플까요?",
+          "recognized_source": "我是第一次,有点害怕,会很疼吗?"
+        },
+        "gpt": {
+          "translation": "저는 처음이라 좀 무서웠고, 아프겠죠?",
+          "recognized_source": " 我是第一次有点害怕。会很疼吗？"
+        },
+        "soniox": {
+          "translation": "저는 처음이라 좀 무서워요. 많이 아플까요?",
+          "recognized_source": "我是第一次，有点害怕，会很疼吗？"
+        }
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "pair": "zh→ko",
+      "source_text": "Elravie Re2O打全脸，Elravie Re2O Fine用在眼下这种薄的地方。",
+      "answer": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "engines": {
+        "deepl": {
+          "translation": " 눈 밑처럼 얇은 부위에 사용합니다.",
+          "recognized_source": "用在眼下这种薄的地方。"
+        },
+        "gpt": {
+          "translation": "자, 리바이 전면 리뷰. 리바이 파인 리뷰는, 이런 눈 아래처럼 얇은 부위에 쓰는 거예요.",
+          "recognized_source": " LRV railroad打拳脸。 LRV railroad fine,用在眼下这种薄的地方。"
+        },
+        "soniox": {
+          "translation": "LRV RETRO가 전면 공격합니다. LRV RETRO Fine은 이런 얇은 곳에 바릅니다.",
+          "recognized_source": "LRV RETRO 打全脸。LRV RETRO Fine 用在眼下这种薄的地方。"
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "sentence_id": "F-012",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "soniox"
+    }
+  ]
+}

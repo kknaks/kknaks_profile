@@ -1,0 +1,105 @@
+{
+  "batch": "ko-en",
+  "pair": "ko-en",
+  "run_id": "pilot-1",
+  "items": [
+    {
+      "sentence_id": "F-012",
+      "pair": "ko→en",
+      "source_text": "사각턱 보톡스는 50유닛으로 하고, 제오민이랑 국산 중에 고르실 수 있어요.",
+      "answer": "For masseter Botox, we will use 50 units. You can choose Xeomin or a Korean brand.",
+      "engines": {
+        "deepl": {
+          "translation": "For a square jaw, we use 50 units, and you can choose between Jeomin or a domestic brand.",
+          "recognized_source": " 사각턱 보톡스는 50 유닛으로 하고 제오민이랑 국산 중에 고르실 수 있어요."
+        },
+        "gpt": {
+          "translation": "The square-jaw Botox is 50 units, and you can choose between Jeumoobin and locally made products.",
+          "recognized_source": " 사각톡 보톡스는 50유닛으로 하고 제오민이랑 국산 중에 고르실 수 있어요."
+        },
+        "soniox": {
+          "translation": "I gave 50 units of boxed-brow Botox, and you can choose between Jaehomin and Korean-made products.",
+          "recognized_source": "사각턱 보톡스는 50유닛으로 하고, 재호민이랑 국산 중에 고르실 수 있어요."
+        }
+      }
+    },
+    {
+      "sentence_id": "F-037",
+      "pair": "ko→en",
+      "source_text": "처음이라 좀 무서워요. 많이 아파요?",
+      "answer": "It's my first time, so I'm a little scared. Does it hurt a lot?",
+      "engines": {
+        "deepl": {
+          "translation": "It’s my first time, so I’m a bit scared. Does it hurt a lot?",
+          "recognized_source": " 처음이라 좀 무서워요. 많이 아파요?"
+        },
+        "gpt": {
+          "translation": "It's my first time, so I'm kind of scared. Does it hurt a lot?",
+          "recognized_source": " 처음이라 좀 무서워요. 많이 아파요?"
+        },
+        "soniox": {
+          "translation": "It's my first time, so I'm a little scared. Does it hurt a lot?",
+          "recognized_source": "처음이라 좀 무서워요. 많이 아파요?"
+        }
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "pair": "ko→en",
+      "source_text": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "answer": "Elravie Re2O is used on the whole face, and Elravie Re2O Fine is used on thin areas like under the eyes.",
+      "engines": {
+        "deepl": {
+          "translation": "Elavie Lituor applies across the entire face, while Elavie Lituor Fai is used for areas like under the eyes.",
+          "recognized_source": "엘라비에 리투어는 얼굴 전체에 엘라비에 리투어 파이는 눈 밑처럼 얇은데 써요."
+        },
+        "gpt": {
+          "translation": "In this review, for the Elivier Retino5, for areas where the skin is thin, like under the eyes,",
+          "recognized_source": " 엘라뷰 리투어는 얼굴 전체에 엘라비에 리투어 파인은 눈 밑처럼 얇은 데 써요."
+        },
+        "soniox": {
+          "translation": "Ellavié Rituo is used on the whole face, and Ellavié Rituo Fine is used on the thin areas under the eyes.",
+          "recognized_source": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요."
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "sentence_id": "F-012",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "soniox"
+    }
+  ]
+}

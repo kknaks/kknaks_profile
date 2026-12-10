@@ -1,0 +1,105 @@
+{
+  "batch": "th-ko",
+  "pair": "th-ko",
+  "run_id": "pilot-1",
+  "items": [
+    {
+      "sentence_id": "F-012",
+      "pair": "th→ko",
+      "source_text": "โบท็อกซ์กรามฉีด 50 ยูนิต เลือกได้ระหว่างซีโอมินกับยี่ห้อเกาหลีครับ",
+      "answer": "사각턱 보톡스는 50유닛으로 하고, 제오민이랑 국산 중에 고르실 수 있어요.",
+      "engines": {
+        "deepl": {
+          "translation": " 턱선 보톡스 주사 10회 – 제오민(Xeomin)과 한국 브랜드 중 선택하실 수 있습니다.",
+          "recognized_source": "โบท็อกซ์กรามฉีด10ยูนิตเลือกได้ระหว่างXeominกับยี่ห้อเกาหลีครับ."
+        },
+        "gpt": {
+          "translation": "이게 보장이 되는 보톡스 50유닛이에요. 씨오민이랑 한국 브랜드 중에서 선택하실 수 있어요.",
+          "recognized_source": " botox แกรมฉีด 50 ยูนิต เลือกได้ระหว่างฟิโอมินกับยี่ห้อเกาหลีครับ"
+        },
+        "soniox": {
+          "translation": "Botox Gram Sheet 50유닛, Xiomin이나 한국 브랜드 중에서 선택하실 수 있습니다.",
+          "recognized_source": "Botox Gram Sheet 50 ยูนิต เลือกได้ระหว่าง Xiomin กับยี่ห้อเกาหลีครับ"
+        }
+      }
+    },
+    {
+      "sentence_id": "F-037",
+      "pair": "th→ko",
+      "source_text": "มาครั้งแรกเลยกลัวนิดหน่อยค่ะ เจ็บมากไหมคะ",
+      "answer": "처음이라 좀 무서워요. 많이 아파요?",
+      "engines": {
+        "deepl": {
+          "translation": " 처음 해보는 거라 좀 긴장되네요. 많이 아플까요?",
+          "recognized_source": "มาครั้งแรกเลยกลัวนิดหน่อยค่ะเจ็บมากไหมคะ."
+        },
+        "gpt": {
+          "translation": "",
+          "recognized_source": " มาครั้งแรกเลยกลัวนิดหน่อยค่ะ. เจ็บมากไหมคะ?"
+        },
+        "soniox": {
+          "translation": "처음 오는 거라 조금 무서워요. 많이 아프세요?",
+          "recognized_source": "มาครั้งแรกเลย กลัวนิดหน่อยค่ะ เจ็บมากไหมคะ"
+        }
+      }
+    },
+    {
+      "sentence_id": "P-068",
+      "pair": "th→ko",
+      "source_text": "Elravie Re2O ใช้ทั้งหน้า ส่วน Elravie Re2O Fine ใช้กับจุดที่บางอย่างใต้ตาครับ",
+      "answer": "엘라비에 리투오는 얼굴 전체에, 엘라비에 리투오 파인은 눈밑처럼 얇은 데 써요.",
+      "engines": {
+        "deepl": {
+          "translation": " 저는 눈 밑의 특정 부위에 AV Ray 2O 크림과 AV Ray 2O 세럼을 모두 바릅니다.",
+          "recognized_source": "วีเรย์สองโอใช้ทั้งหน้าส่วนเอวีเรย์สองโอฟายใช้กับจุดที่บางอย่างใต้ตาครับ."
+        },
+        "gpt": {
+          "translation": "렌즈 재검은 온 얼굴에 하고, 엘루베이 레이 2.0 파인은, 좀 얇은 부위에 써요, 눈 밑요.",
+          "recognized_source": " El Revue เร 2O ใช้ทั้งหน้า ส่วน El Revue R2O Fine ใช้กับจุดที่บางอย่างใต้ตาครับ"
+        },
+        "soniox": {
+          "translation": "LRV Ray 2O는 전면에 사용하고, LRV Ray 2O Fine은 눈 밑의 얇은 부위에 사용합니다.",
+          "recognized_source": "LRV Ray 2O ใช้ทั้งหน้า ส่วน LRV Ray 2O Fine ใช้กับจุดที่บางอย่างใต้ตาครับ"
+        }
+      }
+    }
+  ],
+  "targets": [
+    {
+      "sentence_id": "F-012",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-012",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "F-037",
+      "engine": "soniox"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "deepl"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "gpt"
+    },
+    {
+      "sentence_id": "P-068",
+      "engine": "soniox"
+    }
+  ]
+}

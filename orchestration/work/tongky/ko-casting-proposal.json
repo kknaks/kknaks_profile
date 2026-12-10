@@ -1,0 +1,461 @@
+{
+  "version": "ko-casting-proposal-1",
+  "lang": "ko",
+  "phase": "prepare_only_no_paid_calls",
+  "created_at": "2026-12-09T05:12:46.624198+00:00",
+  "input_sha256": {
+    "ko-sentences.json": "90affce87c463e4a21025f3dcdc02e96b87e5c438455cadab53e2fbf6aa121dc",
+    "ko-directions.json": "e076a28ccb7473b69a2d6b0b9ab1486ae0021be05a9aa0f767c2f5771b3eb1b5",
+    "ko-translations.json": "3224a70ecf790ab79b82c09624e532633e126d3461dc6e09a692ee8918bcb0af"
+  },
+  "entries": [
+    {
+      "key": "customer|남 20대",
+      "voice_id": "A4GromdbA395g7EjIUwX",
+      "name": "Jiseok - Calm Korean Narrator (차분한 내레이션)",
+      "source_labels": {
+        "language": "ko",
+        "accent": "ko-standard",
+        "gender": "male",
+        "age": "young"
+      },
+      "source_description": "Calm, clear, and steady mid-low Korean male narrator. Ideal for YouTube explainers, Shorts/Reels, documentaries, book summaries, finance/tech content, and e-learning.\r\n\r\n\r\n유튜브 정보 전달, 쇼츠·릴스, 책 요약, 다큐멘터리, 경제·IT 해설에 최적화된 20대 남성의 차분하고 또렷한 중저음 내레이션입니다. 과장되지 않은 안정적인 톤과 깔끔한 발음으로 긴 대본에서도 듣기 편합니다.",
+      "available": false,
+      "public_owner_id_if_needed": "c9eb74ea9458daf47dba416398f27eaad8ed9706e05bec9aaa465d38d7c707c9",
+      "voice_credit_rate": 1,
+      "library_labels": {
+        "language": "ko",
+        "accent": "standard",
+        "gender": "male",
+        "age": "young"
+      },
+      "age_match": "provider description explicitly states requested decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "customer|남 30대",
+      "voice_id": "4JJwo477JUAx3HV0T7n7",
+      "name": "Yohan Koo - Confident authority, crafted for impact",
+      "source_labels": {
+        "use_case": "conversational",
+        "gender": "male",
+        "language": "ko",
+        "accent": "seoul",
+        "age": "middle_aged",
+        "descriptive": "confident"
+      },
+      "source_description": "YohanKoo - The voice of a confident, authoritative man in his 30s. ",
+      "available": true,
+      "voice_credit_rate": 1,
+      "fine_tuning_v4": "fine_tuned",
+      "age_match": "provider description explicitly states requested decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "customer|남 40대",
+      "voice_id": "hp3u3xWyyDK3Zr5h8Ltt",
+      "name": "Sammy - Bright & Friendly Korean Male",
+      "source_labels": {
+        "language": "ko",
+        "accent": "ko-seoul",
+        "gender": "male",
+        "age": "middle-aged"
+      },
+      "source_description": "Bright, friendly Korean male voice in his 40s with natural Seoul speech. Warm and upbeat, great for YouTube explainers, vlogs, ads, podcasts and casual narration.",
+      "available": false,
+      "public_owner_id_if_needed": "6364fec3f69329a68db1fb249a2da94b22dba107898a0a5b4cdf1519866c4306",
+      "voice_credit_rate": 1,
+      "library_labels": {
+        "language": "ko",
+        "accent": "seoul",
+        "gender": "male",
+        "age": "middle_aged"
+      },
+      "age_match": "provider description explicitly states requested decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "customer|남 50대",
+      "voice_id": "WEybw5aP7FYx4jmMmBm6",
+      "name": "이은상의중년목소리",
+      "source_labels": {
+        "language": "ko",
+        "accent": "ko-standard",
+        "gender": "male",
+        "age": "middle_aged"
+      },
+      "source_description": "낭랑하고 힘있는 50대 중년목소리",
+      "available": false,
+      "public_owner_id_if_needed": "d8f504313dfcfbcde15c30ff7ae71c382c7217c0239abfd169cd77c6705780ed",
+      "voice_credit_rate": 1,
+      "library_labels": {
+        "language": "ko",
+        "accent": "standard",
+        "gender": "male",
+        "age": "middle_aged"
+      },
+      "age_match": "provider description explicitly states requested decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "customer|여 20대",
+      "voice_id": "AW5wrnG1jVizOYY7R1Oo",
+      "name": "JiYoung",
+      "source_labels": {
+        "use_case": "narrative_story",
+        "language": "ko",
+        "descriptive": "calm",
+        "gender": "female",
+        "accent": "seoul",
+        "age": "young"
+      },
+      "source_description": "JiYoung - A warm and clear Korean female voice with a friendly and natural tone. Suitable for narration, tutorials, and conversational content.",
+      "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+      "age_match": "approximate: young/middle-aged metadata does not specify decade",
+      "voice_credit_rate": 1.0,
+      "available": true,
+      "preserve_existing": true,
+      "fine_tuning_v4": "fine_tuned"
+    },
+    {
+      "key": "customer|여 30대",
+      "voice_id": "Tmo9d2579FXr2wO9aMqa",
+      "name": "Hyerim - Bright Korean Narrator",
+      "source_labels": {
+        "language": "ko",
+        "accent": "ko-seoul",
+        "gender": "female",
+        "age": "middle-aged"
+      },
+      "source_description": "30대 한국 여성, 밝고 또렷한 서울 표준어. 친근하고 차분한 말투로 여행·맛집 브이로그, 유튜브 나레이션, 숏폼에 잘 어울립니다.",
+      "available": false,
+      "public_owner_id_if_needed": "ed22ffd6ab38db827b1cd061a445f603479db99dc1fe1193a8dd7234d408fdba",
+      "voice_credit_rate": 1,
+      "library_labels": {
+        "language": "ko",
+        "accent": "seoul",
+        "gender": "female",
+        "age": "young"
+      },
+      "age_match": "provider description explicitly states requested decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "customer|여 40대",
+      "voice_id": "dtMRFtN5a08FfwTiGG0n",
+      "name": "Darae - Calm Korean",
+      "source_labels": {
+        "language": "ko",
+        "accent": "ko-standard",
+        "gender": "female",
+        "age": "middle-aged"
+      },
+      "source_description": "Calm, warm, and clear middle-aged Korean female voice. Ideal for audiobooks, storytelling, and informative narration.",
+      "available": false,
+      "public_owner_id_if_needed": "55968040a300d1bfea6e735ff0c592f2e52688a424d487cb084e92dfd9271327",
+      "voice_credit_rate": 1,
+      "library_labels": {
+        "language": "ko",
+        "accent": "standard",
+        "gender": "female",
+        "age": "middle_aged"
+      },
+      "age_match": "approximate: young/middle-aged metadata does not specify decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "customer|여 50대",
+      "voice_id": "aIyfYczcAioGTbdEA7R1",
+      "name": "순자",
+      "source_labels": {
+        "language": "ko",
+        "accent": "ko-gyeongsang",
+        "gender": "female",
+        "age": "middle_aged"
+      },
+      "source_description": "50대 20년차 가정주부 밝고차분한 경상도 사투리",
+      "available": false,
+      "public_owner_id_if_needed": "0890ab8756245169e167c3b0ed4a78a5a34e42f9a4a41d907ebef01a682dedbe",
+      "voice_credit_rate": 1,
+      "library_labels": {
+        "language": "ko",
+        "accent": "gyeongsang",
+        "gender": "female",
+        "age": "middle_aged"
+      },
+      "age_match": "provider description explicitly states requested decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택. 제공자가 50대 여성·경상도 억양을 명시한다. 원문 단어는 바꾸지 않지만 서울말과 다른 억양이 들어갈 수 있어 검수에 남긴다."
+    },
+    {
+      "key": "staff|남 20대",
+      "voice_id": "Ir7oQcBXWiq4oFGROCfj",
+      "name": "taemin",
+      "source_labels": {
+        "use_case": "characters_animation",
+        "gender": "male",
+        "language": "ko",
+        "accent": "seoul",
+        "age": "young",
+        "descriptive": "casual"
+      },
+      "source_description": "Taemin - A warm and natural Korean male voice in his 20s. Friendly and clear tone. Suitable for narration, casual conversation, and emotional delivery.",
+      "available": true,
+      "voice_credit_rate": 1,
+      "fine_tuning_v4": "fine_tuned",
+      "age_match": "provider description explicitly states requested decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "staff|남 30대",
+      "voice_id": "fHzGR8qcnsDR2uaj9r16",
+      "name": "Jin Ho — Korean male voice, 30s",
+      "source_labels": {
+        "use_case": "social_media",
+        "language": "ko",
+        "descriptive": "calm",
+        "gender": "male",
+        "accent": "standard",
+        "age": "young"
+      },
+      "source_description": "Natural and engaging Korean male voice in his 30s. Calm, trustworthy tone optimized for YouTube narration, educational videos, and storytelling.",
+      "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+      "age_match": "provider description explicitly states requested decade",
+      "voice_credit_rate": 1.0,
+      "available": true,
+      "preserve_existing": true,
+      "fine_tuning_v4": "fine_tuned"
+    },
+    {
+      "key": "staff|남 40대",
+      "voice_id": "8Pp9ClZqX0feKMedyiVv",
+      "name": "Tae-yang - Deep and Composed",
+      "source_labels": {
+        "age": "middle_aged",
+        "use_case": "narrative_story",
+        "accent": "ko-standard",
+        "gender": "male",
+        "descriptive": "pleasant",
+        "language": "ko"
+      },
+      "source_description": "A deep, composed middle-aged Korean male voice with a calm, resonant delivery, made for storytelling, documentaries and audiobooks.",
+      "selection_reason": "시범 배역의 성별·원어민 언어/억양과 young/middle-aged 설명을 기준으로 선택. 정확한 10년 단위 나이는 명시된 경우에만 확인 가능하며, 그렇지 않은 배정은 근사치.",
+      "age_match": "approximate: young/middle-aged metadata does not specify decade",
+      "voice_credit_rate": 1.0,
+      "available": true,
+      "preserve_existing": true,
+      "fine_tuning_v4": "fine_tuned"
+    },
+    {
+      "key": "staff|남 50대",
+      "voice_id": "kiVK4omWhBQ9AzwcaRq7",
+      "name": "Hyeonwoo",
+      "source_labels": {
+        "language": "ko",
+        "accent": "ko-seoul",
+        "gender": "male",
+        "age": "middle-aged"
+      },
+      "source_description": "50대 중반, 점잖은 목소리",
+      "available": false,
+      "public_owner_id_if_needed": "c2947dc88eb9f8b6e284567d32d972241188da48f07c4645d5b2e5a65f7ba49b",
+      "voice_credit_rate": 1,
+      "library_labels": {
+        "language": "ko",
+        "accent": "seoul",
+        "gender": "male",
+        "age": "middle_aged"
+      },
+      "age_match": "provider description explicitly states requested decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "staff|여 20대",
+      "voice_id": "uyVNoMrnUku1dZyVEXwD",
+      "name": "Anna Kim",
+      "source_labels": {
+        "use_case": "narrative_story",
+        "gender": "female",
+        "language": "ko",
+        "accent": "seoul",
+        "age": "young",
+        "descriptive": "formal"
+      },
+      "source_description": "Anna Kim - Young Korean female voice. Great for Narrations.",
+      "available": true,
+      "voice_credit_rate": 1,
+      "fine_tuning_v4": "fine_tuned",
+      "age_match": "approximate: young/middle-aged metadata does not specify decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "staff|여 30대",
+      "voice_id": "UqW1DivwFt1NwUMSGnTn",
+      "name": "suzie - Calm Korean 차분하고 또렷한 나래이션",
+      "source_labels": {
+        "language": "ko",
+        "accent": "ko-seoul",
+        "gender": "female",
+        "age": "middle-aged"
+      },
+      "source_description": "차분한 30대여성 서울 표준어 사용. 오디오북, 다큐멘터리, 인생 사연, 교양 컨텐츠및 고객상담에 적합",
+      "available": false,
+      "public_owner_id_if_needed": "d07aef4befad00d15afca52819a1cffbac425b72eb7913063f18636d346625fe",
+      "voice_credit_rate": 1,
+      "library_labels": {
+        "language": "ko",
+        "accent": "seoul",
+        "gender": "female",
+        "age": "middle_aged"
+      },
+      "age_match": "provider description explicitly states requested decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "staff|여 40대",
+      "voice_id": "WgprsrXyIhhsM0RgsoEI",
+      "name": "선자",
+      "source_labels": {
+        "language": "ko",
+        "accent": "ko-seoul",
+        "gender": "female",
+        "age": "middle_aged"
+      },
+      "source_description": "한국 40대 여자 나레이션톤 리뷰,설명",
+      "available": false,
+      "public_owner_id_if_needed": "09d81b90bba2d85987d1df73bb6a7bc2c51574d3d979063493e75771288670cf",
+      "voice_credit_rate": 1,
+      "library_labels": {
+        "language": "ko",
+        "accent": "seoul",
+        "gender": "female",
+        "age": "middle_aged"
+      },
+      "age_match": "provider description explicitly states requested decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택."
+    },
+    {
+      "key": "staff|여 50대",
+      "voice_id": "yRmdk4uAroYKBbnnUxB8",
+      "name": "Hye-jin - Warm and Lyrical",
+      "source_labels": {
+        "language": "ko",
+        "accent": "ko-standard",
+        "gender": "female",
+        "age": "middle_aged",
+        "descriptive": "pleasant",
+        "use_case": "narrative_story"
+      },
+      "source_description": "A warm, lyrical middle-aged Korean female voice with a smooth, melodic flow, ideal for storytelling, audiobooks and documentaries.",
+      "available": false,
+      "public_owner_id_if_needed": "64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e",
+      "voice_credit_rate": 1,
+      "library_labels": {
+        "language": "ko",
+        "accent": "standard",
+        "gender": "female",
+        "age": "middle_aged"
+      },
+      "age_match": "approximate: young/middle-aged metadata does not specify decade",
+      "selection_reason": "실제 제공자 언어·성별·억양·나이 설명을 근거로 배정. 같은 언어의 직원/고객 목소리를 분리하고 상담 또는 자연스러운 대화에 맞는 보이스를 선택. 정확한 50대 확인은 불가하고 middle-aged의 근사 배정이다."
+    }
+  ],
+  "warnings": [
+    "Exact decades not supplied for five assignments; see age_match.",
+    "Customer female 50s candidate has authentic Gyeongsang accent; see selection_reason.",
+    "Available=false denotes a catalog voice not yet added to this account; public_owner_id_if_needed permits later free library linking."
+  ],
+  "text_review": {
+    "sentences": 174,
+    "reading_forward_mismatch": 0,
+    "reading_reverse_mismatch": 0,
+    "unhandled_ascii_numeric_symbols": 0,
+    "source_notes": [
+      {
+        "sentence_id": "P-051",
+        "note": "읽는 법 확인 필요: 클라리티 2의 숫자를 “투”로 읽는 안입니다. 현장 호칭을 확인해야 합니다."
+      },
+      {
+        "sentence_id": "P-056",
+        "note": "읽는 법 확인 필요: CO2는 “씨오투”로 지정했습니다. 현장에서 “씨오이” 등으로 부르는지 확인해야 합니다."
+      },
+      {
+        "sentence_id": "P-080",
+        "note": "읽는 법 확인 필요: 올리디아120·올리디아365의 숫자는 각각 “백이십”·“삼백육십오”로 지정했습니다. 제품의 현장 호칭을 확인해야 합니다."
+      },
+      {
+        "sentence_id": "P-085",
+        "note": "읽는 법 확인 필요: 리젠ACR은 “리젠 에이씨알”로 지정했습니다. 약어를 그대로 읽는지 현장 호칭을 확인해야 합니다."
+      },
+      {
+        "sentence_id": "P-087",
+        "note": "읽는 법 확인 필요: ASCE플러스는 “에이에스씨이 플러스”로 지정했습니다. 약어를 그대로 읽는지 현장 호칭을 확인해야 합니다."
+      },
+      {
+        "sentence_id": "P-116",
+        "note": "원문의 “배레나룻제모”는 표기 확인이 필요합니다. 시술명 이름표에도 같은 표기가 있어 원문을 유지했습니다."
+      }
+    ]
+  },
+  "pilot_file_checks": [
+    {
+      "sentence_id": "F-012",
+      "duration_sec": 4.56,
+      "sha256": "e563a27f9aac944a84259dd67dbb6ed97083e290f48fe624b179c2df77af41d4",
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "credits": 26
+    },
+    {
+      "sentence_id": "F-037",
+      "duration_sec": 4.48,
+      "sha256": "99de82cb3cfb18309fa6871e16959a1d04b913b48a6cc8c0a7ff3a3d8c9b5e7b",
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "credits": 16
+    },
+    {
+      "sentence_id": "P-068",
+      "duration_sec": 6.4,
+      "sha256": "6ef0d17e49c8f387c2077c393b2a09782af57106aefc88dc6effd221445c7102",
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 1
+        }
+      ],
+      "credits": 22
+    }
+  ],
+  "estimates": {
+    "spoken_text_characters": 5818,
+    "tts_characters_including_direction_tags": 8749,
+    "pilot_tts_characters": 158,
+    "pilot_credits_reported_by_history": 64,
+    "empirical_full_credits_at_pilot_ratio": 3543.9,
+    "empirical_remaining_credits_at_pilot_ratio": 3479.9,
+    "estimate_limit": "Empirical only, not provider quote; per-voice rate proposed as 1.0, delayed account usage and billing rules must be checked by coordinator."
+  },
+  "validation": {
+    "staff_customer_voice_overlap": 0,
+    "missing_cast_keys": 0,
+    "metadata_gender_or_language_mismatch": 0,
+    "unique_voice_ids": 16,
+    "preserved_pilot_cast_keys": 3,
+    "already_available_entries": 6,
+    "library_link_required_entries": 10,
+    "approximate_age_entries": 5,
+    "direct_listening_performed": false,
+    "paid_asr_performed": false
+  }
+}

@@ -1,0 +1,1017 @@
+{
+  "pairs": {
+    "ko-zh": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:50:11+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 209,
+              "api_key_translate_chars": 0,
+              "account_translate_chars": 0,
+              "account_minutes": 209
+            },
+            "after": {
+              "at": "2026-12-10T01:50:28+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 209,
+              "api_key_translate_chars": 34,
+              "account_translate_chars": 34,
+              "account_minutes": 209
+            }
+          },
+          {
+            "before": {
+              "at": "2026-12-10T01:51:39+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 209,
+              "api_key_translate_chars": 34,
+              "account_translate_chars": 34,
+              "account_minutes": 209
+            },
+            "after": {
+              "at": "2026-12-10T01:51:56+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 210,
+              "api_key_translate_chars": 106,
+              "account_translate_chars": 106,
+              "account_minutes": 210
+            }
+          }
+        ],
+        "minutes_delta": 1,
+        "translate_chars_delta": 106,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 72,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.00051,
+        "requests": {
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 6308,
+            "input_audio_tokens": 84,
+            "input_audio_duration_ms": 10048,
+            "output_text_tokens": 77,
+            "cost_usd": 0.025708,
+            "input_text_cost_usd": 0.025232,
+            "input_audio_cost_usd": 0.000168,
+            "output_text_cost_usd": 0.000308
+          },
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 6308,
+            "input_audio_tokens": 74,
+            "input_audio_duration_ms": 8858,
+            "output_text_tokens": 61,
+            "cost_usd": 0.025624,
+            "input_text_cost_usd": 0.025232,
+            "input_audio_cost_usd": 0.000148,
+            "output_text_cost_usd": 0.000244
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.051332,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.025666
+      }
+    },
+    "ko-zh-Hant": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:52:02+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 210,
+              "api_key_translate_chars": 106,
+              "account_translate_chars": 106,
+              "account_minutes": 210
+            },
+            "after": {
+              "at": "2026-12-10T01:52:19+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 210,
+              "api_key_translate_chars": 178,
+              "account_translate_chars": 178,
+              "account_minutes": 210
+            }
+          }
+        ],
+        "minutes_delta": 0,
+        "translate_chars_delta": 72,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 72,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.00051,
+        "requests": {
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 6298,
+            "input_audio_tokens": 71,
+            "input_audio_duration_ms": 8480,
+            "output_text_tokens": 60,
+            "cost_usd": 0.025574,
+            "input_text_cost_usd": 0.025192,
+            "input_audio_cost_usd": 0.000142,
+            "output_text_cost_usd": 0.00024
+          },
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 6298,
+            "input_audio_tokens": 80,
+            "input_audio_duration_ms": 9659,
+            "output_text_tokens": 79,
+            "cost_usd": 0.025668,
+            "input_text_cost_usd": 0.025192,
+            "input_audio_cost_usd": 0.00016,
+            "output_text_cost_usd": 0.000316
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.051242,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.025621
+      }
+    },
+    "ko-yue": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:52:21+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 210,
+              "api_key_translate_chars": 178,
+              "account_translate_chars": 178,
+              "account_minutes": 210
+            },
+            "after": {
+              "at": "2026-12-10T01:52:37+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 210,
+              "api_key_translate_chars": 252,
+              "account_translate_chars": 252,
+              "account_minutes": 210
+            }
+          }
+        ],
+        "minutes_delta": 0,
+        "translate_chars_delta": 74,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 0,
+        "estimated_total_usd": 0,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 74,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.00051,
+        "requests": {
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 6249,
+            "input_audio_tokens": 71,
+            "input_audio_duration_ms": 8567,
+            "output_text_tokens": 61,
+            "cost_usd": 0.025382,
+            "input_text_cost_usd": 0.024996,
+            "input_audio_cost_usd": 0.000142,
+            "output_text_cost_usd": 0.000244
+          },
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 6249,
+            "input_audio_tokens": 81,
+            "input_audio_duration_ms": 9741,
+            "output_text_tokens": 78,
+            "cost_usd": 0.02547,
+            "input_text_cost_usd": 0.024996,
+            "input_audio_cost_usd": 0.000162,
+            "output_text_cost_usd": 0.000312
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.050852,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.025426
+      }
+    },
+    "ko-ja": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:52:42+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 210,
+              "api_key_translate_chars": 252,
+              "account_translate_chars": 252,
+              "account_minutes": 210
+            },
+            "after": {
+              "at": "2026-12-10T01:52:59+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 211,
+              "api_key_translate_chars": 327,
+              "account_translate_chars": 327,
+              "account_minutes": 211
+            }
+          }
+        ],
+        "minutes_delta": 1,
+        "translate_chars_delta": 75,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 75,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.00051,
+        "requests": {
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 6617,
+            "input_audio_tokens": 71,
+            "input_audio_duration_ms": 8561,
+            "output_text_tokens": 64,
+            "cost_usd": 0.026866,
+            "input_text_cost_usd": 0.026468,
+            "input_audio_cost_usd": 0.000142,
+            "output_text_cost_usd": 0.000256
+          },
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 6617,
+            "input_audio_tokens": 81,
+            "input_audio_duration_ms": 9739,
+            "output_text_tokens": 85,
+            "cost_usd": 0.02697,
+            "input_text_cost_usd": 0.026468,
+            "input_audio_cost_usd": 0.000162,
+            "output_text_cost_usd": 0.00034
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.053836,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.026918
+      }
+    },
+    "ko-en": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:53:04+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 211,
+              "api_key_translate_chars": 327,
+              "account_translate_chars": 327,
+              "account_minutes": 211
+            },
+            "after": {
+              "at": "2026-12-10T01:53:21+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 211,
+              "api_key_translate_chars": 401,
+              "account_translate_chars": 401,
+              "account_minutes": 211
+            }
+          }
+        ],
+        "minutes_delta": 0,
+        "translate_chars_delta": 74,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 74,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.00051,
+        "requests": {
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 6551,
+            "input_audio_tokens": 70,
+            "input_audio_duration_ms": 8432,
+            "output_text_tokens": 65,
+            "cost_usd": 0.026604,
+            "input_text_cost_usd": 0.026204,
+            "input_audio_cost_usd": 0.00014,
+            "output_text_cost_usd": 0.00026
+          },
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 6551,
+            "input_audio_tokens": 81,
+            "input_audio_duration_ms": 9764,
+            "output_text_tokens": 81,
+            "cost_usd": 0.02669,
+            "input_text_cost_usd": 0.026204,
+            "input_audio_cost_usd": 0.000162,
+            "output_text_cost_usd": 0.000324
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.053294,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.026647
+      }
+    },
+    "ko-th": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:53:25+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 211,
+              "api_key_translate_chars": 401,
+              "account_translate_chars": 401,
+              "account_minutes": 211
+            },
+            "after": {
+              "at": "2026-12-10T01:53:41+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 212,
+              "api_key_translate_chars": 401,
+              "account_translate_chars": 401,
+              "account_minutes": 212
+            }
+          },
+          {
+            "before": {
+              "at": "2026-12-10T01:56:14+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 214,
+              "api_key_translate_chars": 958,
+              "account_translate_chars": 958,
+              "account_minutes": 214
+            },
+            "after": {
+              "at": "2026-12-10T01:56:31+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 215,
+              "api_key_translate_chars": 1033,
+              "account_translate_chars": 1033,
+              "account_minutes": 215
+            }
+          }
+        ],
+        "minutes_delta": 2,
+        "translate_chars_delta": 75,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 75,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.00051,
+        "requests": {
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 6986,
+            "input_audio_tokens": 71,
+            "input_audio_duration_ms": 8573,
+            "output_text_tokens": 73,
+            "cost_usd": 0.028378,
+            "input_text_cost_usd": 0.027944,
+            "input_audio_cost_usd": 0.000142,
+            "output_text_cost_usd": 0.000292
+          },
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 6986,
+            "input_audio_tokens": 82,
+            "input_audio_duration_ms": 9850,
+            "output_text_tokens": 84,
+            "cost_usd": 0.028444,
+            "input_text_cost_usd": 0.027944,
+            "input_audio_cost_usd": 0.000164,
+            "output_text_cost_usd": 0.000336
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.056822,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.028411
+      }
+    },
+    "zh-ko": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:53:47+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 212,
+              "api_key_translate_chars": 401,
+              "account_translate_chars": 401,
+              "account_minutes": 212
+            },
+            "after": {
+              "at": "2026-12-10T01:54:03+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 212,
+              "api_key_translate_chars": 455,
+              "account_translate_chars": 455,
+              "account_minutes": 212
+            }
+          }
+        ],
+        "minutes_delta": 0,
+        "translate_chars_delta": 54,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 54,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.000525,
+        "requests": {
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 6440,
+            "input_audio_tokens": 70,
+            "input_audio_duration_ms": 8395,
+            "output_text_tokens": 67,
+            "cost_usd": 0.026168,
+            "input_text_cost_usd": 0.02576,
+            "input_audio_cost_usd": 0.00014,
+            "output_text_cost_usd": 0.000268
+          },
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 6440,
+            "input_audio_tokens": 85,
+            "input_audio_duration_ms": 10204,
+            "output_text_tokens": 103,
+            "cost_usd": 0.026342,
+            "input_text_cost_usd": 0.02576,
+            "input_audio_cost_usd": 0.00017,
+            "output_text_cost_usd": 0.000412
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.05251,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.026255
+      }
+    },
+    "zh-Hant-ko": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:54:08+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 212,
+              "api_key_translate_chars": 455,
+              "account_translate_chars": 455,
+              "account_minutes": 212
+            },
+            "after": {
+              "at": "2026-12-10T01:54:25+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 213,
+              "api_key_translate_chars": 507,
+              "account_translate_chars": 507,
+              "account_minutes": 213
+            }
+          }
+        ],
+        "minutes_delta": 1,
+        "translate_chars_delta": 52,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 52,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.000514,
+        "requests": {
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 6668,
+            "input_audio_tokens": 72,
+            "input_audio_duration_ms": 8651,
+            "output_text_tokens": 70,
+            "cost_usd": 0.027096,
+            "input_text_cost_usd": 0.026672,
+            "input_audio_cost_usd": 0.000144,
+            "output_text_cost_usd": 0.00028
+          },
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 6668,
+            "input_audio_tokens": 79,
+            "input_audio_duration_ms": 9447,
+            "output_text_tokens": 106,
+            "cost_usd": 0.027254,
+            "input_text_cost_usd": 0.026672,
+            "input_audio_cost_usd": 0.000158,
+            "output_text_cost_usd": 0.000424
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.05435,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.027175
+      }
+    },
+    "yue-ko": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:54:26+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 213,
+              "api_key_translate_chars": 507,
+              "account_translate_chars": 507,
+              "account_minutes": 213
+            },
+            "after": {
+              "at": "2026-12-10T01:54:36+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 213,
+              "api_key_translate_chars": 507,
+              "account_translate_chars": 507,
+              "account_minutes": 213
+            }
+          }
+        ],
+        "minutes_delta": 0,
+        "translate_chars_delta": 0,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 0,
+        "estimated_total_usd": 0,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 0,
+        "estimated_total_usd": 0,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 0,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.000461,
+        "requests": {
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 6373,
+            "input_audio_tokens": 58,
+            "input_audio_duration_ms": 6975,
+            "output_text_tokens": 70,
+            "cost_usd": 0.025888,
+            "input_text_cost_usd": 0.025492,
+            "input_audio_cost_usd": 0.000116,
+            "output_text_cost_usd": 0.00028
+          },
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 6373,
+            "input_audio_tokens": 61,
+            "input_audio_duration_ms": 7365,
+            "output_text_tokens": 73,
+            "cost_usd": 0.025906,
+            "input_text_cost_usd": 0.025492,
+            "input_audio_cost_usd": 0.000122,
+            "output_text_cost_usd": 0.000292
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.051794,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.025897
+      }
+    },
+    "ja-ko": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:54:41+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 213,
+              "api_key_translate_chars": 507,
+              "account_translate_chars": 507,
+              "account_minutes": 213
+            },
+            "after": {
+              "at": "2026-12-10T01:54:59+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 213,
+              "api_key_translate_chars": 583,
+              "account_translate_chars": 583,
+              "account_minutes": 213
+            }
+          }
+        ],
+        "minutes_delta": 0,
+        "translate_chars_delta": 76,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 76,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.000584,
+        "requests": {
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 7240,
+            "input_audio_tokens": 83,
+            "input_audio_duration_ms": 9989,
+            "output_text_tokens": 74,
+            "cost_usd": 0.029422,
+            "input_text_cost_usd": 0.02896,
+            "input_audio_cost_usd": 0.000166,
+            "output_text_cost_usd": 0.000296
+          },
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 7240,
+            "input_audio_tokens": 87,
+            "input_audio_duration_ms": 10387,
+            "output_text_tokens": 84,
+            "cost_usd": 0.02947,
+            "input_text_cost_usd": 0.02896,
+            "input_audio_cost_usd": 0.000174,
+            "output_text_cost_usd": 0.000336
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.058892,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.029446
+      }
+    },
+    "en-ko": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:55:07+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 213,
+              "api_key_translate_chars": 583,
+              "account_translate_chars": 583,
+              "account_minutes": 213
+            },
+            "after": {
+              "at": "2026-12-10T01:55:23+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 214,
+              "api_key_translate_chars": 795,
+              "account_translate_chars": 795,
+              "account_minutes": 214
+            }
+          }
+        ],
+        "minutes_delta": 1,
+        "translate_chars_delta": 212,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 212,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.000525,
+        "requests": {
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 6987,
+            "input_audio_tokens": 76,
+            "input_audio_duration_ms": 9090,
+            "output_text_tokens": 73,
+            "cost_usd": 0.028392,
+            "input_text_cost_usd": 0.027948,
+            "input_audio_cost_usd": 0.000152,
+            "output_text_cost_usd": 0.000292
+          },
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 6987,
+            "input_audio_tokens": 84,
+            "input_audio_duration_ms": 10034,
+            "output_text_tokens": 99,
+            "cost_usd": 0.028512,
+            "input_text_cost_usd": 0.027948,
+            "input_audio_cost_usd": 0.000168,
+            "output_text_cost_usd": 0.000396
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.056904,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.028452
+      }
+    },
+    "th-ko": {
+      "deepl": {
+        "account": true,
+        "snapshots": [
+          {
+            "before": {
+              "at": "2026-12-10T01:55:27+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 214,
+              "api_key_translate_chars": 795,
+              "account_translate_chars": 795,
+              "account_minutes": 214
+            },
+            "after": {
+              "at": "2026-12-10T01:55:44+00:00",
+              "source": "deepl /v2/usage",
+              "api_key_minutes": 214,
+              "api_key_translate_chars": 958,
+              "account_translate_chars": 958,
+              "account_minutes": 214
+            }
+          }
+        ],
+        "minutes_delta": 0,
+        "translate_chars_delta": 163,
+        "note": "deepl-2 · deepl-3 합(같은 키 · 같은 시간) — 조건별로 못 나눔. 분 = 기간 합계 올림 숫자(문서). 단가 미정"
+      },
+      "deepl-2": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "actual_cost_per_run_usd": null
+      },
+      "deepl-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "deepl",
+        "runs": 2,
+        "estimated_total_usd": null,
+        "actual_cost_usd": null,
+        "price_note": "단가 미정 — DeepL Voice 분당 단가 문서에 없음 · 계정 분/글자 차이는 pairs.<쌍>.deepl(조건 둘이 같은 키 동시라 나눌 수 없음)",
+        "translate_billed_characters": 163,
+        "actual_cost_per_run_usd": null
+      },
+      "soniox-3": {
+        "manual_actual_cost_usd": null,
+        "vendor": "soniox",
+        "runs": 2,
+        "estimated_total_usd": 0.000544,
+        "requests": {
+          "F-001": {
+            "requests": 1,
+            "input_text_tokens": 0,
+            "input_audio_tokens": 0,
+            "input_audio_duration_ms": 3,
+            "output_text_tokens": 0,
+            "cost_usd": 0.0,
+            "input_text_cost_usd": 0.0,
+            "input_audio_cost_usd": 0.0,
+            "output_text_cost_usd": 0.0
+          },
+          "F-002": {
+            "requests": 1,
+            "input_text_tokens": 0,
+            "input_audio_tokens": 0,
+            "input_audio_duration_ms": 7,
+            "output_text_tokens": 0,
+            "cost_usd": 0.0,
+            "input_text_cost_usd": 0.0,
+            "input_audio_cost_usd": 0.0,
+            "output_text_cost_usd": 0.0
+          }
+        },
+        "logged_sentences": 2,
+        "actual_cost_usd": 0.0,
+        "actual_complete": true,
+        "actual_cost_per_run_usd": 0.0
+      }
+    }
+  },
+  "notes": {
+    "soniox": "usage-logs API 로 자동(client_reference_id 접두어 합계)",
+    "deepl": "/v2/usage speechToText 분 차이 자동 · 금액은 단가가 없어 수동(manual_actual_cost_usd)",
+    "gpt": "조회 API 는 admin 키 필요 → 수동 입력(manual_actual_cost_usd) — 대시보드 Usage 에서 쌍 시간대 금액"
+  }
+}

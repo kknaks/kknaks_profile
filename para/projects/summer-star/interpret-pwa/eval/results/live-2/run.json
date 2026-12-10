@@ -1,0 +1,100 @@
+{
+  "run_id": "live-2",
+  "created_at": "2026-12-09T10:13:32+00:00",
+  "dry_run": false,
+  "design": "orchestration/work/tongky/eval-plan.html §p3 (평가 계획)",
+  "manifest_sha256": "17d75d127233f99356326d5c2bd421fbfac1c810ede2a129d2b6b82b7e0e44a1",
+  "input_sha256": {
+    "data/ko-sentences.json": "90affce87c463e4a21025f3dcdc02e96b87e5c438455cadab53e2fbf6aa121dc",
+    "data/ko-translations.json": "3224a70ecf790ab79b82c09624e532633e126d3461dc6e09a692ee8918bcb0af",
+    "data/ko-directions.json": "e076a28ccb7473b69a2d6b0b9ab1486ae0021be05a9aa0f767c2f5771b3eb1b5",
+    "audio/manifest.json": "17d75d127233f99356326d5c2bd421fbfac1c810ede2a129d2b6b82b7e0e44a1",
+    "check/decisions.json": "db12f8b552998dbc7b64c2ec7dcd63bc0af507e36f7bde5b3e407095be82df57"
+  },
+  "engines": {
+    "deepl": {
+      "model": "DeepL",
+      "audio": "mp3",
+      "settings": {
+        "label": "DeepL",
+        "session_url": "https://api.deepl.com/v3/voice/realtime",
+        "usage_url": "https://api.deepl.com/v2/usage",
+        "audio": "mp3",
+        "content_type": "audio/mpeg",
+        "concurrency": 10,
+        "concurrency_assumption": true,
+        "concurrency_note": "동시 세션 한도 문서에 없음 — 10 으로 가정",
+        "price_per_min_usd": null,
+        "price_note": "분당 단가 문서에 없음 → 예상 비용 null. 실제는 /v2/usage 의 speechToText 분 수로",
+        "source_language_mode": "fixed",
+        "source_map": {
+          "zh-Hant": "zh"
+        },
+        "target_map": {
+          "zh-Hant": "zh-HANT"
+        },
+        "unsupported": [
+          "yue"
+        ]
+      }
+    }
+  },
+  "language_settings": {
+    "ko-zh": {
+      "deepl": {
+        "source_language": "ko",
+        "source_language_mode": "fixed",
+        "target_languages": [
+          "zh"
+        ]
+      }
+    }
+  },
+  "invocations": [
+    {
+      "started_at": "2026-12-09T10:13:32+00:00",
+      "argv": [
+        "--run-id",
+        "live-2",
+        "--engines",
+        "deepl",
+        "--pairs",
+        "ko-zh",
+        "--sentences",
+        "F-014,P-032"
+      ],
+      "engines": [
+        "deepl"
+      ],
+      "pairs": [
+        "ko-zh"
+      ],
+      "finished_at": "2026-12-09T10:14:06+00:00"
+    }
+  ],
+  "run_settings": {
+    "_doc": "평가 실행 설정 한 곳. 단가 · 동시 한도 · 모델 · 언어 지정 값. 근거는 eval/engine/*.md. assumption=true 인 값은 문서에 없어 가정한 것 — 실물 1회 시험에서 확인한다.",
+    "chunk_sec": 0.1,
+    "tail_silence_sec": 2.0,
+    "receive_timeout_sec": 30,
+    "connect_timeout_sec": 15,
+    "retry": {
+      "max_attempts": 5,
+      "base_wait_sec": 5,
+      "max_wait_sec": 120
+    },
+    "names_table": {
+      "path": "check/names-by-lang.json",
+      "_doc": "언어별 시술명 정답 표기 표(eval/ 기준 상대 경로). 없으면 decisions.json 에 기준 없는 이름은 「기준 없음」. 형식은 scripts/README.md 「시술명 표」."
+    },
+    "fake": {
+      "first_result_delay_sec": 0.6,
+      "final_delay_sec": 0.4,
+      "variants": {
+        "soniox": "exact",
+        "gpt": "drop_tail",
+        "deepl": "swap_number"
+      }
+    }
+  }
+}
