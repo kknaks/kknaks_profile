@@ -6,4 +6,4 @@
 
 | 작업 | 보관 위치 | 회고 |
 | --- | --- | --- |
-| [[orchestration/work/melody-render/README\|melody-render]] | 진행 폴더 | 회고 미확인 |
+| [[orchestration/work/_archive/chorus-sing/melody-render/README\|melody-render]] | 아카이브 | [[para/projects/summer-star/chorus-sing/log/2026-12-10-melody-render\|회고]] |
