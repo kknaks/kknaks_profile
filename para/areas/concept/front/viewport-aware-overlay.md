@@ -66,6 +66,10 @@ panel.style.maxHeight = `${Math.max(MIN, Math.min(room, MAX))}px`; // MAX = 420
 
 - [[design-token]] — 상한·하한·여백 값이 디자인 규칙에서 와야 하는 이유
 
+## fixed 팝오버는 스크롤 영역 안에서 칸을 놓친다
+
+`position: fixed` 팝오버를 열 때 한 번만 칸 아래 자리를 재고 창 크기 바뀔 때만 닫으면, 창이 아니라 **안쪽 영역**이 스크롤될 때 칸은 움직이는데 목록은 제자리에 남는다. 그 영역의 scroll 마다 칸 `getBoundingClientRect()` 로 다시 붙이고, 칸이 영역 밖으로 나가면 가린다. 바깥 누름 닫기도 한 화면 id 에 묶지 말고 문서 단위(캡처 단계 click)로 — 안 그러면 다른 화면에서 [검색] 을 눌러도 달력이 남는다.
+
 ## 출처
 
 - [[2026-09-09-sc-design-system]] — 팝오버 「스크롤 안 됨」 보고의 원인이 60vh 상한이었던 것, 수정 규칙과 상수 3개
@@ -73,3 +77,4 @@ panel.style.maxHeight = `${Math.max(MIN, Math.min(room, MAX))}px`; // MAX = 420
 - [[2026-10-30-internal-chat]] §2 「바텀 시트 · 드로어 높이」
 - [[2026-11-11-fix]] §2 「겹쳐 띄운 것의 자리는 다시 잰다」 — DAY 채팅 길게 누르기: 다시 재는 계기 12종 · 메시지 id 로 말풍선 찾기(`app-3-report.md` · `review-app-3-report.md` W1 · `app-fix3-report.md`)
 - [[2026-12-08-day-room-settings]] §2 — 방 고르기 팝오버 위로 열림: 아래 끝 붙임 · 처음 스크롤 맨 아래 · 탭 바꿀 때 다시 붙임(`qa-hb-3-report.md` 13 · §4 · §6 · `hb-fix-5-instructions.md`)
+- [[2026-12-10-day-chatting]] §2 — DAY 고객 관리(해피콜) 시안: dev `day-pop` 드롭다운 · 고객 달력(`#cc-list-filters` 에만 닫기) → 시안 `happycall.js` `follow()` · 문서 click 닫기
