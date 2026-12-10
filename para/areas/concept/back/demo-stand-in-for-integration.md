@@ -49,3 +49,4 @@ tags:
 ## 출처
 
 - [[2026-10-19-cc-nav-resv]] §2 — cc-prototype 2차 예약관리: 링키 요청 · 수정 요청 데모 버튼 · KOS 등록 `snapshot`(SPEC-002 §3 · `wp4-be-report.md`)
+- [[2026-12-10-day-status-fix1]] §2 — dev · local 데모 근무표(실 12월 직무 · note 비율 · 씨앗 고정 · 같은 넣기 명령)
