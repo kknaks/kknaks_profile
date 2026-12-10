@@ -1,0 +1,58 @@
+{
+  "_doc": "chorus-sing(MusicXML 악보 + 한글 가사 → DiffSinger ONNX 보이스뱅크 → 노래 wav 파이썬 CLI PoC) 오케스트레이션 설정 SSOT. scripts/new-work.sh 가 읽는 유일한 곳. 값 하드코딩 금지. 2026-11-17 reference/2026-11-17-cores(CLAUDE_CODE_PROMPT.md · 섬집아기 멜로디 MusicXML · 원본 PDF)로 착수, 빈 레포 kknaksss/chorus-sing(private).",
+  "project": "chorus-sing",
+  "document_root": "para/projects/summer-star/chorus-sing",
+  "worktree_root": "/Users/kknaks/orca/workspaces",
+  "use_worktree": true,
+  "repos": {
+    "app": {
+      "orca_name": "kknaks_profile",
+      "canonical_path": "/Users/kknaks/git/toy_pr2/kknaks_profile",
+      "remote": "https://github.com/kknaks/kknaks_profile.git",
+      "base": "origin/main",
+      "pr_base": "main",
+      "worktree_suffix": "",
+      "notes": [
+        "canonical(main)은 사용자 체크아웃 — pull/checkout 금지, fetch 만.",
+        "문서 레포(PUBLIC). 제품 문서는 para/projects/summer-star/chorus-sing/ — 코디네이터 소유. 워커는 코디 워크트리 절대경로를 read-only 로 읽는다.",
+        "reference/2026-11-17-cores/ 는 착수 입력 — 수정 금지. 섬집아기 악보(PDF · MusicXML)는 저작권이 살아 있는 곡·편곡이라 공개 레포에 커밋하지 않는다(사용자 결정 전까지 미추적)."
+      ]
+    },
+    "code": {
+      "orca_name": "chorus-sing",
+      "canonical_path": "/Users/kknaks/git/toy_pr2/chorus-sing",
+      "remote": "https://github.com/kknaksss/chorus-sing.git",
+      "base": "origin/main",
+      "pr_base": "main",
+      "worktree_suffix": "",
+      "notes": [
+        "코드 전용 레포(kknaksss 계정 · private · 2026-11-17 생성).",
+        "보이스뱅크는 레포 밖 ~/.local/share/chorus-sing/voicebanks/<이름>/ 에 둔다 — 각 TOS 가 있어 커밋 금지(.gitignore 에도 voicebanks/)."
+      ]
+    }
+  },
+  "workers": {
+    "researcher": {
+      "repo": "app",
+      "agent": "claude",
+      "brief_suffix": "research",
+      "roles_dir": "roles/chorus-sing/researcher",
+      "workspace": "coordinator",
+      "allowed_paths": [
+        "(리포 파일 수정 금지 — 브리프가 지정한 리포트 파일 1개만 생성)",
+        "~/.local/share/chorus-sing/voicebanks/ (보이스뱅크 다운로드·압축 해제)",
+        "자기 scratchpad (모델 입출력 확인용 일회성 스크립트 · venv)"
+      ],
+      "verify": "질문마다 답 + 근거(파일 경로 · 실측 출력 · 공식 URL/소스 파일:줄). 열어 보지 못한 것은 「확인 못 함」. 결정하지 않고 「정할 것」으로 모은다"
+    }
+  },
+  "default_workers": [
+    "researcher"
+  ],
+  "summary_dest": "para/projects/summer-star/chorus-sing/log",
+  "rules": {
+    "spec_and_app_use_separate_prs": true,
+    "workers_commit_or_push": false,
+    "coordinator_verifies_before_pr": true
+  }
+}
