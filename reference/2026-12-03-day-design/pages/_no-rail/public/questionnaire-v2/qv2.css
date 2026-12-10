@@ -1,0 +1,791 @@
+/* 문진 /q 시안 v2 — 이 폴더 전용.
+   규칙: 색 = 기준판 medikit.css · day.css 변수만(색 값 0). 이름 = day-q__* BEM.
+   기준판 .day-q* (day.css) 위에 얹는다 — 기준판 규칙을 지우지 않고 v2 범위(.day-q--v2)에서만 덮는다. */
+
+/* ── 바탕 · 틀 ── */
+.day-q--v2 {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--day-surface-head);
+  font-family: var(--ms-font);
+}
+.day-q--v2 .day-q__shell {
+  max-width: 560px;
+  background: var(--ms-white);
+}
+
+/* ── 위 머리(새 부품: 단계 표시 + 언어 고르기 + 진행 막대) ── */
+.day-q__top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 12px 16px 0;
+  background: var(--ms-white);
+  border-bottom: 1px solid var(--ms-gray-200);
+}
+.day-q__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.day-q__step {
+  color: var(--day-text-tertiary);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.day-q__step b {
+  color: var(--ms-primary);
+  font-weight: 700;
+}
+.day-q__lang {
+  width: auto;
+  min-width: 132px;
+  max-width: 180px;
+}
+.day-q__lang > select {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--day-text-secondary);
+}
+/* 고르기 칸 화살표(새 부품 — ms-input > select 는 appearance:none 이라 표시가 없다) */
+.day-q__sel::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: -8px;
+  border-right: 1.5px solid var(--ms-gray-700);
+  border-bottom: 1.5px solid var(--ms-gray-700);
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+.day-q--v2 .day-q__bar {
+  height: 4px;
+  margin: 0 -16px;
+  border-radius: 0;
+}
+.day-q__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 16px 4px;
+}
+.day-q--v2 .day-q__title {
+  margin: 0;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+/* 쪽 · 묶음 설명(새 부품 — KOS 쪽 제목 「>>」 뒤 글) */
+.day-q__lead {
+  margin: 0;
+  color: var(--day-text-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+.day-q--v2 .day-q__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px 16px 24px;
+}
+
+/* ── 묶음 카드(새 부품: 필수 칸 묶음 · 선택 칸 묶음 · 질문 하나) ── */
+.day-q__card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 16px;
+  border: 1px solid var(--ms-gray-300);
+  border-radius: 12px;
+  background: var(--ms-white);
+}
+.day-q__card--soft {
+  border-color: var(--ms-gray-200);
+  background: var(--ms-gray-100);
+}
+
+/* ── 칸 머리(새 부품: 글자 + 필수 표시) ── */
+.day-q__lab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: var(--day-text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.day-q__lab .ms-badge {
+  flex: none;
+}
+.day-q--v2 .day-q__field {
+  gap: 8px;
+  margin: 0;
+}
+.day-q--v2 .ms-input {
+  height: 52px;
+  border-radius: 10px;
+}
+.day-q--v2 .ms-input > input,
+.day-q--v2 .ms-input > select {
+  font-size: 16px;
+  color: var(--day-text-primary);
+}
+.day-q--v2 .ms-input.ms-input--m {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+.day-q--v2 .day-q__row {
+  gap: 8px;
+}
+.day-q__row > .day-q__field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ── 큰 선택 카드(새 부품: 라디오 · 체크 한 줄) ── */
+.day-q__opts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.day-q__opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--ms-gray-300);
+  border-radius: 10px;
+  background: var(--ms-white);
+  color: var(--day-text-primary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.day-q__opt .ms-checkbox,
+.day-q__opt .ms-radio {
+  width: 20px;
+  height: 20px;
+  background-size: 14px;
+}
+.day-q__opt .ms-radio:checked {
+  border-width: 6px;
+}
+.day-q__opt.is-on {
+  border-color: var(--ms-primary);
+  box-shadow: inset 0 0 0 1px var(--ms-primary);
+  background: var(--ms-primary-100);
+  color: var(--ms-primary);
+}
+.day-q__opt.is-error {
+  border-color: var(--ms-red);
+}
+/* ── 질문 선택지 1열(F16 · F18 — 휴대폰 · 태블릿 둘 다 · 격자 없음) ── */
+.day-q__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.day-q__opt-t {
+  min-width: 0;
+}
+
+/* ── 보충 입력 칸 = 한 부품(새 부품 F18+: [고른 선택지 | 메신저 이름][한 줄 입력 칸][×] · 같은 줄 · 연파랑 상자) ── */
+.day-q__subrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 6px;
+  border: 1px solid var(--ms-primary);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--ms-primary);
+  background: var(--ms-primary-100);
+}
+.day-q__subrow > .day-q__opt {
+  flex: 0 1 auto;
+  max-width: 45%;
+  min-height: 0;
+  padding: 0 0 0 8px;
+  border: 0;
+  box-shadow: none;
+  background: none;
+}
+.day-q__subrow-h--name {
+  flex: 0 1 auto;
+  min-width: 5.5em; /* 메신저 줄끼리 입력 칸 시작을 맞춤 */
+  max-width: 40%;
+  padding: 0 4px 0 8px;
+  color: var(--ms-primary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.day-q--v2 .day-q__subrow-in {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--ms-white);
+}
+.day-q__subrow-x {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ms-gray-600);
+  cursor: pointer;
+}
+.day-q__subrow-x:hover {
+  background: var(--ms-gray-200);
+}
+/* 메신저 줄 묶음(고르기 밑) */
+.day-q__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 필수 질문 · 안 고르고 [다음] · [제출] → 카드 빨강(F19 · F20) */
+.day-q__card--error {
+  border-color: var(--ms-red);
+  box-shadow: inset 0 0 0 1px var(--ms-red);
+}
+.day-q--v2 .day-q__qtitle .ms-badge {
+  flex: none;
+  margin-top: 3px;
+  height: 22px;
+  font-size: 12px;
+}
+
+/* ── 질문 ── */
+.day-q--v2 .day-q__qtitle {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+/* ── 시작 화면 ── */
+.day-q__intro-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 40px 20px 24px;
+}
+.day-q--v2 .day-q__hello {
+  font-size: 28px;
+  line-height: 1.35;
+}
+.day-q--v2 .day-q__intro {
+  margin: 0;
+  color: var(--day-text-secondary);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.day-q__langs {
+  padding: 0 20px 24px;
+}
+
+/* ── 묶음(새 부품: 마지막 쪽 「언어 · 통역」 · 「동의」 — 제목이 위 · F14) ── */
+.day-q__group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.day-q__group + .day-q__group {
+  padding-top: 8px;
+}
+.day-q__group-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.day-q__group-title {
+  margin: 0;
+  color: var(--day-text-primary);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ── 동의(F11 다시 그림: 모두 동의 한 줄 → 선 하나 → 약관 줄 · 필수 배지는 줄 끝) ── */
+.day-q__card--agree {
+  gap: 0;
+  padding: 8px 16px;
+}
+.day-q__opt--all {
+  min-height: 56px;
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--ms-gray-200);
+  background: none;
+  font-size: 17px;
+  font-weight: 700;
+}
+.day-q__opt--all.is-on {
+  border-bottom-color: var(--ms-gray-200);
+  box-shadow: none;
+  background: none;
+}
+.day-q__agree-list {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+.day-q__agree {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 0;
+  color: var(--day-text-primary);
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.day-q__agree .ms-checkbox,
+.day-q__opt--all .ms-checkbox {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background-size: 14px;
+}
+.day-q__agree-t {
+  flex: 1;
+  min-width: 0;
+  word-break: keep-all;
+}
+.day-q__agree .ms-badge {
+  flex: none;
+}
+
+/* ── 고르기 판(새 부품: 국가번호 목록 · 생년월일 달력을 칸 바로 아래에 띄움) ── */
+.day-q__field--pop {
+  position: relative;
+}
+.day-q__pop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  margin-top: 4px;
+}
+.day-q--v2 .day-combo__list.day-q__pop {
+  right: 0;
+  min-width: 200px;
+}
+/* 국가번호 고르기 = 다른 칸과 같은 높이 */
+.day-q--v2 .day-combo__trigger {
+  gap: 8px;
+  height: 52px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.day-q--v2 .day-combo__trigger.ms-input--error {
+  border-color: var(--ms-red);
+}
+.day-q--v2 .day-res-birth > input {
+  padding-right: 32px;
+}
+
+/* ── 아래 버튼 줄 ── */
+.day-q--v2 .day-q__foot {
+  z-index: 2;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+}
+.day-q--v2 .day-q__foot .ms-btn {
+  height: 52px;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.day-q--v2 .day-q__err {
+  margin: 0;
+}
+
+/* ── 끝 · 오류 ── */
+.day-q--v2 .day-q__center {
+  gap: 14px;
+}
+.day-q--v2 .day-q__fail {
+  font-size: 20px;
+}
+.day-q__fail-sub {
+  margin: 0 0 12px;
+  color: var(--day-text-tertiary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.day-q__done--fail {
+  background: var(--ms-red-100);
+  color: var(--ms-red);
+}
+
+/* ── 태블릿(세로 768 이상) ── */
+@media (min-width: 768px) {
+  .day-q--v2 {
+    padding-top: 24px;
+  }
+  .day-q--v2 .day-q__shell {
+    max-width: 680px;
+    min-height: calc(100vh - 24px);
+    border-radius: 16px 16px 0 0;
+    box-shadow: var(--day-shadow-card);
+  }
+  .day-q__top {
+    padding: 16px 28px 0;
+    border-radius: 16px 16px 0 0;
+  }
+  .day-q--v2 .day-q__bar {
+    margin: 0 -28px;
+  }
+  .day-q__head {
+    padding: 28px 28px 4px;
+  }
+  .day-q--v2 .day-q__title {
+    font-size: 26px;
+  }
+  .day-q__lead {
+    font-size: 16px;
+  }
+  .day-q__group-title {
+    font-size: 22px;
+  }
+  .day-q--v2 .day-q__body {
+    gap: 20px;
+    padding: 16px 28px 32px;
+  }
+  .day-q__card {
+    padding: 24px;
+  }
+  .day-q__card--agree {
+    padding: 8px 24px;
+  }
+  .day-q__opts {
+    gap: 10px;
+  }
+  .day-q__lab {
+    font-size: 16px;
+  }
+  .day-q--v2 .day-q__qtitle {
+    font-size: 20px;
+  }
+  .day-q__intro-box {
+    padding: 64px 28px 28px;
+  }
+  .day-q--v2 .day-q__hello {
+    font-size: 32px;
+  }
+  .day-q__langs {
+    padding: 0 28px 28px;
+  }
+  .day-q--v2 .day-q__foot {
+    padding: 16px 28px;
+  }
+  .day-q--v2 .day-q__foot .ms-btn {
+    height: 56px;
+  }
+}
+
+/* 시안 보기용 장면 고르기(화면 디자인 아님 · ?shot=1 이면 숨김) */
+.day-q__scenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  background: var(--ms-gray-200);
+}
+.day-q__scenes a {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ms-white);
+  color: var(--day-text-secondary);
+  font-size: 12px;
+  text-decoration: none;
+}
+.day-q__scenes a[aria-current="true"] {
+  background: var(--ms-primary);
+  color: var(--ms-white);
+}
+
+/* 필수 표시 = 기준판 ms-badge--danger ms-badge--sm 그대로 · 글자만 10 → 12px(읽힘) */
+.day-q--v2 .day-q__lab .ms-badge,
+.day-q--v2 .day-q__agree .ms-badge {
+  height: 22px;
+  font-size: 12px;
+}
+
+/* 휴대폰 폭: 국가번호 · 휴대폰을 위아래로(외국어 나라 이름이 잘리지 않게 · v3 눈 확인) */
+@media (max-width: 479px) {
+  .day-q--v2 .day-q__row {
+    flex-direction: column;
+    gap: 18px;
+  }
+}
+
+/* ══ 시안 v4 ══ */
+/* 질문 = 제목 + 선택지 · 감싸는 패널 없음(F24) · 질문 사이 = 간격 + 얇은 선 */
+.day-q__q,
+.day-q__sec {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.day-q__sec {
+  gap: 18px;
+}
+.day-q--v2 .day-q__body {
+  gap: 24px;
+}
+.day-q__body > .day-q__q + .day-q__q,
+.day-q__body > .day-q__sec + .day-q__sec,
+.day-q__body > .day-q__sec + .day-q__q,
+.day-q__group > .day-q__q + .day-q__q {
+  padding-top: 24px;
+  border-top: 1px solid var(--ms-gray-200);
+}
+.day-q__group {
+  gap: 20px;
+}
+.day-q__group + .day-q__group {
+  padding-top: 24px;
+  border-top: 1px solid var(--ms-gray-200);
+}
+/* 필수 질문 빈 채 [다음] · [제출] → 선택지 테두리 빨강(성별과 같은 방식) */
+.day-q__q.is-error .day-q__qtitle {
+  color: var(--ms-red);
+}
+
+/* 선택지 열 수(F23 · F26 · F27) */
+.day-q__choices--2,
+.day-q__choices--3 {
+  display: grid;
+  gap: 8px;
+}
+.day-q__choices--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.day-q__choices--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.day-q__choices--3 .day-q__opt {
+  gap: 8px;
+  padding: 12px 10px;
+  font-size: 15px;
+}
+
+/* 보충 글(새 부품 F25): [☑ 선택지 상자] + 상자 밖 오른쪽 ms-input · 같은 줄 */
+.day-q__other {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+.day-q__other > .day-q__opt {
+  flex: none;
+  max-width: 50%;
+}
+.day-q__other > .ms-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* 메신저 줄(새 부품 F21 정정): [이름 상자][아이디 ms-input][×] — 따로 · 같은 줄 · 줄끼리 폭 맞춤(목록 하나 = 격자 하나) */
+.day-q__ct-list {
+  display: grid;
+  grid-template-columns: minmax(120px, max-content) minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+}
+.day-q__ct {
+  display: contents;
+}
+/* 이름 = 안 고른 선택지 상자와 같은 모양(흰 바탕 · 회색 1px · 라운드 10) · 글자 가운데 · 색 없음(사용자 12-09) · 줄끼리 같은 폭 */
+.day-q__ct-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--ms-gray-300);
+  border-radius: 10px;
+  background: var(--ms-white);
+  color: var(--day-text-primary);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.day-q__ct-x {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ms-gray-600);
+  cursor: pointer;
+}
+.day-q__ct-x:hover {
+  background: var(--ms-gray-200);
+}
+
+/* 동의 묶음 — 패널 없음(F24) */
+.day-q__agree-box {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 보충 글이 있는 1열 질문(정정 12-09): [선택지 상자 · 같은 폭][입력 칸 · 같은 시작 · 같은 끝] — 세로 정렬 */
+.day-q__choices--sub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 8px;
+}
+/* 1열 선택지 = 가로 전체(오른쪽 여백 없음 · 사용자 12-09) · 고른 보충 글만 [상자][입력] */
+.day-q__choices--sub > .day-q__opt {
+  grid-column: 1 / -1;
+}
+.day-q__choices--sub > .day-q__opt.day-q__opt--with-input {
+  grid-column: 1;
+}
+.day-q__choices--sub > .ms-input {
+  min-width: 0;
+}
+
+/* 건강 복수 선택 질문 격자(F30): 「없음」 맨 위 한 줄 · 일반 = 격자(같은 칸 폭) · 「기타」 = 마지막 행 단독 [한 칸][입력 = 나머지] */
+.day-q__choices--grid {
+  display: grid;
+  grid-template-columns: repeat(var(--q-cols-m, 2), minmax(0, 1fr));
+  gap: 8px;
+}
+.day-q__choices--grid > .day-q__opt--none {
+  grid-column: 1 / -1;
+}
+.day-q__choices--grid > .day-q__opt--etc,
+.day-q__choices--grid > .day-q__subname {
+  grid-column: 1;
+}
+/* 보충 글 줄의 이름 상자 = 메신저 이름 상자 모양 · 한 칸 폭 */
+.day-q__choices--grid > .day-q__subname {
+  min-width: 0;
+  white-space: normal;
+  word-break: keep-all;
+  line-height: 1.35;
+}
+.day-q__choices--grid > .ms-input {
+  grid-column: 2 / -1;
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .day-q__choices--grid {
+    grid-template-columns: repeat(var(--q-cols), minmax(0, 1fr));
+  }
+}
+/* 사용 가능한 언어(3열 · F27) — 칸이 좁아 글자 · 여백을 줄임(v4 의 3열 규칙과 같음) */
+.day-q__choices--grid[data-cols="3/3"] > .day-q__opt {
+  gap: 8px;
+  padding: 12px 10px;
+  font-size: 15px;
+}
+
+/* 국가번호 좁게 · 휴대폰 넓게(사용자 12-09) — 휴대폰 폭(479 이하)은 위아래 그대로 */
+.day-q__row--phone > .day-q__field:first-child {
+  flex: 1 1 0;
+}
+.day-q__row--phone > .day-q__field:last-child {
+  flex: 2 1 0;
+}
+/* 칸 이름 밑 안내 글(이름 = 여권 영문명 · 외국어 화면) */
+.day-q__hint {
+  margin-top: -4px;
+  color: var(--day-text-secondary);
+  font-size: 14px;
+  line-height: 1.4;
+}
+/* 메신저 고르기 목록 — 브랜드 아이콘 + 이름 */
+.day-combo__opt > .day-q__sns {
+  flex: none;
+  margin-right: 8px;
+}
+.day-combo__opt > .day-q__sns + span {
+  flex: 1 1 auto;
+  text-align: left;
+}
+.day-q__sns--blank {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+}
+/* 메신저 줄 이름 상자 — 아이콘 + 이름 가운데 */
+.day-q__ct-name > .day-q__sns {
+  flex: none;
+  margin-right: 8px;
+}
+/* 4열 격자(예산 · 질환 · 알레르기 · 금속장치) — 칸이 좁아 여백을 줄이고 글자 한 줄 */
+@media (min-width: 768px) {
+  .day-q__choices--grid[data-cols="4/2"] > .day-q__opt {
+    gap: 8px;
+    padding: 12px 12px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere; /* 칸보다 긴 말(항혈전제/항응고제)만 꺾임 */
+  }
+}
+/* 5열 격자(원하시는 시술 · 한 줄에 다 · 사용자 12-09) — 4열과 같은 좁은 칸 규칙 */
+@media (min-width: 768px) {
+  .day-q__choices--grid[data-cols="5/2"] > .day-q__opt {
+    gap: 8px;
+    padding: 12px 12px;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+/* 머리 언어 고르기(day-combo) — 오른쪽 위 · 목록은 칸 폭 이상 */
+.day-q__lang.day-combo .day-combo__trigger {
+  height: 36px;
+  font-size: 14px;
+}
+.day-q__lang.day-combo .day-combo__list {
+  min-width: 100%;
+  right: 0;
+  left: auto;
+}
+.day-q__lang.day-combo .day-combo__list {
+  max-height: none; /* 6개 언어 전부 한 번에 */
+}
+.day-q__lang.day-combo .day-combo__list {
+  min-width: 180px;
+}
+.day-q__lang.day-combo .day-combo__opt {
+  white-space: nowrap;
+}
