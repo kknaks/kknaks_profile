@@ -1,0 +1,71 @@
+{
+ "delivery_issue": 357,
+ "contract_digest": "sha256:b911294a5dc761f70d184304ec58c292b58987130563b6a72fb5a4a12c418418",
+ "contract_version": 4,
+ "spec_baseline_revision": "e6f7191ab65fc2e1788e9c6288c67f5cf0431023",
+ "code_pr": 354,
+ "code_pr_head_sha": "e9f469089f6bca5115d82d6dd36aa27e8310b30c",
+ "code_merge_sha": "62ae72a5947100416638b510495031d89c1c9470",
+ "acceptance": [
+  {
+   "id": "A1(서버)",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_questionnaire_v2_screen.py:31",
+    "backend/tests/day/test_questionnaire_dial_rules.py:8",
+    "backend/tests/day/test_questionnaire_dial_rules.py:17",
+    "backend/tests/day/board/test_public_questionnaire.py:104",
+    "backend/tests/architecture/test_screen_copy.py:508"
+   ]
+  },
+  {
+   "id": "A2(화면 · 로컬 실물 · 완료 조건)",
+   "result": "pass",
+   "evidence": [
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:197",
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:247",
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:293",
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:343",
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:385",
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:423",
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:492",
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:514",
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:548",
+    "qa-3/qa-3-report.md #1 ~ #4 PASS — 로컬 스택 + KOS DEMO 제출 1회 · `questionnaire_history` `crm_status=sent` · 이메일 = 질문 「이메일」 답 · 예약 상세 제출됨(390 · 820 캡처 · 시안 대조)"
+   ]
+  },
+  {
+   "id": "A2b(약관 2개 장면 · 완료 조건)",
+   "result": "pass",
+   "evidence": [
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:257",
+    "qa-3/qa-3-report.md #5 PASS — 응답만 prod 꼴 2개 · 필수 배지 1 · 개인정보만 켜면 [시작] · 제출 본문 `agreements[1].agreed=false` · POST 0 · KOS 쓰기 0"
+   ]
+  },
+  {
+   "id": "A3",
+   "result": "pass",
+   "evidence": [
+    "scripts/frontend/tests/questionnaire-v2.test.mjs:474",
+    "backend/tests/day/web/test_questionnaire_v2_screen.py:65",
+    "qa-3/qa-3-report.md #6 · #7 PASS(en · zh-Hans 전 쪽 · CSP 위반 0)"
+   ]
+  },
+  {
+   "id": "A4",
+   "result": "pass",
+   "evidence": [
+    "backend/tests/day/web/test_questionnaire_v2_screen.py:47",
+    "로컬 ./scripts/check.sh 전체 exit 0 · 4304 passed(PR CI 는 프론트 300초 시간 초과 — 코디 기록)"
+   ]
+  }
+ ],
+ "per_spec": [
+  {
+   "spec": "DAY-SPEC-007",
+   "result": "none"
+  }
+ ],
+ "implementation": "conformant",
+ "merged": true
+}
