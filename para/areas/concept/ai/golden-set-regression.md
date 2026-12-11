@@ -18,6 +18,7 @@ up:
   - 2026-11-16-phub-recommend
   - 2026-11-16-tongky-quality-re1
   - 2026-11-18-phub-gold-jev
+  - 2026-12-11-day-front-refactor
   - 2026-11-30-phub-consult-upgrade
   - 2026-12-09-phub-consult-memo
 ---
@@ -84,3 +85,4 @@ up:
 - [[2026-11-24-phub-consult-demo]] §2 · §3 — 상담 품질 기준 22 × 13 시나리오 × 3 실행(192 턴) · 전 · 후는 같은 gold · 정답표 · 채점 판 · 너그러운 채점이 수치를 부풀림(100% → 85%) · 프롬프트를 바꾸면 전체를 다시 잰다 · 멈춤 기준을 먼저(`quality/after6-report.md` · `review-quality-base.md` · `review-spec-012-code-r4.md`)
 - [[2026-11-30-phub-consult-upgrade]] §2 · §3 — 채점을 손님 입장 기준으로 다시(0.6 → 1.2) · 기대값은 그대로 · 읽는 칸만 · 같은 장부 판마다 재채점 · 측정 중 채점 판이 바뀌면 끝 판으로 다시 매김(`score-chat-report.md` · `score-12-report.md`)
 - [[2026-12-09-phub-consult-memo]] §2 — 정답 24 중 예시 5 / 시험 19 로 나눔 · 정답을 만든 워커 대신 방문마다 새 `claude -p` 프로세스(시스템 프롬프트 대체 · 도구 · 설정 끔) · 다름을 빠짐 · 더함 · 다른 칸 · 문구만 다름으로 (`상담단계/시험/결과.csv` · `차이.csv`)
+- [[2026-12-11-day-front-refactor]] §2 — 리팩토링 QA 를 기준선 A/B 로: 같은 서버 · 같은 세션에서 `day.js` · `day.css` 만 리팩토링 전 통짜로 바꿔 끼워 같은 시나리오를 두 번 · 콘솔 오류와 화면 픽셀을 양쪽 비교(`qa-1-report.md`)
