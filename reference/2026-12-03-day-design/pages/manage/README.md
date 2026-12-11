@@ -1,4 +1,4 @@
-> 이 폴더의 `manage-schedule-*` 는 v1(옛 · 참고만). 지금 시안 = `schedule/`(인수 문서 `schedule/README.md`).
+> 이 폴더의 `manage-schedule-*` 는 v1(옛 · 참고만). 지금 시안 = `schedule/`(정본 · 인계 = 기준판 루트 `STAFF-SCHEDULE.md`).
 
 # 관리 — 직원 스케줄 시안(최종 · 2026-12-07 사용자 확인)
 
