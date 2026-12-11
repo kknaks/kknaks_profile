@@ -9,19 +9,21 @@
 .hc-filters > .cc-list-actions { flex: none; }
 
 /* 표 열 폭(table-layout: fixed) — 메인(고객·타입·방문일[날짜 · D+n]) → 추가(시술명·상담실장·유입 경로) → 결과(발송 여부) */
-.hc-table th:nth-child(1) { width: 15%; }
-.hc-table th:nth-child(2) { width: 9%; }
-.hc-table th:nth-child(3) { width: 13%; }
+.hc-table th:nth-child(1) { width: 14%; }
+.hc-table th:nth-child(2) { width: 15%; }
+.hc-table th:nth-child(3) { width: 12%; }
 .hc-table th:nth-child(5),
-.hc-table th:nth-child(6) { width: 11%; }
-.hc-table th:nth-child(7) { width: 13%; }
+.hc-table th:nth-child(6) { width: 10%; }
+.hc-table th:nth-child(7) { width: 12%; }
 .hc-table td { vertical-align: top; line-height: 1.6; }
 .hc-items { white-space: normal; }
 
 /* 줄 맞춤 — 1줄 = 14px × 1.6 · 2줄째 이후 = 20px + 위 2px */
 .hc-table .day-cust__name, .hc-due, .hc-prod { line-height: 1.6; }
 .hc-table .day-cust__local { display: block; height: 20px; margin-top: 2px; line-height: 20px; }
-/* 타입 칸 · 방문일 칸(날짜 [D+n]) = 한 줄 */
+/* 타입 칸 = 걸린 해피콜 이름 칩 여러 개 · 칸 폭을 넘으면 다음 줄로 */
+.hc-types { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 22.4px; }
+/* 방문일 칸(날짜 [D+n]) = 한 줄 */
 .hc-visit { display: flex; align-items: center; gap: 6px; height: 22.4px; white-space: nowrap; }
 .hc-prod { color: var(--day-text-primary); }
 .hc-opt { display: flex; gap: 4px; height: 20px; margin-top: 2px; padding-left: 4px; color: var(--day-text-secondary); font-size: 12px; line-height: 20px; }
@@ -86,3 +88,43 @@
 .hc-date .cc-calendar-grid button.hc-band-end { background: linear-gradient(to right, var(--ms-primary-100) 50%, transparent 50%); }
 .hc-date .cc-calendar-grid :is(.cc-in-range, .hc-preview):nth-child(7n + 1) { border-radius: 8px 0 0 8px; }
 .hc-date .cc-calendar-grid :is(.cc-in-range, .hc-preview):nth-child(7n) { border-radius: 0 8px 8px 0; }
+
+/* 기간 요약 사이드(6판) — 틀 · 머리 · 회색 영역 · 카드는 예약 현황 사이드 클래스 그대로(day-res-side · day-res-notice · day-res-req · day-rq-card)
+   여기는 흰 영역 숫자 넷과 목록 줄 강조만 · 새 색 0 */
+.hc-sum__stats { display: flex; flex-direction: column; gap: 16px; }
+.hc-sum__top { display: flex; align-items: center; gap: 16px; }
+.hc-sum__donut { position: relative; flex: none; width: 88px; height: 88px; }
+.hc-sum__donut > svg { display: block; width: 100%; height: 100%; }
+.hc-sum__ring-bg { stroke: var(--ms-gray-200); }
+.hc-sum__ring-fg { stroke: var(--ms-primary); }
+.hc-sum__donut-t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
+.hc-sum__donut-t > b { color: var(--day-text-primary); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hc-sum__donut-t > span { color: var(--day-text-secondary); font-size: 11px; font-weight: 500; }
+.hc-sum__grid { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 8px; }
+.hc-sum__stat { display: flex; flex-direction: column; gap: 2px; }
+.hc-sum__stat > span { color: var(--day-text-secondary); font-size: 12px; font-weight: 500; line-height: 1.3; }
+.hc-sum__stat > b { color: var(--day-text-primary); font-size: 20px; font-weight: 600; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.hc-sum__stat > b.hc-sum__over { color: var(--ms-red); }
+.hc-sum__block { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid var(--ms-gray-200); }
+.hc-sum__title { margin: 0; color: var(--day-text-secondary); font-size: 12px; font-weight: 500; }
+.hc-sum__line { display: flex; flex-direction: column; gap: 4px; }
+.hc-sum__line-t { display: flex; justify-content: space-between; font-size: 13px; color: var(--day-text-primary); }
+.hc-sum__line-t > b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.hc-sum__bar { display: block; width: 100%; height: 8px; overflow: visible; }
+.hc-sum__bar-bg { fill: var(--ms-gray-200); }
+.hc-sum__bar-fg { fill: var(--ms-primary); }
+.hc-sum__bar-fg.is-warn { fill: var(--ms-red); }
+/* 카드 누름 → 목록 줄 강조(ms-table 에 고른 줄 클래스가 없어 같은 토큰으로) */
+.hc-table tbody tr.is-on > td, .hc-table tbody tr.is-on:hover > td { background: var(--ms-primary-100); }
+/* 높이는 예약 현황과 같게(흰 · 회색 반반 — day-res-notice · day-res-req 그대로) · 통계가 넘치면 흰 영역 안에서 스크롤 */
+.hc-sum-notice > .day-res-notice__in { overflow-y: auto; }
+/* 예약 현황은 사이드 위에 날짜 줄(36px)이 더 있어 사이드가 36px 짧다 → 회색 영역 높이를 예약 현황과 같게 하려고 흰 영역이 그만큼 더 가진다 */
+.day-res-notice.hc-sum-notice { flex-basis: 52px; } /* 실측으로 맞춤 — 회색 영역 위치 · 높이가 예약 현황과 같음(1440×900 · ×1100 둘 다 확인) */
+/* 고객 이름 | 국적 (첫 줄) · 영문 이름(둘째 줄) — 구분선은 day-divider-v--sm */
+.hc-table .hc-cust { flex-direction: column; align-items: flex-start; gap: 0; }
+.hc-cust__l1 { display: inline-flex; align-items: center; gap: 6px; }
+.hc-cust__nat { color: var(--day-text-secondary); font-size: 13px; }
+
+/* 사이드 「상세」(8판) — 모양은 원내 현황 사이드 「상세」 클래스 그대로(day-hb-detail · day-res-in-card · day-hb-*) · 여기는 목록 이름 커서만
+   시안 한정: 이름이 href 없는 링크(role=button — 정적 도우미가 .html 링크를 가로채서)라 손가락 커서를 되돌린다 */
+.hc-table .cc-list-link { cursor: pointer; }

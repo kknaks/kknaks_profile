@@ -24,3 +24,4 @@
 | 6 | 운영 기준값 | [settings-ops](settings-ops.html) | [settings-ops-kos](settings-ops-kos.html) — 지금 주인은 env · 스크립트(배너 없음 · 수정 없음) | [운영 기준값 수정](settings-ops-edit.html) |
 
 결과 보고 · 사용자 확인 목록: `orchestration/work/day-design-baseline/design-settings-report.md`.
+

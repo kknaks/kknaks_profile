@@ -35,15 +35,16 @@
         </div>
       </header>
       <main id="day-page" class="day-page" tabindex="-1">
+<div class="day-content">
 <section class="cc-list cc-directory" id="happycall-list">
   <h1 class="ms-t-title-sm" tabindex="-1">고객 관리</h1>
   <form id="hc-filters" class="ms-card cc-list-filters hc-filters" aria-label="고객 관리 검색">
     <div class="ms-field hc-field">
       <span class="ms-label">타입</span>
       <div class="day-combo" data-day-combo>
-        <input type="hidden" name="type" value="해피콜">
-        <button type="button" class="day-combo__trigger" data-day-pop="hc-type-options" aria-haspopup="listbox" aria-expanded="false" aria-controls="hc-type-options" aria-label="타입"><span class="day-combo__value" data-day-combo-value data-placeholder="선택">해피콜</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"></path></svg></button>
-        <div id="hc-type-options" class="day-pop day-combo__list" role="listbox" aria-label="타입" hidden><button type="button" class="day-combo__opt" role="option" data-value="해피콜" aria-selected="true"><span>해피콜</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L4.5 8.5L2 6"></path></svg></button></div>
+        <input type="hidden" name="type" value="전체">
+        <button type="button" class="day-combo__trigger" data-day-pop="hc-type-options" aria-haspopup="listbox" aria-expanded="false" aria-controls="hc-type-options" aria-label="타입"><span class="day-combo__value" data-day-combo-value data-placeholder="선택">전체</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" class="day-ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"></path></svg></button>
+        <div id="hc-type-options" class="day-pop day-combo__list" role="listbox" aria-label="타입" hidden><button type="button" class="day-combo__opt" role="option" data-value="전체" aria-selected="true"><span>전체</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L4.5 8.5L2 6"></path></svg></button><button type="button" class="day-combo__opt" role="option" data-value="기본 해피콜" aria-selected="false"><span>기본 해피콜</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L4.5 8.5L2 6"></path></svg></button><button type="button" class="day-combo__opt" role="option" data-value="필러 해피콜" aria-selected="false"><span>필러 해피콜</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L4.5 8.5L2 6"></path></svg></button><button type="button" class="day-combo__opt" role="option" data-value="쥬비덤 이슈" aria-selected="false"><span>쥬비덤 이슈</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L4.5 8.5L2 6"></path></svg></button><button type="button" class="day-combo__opt" role="option" data-value="바디필러 해피콜" aria-selected="false"><span>바디필러 해피콜</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" class="day-ic" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L4.5 8.5L2 6"></path></svg></button></div>
       </div>
     </div>
     <div class="ms-field cc-date-inputs hc-date" role="group" aria-labelledby="hc-visit-label">
@@ -106,6 +107,27 @@
     </div>
   </div>
 </section>
+<aside class="day-res-side" aria-label="기간 요약">
+  <div class="day-res-side__tabs"><div class="day-tabs day-tabs--header" role="tablist" data-day-tabs="hc-side">
+    <button type="button" class="day-tab" role="tab" data-day-tab="sum" id="hc-side-tab-sum" aria-controls="hc-side-panel-sum" aria-selected="true" tabindex="0">기간 요약</button>
+  </div></div><div class="day-tab-panel" role="tabpanel" data-day-tab-panel="hc-side:sum" id="hc-side-panel-sum" aria-labelledby="hc-side-tab-sum">
+  <section class="day-res-notice hc-sum-notice">
+    <div class="day-res-notice__in">
+      <div class="day-res-notice__head">
+        <p class="day-res-notice__date"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" class="day-ic day-ic--brand" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.33333 1.33333V3.33333M10.6667 1.33333V3.33333M2 6H14M5.33333 8.66667H5.34M8 8.66667H8.00667M10.6667 8.66667H10.6733M5.33333 11.3333H5.34M8 11.3333H8.00667M10.6667 11.3333H10.6733M3.33333 2H12.6667C13.403 2 14 2.59695 14 3.33333V12.6667C14 13.403 13.403 14 12.6667 14H3.33333C2.59695 14 2 13.403 2 12.6667V3.33333C2 2.59695 2.59695 2 3.33333 2Z"></path></svg><span id="hc-sum-period"></span></p>
+      </div>
+      <div class="hc-sum__stats" id="hc-sum-stats"></div>
+    </div>
+  </section>
+  <section class="day-res-req">
+    <h3 class="day-res-req__title">미발송<b id="hc-sum-unsent">0</b></h3>
+    <div class="day-res-req__list" id="hc-sum-cards"></div>
+  </section>
+  </div>
+  <!-- 상세(8판) — 고객 이름을 누르면 탭 「상세」가 생기고 이 칸에 그 고객이 그려진다. 모양 = 원내 현황 사이드 「상세」(hospital_board_detail.html) 그대로 -->
+  <div class="day-tab-panel" role="tabpanel" data-day-tab-panel="hc-side:detail" id="hc-side-panel-detail" aria-labelledby="hc-side-tab-detail" hidden></div>
+</aside>
+</div>
       </main>
     </div>
   </div><div id="modal-root"></div>
