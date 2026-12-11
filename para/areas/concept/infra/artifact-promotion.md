@@ -66,6 +66,13 @@ DAY 첫 prod 배포에서 `prod` 브랜치는 있었지만 워크플로 파일�
 - **조건 하나를 바꾸면 그걸 쓰는 다른 문도 바뀐다** — `check-promotion` 을 stg 로 바꿨더니 migrate-prod 관문까지 조용히 바뀌었다(검수 F1). 기존 명령은 두고 stg 전용 명령을 새로. stg 머지 commit 은 dev 에 배포된 적이 없어 「dev 배포 이력」 검사(`require_dev_history`)도 prod 에선 뺐다. migration 있는 변경은 dev 부터(관문 정리는 DB 변경이 처음 생길 때).
 - 출처: [[para/projects/company/day/log/2026-12-07-day-room-hold-stg|day-room-hold-stg 회고]] §2
 
+### 확인 단계는 prod 절차에만 있다 — 처음 보는 출력 꼴에서 멈춘다 (DAY 2026-12-11)
+
+- dev 배포는 migration 을 확인 없이 돌리고, migrate-prod · deploy-prod 는 「DB 리비전 = 이미지 head」를 **`alembic current` 출력을 정규식으로 읽어** 확인한다. 두 갈래를 합친 merge 리비전(0049)에서 출력이 `0049_… (head) (mergepoint)` 가 되자 정규식이 못 읽어 `current=none` → 「dev 는 되는데 prod 만 안 된다」. 같은 코드, 다른 절차.
+- **관문 스크립트는 prod 브랜치 판으로 돈다** — migrate-prod 는 `--ref prod` 체크아웃의 스크립트를 쓴다. 고친 줄이 prod 브랜치에 먼저 있어야 하므로 「승격할 SHA 위에 한 커밋 → stg ff → prod push → migrate → 배포」. 배포 워크플로는 이미지 빌드 동안 migrate 가 먼저 끝나 멈춤 없이 지나갔다(늦으면 「첫 배포 정상 멈춤」 뒤 재실행).
+- 다른 사람의 PR 이 dev 에 섞이면 승격 대상을 **우리 SHA 로 고정**하고, 고친 커밋은 dev 에 **일반 머지**(스쿼시하면 다음 dev → stg 가 ff 가 안 된다).
+- 출처: [[para/projects/company/day/log/2026-12-11-day-room-memo-fix1|day-room-memo-fix1 회고]] §2
+
 ## 출처
 
 - [[2026-11-12-prod-deploy-re1]] §2 「같은 서버 · 다른 스키마 prod 첫 배포」 — CENTURION_DAY `382827d5` · `0b2f8cff` prod fast-forward · deploy-prod run 43153893222 · migrate-prod 43154046130 · `40-architecture/deployment.md`

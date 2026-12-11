@@ -55,3 +55,8 @@ KOS `visitor.isNew` 는 고객 단위 현재 값인데 DAY 는 동기화마다 �
 - [[2026-12-01-day-reservations-fix2]] §2 — 시술권 방문 스냅샷(피드백 15 · 16 · `research-1-report.md` §15 · SPEC-007 고침 10 · CENTURION_DAY#311)
 - [[2026-12-10-day-status-fix1]] §2 · §3 — 근무 유형 이름 · 시각 스냅샷 · 초진/재진 덮어쓰기(잔여)
 - [[2026-12-10-day-chatting]] §2 — DAY 고객 관리(해피콜) 시안 연락기한 · 날수 뱃지(`design-feedback.md` H1~H3)
+
+### 거꾸로 — 사본을 원천으로 읽으면 고친 값이 안 따라온다 (DAY 2026-12-11)
+
+- KOS 일정 응답의 `visitor.memo` 는 **일정마다 복사된 값**이다. DAY 가 그걸 「고객 특이사항」으로 읽어 고객 상세에서 고쳐도 모달에 안 떴다. 지금 값이 필요한 칸은 원천(고객 상세 `memo`)에서, 사건 당시 값이 필요한 칸만 사본에서. 출처: [[para/projects/company/day/log/2026-12-11-day-room-memo-fix1|day-room-memo-fix1 회고]] §2
+
