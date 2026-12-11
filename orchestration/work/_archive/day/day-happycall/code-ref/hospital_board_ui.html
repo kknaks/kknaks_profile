@@ -1,0 +1,9 @@
+{#- 원내 현황 공용 매크로 — `import ... with context`(지금 시각 now 를 쓴다).
+    go = 같은 조각 다시 받기(구역 탭) · side = 사이드만 · mins = 「{n}」(지금 − since · day.js 1초마다 · 뒤에 「분」은 부르는 쪽) · stage = 단계 색 클래스 -#}
+{%- import "ui.html" as ui -%}
+{%- macro go(url) -%}hx-get="{{ url }}" hx-target="#hospital-board-main" hx-swap="outerHTML" data-day-hb-go{%- endmacro -%}
+{#- side = 사이드만 갈아 끼움(방 누르기 · 사이드 탭 · 닫기 — 도면은 그대로 · 고른 칸 테두리는 day.js · hb-fix-3 ②) -#}
+{%- macro side(url) -%}hx-get="{{ url }}" hx-target="#hospital-board-side" hx-select="#hospital-board-side" hx-swap="outerHTML" data-day-hb-go data-day-hb-side{%- endmacro -%}
+{%- macro mins(since) -%}{{ ui.elapsed(since.isoformat(), since.isoformat()|day_minutes(now.isoformat()), "min") }}{%- endmacro -%}
+{%- macro stage(step) -%}day-res-c--{{ step.value|replace('_', '-') }}{%- endmacro -%}
+{%- macro job(text) -%}<span class="day-badge day-badge--solid day-badge--gray">{{ text }}</span>{%- endmacro -%}

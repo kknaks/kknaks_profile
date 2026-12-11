@@ -45,3 +45,4 @@ tags:
 
 - [[2026-10-05-strong-hajin-polish3]] §2 — Strong Hajin WORK-010 업무 상세 재설계. 편집 버튼 위치 → 인라인 → 메타 정보 구역으로 다섯 번 좁힘, 조사 뒤 권고 7건 일괄 질의
 - [[2026-11-17-cc-procedure-map]] §2 · §3 — 「와이어프레임」 을 회색 뼈대로 읽어 정정 1~5 · 워커 교체(`pencil-correction-1..5.md`)
+- [[para/projects/company/day/log/2026-12-11-day-happycall|day-happycall 회고]] §2 — 정적 장면 시안 반려 → JS 로 동작하는 한 페이지 · 사이드는 예약 현황 칸마다 우리 값 와이어부터

@@ -1,0 +1,28 @@
+{%- macro inhouse_card(c, now=none, filtered=true, room_line=true, focus=false) -%}
+{%- set st = STATES[c.stage.key] -%}
+<div class="day-res-in-card"{% if filtered %} data-day-res-in-card="{{ c.visit_id }}" data-day-res-in-cat="{{ c.cat }}" data-day-res-in-order-all="{{ c.order_all }}" data-day-res-in-order-cat="{{ c.order_cat }}"{% endif %}{% if focus and c.room_id %} data-day-hb-focus="{{ c.room_id }}" data-day-hb-focus-zone="{{ c.room_zone_id or '' }}"{% endif %}>
+  <span class="day-res-in-card__t">
+    <b class="day-res-in-card__name">{{ c.name }}{% if c.nationality %}<span class="day-res-in-card__sub">{{ c.nationality }}</span>{% endif %}</b>
+    {%- if c.payment_due %}{{ ui.sq_badge("수납 필요", "red", "outline") }}{% endif -%}
+    <span class="day-res-in-card__st day-res-c--{{ st[0] }}">{{ c.stage.label }}</span>
+    {%- if c.step_since %}<span class="day-res-in-card__min">{{ ui.elapsed(c.step_since, c.step_since|day_minutes(now.isoformat() if now else none), "min") }}분</span>{% endif %}
+  </span>
+  {%- if c.english_name and c.english_name != c.name %}<span class="day-res-in-card__full">{{ c.english_name }}</span>{% endif %}
+  {%- if room_line %}
+  {%- set line = [c.reserved_label if c.cat == "reception", c.room_title]|select|join(" / ") %}
+  {%- if line %}<span class="day-res-in-card__l">{{ line }}</span>{% endif %}
+  {%- endif %}
+  {%- if c.cat != "reception" %}
+  {#- 상담 대기부터 「상담」 줄은 늘(e2e E4 — R48 「있을 때만」 뒤집음) · 실장 · 원장 없으면 「미정」(개정 ⑲ ④) -#}
+  {%- set who = [c.counselor_name ~ " 실장" if c.counselor_name, c.doctor_name ~ " 원장" if c.doctor_name]|select|join(" · ") %}
+  <span class="day-res-in-card__kvs">
+    <span class="day-res-in-card__kv"><span>상담</span><b>{{ who or "미정" }}</b></span>
+    {%- if c.amounts %}
+    <span class="day-res-in-card__kv"><span>총 합계</span><b>{{ won(c.amounts.total) }}</b></span>
+    <span class="day-res-in-card__kv"><span>수납 필요</span><b{% if c.amounts.unpaid > 0 %} class="is-due"{% endif %}>{{ won(c.amounts.unpaid) }}</b></span>
+    <span class="day-res-in-card__kv"><span>수납 완료</span><b>{{ won(c.amounts.received) }}</b></span>
+    {%- endif %}
+  </span>
+  {%- endif %}
+</div>
+{%- endmacro -%}

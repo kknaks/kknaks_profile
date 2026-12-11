@@ -1,0 +1,58 @@
+{#- 오른쪽 사이드(S1 ~ S4 · DAY-SPEC-011 §2 「오른쪽 사이드」) — 예약 현황 오른쪽 패널 자리 · 탭 「직원」 · 「고객」(+ 방 상세가 열리면 「상세」).
+    「상세」 = 사이드 전체 높이 · 「직원」 · 「고객」 탭이나 [닫기]를 누르면 사라지고 그 앞 탭으로(S3b — 주소에서 room 을 뺀다).
+    직원 = KOS 직무 묶음(서버 순서) · 줄 = 이름 + 상태 배지(+ n분) · (상담 중 · 시술 중이면) 방 이름 · [자리 비움] / [복귀].
+    고객 = 예약 현황 「원내 현황」 탭과 같은 매크로 · 같은 값(DAY-SPEC-006 U-8 개정 ⑲) -#}
+{%- import "ui.html" as ui -%}
+{%- import "partials/reservations_parts.html" as parts -%}
+{%- from "partials/hospital_board_ui.html" import side, mins, job with context -%}
+{%- set cur = "detail" if detail else tab -%}
+<aside id="hospital-board-side" class="day-res-side" aria-label="원내 현황 사이드" data-day-hb-tab="{{ tab }}">
+  {#- SSE 다시 받기 자리 = 사이드 안 — 사이드만 바꿔도 지금 주소(current_url · 탭 · 열린 방)를 늘 들고 있다 ·
+      판 번호 건너뛰기 · 바뀐 방 칸만 끼우기 = day.js(고침 5 B3 ② ③) -#}
+  <div hidden data-day-hb-refresh hx-get="{{ current_url }}" hx-trigger="sse:reservation" hx-target="#hospital-board-main" hx-swap="outerHTML" hx-sync="#hospital-board-main:replace"></div>
+  <div class="day-res-side__tabs">
+    <div class="day-tabs" role="tablist">
+      {%- for key, label in (("staff", "직원"), ("cust", "고객")) %}
+      <button type="button" class="day-tab" role="tab" aria-selected="{{ 'true' if cur == key else 'false' }}" tabindex="{{ '0' if cur == key else '-1' }}"{% if cur != key %} {{ side(tab_url(key)) }}{% endif %}>{{ label }}</button>
+      {%- endfor %}
+      {%- if detail %}<button type="button" class="day-tab" role="tab" aria-selected="true" tabindex="0">상세</button>{% endif %}
+    </div>
+  </div>
+  <div class="day-tab-panel" role="tabpanel">
+    {%- if detail %}
+    {% include "partials/hospital_board_detail.html" %}
+    {%- elif tab == "staff" %}
+    <div class="day-res-in" data-day-hb-staff>
+      {%- for g in data.staff_groups %}
+      <div class="day-hb-grp">
+        <h3 class="day-res-req__title">{{ g.name }}<b>{{ g.rows|length }}</b></h3>
+        {%- for p in g.rows %}
+        {%- set q = "?" ~ current_url.partition("?")[2] if "?" in current_url else "" %}
+        {#- hb-fix-3 ③ — 카드를 누르면 현재 위치 방 칸 강조 · 보이게(다른 구역이면 구역 탭) · 방 없으면 반응 없음 -#}
+        <div class="day-res-in-card day-hb-srow"{% if p.location_room_id %} data-day-hb-focus="{{ p.location_room_id }}" data-day-hb-focus-zone="{{ p.location_zone_id or '' }}"{% endif %}>
+          {#- 실물 피드백 5 — 늘 2줄: 1줄 = 이름 · 현재 위치(서버 location — 응대 방 · 배치 직원 방 · 없으면 비움) ·
+              2줄 = [상태] 시간(상담 중 · 시술 중 · 호출 · 자리 비움 — 여럿이면 나란히 · 없으면 빈 줄) · 「근무 중」 배지 없음 -#}
+          <div class="day-hb-srow__c">
+            <p><b class="day-hb-srow__name">{{ p.name }}</b>{% if p.location %}<span class="day-hb-srow__loc">· {{ p.location }}</span>{% endif %}</p>
+            <p class="day-hb-srow__st">
+              {%- for b in p.badges if b.key != "working" %}
+              {%- if b.since %}<span class="day-hb-pair">{{ job(b.label) }}<span class="day-hb-min">{{ mins(b.since) }}분</span></span>{% else %}{{ job(b.label) }}{% endif %}
+              {%- endfor %}</p>
+          </div>
+          {%- if p.away %}
+          {%- set url = "/hospital-board/staff/" ~ p.id ~ "/back" ~ q %}
+          <button type="button" class="{{ ui.btn('outline', 'ss') }}"{{ ui.write_attrs(url, target="#hospital-board-main", swap="outerHTML") }}>복귀</button>
+          {%- else %}
+          {%- set url = "/hospital-board/staff/" ~ p.id ~ "/away" ~ q %}
+          <button type="button" class="{{ ui.btn('gray', 'ss') }}"{{ ui.write_attrs(url, target="#hospital-board-main", swap="outerHTML") }}{% if not p.can_away %} disabled{% endif %}>자리 비움</button>
+          {%- endif %}
+        </div>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
+    </div>
+    {%- else %}
+    {{ parts.inhouse_panel(inhouse, now, focus=true) }}
+    {%- endif %}
+  </div>
+</aside>
