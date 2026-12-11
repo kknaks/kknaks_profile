@@ -1,3 +1,5 @@
+> 이 폴더의 `manage-schedule-*` 는 v1(옛 · 참고만). 지금 시안 = `schedule/`(인수 문서 `schedule/README.md`).
+
 # 관리 — 직원 스케줄 시안(최종 · 2026-12-07 사용자 확인)
 
 - 실제 코드에서 뜬 화면이 아니다. 기준판 셸(레일 · 헤더)과 예약 현황 판 부품(`day-res-sched` · `day-res-col-head` · `day-res-times` · `day-res-side`)으로 그린 **시안**이다. 레일에 「관리」 한 칸을 더했다(`aria-current`). 작업: `orchestration/work/day-staff-schedule/`.

@@ -45,7 +45,7 @@ pages/
   procedure/             시술 — 화면 없음(README 한 줄)
   sales/                 매출 — 화면 없음(README 한 줄)
   settings/              설정 — 화면 없음(README 한 줄)
-  manage/                관리 — 레일에 없는 새 메뉴 · 직원 스케줄 시안 5장(2026-12-07 · 가짜 데이터 · 실명 데이터 파일은 .gitignore) — `pages/manage/README.md`
+  manage/                관리 — 레일에 없는 새 메뉴 · 직원 스케줄 시안 v2(2026-12-11 · `schedule/` · 수정 14 마지막 판 · 가짜 데이터 · 인수 문서 = `pages/manage/schedule/README.md`) · v1(2026-12-07 · `manage-schedule-*` 5장 · 참고만 · 실명 데이터 파일은 .gitignore) — `pages/manage/README.md`
   _no-rail/              레일 밖 — 하위 폴더
     auth/                  로그인 · 권한 없음 — 레일 밖(로그인 전 · 권한 없음 셸) — 5장
     public/                공개 안내 · 고객 문진 — 로그인 없이 여는 화면 — 4장
