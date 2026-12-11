@@ -1,0 +1,65 @@
+# 작업 기록 — day-room-memo-fix1
+
+프로젝트: [[para/projects/company/day/README|day]] · [[para/projects/company/day/work-index|작업 목록]]
+
+보관 위치: 아카이브
+
+## 회고
+
+[[para/projects/company/day/log/2026-12-11-day-room-memo-fix1|회고]]
+
+## 당시 문서
+
+기록 본문은 보존하고, 이 목차에서 브리프·재개 노트·조사·검증 자료를 연결한다.
+
+- [[orchestration/work/_archive/day/day-room-memo-fix1/SUMMARY|SUMMARY.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/_RESUME|_RESUME.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/be-1-report|be-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/be-2-instructions|be-2-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/be-2-report|be-2-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/be-2b-instructions|be-2b-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/be-2b-report|be-2b-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/be-3-instructions|be-3-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/be-3-report|be-3-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/be-4-instructions|be-4-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/be-4-report|be-4-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/day-room-memo-fix1-be-brief|day-room-memo-fix1-be-brief.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/day-room-memo-fix1-design-brief|day-room-memo-fix1-design-brief.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/day-room-memo-fix1-fe-brief|day-room-memo-fix1-fe-brief.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/day-room-memo-fix1-fix-brief|day-room-memo-fix1-fix-brief.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/day-room-memo-fix1-qa-brief|day-room-memo-fix1-qa-brief.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/day-room-memo-fix1-research-brief|day-room-memo-fix1-research-brief.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/day-room-memo-fix1-review-brief|day-room-memo-fix1-review-brief.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/day-room-memo-fix1-review-doc-brief|day-room-memo-fix1-review-doc-brief.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/day-room-memo-fix1-spec-brief|day-room-memo-fix1-spec-brief.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/delivery/close-comment-361|delivery/close-comment-361.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/delivery/close-comment-362|delivery/close-comment-362.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/design-1-report|design-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/design-2-instructions|design-2-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/design-2-report|design-2-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/fe-1-report|fe-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/fe-2-instructions|fe-2-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/fe-2-report|fe-2-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/fix-1-report|fix-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/fix-2-instructions|fix-2-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/fix-2-report|fix-2-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-1-report|planner-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-b-1-instructions|planner-b-1-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-b-1-report|planner-b-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-b-2-instructions|planner-b-2-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-b-2-report|planner-b-2-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-b-3-instructions|planner-b-3-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-b-3-report|planner-b-3-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-delivery-close-instructions|planner-delivery-close-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-delivery-close-report|planner-delivery-close-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-fix-1-instructions|planner-fix-1-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-fix-1-report|planner-fix-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/planner-spec-sync-instructions|planner-spec-sync-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/qa-1-report|qa-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/research-1-report|research-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/review-1-report|review-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/review-2-instructions|review-2-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/review-2-report|review-2-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/review-doc-1-report|review-doc-1-report.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/review-doc-2-instructions|review-doc-2-instructions.md]]
+- [[orchestration/work/_archive/day/day-room-memo-fix1/review-doc-2-report|review-doc-2-report.md]]
