@@ -15,6 +15,7 @@ up:
   - 2026-10-27-interpret-pwa-poc
   - 2026-10-30-internal-chat
   - 2026-11-17-cc-procedure-map
+  - 2026-12-11-day-schedule
 tags:
   - design
   - ui
@@ -85,6 +86,8 @@ h1, h2 { font-size: var(--font-heading); }
 - **「무변경」 과 예외는 범위로 적는다** — 「기존 디자인은 건드리지 않는다」 를 먼저 두고, 바꿔야 할 것이 생기면 규칙을 지우지 말고 **예외의 범위**(어느 결정 · 어느 항목만큼)를 따로 적는다. 그 밖은 여전히 무변경이다(cc-prototype 2차 D-21 위의 D-23)
 - **토큰 이름은 실재를 대조한다** — 시스템에 그럴듯한 이름이 있다고 그 값이 있는 것은 아니다. 유틸리티 CSS 는 **없는 클래스를 조용히 무시**해서, 새 화면의 `bg-ms-gray-900`(medikit 에 없는 이름 — 1차 토스트는 `bg-ms-gray-800`)이 바탕을 비워 흰 바탕 · 흰 글자 토스트가 됐다. 오류도 경고도 없다. 새 파일이 쓴 클래스를 **빌드 산출 CSS 와 전수 대조**(빠진 것 0)하는 것을 검증에 넣는다
 - **옛 맥락의 값을 새 맥락에 그대로 쓰지 않는다** — 쌓임 순서(`z-index`) 같은 값은 「무엇 위에 무엇」 이라는 **그 화면의 관계**를 담는다. 1차 서랍용 `zIndex: 41` 이 폰 배치(서랍 아님)에 그대로 남아 공통 헤더(30) · 메뉴 위로 올라와 햄버거를 덮었다. 재사용할 때는 값이 아니라 관계를 다시 정하고, 같은 층에 걸리는 다른 값(모달 · 토스트 · 팝오버)도 함께 센다
+- **부품은 이름이 아니라 쓰임새로 고른다** — 예약 카드용 `.day-card` 는 「눌리는 카드」라 `transition: transform · box-shadow` 와 hover 떠오름이 붙어 있다. 이걸 잔디 표 상자로 쓰고 칠할 때마다 카드째 다시 그리자 클릭마다 전환이 다시 돌아 표가 튀었다(「어지러워」 · 프레임마다 `document.getAnimations()` 로 mousedown 프레임에 전환 2개 실측). 움직임 없는 판으로 바꾸고 **바뀐 칸만 갱신** → 이후 판마다 「칠하기 20번 · 애니메이션 0 · 위치 · 스크롤 변화 0」을 완료 조건에 고정(DAY 직원 스케줄)
+- 「X처럼 · 스타일」이면 그 화면의 **실제 템플릿을 옮겨 쓴다** — 비슷한 부품만 쓰면 배치 · 위계가 새로 지어진다. 기준 화면과 나란히 붙인 비교 이미지를 확인 조건에 넣는다(DAY 해피콜 — 자체 사이드 · 새 팝업 두 번 반려 → 원내 현황 `hospital_board_detail` 마크업 그대로로 통과)
 
 ## 같은 DS 를 쓰는 다른 제품으로 화면을 옮길 때
 
@@ -106,3 +109,5 @@ h1, h2 { font-size: var(--font-heading); }
 - [[2026-10-27-interpret-pwa-poc]] §2 · §3 — 통키: front 브리프에 세라믹 테마를 안 적어 medikit 기본 파랑 · 시안 캔버스를 화면 정본으로 · 시안 뒤 값 맞춤(`design/` · `design-r*-report.md` · DEC-001 D-20 · D-21)
 - [[2026-10-30-internal-chat]] §2 「확정 시안이라도 DS 컴포넌트를 쓰는지 센다」
 - [[2026-11-17-cc-procedure-map]] §2 — 시안 정본 · 필요한 26 세트만 · 화면은 인스턴스(`research-components.md` · `pencil-map-report.md`)
+- [[para/projects/company/day/log/2026-12-11-day-happycall|day-happycall 회고]] §2 — 기간 요약 · 방문 상세 사이드를 예약 현황 · 원내 현황 마크업으로(`design-8-report.md` · `happycall-8-S4-compare.png`)
+- [[para/projects/company/day/log/2026-12-11-day-schedule|day-schedule 회고]] §2 — 눌리는 카드 부품을 표 상자로 써서 칠할 때마다 튐 · 바뀐 칸만 갱신(`design-1-report.md` 수정 3 §1)

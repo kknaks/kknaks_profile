@@ -1,0 +1,56 @@
+{#- 방 상세 「상세」 탭(S3 · DAY-SPEC-011 §2 「방 상세」 · 시안 hb-journey.js panel) — 조회 전용 · 시각 로그 없음.
+    머리 = 방 이름 + 「사용 중」(고객 있을 때) + [닫기]. 고객마다(n분 긴 순 · 사이 점선) 섹션 넷 — 제목은 카드 밖 · 비면 「—」:
+    고객 = 고객 탭 카드(같은 값 · 이 방 이름) · 상담 = 실장 · 상담 원장 / 오더 메모 · 시술 = 오늘 받는 시술(남은 것 먼저 · 상태 글자 ·
+    [원장] 이름) · 직원 = 붙은 직원 [직무] 이름 + 하는 일 「시술 중 n분」 · 「상담 중 n분」. 점유로 잡힌 방이면 끝에 「점유 중 · {이름}」 -#}
+{%- import "ui.html" as ui -%}
+{%- import "partials/reservations_parts.html" as parts -%}
+{%- from "partials/hospital_board_ui.html" import side, mins, job with context -%}
+{%- macro dash() -%}<span class="day-hb-none">—</span>{%- endmacro -%}
+<section class="day-res-req day-hb-detail" aria-label="관리실 상세">
+  <h3 class="day-res-req__title day-hb-det-title"><span>{{ detail.title }}</span>
+    {%- if detail.in_use %}<span class="day-badge day-badge--primary day-badge--solid">사용 중</span>{% endif -%}
+    <button type="button" class="{{ ui.btn('gray', 'ss') }}" {{ side(close_url) }}>닫기</button></h3>
+  <div class="day-res-req__list">
+    {%- for d in detail.customers %}
+    {%- if not loop.first %}<div class="day-hb-sep"></div>{% endif %}
+    {%- set card = detail_cards[loop.index0] %}
+    <p class="day-hb-det-sub">고객</p>
+    {%- if card %}{{ parts.inhouse_card(card, now, filtered=false, room_line=false) }}{% else %}<div class="day-res-in-card day-hb-sec">{{ dash() }}</div>{% endif %}
+    <p class="day-hb-det-sub">상담</p>
+    <div class="day-res-in-card day-hb-sec">
+      {%- if d.counselor_name or d.consultation_doctor_name or d.order_memo %}
+      {%- if d.counselor_name or d.consultation_doctor_name %}
+      <span class="day-hb-kv0">
+        {%- if d.counselor_name %}<span class="day-res-in-card__kv"><span>실장</span><b>{{ d.counselor_name }}</b></span>{% endif %}
+        {%- if d.consultation_doctor_name %}<span class="day-res-in-card__kv"><span>원장</span><b>{{ d.consultation_doctor_name }}</b></span>{% endif %}
+      </span>
+      {%- endif %}
+      {%- if d.order_memo %}<span class="{{ 'day-res-in-card__kvs day-hb-kvs' if d.counselor_name or d.consultation_doctor_name }}"><p class="day-hb-memo">{{ d.order_memo }}</p></span>{% endif %}
+      {%- else %}{{ dash() }}{% endif %}
+    </div>
+    <p class="day-hb-det-sub">시술</p>
+    <div class="day-res-in-card day-hb-sec">
+      {%- for t in d.procedures %}
+      <div class="day-hb-proc">
+        <span class="day-res-in-card__kv"><span class="day-hb-pn" title="{{ t.title }}"><b>{{ t.title }}</b>{% if t.round_total %}<em>{{ t.round_current }}/{{ t.round_total }}회</em>{% endif %}</span><span class="day-hb-right"><em class="day-res-dt__tag{{ ' is-on' if t.state != 'done' }}">{{ t.state_label }}</em></span></span>
+        {%- if t.doctor_name %}<span class="day-hb-doc">{% if t.doctor_badge %}{{ job(t.doctor_badge) }}{% endif %}{{ t.doctor_name }}</span>{% endif %}
+      </div>
+      {%- else %}{{ dash() }}
+      {%- endfor %}
+    </div>
+    <p class="day-hb-det-sub">직원</p>
+    <div class="day-res-in-card day-hb-sec">
+      {%- if d.block.attached %}
+      <span class="day-hb-kv0">
+        {%- for a in d.block.attached %}
+        <span class="day-res-in-card__kv"><span class="day-hb-left">{% if a.badge %}{{ job(a.badge) }}{% endif %}{{ a.name }}</span><span class="day-hb-right">
+          {%- if a.activity and a.since %}<span class="day-badge day-badge--solid day-badge--gray"><span>{{ "시술 중" if a.activity == "procedure" else "상담 중" }} {{ mins(a.since) }}분</span></span>{% endif -%}
+        </span></span>
+        {%- endfor %}
+      </span>
+      {%- else %}{{ dash() }}{% endif %}
+    </div>
+    {%- endfor %}
+    {%- for name in detail.holds %}<div class="day-hb-slot day-hb-slot--flat">점유 중 · {{ name }}</div>{% endfor %}
+  </div>
+</section>

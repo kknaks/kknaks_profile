@@ -135,3 +135,8 @@ DAY prod 는 스키마 이전(`migrate-prod`)과 코드 배포(`deploy-prod` · 
 - [[2026-11-26-day-app-re1]] §2 — 0029 → 0030 · 로컬 버전 표 UPDATE + upgrade + stamp(`merge-dev-3-report.md` §6)
 - [[2026-12-03-day-app-build-re1]] §2 — prod 이전 · 배포 사이 창(0037 이름 바꾸기 · 0038 표 지우기) → 옛 worker · scheduler 멈춤 · 이미지 롤백 불가
 - [[2026-12-10-day-status-fix1]] §2 · §3 — prod 0040 → 0047 · 롤백 계획 · 0046 번호 충돌 → 0047
+
+### merge 리비전 — 갈라진 head 를 합치면 도구 출력 꼴이 바뀐다 (DAY 2026-12-11)
+
+- 다른 PR 이 같은 번호대의 migration 을 먼저 넣으면 head 가 둘이 된다 → 빈 merge 리비전(`down_revision` 튜플)으로 합친다. 이때 `alembic current` · `heads` 가 `(mergepoint)` · `(branchpoint)` 꼬리를 붙인다. 출력을 읽는 배포 스크립트는 이 꼬리까지 받아야 한다. 출처: [[para/projects/company/day/log/2026-12-11-day-room-memo-fix1|day-room-memo-fix1 회고]] §2
+
