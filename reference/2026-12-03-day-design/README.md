@@ -6,6 +6,10 @@
 - 시술 현황판 날짜: 판은 「오늘」만 그려서, `phase=shifted` 화면은 모든 시각 · 날짜 칸을 **8일** 민 뒤에 떴다(사진이 있는 최근 30일 중 시술 대기 · 진행 · 완료 방문과 호출이 가장 많은 날 → 오늘). 시:분과 칸 사이 관계는 그대로. `phase=natural` 화면은 날짜를 밀지 않았다.
 - KOS 는 부르지 않았다(주소 env 없음 · 밖으로 나가는 HTTP 차단). 로그인은 실제 /login 폼 → DAY 인증 · 세션 · 권한 그대로, 외부 직원 인증 포트만 저장소의 검증용 double 방식으로 바꿨다. 쓰기 큐 발송 · KOS 문진 읽기도 저장소 테스트 double.
 
+## 직원 스케줄 시안 v2 (2026-12-11)
+
+- 정본 · 구현 인계: [STAFF-SCHEDULE.md](STAFF-SCHEDULE.md) — 관리 › 스케줄 조회 · 등록(잔디 · 팀 기안 버전 · 3방향 병합 · 확정 버전 · 상세) · 설정 › 근무 설정
+
 ## 해피콜 / 리마인드 시안 (2026-12-11)
 
 - 정본 · 구현 인계: [HAPPYCALL.md](HAPPYCALL.md) — 관리 › 해피콜/리마인드 설정 · 고객 › 고객관리 목록(기간 요약 · 방문 상세 사이드)
@@ -45,7 +49,7 @@ pages/
   procedure/             시술 — 화면 없음(README 한 줄)
   sales/                 매출 — 화면 없음(README 한 줄)
   settings/              설정 — 화면 없음(README 한 줄)
-  manage/                관리 — 레일에 없는 새 메뉴 · 직원 스케줄 시안 v2(2026-12-11 · `schedule/` · 수정 14 마지막 판 · 가짜 데이터 · 인수 문서 = `pages/manage/schedule/README.md`) · v1(2026-12-07 · `manage-schedule-*` 5장 · 참고만 · 실명 데이터 파일은 .gitignore) — `pages/manage/README.md`
+  manage/                관리 — 레일에 없는 새 메뉴 · 직원 스케줄 시안 v2(2026-12-11 · `schedule/` · 수정 14 마지막 판 · 가짜 데이터 · 인수 문서 = `STAFF-SCHEDULE.md`) · v1(2026-12-07 · `manage-schedule-*` 5장 · 참고만 · 실명 데이터 파일은 .gitignore) — `pages/manage/README.md`
   _no-rail/              레일 밖 — 하위 폴더
     auth/                  로그인 · 권한 없음 — 레일 밖(로그인 전 · 권한 없음 셸) — 5장
     public/                공개 안내 · 고객 문진 — 로그인 없이 여는 화면 — 4장

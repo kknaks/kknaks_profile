@@ -37,7 +37,7 @@
 | [[orchestration/work/_archive/day/day-room-hold-stg/README\|day-room-hold-stg]] | 아카이브 | [[para/projects/company/day/log/2026-12-07-day-room-hold-stg\|회고]] |
 | [[orchestration/work/_archive/day/day-room-memo-fix1/README\|day-room-memo-fix1]] | 아카이브 | [[para/projects/company/day/log/2026-12-11-day-room-memo-fix1\|회고]] |
 | [[orchestration/work/_archive/day/day-room-settings/README\|day-room-settings]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-room-settings\|회고]] |
-| [[orchestration/work/day-schedule/README\|day-schedule]] | 진행 폴더 | 회고 미확인 |
+| [[orchestration/work/_archive/day/day-schedule/README\|day-schedule]] | 아카이브 | [[para/projects/company/day/log/2026-12-11-day-schedule\|회고]] |
 | [[orchestration/work/_archive/day/day-staff-schedule/README\|day-staff-schedule]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-staff-schedule\|회고]] |
 | [[orchestration/work/_archive/day/day-status-fix1/README\|day-status-fix1]] | 아카이브 | [[para/projects/company/day/log/2026-12-10-day-status-fix1\|회고]] |
 | [[orchestration/work/_archive/day/day-write-transaction/README\|day-write-transaction]] | 아카이브 | [[para/projects/company/day/log/2026-12-02-day-write-transaction\|회고]] |
