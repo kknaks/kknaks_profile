@@ -17,6 +17,7 @@ up:
   - 2026-11-09-day-data-architecture
   - 2024-08-06-Day51
   - 2026-11-26-day-app-re1
+  - 2026-12-12-day-happycall-schedule
 tags:
   - database
   - SQL
@@ -110,6 +111,13 @@ insert into test1(no,name,age,kor,eng,math) values(4,'c',20,81,81,81);
 ## 「한 번만」을 DB 가 보장 — 조건부 원자 UPDATE + 부분 유니크
 
 DAY 고객 문진(2026-11-25): 「이미 냈나」를 앱 코드에서 확인하면 동시에 들어온 제출 두 개가 둘 다 통과한다(검수 FAIL F1). 상태 조건을 건 `UPDATE … WHERE status = <열림> RETURNING` 한 문장이 넘김을 원자로 하고, 살아 있는 요청은 부분 유니크(`WHERE` 조건 인덱스)로 방문당 하나만 둔다. 레포의 유니크 레지스트리 시험이 새 유니크를 등록하라고 막아 `live_unique` 로 등록했다. 재제출 = 409 `q_submitted`. ← [[2026-11-26-day-app-re1]]
+
+## 상태 전이로 한 번만 만드는 줄 — 살아 있는 행 부분 유일 + 충돌 무시 (DAY 2026-12-12)
+
+해피콜 줄은 방문이 귀가로 **처음** 들어올 때 (방문, 주기)마다 하나 만든다. 같은 전이가 세 입구(KOS 일정 반영 · 현황판 귀가 · 확인 뒤 재생)에서 판정되고 동시에 올 수 있다. 「있나 조회 → 없으면 insert」는 경쟁에서 두 줄을 만든다.
+
+- `UNIQUE (visit_id, happycall_cycle_id) WHERE deleted_at IS NULL` + `INSERT … ON CONFLICT DO NOTHING RETURNING id` — 경쟁도 「이미 있음」(None)으로 끝난다. 귀가를 되돌리면 체크 안 된 줄만 소프트 딜리트 → 다시 귀가하면 새 줄이 들어갈 자리가 생긴다(부분 인덱스라).
+- 판정 함수는 하나(`on_flow(before, after)`)이고 입구 셋이 부른다. 「바뀜」 기준이라 같은 단계로 다시 판정해도 아무것도 안 한다.
 
 ## 출처
 

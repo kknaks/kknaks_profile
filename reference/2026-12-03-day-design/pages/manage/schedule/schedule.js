@@ -1,27 +1,33 @@
 /* 관리 · 직원 스케줄 — 시안(2026-12-11 · 수정 14). 정적 · 가짜 데이터(schedule-data.js).
    보기 = 잔디 하나. 장면 = 주소 #V1(조회) · #R1(등록 · 코디 팀장 기안) · #R2(등록 · 총괄 조정) · #R3(등록 · 충돌 해결) · #C. 기본 = #V1.
    「보는 사람」 셀렉트 = 시안 조작용. 원장 줄 = 총괄 직접 기안. 등록의 새 달 = 빈 칸(확정 때 종일).
-   칠하기 · 팝오버 · 충돌 고르기는 바뀐 칸만 고친다(표를 다시 그리지 않음). */
+   칠하기 · 팝오버 · 충돌 고르기는 바뀐 칸만 고친다(표를 다시 그리지 않음).
+   (design-cal-1 · 2026-12-12) 조회 = page-head 탭 「캘린더 | 직무별」(기본 직무별) · 캘린더 = #V1-cal(반차 색 점 — 사용자 12-12 안 B 확정 · design-cal-2).
+   (design-cal-2 · 사용자 12-12) 조회 기본 탭 = 캘린더(주소 없이 열면 #V1-cal · #V1 = 직무별) · 캘린더를 열면 오늘(가짜 TODAY) 칸이 보이게 스크롤 + 오늘 표시.
+   dev 상태에 맞춤 — 조회 칩 = 「확정」 + 마지막 저장 시각(번호 없음) · 구분 6 · 복지 반차 = 병원이 등록한 유형(뱃지 글자 「오전복반」 · 「오후복반」). */
 (function () {
   "use strict";
   var D = window.SC_DATA;
   var ROLES = Object.keys(D.roles);
   var TEAMS = ["counselor", "coordinator", "nurse", "skin"]; /* 팀 제출(버전)이 있는 직무. 원장 = 총괄 기안 */
   var WD = ["월", "화", "수", "목", "금", "토", "일"];
+  var TODAY = "2026-12-18"; /* 시안 가짜 오늘(금) — 1월 등록 장면의 제출 시각(12-16 ~ 12-18)과 맞춤 · 실제 앱 = 병원 시간대 오늘 */
 
-  /* 근무 유형 — 근무 설정(C) 값. grp: on = 종일 · am = 오전 반차 계열(오후 근무) · pm = 오후 반차 계열(오전 근무) · off = 쉼 */
+  /* 근무 유형 — 근무 설정(C) 값. grp: on = 종일 · am = 오전 반차 계열(오후 근무) · pm = 오후 반차 계열(오전 근무) · off = 쉼
+     cat = 구분 6(출근 · 오전 반차 · 오후 반차 · 휴무 · 대체 휴무 · 휴가 — dev 구분 6) · 복지 반차 = 기본이 아닌 병원 등록 유형(구분 = 오전 / 오후 반차)
+     badge = 뱃지 글자(물감 · 팝오버 · 상세 칩) — 등록 유형은 문구(예 「오전복반」) */
   var KINDS = [
-    { name: "종일", start: "10:00", end: "20:00", work: true, grp: "on", short: ["종일"] },
-    { name: "오전 반차", start: "15:00", end: "20:00", work: true, grp: "am", short: ["오전", "반차"] },
-    { name: "오후 반차", start: "10:00", end: "15:00", work: true, grp: "pm", short: ["오후", "반차"] },
-    { name: "오전 복지 반차", start: "15:00", end: "20:00", work: true, grp: "am", short: ["오전", "복반"] },
-    { name: "오후 복지 반차", start: "10:00", end: "15:00", work: true, grp: "pm", short: ["오후", "복반"] },
-    { name: "휴무", start: "", end: "", work: false, grp: "off", short: ["휴무"] },
-    { name: "대체 휴무", start: "", end: "", work: false, grp: "off", short: ["대휴"] },
-    { name: "휴가", start: "", end: "", work: false, grp: "off", short: ["휴가"] }
+    { name: "종일", start: "10:00", end: "20:00", work: true, grp: "on", cat: "출근", short: ["종일"] },
+    { name: "오전 반차", start: "15:00", end: "20:00", work: true, grp: "am", cat: "오전 반차", short: ["오전", "반차"] },
+    { name: "오후 반차", start: "10:00", end: "15:00", work: true, grp: "pm", cat: "오후 반차", short: ["오후", "반차"] },
+    { name: "오전 복지 반차", start: "15:00", end: "20:00", work: true, grp: "am", cat: "오전 반차", badge: "오전복반", short: ["오전", "복반"] },
+    { name: "오후 복지 반차", start: "10:00", end: "15:00", work: true, grp: "pm", cat: "오후 반차", badge: "오후복반", short: ["오후", "복반"] },
+    { name: "휴무", start: "", end: "", work: false, grp: "off", cat: "휴무", short: ["휴무"] },
+    { name: "대체 휴무", start: "", end: "", work: false, grp: "off", cat: "대체 휴무", short: ["대휴"] },
+    { name: "휴가", start: "", end: "", work: false, grp: "off", cat: "휴가", short: ["휴가"] }
   ];
   var KIND = {};
-  KINDS.forEach(function (k) { KIND[k.name] = k; });
+  KINDS.forEach(function (k) { KIND[k.name] = k; if (!k.badge) k.badge = k.name; });
   var NOTE = { "오전반차": "오전 반차", "오후반차": "오후 반차", "오전복반": "오전 복지 반차", "오후복반": "오후 복지 반차" };
 
   /* 같이 볼 팀 — 근무 설정 값(schedule-data.js share · 보는 사람마다 고른 팀). 화면 패널 구성은 이 값 하나로 정한다 */
@@ -130,9 +136,11 @@
   var S;
   function fresh(scene) {
     var st = { scene: scene, tab: "V", viewer: "chief", paint: null, pop: null, sel: null, merged: null, vers: JSON.parse(JSON.stringify(VERS0)), editing: {} };
-    /* 조회 — 확정본 버전 · 보기 / 수정 중. decBase = 마지막 확정본(수정 중 빨간 점 기준 · [취소] 때 되돌림) */
+    /* 조회 — 확정본 = 근무표 하나(버전 없음) · 보기 / 수정 중. decBase = 마지막 저장본(수정 중 빨간 점 기준 · [취소] 때 되돌림)
+       savedAt = 마지막 저장 시각(그 달 근무표 행 created_at 최대 — 가짜) · view = 조회 보기 탭(job 직무별 · cal 캘린더) */
     st.dec = clone(DEC); st.decBase = clone(DEC); st.vEdit = false; st.detail = null;
-    st.conf = [{ v: 1, at: "2026.11.28 18:20" }, { v: 2, at: "2026.12.05 10:40" }];
+    st.savedAt = "2026.12.05 10:40"; st.view = "cal"; /* 조회 기본 = 캘린더(사용자 12-12) */
+    if (scene === "V1" || scene === "V1-edit") st.view = "job";
     st.draft = clone(DRAFT_R2);
     st.subm = {}; st.team = {}; st.dirty = {};
     TEAMS.forEach(function (r) { st.subm[r] = clone(JAN_V1); st.team[r] = clone(JAN_V1); st.dirty[r] = {}; });
@@ -232,7 +240,7 @@
   function dateLabel(date) { var y = +date.slice(0, 4), m = +date.slice(5, 7), d = +date.slice(8, 10); return y + "." + pad(m) + "." + pad(d) + " (" + WD[wdi(y, m, d)] + ")"; }
   function dateShort(date) { var y = +date.slice(0, 4), m = +date.slice(5, 7), d = +date.slice(8, 10); return m + "/" + d + " (" + WD[wdi(y, m, d)] + ")"; }
   function dayCls(y, m, d) { var w = wdi(y, m, d); return w === 5 ? " is-sat" : w === 6 ? " is-sun" : ""; }
-  function tag(kind) { return kind ? '<span class="day-badge sc-k--' + KIND[kind].grp + '">' + esc(kind) + "</span>" : '<span class="day-badge sc-k--none"></span>'; }
+  function tag(kind) { return kind ? '<span class="day-badge sc-k--' + KIND[kind].grp + '">' + esc(KIND[kind].badge) + "</span>" : '<span class="day-badge sc-k--none"></span>'; }
   function q(sel) { return document.querySelector(sel); }
   function qa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function cellSel(date, k) { return '.sc-row[data-sc-date="' + date + '"][data-sc-key="' + k + '"]'; }
@@ -259,11 +267,14 @@
     var v = V(), vw = view(), month = vw.y + "년 " + vw.m + "월";
     bar.hidden = S.tab !== "R" && !S.vEdit;
     if (S.tab === "V") {
-      /* 조회 — 보기: 확정 vN + 시각 · [수정](총괄만) / 수정 중: [취소] [저장] */
-      var cv = S.conf[S.conf.length - 1];
+      /* 조회 — 보기: 탭 「캘린더 | 직무별」 · 확정 + 마지막 저장 시각 · [수정](총괄만) / 수정 중: [취소] [저장]
+         탭 = 기준판 정렬 탭(.day-seg — 시술 현황 page-head 「시술대기 순 | 방별 순」과 같은 자리 · 같은 부품) · 수정 중에는 직무별만(칠하기는 잔디) */
+      var seg = '<div class="day-seg" role="tablist" aria-label="보기" data-sc-views="">' + [["cal", "캘린더"], ["job", "직무별"]].map(function (x) {
+        return '<button type="button" class="day-seg__item" role="tab" data-sc-view="' + x[0] + '" aria-selected="' + (S.view === x[0]) + '">' + x[1] + "</button>";
+      }).join("") + "</div>";
       var vr = S.vEdit
         ? '<button type="button" class="ms-btn ms-btn--gray ms-btn--ss" data-sc-vcancel="">취소</button><button type="button" class="ms-btn ms-btn--primary ms-btn--ss" data-sc-vsave="">저장</button>'
-        : '<span class="day-badge day-badge--l day-badge--solid day-badge--primary" data-sc-conf="">확정 v' + cv.v + '</span><span class="day-opt__status">' + esc(cv.at) + "</span>" +
+        : seg + '<span class="day-badge day-badge--l day-badge--solid day-badge--primary" data-sc-conf="">확정</span><span class="day-opt__status" data-sc-saved="">' + esc(S.savedAt) + "</span>" +
           (v.role ? "" : '<button type="button" class="ms-btn ms-btn--primary ms-btn--ss" data-sc-vedit="">수정</button>');
       el.innerHTML = '<span>스케줄 조회</span><span class="day-divider-v" aria-hidden="true"></span>' +
         '<div class="day-date-nav"><button type="button" class="day-date-nav__arrow" aria-label="' + (vw.m - 1) + '월">' + ARROW_L + "</button>" +
@@ -301,7 +312,7 @@
   /* 물감 패널 — 왼쪽 · 흰 판 · 「선택」 + 근무 유형. 고른 물감 = 진하게. 제출 완료(잠김)면 꺼짐(disabled) */
   function paintPanel(off) {
     return '<div class="sc-panel' + (off ? " is-off" : "") + '" role="toolbar" aria-label="선택"' + (off ? ' aria-disabled="true"' : "") + '><span class="sc-panel__label">선택</span>' + KINDS.map(function (k) {
-      return '<button type="button" class="day-badge day-badge--l sc-paint sc-k--' + k.grp + '" data-sc-paint="' + esc(k.name) + '" aria-pressed="' + (!off && S.paint === k.name) + '"' + (off ? " disabled" : "") + ">" + esc(k.name) + "</button>";
+      return '<button type="button" class="day-badge day-badge--l sc-paint sc-k--' + k.grp + '" data-sc-paint="' + esc(k.name) + '" aria-pressed="' + (!off && S.paint === k.name) + '"' + (off ? " disabled" : "") + ">" + esc(k.badge) + "</button>";
     }).join("") + "</div>";
   }
 
@@ -336,7 +347,7 @@
     }
     return '<div class="day-pop day-pop--static day-menu sc-pop" data-sc-pop="kind">' + KINDS.map(function (kd) {
       return '<label class="day-opt" data-sc-pick="' + esc(kd.name) + '"><input type="radio" class="day-opt__radio" name="sc-pick"' + (kd.name === now ? " checked" : "") + ">" +
-        '<span class="sc-dot sc-k--' + kd.grp + '" aria-hidden="true"></span><span class="day-opt__text"><span class="day-opt__name">' + esc(kd.name) + "</span></span></label>";
+        '<span class="sc-dot sc-k--' + kd.grp + '" aria-hidden="true"></span><span class="day-opt__text"><span class="day-opt__name">' + esc(kd.badge) + "</span></span></label>";
     }).join("") + "</div>";
   }
   function headCells(vw, selDate) {
@@ -350,7 +361,7 @@
   }
   /* 패널 머리 상태 칩 — 원장(총괄 직접 · 이름만) · 버전 + 제출 + 시각 · 미제출 · 확정(조회) */
   function chips(role) {
-    if (S.tab === "V") return '<span class="day-badge day-badge--l day-badge--solid day-badge--primary" data-sc-state="confirmed">확정</span><span class="day-badge day-badge--l day-badge--outline day-badge--primary">v' + S.conf[S.conf.length - 1].v + "</span>";
+    if (S.tab === "V") return '<span class="day-badge day-badge--l day-badge--solid day-badge--primary" data-sc-state="confirmed">확정</span>'; /* 번호 없음(확정 버전 없음) */
     if (TEAMS.indexOf(role) < 0) return "";
     var lv = lastVer(role);
     /* 수정 중 칩은 본인(그 팀 팀장) 화면에만 — 총괄 · 같이 볼 팀은 마지막 제출본만 본다 */
@@ -411,8 +422,73 @@
     return cardHtml("ref", " sc-card--ref", '<h3 class="day-res-req__title">출근 인원</h3>', html);
   }
 
+  /* ---------- 캘린더(조회 보기 · #V1-cal) ----------
+     월 달력(월요일 시작 = 오른쪽 출근일 주차와 같은 주) · 요일 머리 토 파랑 · 일 빨강(잔디 날짜 머리 규칙) · 칸 = 날짜 + 직무 묶음(화면 패널 순서 = 원장 · 실장 · 코디 · 간호 · 관리)
+     묶음 = 머리(팀 이름 + 출근 수) + 이름 ` | ` 나열(한 줄 3명 · 넘으면 다음 줄) + 직급 아이콘. 출근자 셈 = works()(출근 인원 · 상세와 같은 셈 · 쉼 3종 뺌 · 빈 칸 = 종일 · 반차 포함)
+     반차 표시(사용자 12-12 확정 · 안 B) = 반차인 사람 이름 옆 근무 유형 색 점(잔디 칸 글자 토큰) · 호버 = 그 사람 그날 근무 유형 이름(기준판 툴팁 data-tip)
+     직급 아이콘 셋(design-cal-2): 원장 계열 = star · 총괄실장 · 팀장 = users · 부팀장 = user-round · 호버 = 직급 글자 */
+  /* 직급 아이콘 — 기준판 아이콘 세트(templates/icons.html · 인라인 SVG) 에서 고름 · 색 = 기준판 톤(day-ic--brand) · 이름 = 직무 뱃지 글자(aria-label · 툴팁) */
+  var RANK_IC = {
+    "대표원장": ["0 0 24 24", 1.5, '<path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"></path>'],
+    "총괄원장": ["0 0 24 24", 1.5, '<path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"></path>'],
+    "총괄실장": ["0 0 24 24", 2, '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>'],
+    "팀장": ["0 0 24 24", 2, '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>'],
+    "부팀장": ["0 0 16 16", 1, '<path d="M8 8.66667C9.84095 8.66667 11.3333 7.17428 11.3333 5.33333C11.3333 3.49238 9.84095 2 8 2C6.15905 2 4.66667 3.49238 4.66667 5.33333C4.66667 7.17428 6.15905 8.66667 8 8.66667ZM8 8.66667C9.41449 8.66667 10.771 9.22857 11.7712 10.2288C12.7714 11.229 13.3333 12.5855 13.3333 14M8 8.66667C6.58551 8.66667 5.22896 9.22857 4.22876 10.2288C3.22857 11.229 2.66667 12.5855 2.66667 14"></path>']
+  };
+  function rankOf(k) {
+    var r = (D.kos_role || {})[k] || "", lead = (D.team_lead || {})[k];
+    return r === "OWNER" ? "대표원장" : r === "총괄원장" ? "총괄원장" : r === "총괄실장" ? "총괄실장" : /부팀장$/.test(r) ? "부팀장" : /팀장$/.test(r) ? "팀장" : lead || "";
+  }
+  function rankIcon(k) {
+    var t = rankOf(k), ic = RANK_IC[t];
+    if (!ic) return "";
+    return '<span class="sc-cal__ic" data-tip="' + t + '" data-sc-rank="' + t + '"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="' + ic[0] + '" class="day-ic day-ic--brand" fill="none" stroke="currentColor" stroke-width="' + ic[1] +
+      '" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="' + t + '">' + ic[2] + "</svg></span>";
+  }
+  function calHtml(vw) {
+    var head = WD.map(function (w, i) { return '<div class="sc-cal__wd' + (i === 5 ? " is-sat" : i === 6 ? " is-sun" : "") + '">' + w + "</div>"; }).join("");
+    var cells = "", lead = wdi(vw.y, vw.m, 1), total = Math.ceil((lead + vw.n) / 7) * 7;
+    for (var i = 0; i < total; i++) {
+      var d = i - lead + 1;
+      if (d < 1 || d > vw.n) { cells += '<div class="sc-cal__day is-out" aria-hidden="true"></div>'; continue; }
+      var date = iso(vw.y, vw.m, d), w = wdi(vw.y, vw.m, d);
+      cells += '<div class="sc-cal__day' + (date === S.detail ? " is-col" : "") + '" role="button" tabindex="0" data-sc-cal-date="' + date + '" data-sc-col-date="' + date + '" aria-label="' + dateLabel(date) + '">' +
+        (date === TODAY
+          ? '<span class="sc-cal__date day-res-cal__day is-today is-on" data-sc-today="">' + d + "</span>" /* 오늘 = 기준판 날짜 고르기 「오늘 · 고른 날」 칸(day-res-cal__day is-today is-on) 그대로 */
+          : '<span class="sc-cal__date' + (w === 5 ? " is-sat" : w === 6 ? " is-sun" : "") + '">' + d + "</span>") +
+        vw.panels.map(function (p) {
+          var names = roster(p.role).filter(function (n) { return works(get(p.G, date, key(p.role, n))); });
+          if (!names.length) return "";
+          var lines = [];
+          for (var j = 0; j < names.length; j += 3) lines.push(names.slice(j, j + 3));
+          return '<div class="sc-cal__grp" data-sc-cal-role="' + p.role + '"><span class="sc-cal__team">' + esc(D.roles[p.role]) + "<b>" + names.length + "</b></span>" +
+            lines.map(function (ln) {
+              return '<span class="sc-cal__line">' + ln.map(function (n) {
+                var k = key(p.role, n), kind = get(p.G, date, k), g = kind ? KIND[kind].grp : "on";
+                var dot = g === "am" || g === "pm" ? '<span class="sc-cal__dot sc-k--' + g + '" data-tip="' + esc(KIND[kind].badge) + '" role="img" aria-label="' + esc(KIND[kind].badge) + '" data-sc-cal-half="' + esc(kind) + '"></span>' : "";
+                return '<span class="sc-cal__name" data-sc-cal-name="' + esc(k) + '">' + esc(n) + rankIcon(k) + dot + "</span>";
+              }).join('<span class="sc-cal__sep" aria-hidden="true">|</span>') + "</span>";
+            }).join("") + "</div>";
+        }).join("") + "</div>";
+    }
+    return '<div class="sc-card sc-cal" data-sc-panel="cal" "><div class="sc-cal__grid">' + head + cells + "</div></div>";
+  }
+
   function renderPanels() {
     var el = q("[data-sc-body]"), vw = view();
+    el.classList.toggle("sc-main--cal", S.tab === "V" && S.view === "cal" && !S.vEdit);
+    if (S.tab === "V" && S.view === "cal" && !S.vEdit) {
+      el.innerHTML = calHtml(vw);
+      /* 오늘에 포커스 — 오늘 칸이 본문 안에 다 보이게 스크롤(요일 머리 아래 · 가능하면 가운데). 그 달에 오늘이 없으면 맨 위 */
+      var td = el.querySelector('[data-sc-cal-date="' + TODAY + '"]');
+      el.scrollTop = 0;
+      if (td) {
+        var cr = td.getBoundingClientRect(), br = el.getBoundingClientRect(), hd = 32;
+        var want = cr.top - br.top - hd - Math.max(0, (br.height - hd - cr.height) / 2);
+        if (cr.bottom > br.bottom || cr.top < br.top + hd) el.scrollTop = Math.max(0, want);
+      }
+      return;
+    }
     var sel = S.pop, colDate = sel ? sel.date : S.detail;
     /* 카드 = 손 CSS(.sc-card · 움직임 없음 · 높이 = 내용). 넘치면 본문(.sc-main)만 세로 스크롤 */
     var html = (vw.ref ? refHtml(vw, colDate || "") : "") + vw.panels.map(function (p) { return panelHtml(vw, p, sel, colDate); }).join("");
@@ -535,8 +611,7 @@
      출근(빈 칸 · 종일 · 반차 · 복지 반차)만 · 빈 칸은 종일로(확정 때 종일) · 칩 = 잔디 칸과 같은 색 · 시각 = 근무 설정 시작–끝 */
   /* 직무 뱃지 — KOS 역할 → 뱃지(대표원장 · 총괄원장 · 총괄실장 · 팀장 · 부팀장). 평직원 없음 */
   function jobBadge(k) {
-    var r = (D.kos_role || {})[k] || "", lead = (D.team_lead || {})[k];
-    var t = r === "OWNER" ? "대표원장" : r === "총괄원장" ? "총괄원장" : r === "총괄실장" ? "총괄실장" : /부팀장$/.test(r) ? "부팀장" : /팀장$/.test(r) ? "팀장" : lead || "";
+    var t = rankOf(k); /* 캘린더 직급 아이콘과 같은 판정 */
     return t ? '<span class="day-badge day-badge--solid day-badge--gray" data-sc-job="' + t + '">' + t + "</span>" : "";
   }
   /* 상세 맨 위 요약 — 표 두 개(머리 = 직무 · 언어 이름 · 내용 = 숫자 · 가운데 정렬): 총원 | 직군별(화면 패널 팀) · 외국어(출근 인원 패널 언어 줄과 같은 규칙) */
@@ -561,7 +636,7 @@
           '<div class="day-res-in-card sc-detail__card"><span class="day-hb-kv0">' + rows.map(function (n) {
             var kind = get(p.G, date, key(p.role, n)) || "종일", k = KIND[kind];
             return '<span class="day-res-in-card__kv sc-detail__row"><span class="day-hb-left">' + esc(n) + jobBadge(key(p.role, n)) + '</span><span class="day-hb-right">' +
-              '<span class="day-badge sc-k--' + k.grp + '" data-sc-detail-kind="' + esc(kind) + '">' + esc(kind) + '</span><span class="day-opt__status sc-detail__time">' + k.start + "–" + k.end + "</span></span></span>";
+              '<span class="day-badge sc-k--' + k.grp + '" data-sc-detail-kind="' + esc(kind) + '">' + esc(k.badge) + '</span><span class="day-opt__status sc-detail__time">' + k.start + "–" + k.end + "</span></span></span>";
           }).join("") + "</span></div></div>";
       }).join("") + "</div></section>";
   }
@@ -606,7 +681,7 @@
     renderWho(); renderHead(); renderPanels(); renderSide();
   }
   function sceneOf() {
-    if (S.tab === "V") return S.viewer === "chief" ? (S.vEdit ? "V1-edit" : "V1") : null;
+    if (S.tab === "V") return S.viewer === "chief" ? (S.vEdit ? "V1-edit" : S.view === "cal" ? "V1-cal" : "V1") : null;
     if (S.viewer === "coordinator" && lastVer("coordinator")) return teamState("coordinator") === "editing" ? "R1" : "R1-submitted";
     if (S.viewer === "counselor" && !S.vers.coordinator.length) return "R1-pending";
     if (S.viewer === "chief") return S.merged ? "R3" : "R2";
@@ -616,7 +691,10 @@
   function load() {
     var h = (location.hash || "").replace("#", "");
     if (h === "C") { location.replace("work-settings.html"); return; } /* 근무 설정은 레일 「설정」 아래 새 화면 */
-    S = fresh(["V1", "V1-edit", "R1", "R1-submitted", "R1-pending", "R2", "R3"].indexOf(h) >= 0 ? h : "V1"); render();
+    if (h === "V1-cal-b") { h = "V1-cal"; history.replaceState(null, "", "#V1-cal"); } /* 안 B 확정(design-cal-2) — 옛 주소는 캘린더로 */
+    var sc = ["V1", "V1-cal", "V1-edit", "R1", "R1-submitted", "R1-pending", "R2", "R3"].indexOf(h) >= 0 ? h : "V1-cal"; /* 주소 없음 = 캘린더(사용자 12-12) */
+    if (sc !== h) history.replaceState(null, "", "#" + sc);
+    S = fresh(sc); render();
   }
 
   /* ---------- 같은 문서 안 동작 ---------- */
@@ -676,7 +754,7 @@
     var t;
     if ((t = e.target.closest("[data-sc-tab]"))) {
       e.preventDefault(); S.tab = t.getAttribute("data-sc-tab"); S.pop = null; S.paint = S.tab === "R" && S.viewer === "coordinator" ? S.paint : null;
-      S.detail = null; S.vEdit = false; S.dec = clone(S.decBase);
+      S.detail = null; S.vEdit = false; S.dec = clone(S.decBase); S.view = "cal"; /* 조회로 오면 기본 = 캘린더 */
       sync(); return;
     }
     if ((t = e.target.closest("[data-sc-fold]"))) {
@@ -707,13 +785,19 @@
       var first = openConflicts()[0]; if (first) { var qq = first.split("|"); setSelection({ date: qq[0], k: qq[1] + "|" + qq[2] }); }
       return;
     }
+    if ((t = e.target.closest("[data-sc-view]"))) {
+      /* 조회 보기 탭 — 캘린더 | 직무별(상세 날짜 그대로) */
+      var nv = t.getAttribute("data-sc-view"); if (nv === S.view) return;
+      S.view = nv; sync(); return;
+    }
+    if ((t = e.target.closest("[data-sc-cal-date]"))) { openDetail(t.getAttribute("data-sc-cal-date")); return; }
     if ((t = e.target.closest("[data-sc-detail-close]"))) { openDetail(null); return; }
     if ((t = e.target.closest("[data-sc-head-date]"))) { openDetail(t.getAttribute("data-sc-head-date")); return; }
-    if ((t = e.target.closest("[data-sc-vedit]"))) { S.vEdit = true; S.paint = null; sync(); return; }
+    if ((t = e.target.closest("[data-sc-vedit]"))) { S.vEdit = true; S.paint = null; S.view = "job"; sync(); return; } /* 수정 = 잔디(직무별)에서 */
     if ((t = e.target.closest("[data-sc-vcancel]"))) { S.dec = clone(S.decBase); S.vEdit = false; S.paint = null; S.pop = null; sync(); return; }
     if ((t = e.target.closest("[data-sc-vsave]"))) {
-      /* [저장] → 확정 버전 +1 · 보기 */
-      S.conf.push({ v: S.conf[S.conf.length - 1].v + 1, at: "2026.12.11 15:30" }); S.decBase = clone(S.dec); S.vEdit = false; S.paint = null; S.pop = null; sync(); return;
+      /* [저장] → 근무표에 바꾼 칸만 · 마지막 저장 시각 갱신 · 보기(버전 없음) */
+      S.savedAt = "2026.12.18 15:30"; S.decBase = clone(S.dec); S.vEdit = false; S.paint = null; S.pop = null; sync(); return;
     }
     if ((t = e.target.closest("[data-sc-submit]"))) {
       /* [확정 제출] → 버전 +1 · 제출 완료(잠김) */
@@ -736,6 +820,33 @@
     /* 물감 안 든 칸 클릭 = 상세(그 날짜) · 총괄이면 팝오버도 */
     openDetail(at3.date);
     if (!V().role) setSelection(S.pop && S.pop.date === at3.date && S.pop.k === at3.k ? null : at3);
+  });
+  /* 툴팁 — 기준판 G3 툴팁(day.js [data-tip] → .day-tip 하나 · 아래 가운데 · 화면 안으로 · 다음 프레임에 is-on) 과 같은 동작.
+     이 시안 html 은 <html data-day-mounted> 로 저장돼 dev day.js 가 처음에 return 해서 기준판 툴팁이 켜지지 않는다 → 같은 부품(.day-tip)을 여기서 띄운다.
+     위치 left · top 은 day.js 와 같이 JS 로 넣는다(HTML style= 아님). 실제 앱은 day.js 가 그대로 띄운다(data-tip 만 있으면 됨) */
+  var tipBox = null, tipAt = null;
+  function hideScTip() { if (tipBox) tipBox.classList.remove("is-on"); if (tipAt) tipAt.removeAttribute("aria-describedby"); tipAt = null; }
+  function showScTip(owner) {
+    var text = owner.getAttribute("data-tip"); if (!text) return;
+    if (!tipBox) { tipBox = document.createElement("div"); tipBox.className = "day-tip"; tipBox.setAttribute("role", "tooltip"); tipBox.id = "day-tip"; document.body.appendChild(tipBox); }
+    hideScTip(); tipAt = owner;
+    tipBox.textContent = text;
+    var r = owner.getBoundingClientRect(), w = tipBox.offsetWidth;
+    tipBox.style.left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8) + "px";
+    tipBox.style.top = (r.bottom + 10) + "px";
+    owner.setAttribute("aria-describedby", "day-tip");
+    requestAnimationFrame(function () { if (tipAt === owner) tipBox.classList.add("is-on"); });
+  }
+  {
+    document.addEventListener("pointerover", function (e) {
+      var owner = e.target.closest && e.target.closest("[data-tip]");
+      if (owner && owner !== tipAt) showScTip(owner); else if (!owner && tipAt) hideScTip();
+    });
+    document.addEventListener("scroll", hideScTip, true);
+  }
+  document.addEventListener("keydown", function (e) {
+    var t = e.target.closest && e.target.closest("[data-sc-cal-date]");
+    if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(t.getAttribute("data-sc-cal-date")); }
   });
   document.addEventListener("change", function (e) {
     if (!e.target.matches("[data-sc-viewer]")) return;

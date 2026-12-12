@@ -673,6 +673,7 @@ para/areas/
 | 560 | `front` | [[para/areas/concept/front/bundle-evaluation-order\|bundle-evaluation-order]] | 번들의 모듈 순서는 import 그래프가 정한다. 직접 import 한 줄이 리스너 등록 순서를 조용히 바꾼다 · 이름 모음 하나로 고정 |  |
 | 561 | `infra` | [[para/areas/concept/infra/generated-artifact-fingerprint\|generated-artifact-fingerprint]] | 커밋하는 생성물에는 소스 지문과 몸 지문 둘 다. git 은 옛 파일 수정을 생성물에 충돌 없이 섞는다 |  |
 | 562 | `front` | [[para/areas/concept/front/immutable-asset-cache\|immutable-asset-cache]] | 정적 파일 주소에 내용 해시 · 그 주소만 immutable 1년 · 없으면 no-cache · 압축은 한 번. 재배포 뒤 재전송 0 |  |
+| 563 | `front` | [[para/areas/concept/front/flex-scroll-chain\|flex-scroll-chain]] | 세로 flex 판 안쪽 목록이 스크롤하려면 사이 모든 상자에 flex 1 · min-height 0. 남의 조각을 끼우려고 둔 감싸개가 사슬을 잘 끊는다 |  |
 
 ---
 
