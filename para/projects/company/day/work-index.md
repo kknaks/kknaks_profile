@@ -21,6 +21,7 @@
 | [[orchestration/work/_archive/day/day-data-architecture/README\|day-data-architecture]] | 아카이브 | 회고 미확인 |
 | [[orchestration/work/_archive/day/day-db-lock-spec/README\|day-db-lock-spec]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-db-lock-survey\|회고]] |
 | [[orchestration/work/_archive/day/day-db-lock-survey/README\|day-db-lock-survey]] | 아카이브 | [[para/projects/company/day/log/2026-12-08-day-db-lock-survey\|회고]] |
+| [[orchestration/work/_archive/day/day-front-refactor/README\|day-front-refactor]] | 아카이브 | [[para/projects/company/day/log/2026-12-11-day-front-refactor\|회고]] |
 | [[orchestration/work/_archive/day/day-happycall/README\|day-happycall]] | 아카이브 | [[para/projects/company/day/log/2026-12-11-day-happycall\|회고]] |
 | [[orchestration/work/_archive/day/day-happycall-schedule/README\|day-happycall-schedule]] | 아카이브 | [[para/projects/company/day/log/2026-12-12-day-happycall-schedule\|회고]] |
 | [[orchestration/work/_archive/day/day-kos-call-notify/README\|day-kos-call-notify]] | 아카이브 | [[para/projects/company/day/log/2026-11-25-day-kos-call-notify\|회고]] |
