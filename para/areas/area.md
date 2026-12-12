@@ -668,6 +668,7 @@ para/areas/
 | 555 | `infra` | [[para/areas/concept/infra/client-server-release-pairing\|client-server-release-pairing]] | 앱 판은 붙을 서버 판과 짝으로 낸다. 서버 먼저 · 앱 나중 · iOS 는 수동 출시로 묶고 Android 는 통과 즉시 나감 · 남의 앱 변경이 섞이면 다음 prod sha 로 |  |
 | 556 | `ai` | [[para/areas/concept/ai/singing-voice-synthesis-pipeline\|singing-voice-synthesis-pipeline]] | 악보 → 음소 → 길이 → 음정 → variance → acoustic → 보코더의 모델 사슬. 이음매(프레임 누적 반올림 · 반음/Hz · 모델별 토큰표)가 구현의 대부분 · 정본은 get_inputs() 실측 |  |
 | 557 | `ai` | [[para/areas/concept/ai/korean-sound-change-dictionary-gap\|korean-sound-change-dictionary-gap]] | 음운 변동 뒤 음절 사전 조회는 변동 결과(읻 · 몯)가 2,350 음절 사전 밖으로 떨어져 무음이 된다 · 사전 밖 0 을 시험 조건으로 · 실패 처리는 정책으로 |  |
+| 558 | `front` | [[para/areas/concept/front/flex-scroll-chain\|flex-scroll-chain]] | 세로 flex 판 안쪽 목록이 스크롤하려면 사이 모든 상자에 flex 1 · min-height 0. 남의 조각을 끼우려고 둔 감싸개가 사슬을 잘 끊는다 |  |
 
 ---
 

@@ -162,3 +162,31 @@ button.sc-paint { transition: none; } /* 물감 고를 때 바탕 전환 애니�
 .sc-detail__subtitle { margin: 0; font-size: 12px; line-height: 18px; } /* 요약 표 제목(출근 인원 · 통역 인원) */
 .sc-detail__sumtbl + .sc-detail__subtitle { margin-top: 4px; }
 .sc-detail__row .day-hb-left .day-badge { padding: 1px 4px; font-size: 10px; }
+
+/* 조회 보기 탭 「캘린더 | 직무별」 — 기준판 정렬 탭(.day-seg) 그대로 · page-head 오른쪽 「확정」 칩 왼쪽 */
+/* 캘린더(#V1-cal) — 월 달력 흰 판 하나. 요일 머리 토 파랑 · 일 빨강(잔디 날짜 머리 규칙) · 칸 = 날짜 + 직무 묶음 이름(한 줄 3명)
+   넘침 = 칸 높이 늘림(줄 높이 = 그 주 최다 칸) · 본문(.sc-main)만 세로 스크롤 — 칸 안 스크롤은 쓰지 않음 */
+.sc-cal { overflow: visible; }
+.sc-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 32px; grid-auto-rows: minmax(96px, auto); } /* 첫 줄 = 요일 머리 32px · 주 줄 = 최소 96px · 내용만큼 늘어남 */
+.sc-cal__grid > .sc-cal__wd { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: center; height: 32px; border-bottom: 1px solid var(--ms-gray-300); background: var(--ms-white); color: var(--day-text-secondary); font-size: 12px; font-weight: 500; }
+.sc-cal__wd.is-sat, .sc-cal__date.is-sat { color: var(--ms-primary); }
+.sc-cal__wd.is-sun, .sc-cal__date.is-sun { color: var(--ms-red); }
+.sc-cal__day { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 4px 6px 6px; border-right: 1px solid var(--ms-gray-200); border-bottom: 1px solid var(--ms-gray-200); cursor: pointer; }
+.sc-cal__day:nth-child(7n) { border-right: 0; }
+.sc-cal__day:hover { background: var(--ms-gray-100); }
+.sc-cal__day.is-col { background: var(--ms-primary-100); } /* 상세로 연 날짜 = 잔디 고른 열과 같은 바탕 */
+.sc-cal__day.is-out { background: var(--ms-gray-100); cursor: default; }
+.sc-cal__date { color: var(--day-text-primary); font-size: 12px; font-weight: 600; line-height: 16px; font-variant-numeric: tabular-nums; }
+.sc-cal__grp { display: flex; flex-direction: column; min-width: 0; }
+.sc-cal__team { color: var(--day-text-tertiary); font-size: 10px; font-weight: 500; line-height: 14px; }
+.sc-cal__team > b { margin-left: 3px; color: var(--day-text-secondary); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sc-cal__line { display: flex; align-items: center; min-width: 0; color: var(--day-text-primary); font-size: 11px; line-height: 16px; white-space: nowrap; }
+.sc-cal__name { display: inline-flex; align-items: center; gap: 1px; min-width: 0; }
+.sc-cal__sep { margin: 0 3px; color: var(--ms-gray-300); }
+.sc-cal__ic { display: inline-flex; flex: none; }
+/* 반차 점(안 B 확정 · design-cal-2) — 반차인 사람 이름 옆 근무 유형 색 점 = 잔디 칸 글자 토큰(--ms-purple 오전 반차 계열 · --ms-yellow 오후 반차 계열 — 바탕 -100 은 6px 점에서 안 보여 진한 쪽) */
+.sc-cal__dot { flex: none; width: 8px; height: 8px; margin-left: 3px; border-radius: 50%; cursor: default; } /* 6px → 8px(사용자 12-12 — 6px 는 안 보임) · 호버 = data-tip */
+.sc-cal__dot.sc-k--am { background: var(--ms-purple); }
+.sc-cal__dot.sc-k--pm { background: var(--ms-yellow); }
+/* 오늘(design-cal-2) — 기준판 날짜 고르기 오늘 칸(.day-res-cal__day.is-today.is-on = primary 바탕 · 흰 글자 · 둥글기 8px)을 그대로 쓰고 크기만 칸 날짜 줄에 맞춤 */
+.sc-cal__date.day-res-cal__day { align-self: flex-start; width: auto; min-width: 22px; height: 20px; padding: 0 5px; font-size: 12px; font-weight: 600; line-height: 20px; }
